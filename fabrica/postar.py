@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import urllib.request
+import uuid
 
 BASE = "https://api.zernio.com/v2"
 API = BASE + "/posts"
@@ -23,6 +24,8 @@ FUSO = dt.timezone(dt.timedelta(hours=-3))
 
 def chamar(metodo, url, corpo=None, chave=None, extra=None):
     cab = {"Authorization": f"Bearer {chave}", "Content-Type": "application/json", **(extra or {})}
+    if metodo == "POST":  # o Zernio exige Idempotency-Key nos POST
+        cab.setdefault("Idempotency-Key", str(uuid.uuid4()))
     dados = json.dumps(corpo).encode() if corpo is not None else None
     req = urllib.request.Request(url, data=dados, method=metodo, headers=cab)
     try:
