@@ -1,0 +1,168 @@
+{
+  "serie": "ultimo-onibus",
+  "titulo_serie": "Último Ônibus",
+  "parte": 1,
+  "cenario": "onibus",
+  "beats": [
+    {
+      "tipo": "narra",
+      "plano": "onibus",
+      "texto": "O ônibus passou do meu ponto... e não parou.",
+      "destaque": [
+        "não",
+        "parou."
+      ],
+      "relogio": "23:52",
+      "bpm": 88,
+      "sfx": "freio"
+    },
+    {
+      "tipo": "narra",
+      "plano": "onibus",
+      "texto": "Último ônibus da noite.",
+      "destaque": [
+        "Último",
+        "ônibus"
+      ],
+      "bpm": 90
+    },
+    {
+      "tipo": "narra",
+      "plano": "senhora",
+      "texto": "Só eu, o motorista... e uma senhora lá no fundo.",
+      "destaque": [
+        "senhora"
+      ],
+      "bpm": 92
+    },
+    {
+      "tipo": "evento",
+      "plano": "letreiro",
+      "letreiro": "PRÓXIMA PARADA: ———",
+      "texto": "O letreiro apagou o nome das paradas.",
+      "destaque": [
+        "apagou"
+      ],
+      "bpm": 94,
+      "sfx": "ding"
+    },
+    {
+      "tipo": "narra",
+      "plano": "onibus",
+      "texto": "Apertei o botão de parada. Nada.",
+      "destaque": [
+        "Nada."
+      ],
+      "bpm": 98,
+      "sfx": "botao"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "tela": {
+        "app": "Ônibus Agora",
+        "titulo": "Circular Noturno 13",
+        "corpo": "Linha encerrada às 23h00. Nenhum veículo em circulação."
+      },
+      "texto": "Então... em que ônibus eu tô?",
+      "destaque": [
+        "que",
+        "ônibus"
+      ],
+      "relogio": "23:53",
+      "bpm": 104,
+      "sfx": "vibra"
+    },
+    {
+      "tipo": "fala",
+      "plano": "senhora",
+      "voz": "lurdes",
+      "texto": "Psiu. Não olha pro motorista.",
+      "destaque": [
+        "Não",
+        "olha"
+      ],
+      "bpm": 110
+    },
+    {
+      "tipo": "narra",
+      "plano": "onibus",
+      "texto": "Eu olhei.",
+      "destaque": [
+        "olhei."
+      ],
+      "bpm": 114
+    },
+    {
+      "tipo": "evento",
+      "plano": "espelho",
+      "texto": "No espelho... o banco do motorista tava vazio.",
+      "destaque": [
+        "vazio."
+      ],
+      "bpm": 124,
+      "sfx": "susto"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "tela": {
+        "app": "Mensagens",
+        "titulo": "Número desconhecido",
+        "corpo": "Se você tá no Circular 13, desce ANTES da ponte."
+      },
+      "texto": "Uma mensagem de um número que eu não conheço.",
+      "destaque": [
+        "ANTES"
+      ],
+      "relogio": "23:54",
+      "bpm": 128,
+      "sfx": "vibra"
+    },
+    {
+      "tipo": "fala",
+      "plano": "senhora",
+      "voz": "lurdes",
+      "texto": "Ninguém desce dessa linha, meu filho. Eu tento desde 1998.",
+      "destaque": [
+        "desde",
+        "1998."
+      ],
+      "bpm": 134,
+      "sfx": "susto"
+    },
+    {
+      "tipo": "evento",
+      "plano": "letreiro",
+      "letreiro": "PRÓXIMA PARADA: PONTE",
+      "texto": "A ponte tá chegando.",
+      "destaque": [
+        "ponte"
+      ],
+      "relogio": "23:55",
+      "bpm": 142,
+      "sfx": "ding"
+    }
+  ],
+  "escolha": {
+    "pergunta": "O QUE VOCÊ FARIA?",
+    "a": {
+      "palavra": "PUXAR",
+      "risco": "o freio de emergência"
+    },
+    "b": {
+      "palavra": "FICAR",
+      "risco": "quieto até a ponte"
+    },
+    "segundos": 9
+  },
+  "post": {
+    "legenda": "Último ônibus da noite, e ele não para no seu ponto. Suspense POV: você decide a Parte 2. Comenta PUXAR ou FICAR. #suspense #pov #oquevocefaria #ultimoonibus",
+    "titulo_youtube": "Último Ônibus — Parte 1 | Você decide: PUXAR ou FICAR? #suspense #pov",
+    "comentario_fixado": "Comenta uma palavra: PUXAR ou FICAR. A mais votada vira a Parte 2.",
+    "publicar": false,
+    "redes": [
+      "youtube"
+    ]
+  }
+}

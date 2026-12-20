@@ -1,0 +1,20 @@
+{
+  "canal": "Escolha Errada",
+  "fase": "montagem",
+  "series": [
+    {
+      "serie": "ultimo-onibus",
+      "status": "piloto",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": null,
+          "views": {},
+          "votos": {}
+        }
+      ]
+    }
+  ],
+  "fila_premissas": [],
+  "falhas_seguidas": 0
+}
