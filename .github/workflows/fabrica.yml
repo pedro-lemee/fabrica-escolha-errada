@@ -41,7 +41,7 @@ jobs:
           key: hf-chatterbox-multilingual-v1
 
       - name: Dependências (PyTorch só CPU)
-        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile numpy pillow
+        run: pip install -r requirements.txt
 
       - name: Episódios novos
         id: eps
