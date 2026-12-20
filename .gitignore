@@ -13,3 +13,7 @@ __pycache__/
 *.b64
 .env
 *.key
+
+# timbres de referência sintéticos (Kokoro, Apache 2.0): podem ir ao repositório
+!vozes-prontas/
+!vozes-prontas/*.wav

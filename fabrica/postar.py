@@ -1,7 +1,9 @@
 """Agenda a publicação de um episódio no TikTok e no YouTube pela API do Zernio.
 
-Uso: python -m fabrica.postar episodios/ultimo-onibus/parte-01.json <url-publica-do-mp4>
+Uso: python -m fabrica.postar episodios/ultimo-onibus/parte-01.json <arquivo.mp4 | url-publica>
 
+- Se receber um arquivo local, sobe para o armazenamento do Zernio (POST /media/uploads, PUT, complete)
+  e usa a URL devolvida. Assim não dependemos de a URL do release do GitHub (que redireciona) funcionar.
 - A chave vem do segredo ZERNIO_API_KEY (nunca no código: o repositório é público).
 - Os ids das contas ficam em contas.json (ids não são segredo).
 - Publica no próximo horário das 19h30 de São Paulo, ou na hora marcada em "post.horario".
@@ -14,8 +16,37 @@ import os
 import sys
 import urllib.request
 
-API = "https://api.zernio.com/v2/posts"
+BASE = "https://api.zernio.com/v2"
+API = BASE + "/posts"
 FUSO = dt.timezone(dt.timedelta(hours=-3))
+
+
+def chamar(metodo, url, corpo=None, chave=None, extra=None):
+    cab = {"Authorization": f"Bearer {chave}", "Content-Type": "application/json", **(extra or {})}
+    dados = json.dumps(corpo).encode() if corpo is not None else None
+    req = urllib.request.Request(url, data=dados, method=metodo, headers=cab)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            texto = r.read().decode()
+            return r.status, (json.loads(texto) if texto else {})
+    except urllib.error.HTTPError as e:
+        print("ERRO", metodo, url, e.code, e.read().decode()[:800])
+        sys.exit(1)
+
+
+def subir_video(caminho, chave):
+    tamanho = os.path.getsize(caminho)
+    _, up = chamar("POST", BASE + "/media/uploads", {
+        "filename": os.path.basename(caminho), "contentType": "video/mp4", "size": tamanho}, chave)
+    with open(caminho, "rb") as f:
+        req = urllib.request.Request(up["uploadUrl"], data=f.read(), method="PUT",
+                                     headers={"Content-Type": "video/mp4"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        if r.status >= 300:
+            sys.exit(f"Falha no envio do vídeo: {r.status}")
+    _, fim = chamar("POST", f"{BASE}/media/uploads/{up['id']}/complete", None, chave)
+    print("vídeo no Zernio:", fim.get("status"), flush=True)
+    return fim.get("url") or up["url"]
 
 
 def proximo_horario(texto="19:30"):
@@ -37,7 +68,8 @@ def montar_corpo(ep, url, contas):
             "commercialContentType": "none", "expressConsentGiven": True, "videoMadeWithAi": True}})
     if "youtube" in redes:
         plataformas.append({"platform": "youtube", "accountId": contas["youtube"], "platformOptions": {
-            "title": post["titulo_youtube"][:100], "visibility": "public", "madeForKids": False}})
+            "title": post["titulo_youtube"][:100], "visibility": "public", "madeForKids": False,
+            "containsSyntheticMedia": True, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"}})
     return {
         "content": post["legenda"],
         "mediaItems": [{"type": "video", "url": url, "mimeType": "video/mp4"}],
@@ -47,22 +79,18 @@ def montar_corpo(ep, url, contas):
     }
 
 
-def postar(caminho_ep, url):
+def postar(caminho_ep, video):
     with open(caminho_ep, encoding="utf-8") as f:
         ep = json.load(f)
     with open("contas.json", encoding="utf-8") as f:
         contas = json.load(f)
-    corpo = montar_corpo(ep, url, contas)
     chave = os.environ["ZERNIO_API_KEY"]
-    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}-{url}".encode()).hexdigest()
-    req = urllib.request.Request(API, data=json.dumps(corpo).encode(), method="POST", headers={
-        "Authorization": f"Bearer {chave}", "Content-Type": "application/json", "Idempotency-Key": idem})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            print(r.status, r.read().decode()[:500])
-    except urllib.error.HTTPError as e:
-        print("ERRO", e.code, e.read().decode()[:800])
-        sys.exit(1)
+    url = subir_video(video, chave) if os.path.isfile(video) else video
+    corpo = montar_corpo(ep, url, contas)
+    # uma publicação por parte de série: rodar de novo não duplica o post
+    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}".encode()).hexdigest()
+    status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem})
+    print(status, json.dumps(resp, ensure_ascii=False)[:500])
 
 
 if __name__ == "__main__":
