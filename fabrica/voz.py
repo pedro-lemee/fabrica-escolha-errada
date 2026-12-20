@@ -20,8 +20,34 @@ PADRAO = {"narrador": "m-cml12710"}
 OUTRO = "f-cml3050"
 
 
+PASTA_PRIVADA = "vozes-privadas"  # fora do git: referências que não podem ficar no repositório público
+SEGREDOS = {"m-clip": "VOZ_REF_M_B64", "f-clip": "VOZ_REF_F_B64"}
+
+
+def refs_privadas():
+    """Decodifica as referências guardadas como segredo (Ogg Opus em base64) para WAV em vozes-privadas/."""
+    import base64
+    import io
+    import soundfile as sf
+    os.makedirs(PASTA_PRIVADA, exist_ok=True)
+    feitas = []
+    for timbre, var in SEGREDOS.items():
+        if os.environ.get(var):
+            a, sr = sf.read(io.BytesIO(base64.b64decode(os.environ[var])))
+            sf.write(os.path.join(PASTA_PRIVADA, f"ref-{timbre}.wav"), a, sr)
+            feitas.append(timbre)
+    return feitas
+
+
 def referencia(ep, quem):
     timbre = ep.get("vozes", {}).get(quem) or PADRAO.get(quem) or OUTRO
+    if timbre in SEGREDOS:
+        arq = os.path.join(PASTA_PRIVADA, f"ref-{timbre}.wav")
+        if not os.path.exists(arq):
+            refs_privadas()
+        if not os.path.exists(arq):
+            sys.exit(f"Timbre {timbre} precisa do segredo {SEGREDOS[timbre]}.")
+        return timbre, arq
     arq = os.path.join(PASTA_REFS, f"ref-{timbre}.wav")
     if not os.path.exists(arq):
         sys.exit(f"Timbre sem referência: {arq}")

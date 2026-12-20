@@ -17,3 +17,5 @@ __pycache__/
 # timbres de referência sintéticos (Kokoro, Apache 2.0): podem ir ao repositório
 !vozes-prontas/
 !vozes-prontas/*.wav
+
+vozes-privadas/

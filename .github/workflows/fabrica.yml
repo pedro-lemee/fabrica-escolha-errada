@@ -58,6 +58,8 @@ jobs:
         if: steps.eps.outputs.lista != ''
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          VOZ_REF_M_B64: ${{ secrets.VOZ_REF_M_B64 }}
+          VOZ_REF_F_B64: ${{ secrets.VOZ_REF_F_B64 }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e

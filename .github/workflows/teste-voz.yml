@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "bancos ou kokoro"
+        description: "privadas, bancos ou kokoro"
         default: bancos
 
 permissions:
@@ -52,8 +52,17 @@ jobs:
         if: inputs.modo == 'kokoro'
         run: python ferramentas/teste_voz.py amostras saida-voz
 
+      - name: Amostras (referências guardadas como segredo)
+        if: inputs.modo == 'privadas'
+        env:
+          VOZ_REF_M_B64: ${{ secrets.VOZ_REF_M_B64 }}
+          VOZ_REF_F_B64: ${{ secrets.VOZ_REF_F_B64 }}
+        run: |
+          python -c "from fabrica.voz import refs_privadas; print(refs_privadas())"
+          python ferramentas/teste_voz.py bancos vozes-privadas saida-voz
+
       - name: Amostras (vozes humanas dos bancos)
-        if: inputs.modo != 'kokoro'
+        if: inputs.modo == 'bancos'
         run: python ferramentas/teste_voz.py bancos vozes-prontas saida-voz
 
       - uses: actions/upload-artifact@v4
