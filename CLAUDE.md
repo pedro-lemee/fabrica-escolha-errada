@@ -11,8 +11,9 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 - **Custo zero:** nada pago. GitHub Actions (grátis em repositório público) renderiza; Zernio (2 contas grátis) publica; Claude (plano do Pedro) é o gerente.
 - **Redes:** TikTok e YouTube (as duas que pagam por view no Brasil). Instagram só com o @ reservado. Página do Facebook criada e **vazia**: o Creator Fast Track exige nenhum Reel no Facebook nos últimos 6 meses (entra com 20 mil seguidores no TikTok).
 - **Monetização:** só por views. Sem afiliados e sem publicidade com marcas.
-- **Voz:** Chatterbox Multilingual (MIT) clonando a gravação de referência do Pedro. Reserva: Qwen3-TTS 0.6B. Nada de edge-tts (sem direito comercial no grátis) nem ElevenLabs (pago).
-- **Episódio:** 62 a 75 s (o TikTok só paga acima de 1 min). Post às 19h30.
+- **Voz:** Chatterbox Multilingual (MIT) clonando referências de bancos CC BY 4.0 em `vozes-prontas/` (crédito em `vozes-prontas/CREDITOS.md` e na legenda). Provisório até o canal monetizar; aí o Pedro grava vozes próprias. Nada de edge-tts nem ElevenLabs.
+- **Episódio:** 62 a 75 s (o TikTok só paga acima de 1 min). Post às 19h30. Série com no máximo 9 partes.
+- **Interação:** nenhuma interação automática nas contas (comentar, curtir, fixar, responder). A fábrica só posta.
 - **Primeiros 2 pilotos no TikTok:** o Pedro posta pelo app, com a legenda que você deixar pronta. No YouTube a fábrica posta desde o primeiro.
 - **Aquecimento das contas:** só o Pedro, pelo celular, 10 min/dia nos 5 primeiros dias. Não automatizar (termos do TikTok proíbem interação automatizada).
 - **Nome:** Escolha Errada (@escolhaerrada). Bio: "Escolha Errada — suspense em que você decide. Vota nos comentários. Parte nova todo dia."

@@ -89,6 +89,28 @@ def sfx(nome):
         boom = np.sin(2 * np.pi * 42 * tt) * _env(n, decai=0.9) * 0.9
         agudo = sum(np.sin(2 * np.pi * f * tt) for f in (1046, 1108, 1174)) * _env(n, decai=0.5) * 0.12
         s = boom + agudo
+    elif nome == "porta":  # três batidas secas na madeira
+        s = np.zeros(n)
+        for k in range(3):
+            i = int(SR * (0.05 + k * 0.28))
+            m = n - i
+            tk = tt[:m]
+            batida = (np.sin(2 * np.pi * 95 * tk) * 0.8 + rng.standard_normal(m) * 0.35) * _env(m, ataque=0.002, decai=0.06)
+            s[i:] += batida
+        s *= 0.8
+    elif nome == "clique":
+        s = rng.standard_normal(n) * _env(n, ataque=0.001, decai=0.01) * 0.7
+        s[int(SR * 0.09):] += rng.standard_normal(n - int(SR * 0.09)) * _env(n - int(SR * 0.09), ataque=0.001, decai=0.008) * 0.5
+    elif nome == "alerta":  # alarme de emergência: dois tons alternando, áspero
+        f = np.where((tt * 4).astype(int) % 2 == 0, 853, 960)
+        s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.16 * (tt < 1.5)
+    elif nome == "interfone":
+        s = (np.sin(2 * np.pi * 620 * tt) + 0.5 * np.sin(2 * np.pi * 1240 * tt)) * 0.18 * (((tt % 0.5) < 0.3) & (tt < 1.4))
+    elif nome == "estatica":
+        s = rng.standard_normal(n) * 0.18 * np.exp(-tt / 0.6)
+    elif nome == "portao":  # motor do portão + trilho
+        s = (np.sign(np.sin(2 * np.pi * 60 * tt)) * 0.08 + np.convolve(rng.standard_normal(n), np.ones(30) / 30, "same") * 0.5) * np.minimum(1, tt / 0.1)
+        s[: int(SR * 0.08)] += rng.standard_normal(int(SR * 0.08)) * 0.5
     else:
         s = np.zeros(n)
     return s.astype(np.float32)
@@ -104,17 +126,21 @@ def batida_coracao():
     return (lub + dub).astype(np.float32) * 0.8
 
 
-def montar_audio(ep, tempos, fim_historia, total, destino):
-    n = int(SR * total) + SR
-    rng = np.random.default_rng(7)
-    # ambiente: ronco do motor + ruído grave da rua
-    tt = np.arange(n) / SR
+def ambiente_padrao(n, tt, rng):
+    """Ronco grave contínuo (ônibus). Cenários podem trocar definindo ambiente()."""
     ruido = rng.standard_normal(n).astype(np.float32)
     marrom = np.cumsum(ruido)
     marrom = marrom - np.convolve(marrom, np.ones(4000) / 4000, "same")
     marrom /= (np.abs(marrom).max() + 1e-6)
     motor = (np.sin(2 * np.pi * 52 * tt) * 0.5 + np.sin(2 * np.pi * 104 * tt) * 0.2) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.3 * tt))
-    amb = (marrom * 0.22 + motor * 0.10).astype(np.float32)
+    return (marrom * 0.22 + motor * 0.10).astype(np.float32)
+
+
+def montar_audio(ep, tempos, fim_historia, total, destino, cen=None):
+    n = int(SR * total) + SR
+    rng = np.random.default_rng(7)
+    tt = np.arange(n) / SR
+    amb = (cen.ambiente(n, tt, rng) if hasattr(cen, "ambiente") else ambiente_padrao(n, tt, rng)).astype(np.float32)
     voz = np.zeros(n, dtype=np.float32)
     efeitos = np.zeros(n, dtype=np.float32)
     for b, tm in zip(ep["beats"], tempos):
@@ -172,7 +198,7 @@ def renderizar(caminho_ep, pasta_saida):
     nome = f"{ep['serie']}-parte-{ep['parte']:02d}"
     wav = os.path.join(pasta_saida, nome + ".wav")
     mp4 = os.path.join(pasta_saida, nome + ".mp4")
-    montar_audio(ep, tempos, fim_historia, total, wav)
+    montar_audio(ep, tempos, fim_historia, total, wav, cen)
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
@@ -180,6 +206,10 @@ def renderizar(caminho_ep, pasta_saida):
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
     estado = {"letreiro": "PRÓXIMA PARADA: VILA NOVA", "relogio": "23:52", "bpm": 90}
+    estado.update(getattr(cen, "ESTADO_INICIAL", {}))
+    y_legenda = {**Y_LEGENDA, **getattr(cen, "Y_LEGENDA", {})}
+    balanco = getattr(cen, "BALANCO", 1.0)
+    plano_final = getattr(cen, "PLANO_FINAL", "onibus")
     n_frames = int(total * FPS)
     idx = 0
     ultimo_plano = None
@@ -195,23 +225,29 @@ def renderizar(caminho_ep, pasta_saida):
                 estado["bpm"] = b.get("bpm", estado["bpm"])
                 if b.get("letreiro"):
                     estado["letreiro"] = b["letreiro"]
+                if hasattr(cen, "inicio_beat"):
+                    cen.inicio_beat(b, estado)
             estado["dur_beat"] = tm["dur"]
             plano = b["plano"]
             img = cen.desenhar(plano, t, lt, b, estado)
             ultimo_plano = (plano, b)
-            # câmera: balanço do ônibus + soco de zoom no susto
-            zoom = 1.035 + (0.07 * math.exp(-lt * 6) if b.get("sfx") == "susto" else 0)
-            dx = math.sin(t * 2.1) * 6 + math.sin(t * 23) * 2
-            dy = math.sin(t * 1.7) * 8 + math.sin(t * 19) * 2
+            # câmera: balanço (ônibus) ou mão tremendo (cenários parados), pequeno avanço a cada corte
+            # e soco de zoom no susto; o tremor cresce com os batimentos
+            tensao = max(0.0, (estado["bpm"] - 100) / 50)
+            zoom = 1.035 + 0.035 * math.exp(-lt * 4) + (0.07 * math.exp(-lt * 6) if b.get("sfx") == "susto" else 0)
+            zoom += 0.02 * min(1.0, lt / max(1.0, tm["dur"]))  # empurra devagar durante o beat
+            amp = balanco * (1 + tensao)
+            dx = (math.sin(t * 2.1) * 6 + math.sin(t * 23) * 2) * amp
+            dy = (math.sin(t * 1.7) * 8 + math.sin(t * 19) * 2) * amp
             img = _camera(img, zoom, dx, dy)
             if b.get("sfx") == "susto" and lt < 0.07:
                 flash = Image.new("RGB", img.size, (255, 255, 255))
                 img = Image.blend(img, flash, 0.45)
             visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
-            visual.legenda(img, b["texto"], b.get("destaque", []), Y_LEGENDA.get(plano, 1180), lt)
+            visual.legenda(img, b["texto"], b.get("destaque", []), y_legenda.get(plano, 1180), lt)
         else:
             lt = t - fim_historia
-            plano, b = ("onibus", ep["beats"][-1])
+            plano, b = (plano_final, ep["beats"][-1])
             img = cen.desenhar(plano, t, 5.0, b, estado)
             img = _camera(img, 1.035, 0, 0)
             visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)

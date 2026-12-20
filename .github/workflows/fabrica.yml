@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-chatterbox-multilingual-v1
+          key: hf-chatterbox-whisper-v2
 
       - name: Dependências (PyTorch só CPU)
         run: pip install -r requirements.txt

@@ -16,8 +16,8 @@ import os
 import sys
 
 PASTA_REFS = "vozes-prontas"
-PADRAO = {"narrador": "pm_alex"}
-OUTRO = "pf_dora"
+PADRAO = {"narrador": "m-cml12710"}
+OUTRO = "f-cml3050"
 
 
 def referencia(ep, quem):
@@ -41,14 +41,56 @@ def carregar_modelo():
     return ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 
 
-def gerar(caminho_ep):
+_NUMEROS = {"1": "um", "2": "dois", "3": "três", "4": "quatro", "5": "cinco", "6": "seis", "7": "sete",
+            "8": "oito", "9": "nove", "10": "dez", "11": "onze", "12": "doze"}
+
+
+def _normalizar(txt):
+    txt = txt.lower()
+    for ch in ".,!?…:;\"'()-":
+        txt = txt.replace(ch, " ")
+    return [_NUMEROS.get(p, p) for p in txt.split()]
+
+
+def nota_fala(transcritor, audio, sr, texto):
+    """0 a 1: quanto a fala gerada bate com o texto. Pune palavra inventada no fim (alucinação)."""
+    import difflib
+    import numpy as np
+
+    if sr != 16000:
+        x = np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / sr))
+        audio = np.interp(x, np.arange(len(audio)), audio)
+    segs, _ = transcritor.transcribe(audio.astype(np.float32), language="pt", beam_size=1)
+    ouvido = _normalizar(" ".join(s.text for s in segs))
+    esperado = _normalizar(texto)
+    nota = difflib.SequenceMatcher(None, " ".join(esperado), " ".join(ouvido)).ratio()
+    if len(ouvido) > len(esperado) + 1:
+        nota -= 0.15 * (len(ouvido) - len(esperado) - 1)
+    return nota, " ".join(ouvido)
+
+
+def aparar(audio, sr):
+    """Corta silêncio e ruído depois da última sílaba, deixando 0,15 s."""
+    import numpy as np
+
+    q = int(sr * 0.02)
+    if len(audio) < q * 3:
+        return audio
+    rms = np.sqrt(np.convolve(audio ** 2, np.ones(q) / q, "same"))
+    acima = np.where(rms > rms.max() * 0.06)[0]
+    if len(acima) == 0:
+        return audio
+    return audio[: min(len(audio), acima[-1] + int(sr * 0.15))]
+
+
+def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
     import soundfile as sf
 
     with open(caminho_ep, encoding="utf-8") as f:
         ep = json.load(f)
     pasta = os.path.join("vozes", "geradas", ep["serie"], f"parte-{ep['parte']:02d}")
     os.makedirs(pasta, exist_ok=True)
-    modelo = None
+    modelo = transcritor = None
     for i, b in enumerate(ep["beats"]):
         texto = b["texto"].replace("...", ", ").replace("…", ", ")
         timbre, ref = referencia(ep, b.get("voz", "narrador"))
@@ -59,13 +101,30 @@ def gerar(caminho_ep):
             continue
         if modelo is None:
             modelo = carregar_modelo()
+            try:
+                from faster_whisper import WhisperModel
+                transcritor = WhisperModel("small", device="cpu", compute_type="int8")
+            except Exception as e:  # sem transcritor, gera sem conferir
+                print("aviso: sem conferência de fala:", e, flush=True)
         tenso = b.get("bpm", 90) >= 120
-        wav = modelo.generate(texto, language_id="pt", audio_prompt_path=ref,
-                              exaggeration=0.75 if tenso else 0.6, cfg_weight=0.5, temperature=0.8)
-        sf.write(destino, wav.squeeze(0).numpy(), modelo.sr)
+        melhor = None
+        for k in range(tentativas):
+            wav = modelo.generate(texto, language_id="pt", audio_prompt_path=ref,
+                                  exaggeration=0.75 if tenso else 0.6, cfg_weight=0.5, temperature=0.8)
+            audio = aparar(wav.squeeze(0).numpy(), modelo.sr)
+            if transcritor is None:
+                melhor = (1.0, "", audio)
+                break
+            nota, ouvido = nota_fala(transcritor, audio, modelo.sr, texto)
+            if melhor is None or nota > melhor[0]:
+                melhor = (nota, ouvido, audio)
+            if nota >= nota_minima:
+                break
+            print(f"  fala {i:02d} tentativa {k + 1}: nota {nota:.2f}, ouvi '{ouvido}'", flush=True)
+        sf.write(destino, melhor[2], modelo.sr)
         with open(marca_arq, "w") as f:
             f.write(marca)
-        print(f"fala {i:02d} ({timbre}) pronta: {texto[:50]}", flush=True)
+        print(f"fala {i:02d} ({timbre}) nota {melhor[0]:.2f}: {texto[:50]}", flush=True)
 
 
 if __name__ == "__main__":

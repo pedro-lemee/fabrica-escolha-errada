@@ -6,7 +6,7 @@ Uso: python -m fabrica.postar episodios/ultimo-onibus/parte-01.json <arquivo.mp4
   e usa a URL devolvida. Assim não dependemos de a URL do release do GitHub (que redireciona) funcionar.
 - A chave vem do segredo ZERNIO_API_KEY (nunca no código: o repositório é público).
 - Os ids das contas ficam em contas.json (ids não são segredo).
-- Publica no próximo horário das 19h30 de São Paulo, ou na hora marcada em "post.horario".
+- Publica no próximo horário das 19h30 de São Paulo, ou na hora de "post.horario" e no dia de "post.data".
 - "post.redes" limita as redes (ex.: ["youtube"] nos 2 primeiros pilotos, que você posta no TikTok pelo app).
 """
 import datetime as dt
@@ -52,9 +52,15 @@ def subir_video(caminho, chave):
     return fim.get("url") or up["url"]
 
 
-def proximo_horario(texto="19:30"):
+def proximo_horario(texto="19:30", data=None):
+    """Hora de publicar. Com "data" (AAAA-MM-DD) usa esse dia; sem, o próximo horário livre (min. 20 min)."""
     h, m = map(int, texto.split(":"))
     agora = dt.datetime.now(FUSO)
+    if data:
+        alvo = dt.datetime.fromisoformat(data).replace(hour=h, minute=m, tzinfo=FUSO)
+        if alvo <= agora + dt.timedelta(minutes=20):
+            sys.exit(f"Data de publicação já passou: {alvo.isoformat()}")
+        return alvo.isoformat()
     alvo = agora.replace(hour=h, minute=m, second=0, microsecond=0)
     if alvo <= agora + dt.timedelta(minutes=20):
         alvo += dt.timedelta(days=1)
@@ -77,7 +83,7 @@ def montar_corpo(ep, url, contas):
         "content": post["legenda"],
         "mediaItems": [{"type": "video", "url": url, "mimeType": "video/mp4"}],
         "platforms": plataformas,
-        "scheduledFor": proximo_horario(post.get("horario", "19:30")),
+        "scheduledFor": proximo_horario(post.get("horario", "19:30"), post.get("data")),
         "timezone": "America/Sao_Paulo",
     }
 

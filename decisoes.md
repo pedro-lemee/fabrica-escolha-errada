@@ -3,3 +3,7 @@
 Uma linha por decisão: data, o que mudou e por quê.
 
 - 2026-12-20: fábrica montada; piloto 1 = Último Ônibus (aguardando aprovação do visual e da voz).
+- 2026-12-20: vozes dos bancos CC BY 4.0 (narrador m-cml12710 do CML-TTS, mãe f-cml3050 do CML-TTS, 2ª voz masculina m-ttspt do TTS-Portuguese Corpus) com Chatterbox. Provisório: o Pedro grava vozes próprias quando o canal monetizar. Crédito na legenda.
+- 2026-12-20: Último Ônibus descartado (não prendeu). 3 pilotos novos: Não Abre, Alerta Extremo, O 1204. A que performar melhor continua.
+- 2026-12-20: série tem no máximo 9 partes.
+- 2026-12-20: nenhuma interação automática nas contas (comentar, fixar, responder). Só postagem.

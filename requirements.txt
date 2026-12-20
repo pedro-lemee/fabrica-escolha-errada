@@ -1,5 +1,6 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 chatterbox-tts
+faster-whisper
 soundfile
 numpy
 pillow
