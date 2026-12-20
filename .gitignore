@@ -2,3 +2,14 @@ saida/
 vozes/
 __pycache__/
 *.pyc
+# gravações de voz e segredos nunca vão ao repositório público
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.aac
+*.opus
+*.b64
+.env
+*.key
