@@ -33,7 +33,7 @@ def montar_corpo(ep, url, contas):
     plataformas = []
     if "tiktok" in redes:
         plataformas.append({"platform": "tiktok", "accountId": contas["tiktok"], "platformOptions": {
-            "privacyLevel": "PUBLIC_TO_EVERYONE", "allowComment": True, "allowDuet": False, "allowStitch": False,
+            "privacyLevel": "PUBLIC_TO_EVERYONE", "allowComment": True, "allowDuet": True, "allowStitch": True,
             "commercialContentType": "none", "expressConsentGiven": True, "videoMadeWithAi": True}})
     if "youtube" in redes:
         plataformas.append({"platform": "youtube", "accountId": contas["youtube"], "platformOptions": {
