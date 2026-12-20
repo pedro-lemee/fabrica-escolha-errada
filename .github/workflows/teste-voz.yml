@@ -1,8 +1,14 @@
 name: teste-voz
 
-# Só manual. Gera amostras de voz (Kokoro + Chatterbox) e guarda como artefato. Não publica nada.
+# Só manual. Gera amostras de voz e guarda como artefato. Não publica nada.
+#   modo=bancos: Chatterbox clonando as referências humanas de vozes-prontas/ref-[mf]-*.wav
+#   modo=kokoro: Chatterbox clonando timbres sintéticos do Kokoro
 on:
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "bancos ou kokoro"
+        default: bancos
 
 permissions:
   contents: read
@@ -10,7 +16,7 @@ permissions:
 jobs:
   amostras:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +33,7 @@ jobs:
           key: modelos-voz-v1
 
       - name: Referências de timbre (Kokoro)
+        if: inputs.modo == 'kokoro'
         run: |
           mkdir -p ~/modelos-kokoro saida-voz
           cd ~/modelos-kokoro
@@ -38,10 +45,16 @@ jobs:
           /tmp/kokoro/bin/pip install -q kokoro-onnx soundfile
           /tmp/kokoro/bin/python ferramentas/teste_voz.py referencias ~/modelos-kokoro saida-voz
 
-      - name: Amostras (Chatterbox, CPU)
-        run: |
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile
-          python ferramentas/teste_voz.py amostras saida-voz
+      - name: Chatterbox (CPU)
+        run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile
+
+      - name: Amostras (Kokoro)
+        if: inputs.modo == 'kokoro'
+        run: python ferramentas/teste_voz.py amostras saida-voz
+
+      - name: Amostras (vozes humanas dos bancos)
+        if: inputs.modo != 'kokoro'
+        run: python ferramentas/teste_voz.py bancos vozes-prontas saida-voz
 
       - uses: actions/upload-artifact@v4
         with:

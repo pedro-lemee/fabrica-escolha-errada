@@ -54,8 +54,34 @@ def amostras(saida):
             print(i, quem, f"cfg {cfg}: {wav.shape[-1] / m.sr:.1f}s de áudio em {time.time() - t0:.0f}s", flush=True)
 
 
+def bancos(pasta_refs, saida):
+    """Uma amostra por referência humana: ref-m-* fala como narrador, ref-f-* como a mãe."""
+    import glob
+    import os
+    import soundfile as sf
+    import torch
+
+    _load = torch.load
+    torch.load = lambda *a, **k: _load(*a, **{**k, "map_location": torch.device("cpu")})
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    os.makedirs(saida, exist_ok=True)
+    for ref in sorted(glob.glob(f"{pasta_refs}/ref-[mf]-*.wav")):
+        nome = os.path.basename(ref)[4:-4]
+        falas = [f for f in FALAS if (f[0] == "narrador") == nome.startswith("m-")]
+        for i, (_, _, texto, exag) in enumerate(falas):
+            t0 = time.time()
+            wav = m.generate(texto, language_id="pt", audio_prompt_path=ref,
+                             exaggeration=exag, cfg_weight=0.5, temperature=0.8)
+            sf.write(f"{saida}/{nome}-{i}.wav", wav.squeeze(0).numpy(), m.sr)
+            print(nome, i, f"{wav.shape[-1] / m.sr:.1f}s em {time.time() - t0:.0f}s", flush=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "referencias":
         referencias(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "bancos":
+        bancos(sys.argv[2], sys.argv[3])
     else:
         amostras(sys.argv[2])
