@@ -1,8 +1,8 @@
 # Rotina do gerente (tarefa agendada diária, 16h40)
 
 1. **Ler o estado:** `estado.json`, as últimas 20 linhas de `decisoes.md` e a bíblia de cada série ativa em `series/`.
-2. **Coletar pelo conector do Zernio:** views, retenção e comentários de cada post das últimas 72 h no TikTok e no YouTube.
-3. **Contar votos:** uma palavra por conta, somando as duas redes. Empate vai para a opção mais tensa.
+2. **Ler `metricas.json`:** o workflow `metricas` grava ali todo dia às 16h as views, a retenção (TikTok: 3 s, 5 s, 10 s, 30 s) e o placar de votos de cada episódio, já somando as redes (um voto por conta). Se `atualizado` for de outro dia ou houver `avisos`, rode `gh workflow run metricas` ou avise o Pedro. Post que o Pedro fez pelo app e não aparece: peça o link e grave o id em `post.ids_externos` do episódio.
+3. **Votos:** use `placar`. Empate vai para a opção mais tensa.
 4. **Decidir com as regras da aba "Retenção e roteiros":**
    - Nenhuma série é julgada antes de 48 h e 2 partes publicadas.
    - Parte 2 com ~60% das views da Parte 1 é normal. Série para se uma parte ficar abaixo de 30% da Parte 1, ou abaixo da média do canal em 2 partes seguidas.

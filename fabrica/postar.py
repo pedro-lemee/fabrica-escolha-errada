@@ -85,6 +85,8 @@ def montar_corpo(ep, url, contas):
         "platforms": plataformas,
         "scheduledFor": proximo_horario(post.get("horario", "19:30"), post.get("data")),
         "timezone": "America/Sao_Paulo",
+        "externalId": f"{ep['serie']}-parte-{ep['parte']:02d}",  # metricas.py liga o post ao episódio por aqui
+        "tags": [ep["serie"]],
     }
 
 

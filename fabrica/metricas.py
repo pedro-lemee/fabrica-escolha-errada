@@ -1,0 +1,171 @@
+"""Coleta números e votos de cada episódio pela API do Zernio e grava metricas.json (só números, sem texto
+nem nome de quem comentou: o repositório é público).
+
+Uso: python -m fabrica.metricas   (precisa de ZERNIO_API_KEY no ambiente)
+
+- Lê as publicações dos últimos 45 dias nas contas de contas.json, inclusive as postadas fora do Zernio
+  (pilotos que o Pedro posta pelo app do TikTok).
+- Liga cada publicação a um episódio pelo externalId ("<serie>-parte-NN", posto pela fábrica) ou pela legenda.
+- Votos: um por pessoa, a primeira das duas palavras da escolha que aparecer no comentário.
+"""
+import datetime as dt
+import glob
+import json
+import os
+import sys
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+
+BASE = "https://api.zernio.com/v2"
+
+
+def get(caminho, chave, **params):
+    url = f"{BASE}{caminho}?{urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})}"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {chave}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, json.loads(r.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        try:
+            corpo = json.loads(e.read().decode())
+        except Exception:
+            corpo = {}
+        return e.code, corpo
+
+
+def paginas(caminho, chave, **params):
+    cursor = None
+    for _ in range(50):
+        st, r = get(caminho, chave, cursor=cursor, **params)
+        if st != 200:
+            yield st, r
+            return
+        yield st, r
+        cursor = (r.get("pagination") or {}).get("nextCursor")
+        if not cursor or not (r.get("pagination") or {}).get("hasMore", True):
+            return
+
+
+def sem_acento(txt):
+    return "".join(c for c in unicodedata.normalize("NFD", txt or "") if unicodedata.category(c) != "Mn").lower()
+
+
+def episodios():
+    eps = {}
+    for arq in sorted(glob.glob(os.path.join("episodios", "*", "parte-*.json"))):
+        with open(arq, encoding="utf-8") as f:
+            ep = json.load(f)
+        chave = f"{ep['serie']}-parte-{ep['parte']:02d}"
+        eps[chave] = ep
+    return eps
+
+
+def achar_episodio(row, eps):
+    ext = (row.get("post") or {}).get("externalId") or row.get("externalId")
+    if ext in eps:
+        return ext
+    conteudo = sem_acento((row.get("post") or {}).get("content", ""))[:60]
+    if conteudo:
+        for chave, ep in eps.items():
+            if sem_acento(ep["post"]["legenda"])[:40] in conteudo or conteudo[:40] in sem_acento(ep["post"]["legenda"]):
+                return chave
+    pid = str(row.get("platformPostId", ""))
+    for chave, ep in eps.items():
+        if pid and pid in [str(v) for v in ep["post"].get("ids_externos", {}).values()]:
+            return chave
+    return None
+
+
+def contar_votos(chave, conta, post_id, ep):
+    opcoes = [ep["escolha"]["a"]["palavra"], ep["escolha"]["b"]["palavra"]]
+    alvo = {sem_acento(o): o for o in opcoes}
+    votos = {o: 0 for o in opcoes}
+    quem = set()
+    total = 0
+    for st, r in paginas("/comments", chave, accountId=conta, postId=post_id, limit=100):
+        if st != 200:
+            return {"erro": st}
+        for c in r.get("data", []):
+            total += 1
+            autor = (c.get("from") or {}).get("id") or c.get("id")
+            if autor in quem:
+                continue
+            palavras = sem_acento(c.get("message", "")).replace("!", " ").replace(".", " ").split()
+            for p in palavras:
+                if p in alvo:
+                    votos[alvo[p]] += 1
+                    quem.add(autor)
+                    break
+    return {"votos": votos, "comentarios_lidos": total}
+
+
+def retencao(curva):
+    """Aceita a curva como lista por segundo ou lista de {second, value}; devolve % aos 3 s e 5 s."""
+    if not curva:
+        return None
+    if isinstance(curva, dict):
+        curva = curva.get("points") or curva.get("data") or list(curva.values())
+    pontos = {}
+    for i, p in enumerate(curva):
+        if isinstance(p, dict):
+            s = p.get("second", p.get("s", i))
+            v = p.get("value", p.get("percent", p.get("retention")))
+        else:
+            s, v = i, p
+        if isinstance(v, (int, float)):
+            pontos[int(s)] = float(v)
+    return {f"{s}s": pontos.get(s) for s in (3, 5, 10, 30)} if pontos else None
+
+
+def coletar(chave):
+    with open("contas.json", encoding="utf-8") as f:
+        contas = json.load(f)
+    eps = episodios()
+    hoje = dt.date.today()
+    saida = {"atualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "episodios": {}, "avisos": []}
+    for st, r in paginas("/metrics/posts", chave, accountId=",".join(contas.values()), include="post",
+                         fromDate=(hoje - dt.timedelta(days=45)).isoformat(), toDate=hoje.isoformat(), limit=100):
+        if st != 200:
+            saida["avisos"].append(f"métricas indisponíveis ({st}): {((r or {}).get('error') or {}).get('code', '')}")
+            break
+        for row in r.get("data", []):
+            ep_id = achar_episodio(row, eps)
+            if not ep_id:
+                continue
+            rede = row.get("platform")
+            m = row.get("metrics") or {}
+            item = {
+                "publicado": row.get("publishedAt"),
+                "url": row.get("platformPostUrl"),
+                "views": m.get("views"), "likes": m.get("likes"), "comentarios": m.get("comments"),
+                "compartilhamentos": m.get("shares"), "tempo_medio_s": m.get("averageWatchTime"),
+                "conclusao": m.get("completionRate"),
+            }
+            if rede == "tiktok" and row.get("postId"):
+                st2, r2 = get("/metrics/posts", chave, postId=row["postId"], include="retentionCurve")
+                if st2 == 200 and r2.get("data"):
+                    item["retencao"] = retencao(r2["data"][0].get("retentionCurve"))
+            alvo = row.get("platformPostId") or row.get("postId")
+            item.update(contar_votos(chave, row.get("accountId"), alvo, eps[ep_id]))
+            saida["episodios"].setdefault(ep_id, {})[rede] = item
+    # placar somando as redes
+    for ep_id, redes in saida["episodios"].items():
+        placar = {}
+        for item in redes.values():
+            for k, v in (item.get("votos") or {}).items():
+                placar[k] = placar.get(k, 0) + v
+        redes["placar"] = placar
+        redes["views_total"] = sum((i.get("views") or 0) for k, i in redes.items() if isinstance(i, dict) and "views" in i)
+    return saida
+
+
+if __name__ == "__main__":
+    chave = os.environ.get("ZERNIO_API_KEY")
+    if not chave:
+        sys.exit("Defina ZERNIO_API_KEY.")
+    dados = coletar(chave)
+    with open("metricas.json", "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=2)
+    print(json.dumps({"episodios": len(dados["episodios"]), "avisos": dados["avisos"]}, ensure_ascii=False))
