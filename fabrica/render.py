@@ -23,7 +23,19 @@ Y_LEGENDA = {"onibus": 1180, "senhora": 1470, "espelho": 900, "letreiro": 1300, 
 
 
 # ------------------------------------------------------------------ tempo
-def ler_wav(caminho):
+VELOCIDADE_FALA = 1.12  # acelera a voz sem mudar o tom (atempo do ffmpeg); o episódio pode trocar com "velocidade"
+
+
+def acelerar(caminho, fator):
+    """Lê o WAV já acelerado pelo atempo do ffmpeg (mantém a altura da voz)."""
+    saida = subprocess.run(["ffmpeg", "-v", "error", "-i", caminho, "-filter:a", f"atempo={fator}", "-f", "s16le",
+                            "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(saida, dtype=np.int16).astype(np.float32) / 32768
+
+
+def ler_wav(caminho, fator=1.0):
+    if abs(fator - 1.0) > 1e-3:
+        return acelerar(caminho, fator)
     with wave.open(caminho, "rb") as w:
         n = w.getnframes()
         sr = w.getframerate()
@@ -44,21 +56,25 @@ def pasta_vozes(ep):
 def calcular_tempos(ep):
     tempos, t = [], 0.0
     pasta = pasta_vozes(ep)
+    fator = ep.get("velocidade", VELOCIDADE_FALA)
     for i, b in enumerate(ep["beats"]):
         arq = os.path.join(pasta, f"beat-{i:02d}.wav")
-        fala = ler_wav(arq) if os.path.exists(arq) else None
+        fala = ler_wav(arq, fator) if os.path.exists(arq) else None
         if fala is not None:
-            dur = len(fala) / SR + 0.45
+            dur = len(fala) / SR + 0.28  # respiro curto entre falas: ritmo de corte rápido
         else:
-            dur = len(b["texto"].split()) * 0.46 + 1.1
+            dur = len(b["texto"].split()) * 0.36 + 0.7  # estimativa sem voz, já no ritmo acelerado
         if b["tipo"] == "tela":
-            dur += 1.6  # tempo para ler a tela do celular
-        dur = max(1.8, dur)
+            dur += 1.0  # tempo para ler a tela do celular
+        dur = max(1.5, dur)
         tempos.append({"inicio": t, "dur": dur, "fala": fala})
         t += dur
     fim_historia = t
     # o TikTok só paga vídeos com mais de 1 minuto: o cartão de voto estica até 62 s se preciso
     ep["escolha"]["segundos"] = max(ep["escolha"].get("segundos", 9), 62 - fim_historia)
+    if ep["escolha"]["segundos"] > 11:
+        print(f"aviso de ritmo: história com {fim_historia:.1f} s; o cartão de voto fica parado "
+              f"{ep['escolha']['segundos']:.1f} s. Acrescente uma virada (alvo: história de 52 s ou mais).", flush=True)
     total = t + ep["escolha"]["segundos"]
     return tempos, fim_historia, total
 
@@ -147,7 +163,7 @@ def montar_audio(ep, tempos, fim_historia, total, destino, cen=None):
         i0 = int(tm["inicio"] * SR)
         if tm["fala"] is not None:
             f = tm["fala"]
-            j = i0 + int(0.15 * SR)
+            j = i0 + int(0.08 * SR)
             voz[j:j + len(f)] += f[: max(0, n - j)]
         if b.get("sfx"):
             s = sfx(b["sfx"])
@@ -263,8 +279,8 @@ def renderizar(caminho_ep, pasta_saida):
             visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
             quem = b.get("voz", "narrador")
             cor = visual.BRANCO if quem == "narrador" else cor_fala.get(quem, visual.ROSA)
-            fala_dur = len(tm["fala"]) / SR if tm["fala"] is not None else len(b["texto"].split()) * 0.38
-            prog = (lt - 0.15) / max(0.5, fala_dur * 0.96)
+            fala_dur = len(tm["fala"]) / SR if tm["fala"] is not None else len(b["texto"].split()) * 0.30
+            prog = (lt - 0.08) / max(0.5, fala_dur * 0.96)
             visual.legenda(img, b["texto"], b.get("destaque", []), y_legenda.get(plano, 1180), lt, cor_base=cor, prog=prog)
         else:
             lt = t - fim_historia
