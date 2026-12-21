@@ -1,0 +1,34 @@
+name: publicar-agora
+# Publica já um post que está agendado no Zernio (PATCH publishNow) e mostra o link quando sair.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "id do post no Zernio"
+        required: true
+jobs:
+  agora:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ID: ${{ inputs.id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          B = "https://api.zernio.com/v2/posts/" + os.environ["ID"]
+          H = {"Authorization": "Bearer " + os.environ["ZERNIO_API_KEY"], "Content-Type": "application/json"}
+          try:
+              r = urllib.request.urlopen(urllib.request.Request(B, method="PATCH", data=json.dumps({"publishNow": True}).encode(), headers=H))
+              print("PATCH", r.status)
+          except urllib.error.HTTPError as e:
+              print("PATCH erro", e.code, e.read()[:500]); raise SystemExit(1)
+          for _ in range(40):
+              p = json.load(urllib.request.urlopen(urllib.request.Request(B, headers=H)))
+              p = p.get("post", p)
+              d = (p.get("platforms") or [{}])[0]
+              print(p.get("status"), d.get("status"), d.get("platformPostUrl"), d.get("platformError") or d.get("error"))
+              if p.get("status") in ("published", "failed", "partial"):
+                  break
+              time.sleep(15)
+          PY
