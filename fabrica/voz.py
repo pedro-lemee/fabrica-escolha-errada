@@ -156,7 +156,8 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
                 if timbre_de(ep, b.get("voz", "narrador")) in eleven.VOZES and not pronta(i, timbre_de(ep, b.get("voz", "narrador"))))
     usar_eleven = True
     if falta:
-        usar_eleven, motivo = eleven.disponivel(falta)
+        usados = {timbre_de(ep, b.get("voz", "narrador")) for b in ep["beats"]}
+        usar_eleven, motivo = eleven.disponivel(falta, usados)
         if not usar_eleven:
             print(f"alerta de voz: {motivo}. Usando a reserva (Chatterbox) no episódio inteiro.", file=sys.stderr, flush=True)
     for i, b in enumerate(ep["beats"]):

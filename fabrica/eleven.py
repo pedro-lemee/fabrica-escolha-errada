@@ -30,7 +30,7 @@ def _pedir(caminho, corpo=None, binario=False):
     return dados if binario else json.loads(dados)
 
 
-def disponivel(caracteres):
+def disponivel(caracteres, timbres=None):
     """(True, "") se dá para gerar `caracteres` agora; senão (False, motivo)."""
     if not os.environ.get("ELEVENLABS_API_KEY"):
         return False, "sem o segredo ELEVENLABS_API_KEY"
@@ -45,13 +45,16 @@ def disponivel(caracteres):
                 raise
             resta = "?"
             print("aviso: a chave da ElevenLabs não lê os créditos (falta User: read); gerando sem conferir.", flush=True)
-        for v in _pedir("/voices")["voices"]:
-            for timbre, nome in VOZES.items():
-                if timbre not in _ids and v["name"].strip().lower().startswith(nome.lower()):
+        precisa = [t for t in (timbres or VOZES) if t in VOZES]
+        vozes = _pedir("/voices")["voices"]
+        for v in vozes:
+            for timbre in precisa:
+                if timbre not in _ids and VOZES[timbre].lower() in v["name"].lower():
                     _ids[timbre] = v["voice_id"]
-        faltam = [VOZES[t] for t in VOZES if t not in _ids]
+        faltam = [VOZES[t] for t in precisa if t not in _ids]
         if faltam:
-            return False, f"vozes não encontradas na conta: {', '.join(faltam)}"
+            nomes = ", ".join(sorted(v["name"] for v in vozes))
+            return False, f"vozes não encontradas na conta: {', '.join(faltam)} (a conta tem: {nomes})"
         print(f"ElevenLabs: {resta} créditos no mês; episódio usa {caracteres}.", flush=True)
         return True, ""
     except urllib.error.HTTPError as e:
