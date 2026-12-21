@@ -172,8 +172,20 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
             continue
         tenso = b.get("bpm", 90) >= 120
         if timbre in eleven.VOZES:
-            audio, sr = eleven.falar(timbre, texto, tenso, antes=textos[i - 1] if i else "",
-                                     depois=textos[i + 1] if i + 1 < len(textos) else "")
+            try:
+                audio, sr = eleven.falar(timbre, texto, tenso, antes=textos[i - 1] if i else "",
+                                         depois=textos[i + 1] if i + 1 < len(textos) else "")
+            except Exception as e:  # 402 (plano), 401 (chave), 429 (créditos): episódio inteiro vai para a reserva
+                detalhe = e.read()[:200].decode(errors="ignore") if hasattr(e, "read") else str(e)
+                print(f"alerta de voz: ElevenLabs recusou a fala {i:02d}: {detalhe}. Refazendo o episódio com a reserva.",
+                      file=sys.stderr, flush=True)
+                for k in range(len(textos)):
+                    for ext in ("", ".hash"):
+                        arq = os.path.join(pasta, f"beat-{k:02d}.wav{ext}")
+                        if os.path.exists(arq):
+                            os.remove(arq)
+                os.environ.pop("ELEVENLABS_API_KEY", None)
+                return gerar(caminho_ep, tentativas, nota_minima)
             sf.write(destino, aparar(audio, sr), sr)
             with open(marca_arq, "w") as f:
                 f.write(marca)
