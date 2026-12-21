@@ -152,7 +152,7 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
                 print("aviso: sem conferência de fala:", e, flush=True)
         tenso = b.get("bpm", 90) >= 120
         aj = ajuste(timbre)
-        exag = aj.get("exaggeration", 0.6) + (0.15 if tenso else 0.0)
+        exag = min(0.9, aj.get("exaggeration", 0.6) + (0.15 if tenso else 0.0))
         cfg = aj.get("cfg_weight", 0.5)
         melhor = None
         for k in range(tentativas):
