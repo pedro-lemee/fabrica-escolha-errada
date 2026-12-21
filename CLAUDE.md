@@ -15,7 +15,8 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 - **Episódio:** 62 a 75 s (o TikTok só paga acima de 1 min). Três posts por noite: 19h, 19h30 e 20h, no TikTok e no YouTube. Série com no máximo 9 partes.
 - **Interação:** nenhuma interação automática nas contas (comentar, curtir, fixar, responder). A fábrica só posta.
 - **Postagem 100% automática (21/dez):** a fábrica posta no TikTok e no YouTube pelo Zernio, com capa, título e descrição. O Pedro não precisa mexer em nada; a operação roda com o computador dele desligado (gerente na nuvem às 16h40, render e postagem no GitHub Actions).
-- **Aquecimento das contas:** só o Pedro, pelo celular, 10 min/dia nos 5 primeiros dias. Não automatizar (termos do TikTok proíbem interação automatizada).
+- **Aquecimento das contas:** feito (21/dez: contas pessoais do Pedro convertidas em criador). Interação nas contas continua só manual (termos do TikTok proíbem interação automatizada).
+- **Hashtags:** estratégia de 21/dez em `fabrica/hashtags.py` (TikTok 5 tags do nicho; YouTube 10, com #historiasdeterror #terroranimado #terrorpsicologico primeiro). O episódio só dá 2 hashtags do cenário em `post.hashtags_historia`.
 - **Nome:** Escolha Errada (@escolhaerrada). Bio: "Escolha Errada — suspense em que você decide. Vota nos comentários. Parte nova todo dia."
 
 ## Segurança
