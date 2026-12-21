@@ -24,11 +24,21 @@ SEGREDOS = {"m-clip": "VOZ_REF_M_B64", "f-clip": "VOZ_REF_F_B64"}
 
 
 def refs_privadas():
-    """Decodifica as referências guardadas como segredo (Ogg Opus em base64) para WAV em vozes-privadas/."""
+    """Abre as referências privadas em vozes-privadas/. Preferência: cofre/refs.tar.gpg (limpas, alta qualidade,
+    cifradas com o segredo VOZ_CHAVE); senão, os segredos VOZ_REF_*_B64 (Ogg Opus em base64, mais comprimidos)."""
     import base64
     import io
+    import subprocess
     import soundfile as sf
     os.makedirs(PASTA_PRIVADA, exist_ok=True)
+    cofre = os.path.join("cofre", "refs.tar.gpg")
+    if os.environ.get("VOZ_CHAVE") and os.path.exists(cofre):
+        gpg = subprocess.run(["gpg", "--batch", "--pinentry-mode", "loopback", "--passphrase-fd", "0", "-d", cofre],
+                             input=os.environ["VOZ_CHAVE"].encode() + b"\n", capture_output=True)
+        if gpg.returncode == 0:
+            subprocess.run(["tar", "-x", "-C", PASTA_PRIVADA], input=gpg.stdout, check=True)
+            return sorted(t for t in SEGREDOS if os.path.exists(os.path.join(PASTA_PRIVADA, f"ref-{t}.wav")))
+        print("aviso: não abri o cofre de vozes:", gpg.stderr.decode()[-200:], flush=True)
     feitas = []
     for timbre, var in SEGREDOS.items():
         if os.environ.get(var):
@@ -36,6 +46,15 @@ def refs_privadas():
             sf.write(os.path.join(PASTA_PRIVADA, f"ref-{timbre}.wav"), a, sr)
             feitas.append(timbre)
     return feitas
+
+
+def ajuste(timbre):
+    """cfg_weight e exaggeration escolhidos por ferramentas/preparar_clip.py (vozes-prontas/ajustes.json)."""
+    arq = os.path.join(PASTA_REFS, "ajustes.json")
+    if os.path.exists(arq):
+        with open(arq, encoding="utf-8") as f:
+            return json.load(f).get(timbre, {})
+    return {}
 
 
 def referencia(ep, quem):
@@ -120,7 +139,7 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
         texto = b["texto"].replace("...", ", ").replace("…", ", ")
         timbre, ref = referencia(ep, b.get("voz", "narrador"))
         destino = os.path.join(pasta, f"beat-{i:02d}.wav")
-        marca = hashlib.sha1(f"{texto}|{timbre}".encode()).hexdigest()[:12]
+        marca = hashlib.sha1(f"{texto}|{timbre}|{json.dumps(ajuste(timbre), sort_keys=True)}".encode()).hexdigest()[:12]
         marca_arq = destino + ".hash"
         if os.path.exists(destino) and os.path.exists(marca_arq) and open(marca_arq).read() == marca:
             continue
@@ -132,10 +151,13 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
             except Exception as e:  # sem transcritor, gera sem conferir
                 print("aviso: sem conferência de fala:", e, flush=True)
         tenso = b.get("bpm", 90) >= 120
+        aj = ajuste(timbre)
+        exag = aj.get("exaggeration", 0.6) + (0.15 if tenso else 0.0)
+        cfg = aj.get("cfg_weight", 0.5)
         melhor = None
         for k in range(tentativas):
             wav = modelo.generate(texto, language_id="pt", audio_prompt_path=ref,
-                                  exaggeration=0.75 if tenso else 0.6, cfg_weight=0.5, temperature=0.8)
+                                  exaggeration=exag, cfg_weight=cfg, temperature=0.8)
             audio = aparar(wav.squeeze(0).numpy(), modelo.sr)
             if transcritor is None:
                 melhor = (1.0, "", audio)

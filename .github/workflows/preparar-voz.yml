@@ -1,0 +1,78 @@
+name: preparar-voz
+
+# Só manual. Abre o áudio cifrado em cofre/clip.tar.gpg (chave: segredo VOZ_CHAVE), separa a voz da música
+# com o Demucs, testa ajustes de clonagem e grava:
+#   cofre/refs.tar.gpg          referências m-clip / f-clip limpas, cifradas (nunca em claro no repositório)
+#   vozes-prontas/ajustes.json  cfg_weight / exaggeration escolhidos para cada uma
+# As amostras sintéticas do teste ficam como artefato por 7 dias.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Cache dos modelos
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: hf-chatterbox-whisper-v2
+
+      - name: Abrir o cofre (fora da pasta do repositório)
+        env:
+          VOZ_CHAVE: ${{ secrets.VOZ_CHAVE }}
+        run: |
+          mkdir -p /tmp/clip
+          gpg --batch --pinentry-mode loopback --passphrase "$VOZ_CHAVE" -d cofre/clip.tar.gpg | tar -x -C /tmp/clip
+          ls -la /tmp/clip
+
+      - name: Separar voz e música (Demucs, ambiente próprio)
+        run: |
+          python -m venv /tmp/demucs
+          /tmp/demucs/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1
+          /tmp/demucs/bin/pip install -q demucs soundfile
+          /tmp/demucs/bin/python -m demucs --two-stems=vocals -n htdemucs -d cpu -o /tmp/sep /tmp/clip/original.flac
+          ls -la /tmp/sep/htdemucs/original
+
+      - name: Dependências (PyTorch só CPU)
+        run: pip install -r requirements.txt
+
+      - name: Testar ajustes e escolher o melhor
+        run: python ferramentas/preparar_clip.py /tmp/clip /tmp/sep/htdemucs/original/vocals.wav /tmp/saida-voz
+
+      - name: Guardar referências cifradas e ajustes
+        env:
+          VOZ_CHAVE: ${{ secrets.VOZ_CHAVE }}
+        run: |
+          tar -cf /tmp/refs.tar -C /tmp/saida-voz/refs .
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$VOZ_CHAVE" --symmetric --cipher-algo AES256 \
+            -o cofre/refs.tar.gpg /tmp/refs.tar
+          cp /tmp/saida-voz/ajustes.json vozes-prontas/ajustes.json
+          cat /tmp/saida-voz/ajustes.json
+          git config user.name "fabrica-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cofre/refs.tar.gpg vozes-prontas/ajustes.json
+          git commit -m "voz: referências m-clip/f-clip limpas (cifradas) e ajustes de clonagem"
+          git pull --rebase origin main
+          git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amostras-clip
+          path: |
+            /tmp/saida-voz/amostras/*.wav
+            /tmp/saida-voz/resultado.json
+          retention-days: 7
