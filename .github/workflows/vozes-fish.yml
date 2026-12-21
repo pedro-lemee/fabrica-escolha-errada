@@ -18,7 +18,6 @@ jobs:
               for v in itens:
                   print(rot, v["_id"], "|", v["title"][:50], "|", ",".join(v.get("languages", [])), "|", v.get("task_count"),
                         "|", ",".join(v.get("tags", [])[:6]), "|", (v.get("description") or "")[:80].replace("\n", " "))
-          mostra("ETHAN", busca(title="Ethan", page_size=15, sort_by="task_count"))
-          mostra("ETHAN-PT", busca(title="Ethan", language="pt", page_size=15, sort_by="task_count"))
-          mostra("PT", busca(language="pt", page_size=60, sort_by="task_count"))
+          for t in ["female", "narration"]:
+              mostra("F-"+t, [v for v in busca(language="pt", tag=["female", t] if t != "female" else "female", page_size=100, sort_by="task_count") if "female" in v.get("tags", [])])
           PY
