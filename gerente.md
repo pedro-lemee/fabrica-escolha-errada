@@ -11,7 +11,7 @@
    - Piloto que perde muita gente nos 5 primeiros segundos mas segura depois volta em 2 dias com outra abertura.
 5. **Escrever:** a próxima parte de cada série escolhida, seguindo a bíblia e o roteiro de 62–75 s, com `"publicar": true`. Série nova ganha bíblia em `series/` e cenário em `fabrica/cenas/` antes do piloto.
 6. **Conferir antes de enviar:** 3 viradas, escolha com duas opções perigosas, nada de marcas, pessoas reais, crianças em perigo ou violência gráfica, texto da legenda diferente dos últimos posts.
-7. **Enviar:** commit e push em `episodios/`, `estado.json` e `decisoes.md`. A fábrica gera e agenda o post para 19h30.
+7. **Enviar:** commit num ramo novo `claude/gerente-AAAA-MM-DD` e push desse ramo (a tarefa agendada só pode enviar para ramos `claude/`). O workflow `integrar` junta na main e dispara a fábrica, que gera e agenda o post para 19h30. Só mexa em `episodios/`, `series/`, `fabrica/cenas/`, `estado.json` e `decisoes.md`: qualquer outro arquivo faz o `integrar` recusar tudo.
 8. **Sem interação automática:** não comentar, curtir, fixar nem responder nada nas contas (decisão do Pedro). O voto é pedido no próprio vídeo e na legenda.
 9. **Alertas:** se a fábrica falhar 2 vezes seguidas, ou se uma conta pedir novo login, avisar o Pedro.
 10. **Segunda-feira:** relatório de 10 minutos para o Pedro (alertas, placar, séries, próximos pilotos para aprovar ou vetar, uma decisão).

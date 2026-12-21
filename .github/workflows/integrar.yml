@@ -1,0 +1,59 @@
+name: integrar
+
+# O gerente (tarefa agendada do Claude) só pode enviar para ramos claude/... .
+# Este workflow junta o ramo na main e dispara a fábrica para cada episódio novo ou alterado.
+# Só aceita mudanças nas pastas do gerente; qualquer outra coisa é recusada.
+on:
+  push:
+    branches: ["claude/**"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: integrar
+  cancel-in-progress: false
+
+jobs:
+  integrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Conferir o que mudou
+        id: dif
+        run: |
+          ramo="${GITHUB_REF#refs/heads/}"
+          git fetch origin "$ramo"
+          base=$(git merge-base origin/main "origin/$ramo")
+          git diff --name-only "$base" "origin/$ramo" > /tmp/mudou.txt
+          cat /tmp/mudou.txt
+          proibido=$(grep -vE '^(episodios/|series/|fabrica/cenas/|estado\.json$|decisoes\.md$)' /tmp/mudou.txt || true)
+          if [ -n "$proibido" ]; then
+            echo "Recusado: o gerente mexeu fora das pastas permitidas:"; echo "$proibido"; exit 1
+          fi
+          echo "eps=$(grep -E '^episodios/.+\.json$' /tmp/mudou.txt | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          echo "ramo=$ramo" >> "$GITHUB_OUTPUT"
+
+      - name: Juntar na main
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit "origin/${{ steps.dif.outputs.ramo }}"
+          git push origin main
+          git push origin --delete "${{ steps.dif.outputs.ramo }}"
+
+      - name: Disparar a fábrica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for ep in ${{ steps.dif.outputs.eps }}; do
+            [ -f "$ep" ] || continue
+            echo "fábrica: $ep"
+            gh workflow run fabrica -f episodio="$ep"
+          done
