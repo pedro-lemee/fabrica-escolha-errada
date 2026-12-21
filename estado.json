@@ -1,14 +1,62 @@
 {
   "canal": "Escolha Errada",
-  "fase": "montagem",
+  "fase": "operando",
   "series": [
+    {
+      "serie": "nao-abre",
+      "status": "piloto",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-21T10:30:00-03:00",
+          "redes": [
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
+    },
+    {
+      "serie": "alerta-extremo",
+      "status": "piloto",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-21T11:00:00-03:00",
+          "redes": [
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
+    },
+    {
+      "serie": "o-1204",
+      "status": "piloto",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-21T11:30:00-03:00",
+          "redes": [
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
+    },
     {
       "serie": "ultimo-onibus",
       "status": "piloto",
       "partes": [
         {
           "parte": 1,
-          "publicada": null,
+          "publicada": "2026-12-21T12:00:00-03:00",
+          "redes": [
+            "youtube"
+          ],
           "views": {},
           "votos": {}
         }
@@ -16,5 +64,6 @@
     }
   ],
   "fila_premissas": [],
-  "falhas_seguidas": 0
+  "falhas_seguidas": 0,
+  "teste_de_pilotos": "21/dez: 4 pilotos no ar (decisão do Pedro); até o corte, as 4 séries seguem ativas. Partes novas às 19h30, 20h, 20h30 e 21h (uma série por horário, a que vai melhor primeiro)."
 }

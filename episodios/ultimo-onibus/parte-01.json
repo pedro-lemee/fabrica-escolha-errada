@@ -282,7 +282,13 @@
       "onibus",
       "madrugada",
       "linha fantasma"
-    ]
+    ],
+    "capa_texto": [
+      "O último ônibus",
+      "não parou",
+      "no meu ponto"
+    ],
+    "capa_segundo": 12
   },
   "medidor": {
     "rotulo": "PONTE",

@@ -232,7 +232,13 @@
       "porteiro",
       "interfone",
       "predio"
-    ]
+    ],
+    "capa_texto": [
+      "O 1204 tá vazio",
+      "há 11 anos.",
+      "e o interfone tocou"
+    ],
+    "capa_segundo": 50
   },
   "personagens": {
     "morador": {

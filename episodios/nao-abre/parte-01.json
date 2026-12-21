@@ -240,7 +240,13 @@
       "mae",
       "porta",
       "3 da manha"
-    ]
+    ],
+    "capa_texto": [
+      "Sua mãe bate",
+      "na porta às 3h",
+      "...e manda: não abre"
+    ],
+    "capa_segundo": 50
   },
   "personagens": {
     "mae": {

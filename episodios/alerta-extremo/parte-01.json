@@ -247,7 +247,13 @@
       "alerta",
       "janela",
       "predio"
-    ]
+    ],
+    "capa_texto": [
+      "Alerta às 3h:",
+      "não olhe",
+      "pela janela"
+    ],
+    "capa_segundo": 38
   },
   "velocidade": 1.05
 }

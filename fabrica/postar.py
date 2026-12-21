@@ -102,7 +102,10 @@ def postar(caminho_ep, video):
     url = subir_video(video, chave) if os.path.isfile(video) else video
     # capa: marca/capas/<serie>-parte-NN.jpg (ou "post.capa"), enviada ao Zernio e usada no YouTube
     arq_capa = ep["post"].get("capa") or f"marca/capas/{ep['serie']}-parte-{ep['parte']:02d}.jpg"
-    capa = subir_video(arq_capa, chave, "image/jpeg") if os.path.isfile(arq_capa) else None
+    if not os.path.isfile(arq_capa) and os.path.isfile(video):  # parte nova: a capa sai do próprio vídeo
+        from fabrica import capa as gerador
+        arq_capa = gerador.gerar(ep, video, os.path.join(os.path.dirname(video) or ".", "capa.jpg")) or ""
+    capa = subir_video(arq_capa, chave, "image/jpeg") if arq_capa and os.path.isfile(arq_capa) else None
     corpo = montar_corpo(ep, url, contas, capa)
     # uma publicação por parte de série: rodar de novo não duplica o post
     idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}".encode()).hexdigest()
