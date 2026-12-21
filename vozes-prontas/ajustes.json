@@ -1,0 +1,14 @@
+{
+ "m-clip": {
+  "cfg_weight": 0.5,
+  "exaggeration": 0.8,
+  "referencia": "original",
+  "semelhanca": 0.9067
+ },
+ "f-clip": {
+  "cfg_weight": 0.3,
+  "exaggeration": 0.5,
+  "referencia": "original",
+  "semelhanca": 0.8838
+ }
+}
