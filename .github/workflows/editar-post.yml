@@ -1,13 +1,12 @@
 name: editar-post
-# Atualiza a descrição (content) de um post ainda não publicado no Zernio, a partir do episódio.
+# Atualiza a descrição de posts ainda não publicados no Zernio com a legenda da fábrica
+# (fabrica/hashtags.py: texto da história + palavra-chave + hashtags da rede). O episódio sai do
+# externalId do post ("<serie>-parte-NN"); a rede, do próprio post.
 on:
   workflow_dispatch:
     inputs:
-      id:
-        description: "id do post no Zernio"
-        required: true
-      episodio:
-        description: "JSON do episódio (a descrição sai de post.legenda, sem crédito de voz)"
+      ids:
+        description: "ids dos posts no Zernio, separados por espaço"
         required: true
 jobs:
   editar:
@@ -16,19 +15,28 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
-          ID: ${{ inputs.id }}
-          EP: ${{ inputs.episodio }}
+          IDS: ${{ inputs.ids }}
         run: |
           python3 - <<'PY'
           import json, os, re, urllib.request, urllib.error
-          e = json.load(open(os.environ["EP"], encoding="utf-8"))
-          txt = re.sub(r"\n*Vozes[^\n]*$", "", e["post"]["legenda"].strip()).strip()
-          r = urllib.request.Request("https://api.zernio.com/v2/posts/" + os.environ["ID"], method="PATCH",
-              data=json.dumps({"content": txt}).encode(),
-              headers={"Authorization": "Bearer " + os.environ["ZERNIO_API_KEY"], "Content-Type": "application/json"})
-          try:
-              p = json.load(urllib.request.urlopen(r)); p = p.get("post", p)
-              print("ok", p.get("status"), repr(p.get("content", "")[-70:]))
-          except urllib.error.HTTPError as x:
-              print("erro", x.code, x.read()[:400]); raise SystemExit(1)
+          from fabrica import hashtags
+          H = {"Authorization": "Bearer " + os.environ["ZERNIO_API_KEY"], "Content-Type": "application/json"}
+          def api(metodo, pid, corpo=None):
+              r = urllib.request.Request("https://api.zernio.com/v2/posts/" + pid, method=metodo, headers=H,
+                                         data=json.dumps(corpo).encode() if corpo else None)
+              p = json.load(urllib.request.urlopen(r)); return p.get("post", p)
+          falhou = False
+          for pid in os.environ["IDS"].split():
+              try:
+                  p = api("GET", pid)
+                  serie, parte = re.fullmatch(r"(.+)-parte-(\d+)", p["externalId"]).groups()
+                  rede = p["platforms"][0]["platform"]
+                  ep = json.load(open(f"episodios/{serie}/parte-{int(parte):02d}.json", encoding="utf-8"))
+                  if p.get("status") != "scheduled":
+                      print(pid, serie, rede, "não está agendado:", p.get("status")); continue
+                  q = api("PATCH", pid, {"content": hashtags.legenda(ep, rede)})
+                  print(pid, serie, rede, "ok", q.get("status"), repr(q.get("content", "")[-90:]))
+              except urllib.error.HTTPError as x:
+                  print(pid, "erro", x.code, x.read()[:300]); falhou = True
+          raise SystemExit(1 if falhou else 0)
           PY

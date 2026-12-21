@@ -13,10 +13,11 @@ import datetime as dt
 import hashlib
 import json
 import os
-import re
 import sys
 import urllib.request
 import uuid
+
+from fabrica import hashtags
 
 BASE = "https://api.zernio.com/v2"
 API = BASE + "/posts"
@@ -80,14 +81,15 @@ def montar_corpo(ep, url, contas, capa=None):
             **({"videoCoverTimestampMs": int(post["capa_segundo"] * 1000)} if post.get("capa_segundo") is not None else {})}})
     if "youtube" in redes:
         plataformas.append({"platform": "youtube", "accountId": contas["youtube"], "platformOptions": {
-            "title": post["titulo_youtube"][:100], "visibility": "public", "madeForKids": False,
+            "title": hashtags.titulo_youtube(ep), "visibility": "public", "madeForKids": False,
             "containsSyntheticMedia": True, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR",
             "categoryId": "24",  # Entretenimento
-            **({"tags": post["tags_youtube"]} if post.get("tags_youtube") else {}),
+            "tags": hashtags.tags_youtube(ep),
             **({"thumbnailUrl": capa} if capa else {})}})
-    # sem linha de crédito de voz na descrição (decisão do Pedro, 21/dez)
-    legenda = re.sub(r"\n*Vozes[^\n]*$", "", post["legenda"].strip()).strip()
-    legenda = legenda if "youtube" in redes else legenda.replace("#shorts ", "")
+    # legenda própria por rede, com as hashtags da estratégia (fabrica/hashtags.py); sem crédito de voz
+    for p in plataformas:
+        p["customContent"] = hashtags.legenda(ep, p["platform"])
+    legenda = plataformas[0]["customContent"]
     quando = {"publishNow": True} if os.environ.get("AGORA") == "1" else {
         "scheduledFor": proximo_horario(post.get("horario", "19:30"), post.get("data"))}
     return {

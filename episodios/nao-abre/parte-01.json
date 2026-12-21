@@ -220,7 +220,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h12 da manhã. Sua mãe bate na porta do seu quarto e pede pra você abrir.\nNo mesmo segundo, chega uma mensagem dela: NÃO ABRE. EU TÔ NO BANHEIRO.\n\nVocê decide a Parte 2: comenta SEGURAR ou CORRER.\nAmanhã: o que a maioria escolheu.\n\n#shorts #suspense #terror #pov #escolhaerrada",
+    "legenda": "3h12 da manhã. Sua mãe bate na porta do seu quarto e pede pra você abrir.\nNo mesmo segundo, chega uma mensagem dela: NÃO ABRE. EU TÔ NO BANHEIRO.\n\nVocê decide a Parte 2: comenta SEGURAR ou CORRER.\nAmanhã: o que a maioria escolheu.",
     "titulo_youtube": "3h12: minha mãe bateu na porta... e me mandou NÃO ABRE 😨 | Parte 1",
     "comentario_fixado": "Escreve sua escolha: SEGURAR ou CORRER. Amanhã: o que a maioria escolheu.",
     "publicar": true,
@@ -246,7 +246,11 @@
       "na porta às 3h",
       "...e manda: não abre"
     ],
-    "capa_segundo": 50
+    "capa_segundo": 50,
+    "hashtags_historia": [
+      "madrugada",
+      "batidanaporta"
+    ]
   },
   "personagens": {
     "mae": {
