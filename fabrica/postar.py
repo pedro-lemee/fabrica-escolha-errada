@@ -13,6 +13,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import urllib.request
 import uuid
@@ -84,7 +85,9 @@ def montar_corpo(ep, url, contas, capa=None):
             "categoryId": "24",  # Entretenimento
             **({"tags": post["tags_youtube"]} if post.get("tags_youtube") else {}),
             **({"thumbnailUrl": capa} if capa else {})}})
-    legenda = post["legenda"] if "youtube" in redes else post["legenda"].replace("#shorts ", "")
+    # sem linha de crédito de voz na descrição (decisão do Pedro, 21/dez)
+    legenda = re.sub(r"\n*Vozes[^\n]*$", "", post["legenda"].strip()).strip()
+    legenda = legenda if "youtube" in redes else legenda.replace("#shorts ", "")
     quando = {"publishNow": True} if os.environ.get("AGORA") == "1" else {
         "scheduledFor": proximo_horario(post.get("horario", "19:30"), post.get("data"))}
     return {
