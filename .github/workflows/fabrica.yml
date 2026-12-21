@@ -13,8 +13,9 @@ on:
 permissions:
   contents: write
 
+# Uma fila por episódio: episódios diferentes geram ao mesmo tempo; o mesmo episódio nunca roda duas vezes junto.
 concurrency:
-  group: fabrica
+  group: fabrica-${{ github.event.inputs.episodio || github.sha }}
   cancel-in-progress: false
 
 jobs:
