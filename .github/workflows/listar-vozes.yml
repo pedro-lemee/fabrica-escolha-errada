@@ -1,0 +1,25 @@
+name: listar-vozes
+on: workflow_dispatch
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vozes da conta ElevenLabs (só nomes e ids)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          def get(u):
+              r = urllib.request.Request(u, headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]})
+              return json.load(urllib.request.urlopen(r))
+          for v in get("https://api.elevenlabs.io/v1/voices")["voices"]:
+              print("v1:", v["name"], v["voice_id"], v.get("category"))
+          tok = None
+          while True:
+              d = get("https://api.elevenlabs.io/v2/voices?page_size=100" + (f"&next_page_token={tok}" if tok else ""))
+              for v in d["voices"]:
+                  print("v2:", v["name"], v["voice_id"], v.get("category"))
+              tok = d.get("next_page_token")
+              if not d.get("has_more"): break
+          PY
