@@ -113,8 +113,12 @@ def _quebrar(d, palavras, fnt, largura):
     return linhas
 
 
-def legenda(img, texto, destaque, y_centro, lt, cor_base=BRANCO, tam=68):
-    """Legenda com palavras-chave em âmbar e entrada com leve 'pop'."""
+ROSA = (255, 128, 178)  # fala de personagem (o narrador fica em branco)
+
+
+def legenda(img, texto, destaque, y_centro, lt, cor_base=BRANCO, tam=68, prog=None):
+    """Legenda com palavras-chave em âmbar. Com prog (0..1 da fala), as palavras entram no ritmo da voz,
+    cada uma com um pequeno salto; as que ainda não foram ditas ficam apagadas."""
     d = ImageDraw.Draw(img)
     fnt = fonte("black", tam)
     palavras = texto.split()
@@ -126,20 +130,201 @@ def legenda(img, texto, destaque, y_centro, lt, cor_base=BRANCO, tam=68):
     total = alt * len(linhas)
     y = y_centro - total / 2 + (1 - min(1, lt / 0.12)) * 18  # pop de entrada
     marcas = {w.strip(".,!?…").lower() for w in destaque}
+    # peso de cada palavra pelo número de letras: a palavra k começa em inicio[k] (fração da fala)
+    pesos = [len(p) + 2 for p in palavras]
+    acum = np.cumsum([0] + pesos) / sum(pesos)
+    k = 0
     for linha in linhas:
         larg = d.textlength(" ".join(linha), font=fnt)
         x = (W - larg) / 2
         for p in linha:
             cor = AMBAR if p.strip(".,!?…").lower() in marcas else cor_base
-            d.text((x, y), p, font=fnt, fill=cor, stroke_width=9, stroke_fill=(0, 0, 0))
+            wp = d.textlength(p, font=fnt)
+            if prog is None:
+                d.text((x, y), p, font=fnt, fill=cor, stroke_width=9, stroke_fill=(0, 0, 0))
+            else:
+                desde = (prog - acum[k]) / max(1e-3, acum[k + 1] - acum[k])  # <0: ainda não dita
+                if desde < 0:
+                    apagada = tuple(int(c * 0.42) for c in cor)
+                    d.text((x, y), p, font=fnt, fill=apagada, stroke_width=9, stroke_fill=(0, 0, 0))
+                else:
+                    salto = max(0.0, 1 - desde * 2.5) if desde < 0.4 else 0.0
+                    if salto > 0.05:
+                        f2 = fonte("black", int(fnt.size * (1 + 0.10 * salto)))
+                        w2 = d.textlength(p, font=f2)
+                        d.text((x - (w2 - wp) / 2, y - (f2.size - fnt.size) * 0.7), p, font=f2, fill=cor,
+                               stroke_width=10, stroke_fill=(0, 0, 0))
+                    else:
+                        d.text((x, y), p, font=fnt, fill=cor, stroke_width=9, stroke_fill=(0, 0, 0))
             x += d.textlength(p + " ", font=fnt)
+            k += 1
         y += alt
 
 
-def cartao_voto(img, escolha, lt, parte_seguinte):
-    """Tela final: pergunta, duas opções de uma palavra com o risco embaixo e barra de tempo."""
-    sombra = Image.new("RGBA", img.size, (8, 9, 14, 215))
+# ------------------------------------------------------------------ acabamento de câmera
+class Acabamento:
+    """Passo final de cada quadro: lente levemente olho-de-peixe (POV), poeira no ar, grão de filme
+    animado e aberração cromática nos sustos. Pré-calcula tudo que é pesado."""
+
+    def __init__(self, curvatura=0.07, grao=7.0, poeira=28, seed=5):
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        nx, ny = (x - W / 2) / (W / 2), (y - H / 2) / (H / 2)
+        r2 = (nx * 0.56) ** 2 + ny ** 2 * 1.0  # a imagem é alta: curva mais no eixo vertical
+        fator = 1 - curvatura * r2  # amostra mais perto do centro nas bordas = barril
+        fator /= (1 - curvatura * 1.31)  # compensa para as bordas continuarem preenchidas
+        sx = np.clip(W / 2 + nx * fator * W / 2, 0, W - 1).astype(np.int32)
+        sy = np.clip(H / 2 + ny * fator * H / 2, 0, H - 1).astype(np.int32)
+        self.idx = (sy * W + sx).ravel()
+        rng = np.random.default_rng(seed)
+        self.graos = [(rng.standard_normal((H // 2, W // 2)) * grao).astype(np.int16) for _ in range(6)]
+        self.particulas = rng.uniform(0, 1, (poeira, 5))  # x, y, tamanho, velocidade, fase
+
+    def aplicar(self, img, t, susto=0.0, cor_poeira=(255, 236, 200)):
+        if len(self.particulas):
+            camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(camada)
+            for px, py, tam, vel, fase in self.particulas:
+                x = (px * W + math.sin(t * 0.4 + fase * 9) * 40 + t * (6 + vel * 14)) % W
+                y = (py * H - t * (10 + vel * 22) + math.cos(t * 0.3 + fase * 7) * 30) % H
+                r = 1.5 + tam * 3.5
+                a = int(40 + 70 * (0.5 + 0.5 * math.sin(t * (1 + vel) + fase * 20)))
+                d.ellipse((x - r, y - r, x + r, y + r), fill=cor_poeira + (a,))
+            img = img.copy()
+            img.paste(camada, (0, 0), camada.filter(ImageFilter.GaussianBlur(1.2)))
+        arr = np.asarray(img.convert("RGB"))
+        arr = arr.reshape(-1, 3)[self.idx].reshape(H, W, 3)
+        g = self.graos[int(t * 24) % len(self.graos)]
+        g = np.repeat(np.repeat(g, 2, axis=0), 2, axis=1)[:, :, None]
+        out = np.clip(arr.astype(np.int16) + g, 0, 255).astype(np.uint8)
+        if susto > 0.02:  # separa vermelho e azul por alguns pixels no impacto
+            k = int(4 + 14 * susto)
+            out[:, k:, 0] = out[:, :-k, 0]
+            out[:, :-k, 2] = out[:, k:, 2]
+        return Image.fromarray(out, "RGB")
+
+
+# ------------------------------------------------------------------ personagens e mãos
+def _tom(cor, f):
+    return tuple(max(0, min(255, int(c * f))) for c in cor)
+
+
+def maos_pov(img, t, pose="abertas", pele=(176, 120, 86), manga=(46, 52, 70), tensao=0.0, y_base=None):
+    """Mãos do POV na parte de baixo da tela, com manga, sombra, unhas e tremor que cresce com a tensão.
+    pose: 'abertas' (mãos erguidas, palmas para a frente) ou 'baixas' (só o começo das mãos, discretas)."""
+    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    contorno = (16, 12, 14, 255)
+    esc = _tom(pele, 0.78) + (255,)
+    cl = _tom(pele, 1.12) + (255,)
+    pe = tuple(pele) + (255,)
+    y0 = (y_base if y_base is not None else (1610 if pose == "abertas" else 1790))
+    for lado in (-1, 1):
+        tremor = math.sin(t * 31 + lado) * 3 * tensao + math.sin(t * 1.3 + lado) * 6
+        cx = W / 2 + lado * 300 + tremor
+        cy = y0 + math.sin(t * 1.1 + lado * 2) * 8 + tremor * 0.5
+        # manga
+        d.rounded_rectangle((cx - 150, cy + 210, cx + 150, cy + 520), radius=60, fill=tuple(manga) + (255,),
+                            outline=contorno, width=8)
+        d.rounded_rectangle((cx - 150, cy + 210, cx + 150, cy + 250), radius=20, fill=_tom(manga, 0.7) + (255,))
+        # palma
+        d.rounded_rectangle((cx - 118, cy - 20, cx + 118, cy + 240), radius=80, fill=pe, outline=contorno, width=8)
+        d.rounded_rectangle((cx + lado * 20 - 70, cy + 40, cx + lado * 20 + 70, cy + 200), radius=60, fill=cl)
+        # dedos (indicador ao mínimo), do lado de dentro para fora
+        for k in range(4):
+            fx = cx - lado * 78 + lado * k * 52
+            comp = (150, 172, 160, 122)[k]
+            topo = cy - comp + math.sin(t * 2 + k + lado) * 3
+            d.rounded_rectangle((fx - 25, topo, fx + 25, cy + 40), radius=25, fill=pe, outline=contorno, width=7)
+            d.rounded_rectangle((fx - 14, topo + 8, fx + 14, topo + 40), radius=12, fill=cl)  # unha
+            d.line((fx - 14, topo + comp * 0.45, fx + 10, topo + comp * 0.45), fill=esc, width=4)  # dobra
+        # polegar preso à lateral de dentro da palma, apontando para cima e para o centro
+        x0p, y0p = cx - lado * 100, cy + 170
+        x1p, y1p = cx - lado * 175, cy + 30 + math.sin(t * 1.7 + lado) * 4
+        d.line((x0p, y0p, x1p, y1p), fill=contorno, width=72)
+        d.ellipse((x1p - 36, y1p - 36, x1p + 36, y1p + 36), fill=contorno)
+        d.line((x0p, y0p, x1p, y1p), fill=pe, width=56)
+        d.ellipse((x1p - 28, y1p - 28, x1p + 28, y1p + 28), fill=pe)
+        d.ellipse((x1p - 14 - lado * 4, y1p - 20, x1p + 14 - lado * 4, y1p + 6), fill=cl)  # unha
+        d.ellipse((cx - 60, cy + 150, cx + 60, cy + 210), fill=esc)  # sombra no punho
+    img.paste(camada, (0, 0), camada)
+
+
+def personagem(img, cx, cy, esc, t, pele=(214, 160, 120), cabelo=(40, 28, 24), roupa=(120, 60, 140),
+               falando=False, olhar=(0.0, 0.0), expressao="medo", cabelo_longo=False, piscar=True, sombra_rosto=0.0):
+    """Busto chapado com rosto expressivo: olhos que piscam e seguem um ponto, sobrancelhas de medo ou
+    raiva, boca que mexe quando fala. (cx, cy) é o centro do rosto; esc=1 dá um rosto de ~260 px."""
+    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    s = esc
+    cont = (14, 10, 12, 255)
+    lw = max(3, int(8 * s))
+    pe, pe_esc = tuple(pele) + (255,), _tom(pele, 0.8) + (255,)
+    cab = tuple(cabelo) + (255,)
+    ro, ro_esc = tuple(roupa) + (255,), _tom(roupa, 0.75) + (255,)
+    resp = math.sin(t * 2.2) * 4 * s
+    if cabelo_longo:  # atrás de tudo: só aparece dos lados do pescoço, caindo nos ombros
+        d.rounded_rectangle((cx - 150 * s, cy - 120 * s, cx + 150 * s, cy + 260 * s), radius=int(110 * s), fill=cab,
+                            outline=cont, width=lw)
+    # ombros e tronco
+    d.rounded_rectangle((cx - 230 * s, cy + 150 * s + resp, cx + 230 * s, cy + 620 * s), radius=int(120 * s),
+                        fill=ro, outline=cont, width=lw)
+    d.polygon([(cx - 60 * s, cy + 150 * s + resp), (cx + 60 * s, cy + 150 * s + resp), (cx, cy + 250 * s)], fill=ro_esc)
+    d.rectangle((cx - 45 * s, cy + 90 * s, cx + 45 * s, cy + 170 * s + resp), fill=pe_esc, outline=cont, width=lw)
+    # cabeça
+    d.ellipse((cx - 125 * s, cy - 150 * s, cx + 125 * s, cy + 140 * s), fill=pe, outline=cont, width=lw)
+    d.ellipse((cx - 128 * s, cy - 10 * s, cx - 100 * s, cy + 40 * s), fill=pe, outline=cont, width=lw)  # orelha
+    d.ellipse((cx + 100 * s, cy - 10 * s, cx + 128 * s, cy + 40 * s), fill=pe, outline=cont, width=lw)
+    # franja / topo do cabelo
+    d.chord((cx - 132 * s, cy - 165 * s, cx + 132 * s, cy + 40 * s), 180, 360, fill=cab, outline=cont, width=lw)
+    d.polygon([(cx - 120 * s, cy - 60 * s), (cx - 40 * s, cy - 62 * s), (cx - 110 * s, cy - 10 * s)], fill=cab)
+    # olhos
+    pisca = piscar and (t % 3.7) < 0.12
+    ox, oy = olhar
+    for lado in (-1, 1):
+        ex, ey = cx + lado * 52 * s, cy + 5 * s
+        if pisca:
+            d.line((ex - 30 * s, ey, ex + 30 * s, ey), fill=cont, width=lw)
+        else:
+            d.ellipse((ex - 32 * s, ey - 30 * s, ex + 32 * s, ey + 30 * s), fill=(250, 250, 245, 255), outline=cont, width=lw)
+            px, py = ex + ox * 12 * s, ey + oy * 10 * s
+            r = (9 if expressao == "medo" else 13) * s  # pupila pequena no medo
+            d.ellipse((px - r, py - r, px + r, py + r), fill=cont)
+        # sobrancelha
+        # ponta de dentro (perto do nariz) alta = medo; baixa = raiva
+        if expressao == "raiva":
+            d.line((ex - 34 * s * lado, ey - 36 * s, ex + 30 * s * lado, ey - 54 * s), fill=cab, width=int(12 * s))
+        else:
+            d.line((ex - 34 * s * lado, ey - 60 * s, ex + 30 * s * lado, ey - 42 * s), fill=cab, width=int(12 * s))
+    # nariz
+    d.line((cx, cy + 30 * s, cx - 10 * s, cy + 62 * s, cx + 4 * s, cy + 64 * s), fill=_tom(pele, 0.6) + (255,), width=max(2, int(5 * s)))
+    # boca
+    abre = (0.5 + 0.5 * abs(math.sin(t * 13))) * (0.3 + 0.7 * abs(math.sin(t * 5.3))) if falando else 0.0
+    my = cy + 98 * s
+    if abre > 0.08:
+        d.ellipse((cx - 34 * s, my - 10 * s, cx + 34 * s, my + (10 + 34 * abre) * s), fill=(70, 20, 30, 255), outline=cont, width=lw)
+    elif expressao == "sorriso":
+        d.arc((cx - 46 * s, my - 34 * s, cx + 46 * s, my + 16 * s), 20, 160, fill=cont, width=lw)
+    else:
+        d.arc((cx - 34 * s, my - 2 * s, cx + 34 * s, my + 30 * s), 200, 340, fill=cont, width=lw)
+    if sombra_rosto > 0:  # rosto na penumbra (luz por trás)
+        m = Image.new("L", img.size, 0)
+        ImageDraw.Draw(m).ellipse((cx - 125 * s, cy - 150 * s, cx + 125 * s, cy + 140 * s), fill=int(200 * sombra_rosto))
+        escuro = Image.new("RGBA", img.size, (6, 6, 12, 255))
+        camada.paste(escuro, (0, 0), Image.composite(m, Image.new("L", img.size, 0), camada.split()[3]))
+    img.paste(camada, (0, 0), camada)
+
+
+def cartao_voto(img, escolha, lt, parte_seguinte, t=0.0, bpm=120):
+    """Tela final: pergunta, duas opções de uma palavra com o risco embaixo, barra e contagem regressiva.
+    As caixas pulsam no ritmo do coração e ganham brilho."""
+    sombra = Image.new("RGBA", img.size, (8, 9, 14, 200))
     img.paste(sombra, (0, 0), sombra)
+    fase = (t * bpm / 60.0) % 1.0
+    pulso = math.exp(-fase * 7)
+    for i, cor in enumerate((AMBAR, TEAL)):
+        g = brilho(380, cor, 0.22 + 0.18 * pulso)
+        g = g.resize((1000, 420))
+        img.paste(g, (40, 740 + i * 330 - 75), g)
     d = ImageDraw.Draw(img)
     entra = min(1.0, lt / 0.35)
     f_q = fonte("anton", 112)
@@ -157,7 +342,9 @@ def cartao_voto(img, escolha, lt, parte_seguinte):
         y0 = 740 + i * 330
         atraso = max(0.0, min(1.0, (lt - 0.15 * (i + 1)) / 0.3))
         dx = (1 - atraso) * (300 if i == 0 else -300)
-        d.rounded_rectangle((100 + dx, y0, W - 100 + dx, y0 + 270), radius=36, outline=cor, width=10, fill=(20, 22, 30))
+        inf = pulso * 8
+        d.rounded_rectangle((100 + dx - inf, y0 - inf, W - 100 + dx + inf, y0 + 270 + inf), radius=36, outline=cor,
+                            width=10, fill=(20, 22, 30))
         ww = d.textlength(op["palavra"], font=f_w)
         d.text(((W - ww) / 2 + dx, y0 + 18), op["palavra"], font=f_w, fill=cor)
         wr = d.textlength(op["risco"], font=f_r)
@@ -168,6 +355,11 @@ def cartao_voto(img, escolha, lt, parte_seguinte):
     d.rounded_rectangle((120, 1430, W - 120, 1462), radius=16, fill=(40, 42, 52))
     cor_b = AMBAR if resto > 0.3 else VERMELHO
     d.rounded_rectangle((120, 1430, 120 + (W - 240) * resto, 1462), radius=16, fill=cor_b)
+    seg = max(0, math.ceil(total - lt))
+    f_n = fonte("anton", 150)
+    sn = str(seg)
+    wn = d.textlength(sn, font=f_n)
+    d.text(((W - wn) / 2, 1600), sn, font=f_n, fill=cor_b, stroke_width=6, stroke_fill=(0, 0, 0))
     f_f = fonte("xb", 46)
     rod = f"A mais votada decide a PARTE {parte_seguinte}"
     wf = d.textlength(rod, font=f_f)

@@ -210,9 +210,16 @@ def renderizar(caminho_ep, pasta_saida):
     y_legenda = {**Y_LEGENDA, **getattr(cen, "Y_LEGENDA", {})}
     balanco = getattr(cen, "BALANCO", 1.0)
     plano_final = getattr(cen, "PLANO_FINAL", "onibus")
+    acab = visual.Acabamento(curvatura=getattr(cen, "CURVATURA", 0.07), grao=getattr(cen, "GRAO", 7.0),
+                             poeira=getattr(cen, "POEIRA", 28))
+    cor_poeira = getattr(cen, "COR_POEIRA", (255, 236, 200))
+    maos = getattr(cen, "MAOS", {})  # plano -> pose das mãos do POV
+    maos_cores = getattr(cen, "MAOS_CORES", {})
+    cor_fala = getattr(cen, "COR_FALA", {})  # personagem -> cor da legenda
     n_frames = int(total * FPS)
     idx = 0
     ultimo_plano = None
+    quadro_anterior, beat_anterior, fundo_voto, corte_de = None, -1, None, None
     for fr in range(n_frames):
         t = fr / FPS
         if t < fim_historia:
@@ -240,18 +247,33 @@ def renderizar(caminho_ep, pasta_saida):
             dx = (math.sin(t * 2.1) * 6 + math.sin(t * 23) * 2) * amp
             dy = (math.sin(t * 1.7) * 8 + math.sin(t * 19) * 2) * amp
             img = _camera(img, zoom, dx, dy)
+            if plano in maos and not b.get("sem_maos"):
+                visual.maos_pov(img, t, maos[plano], tensao=tensao, **maos_cores)
+            susto = math.exp(-lt * 7) if b.get("sfx") == "susto" else 0.0
+            img = acab.aplicar(img, t, susto, cor_poeira)
             if b.get("sfx") == "susto" and lt < 0.07:
                 flash = Image.new("RGB", img.size, (255, 255, 255))
                 img = Image.blend(img, flash, 0.45)
+            # corte com mistura curta (4 quadros) para não pular seco
+            if idx != beat_anterior:
+                corte_de, beat_anterior = quadro_anterior, idx
+            if corte_de is not None and lt < 0.13:
+                img = Image.blend(corte_de, img, min(1.0, lt / 0.13))
+            quadro_anterior = img.copy()
             visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
-            visual.legenda(img, b["texto"], b.get("destaque", []), y_legenda.get(plano, 1180), lt)
+            quem = b.get("voz", "narrador")
+            cor = visual.BRANCO if quem == "narrador" else cor_fala.get(quem, visual.ROSA)
+            fala_dur = len(tm["fala"]) / SR if tm["fala"] is not None else len(b["texto"].split()) * 0.38
+            prog = (lt - 0.15) / max(0.5, fala_dur * 0.96)
+            visual.legenda(img, b["texto"], b.get("destaque", []), y_legenda.get(plano, 1180), lt, cor_base=cor, prog=prog)
         else:
             lt = t - fim_historia
             plano, b = (plano_final, ep["beats"][-1])
-            img = cen.desenhar(plano, t, 5.0, b, estado)
-            img = _camera(img, 1.035, 0, 0)
+            if fundo_voto is None:
+                fundo_voto = acab.aplicar(_camera(cen.desenhar(plano, t, 5.0, b, estado), 1.035, 0, 0), t)
+            img = _camera(fundo_voto, 1.0 + 0.03 * min(1.0, lt / 10), math.sin(t * 1.7) * 4, math.sin(t * 1.3) * 4)
             visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
-            visual.cartao_voto(img, ep["escolha"], lt, ep["parte"] + 1)
+            visual.cartao_voto(img, ep["escolha"], lt, ep["parte"] + 1, t=t, bpm=estado["bpm"])
         proc.stdin.write(img.convert("RGB").tobytes())
     proc.stdin.close()
     proc.wait()

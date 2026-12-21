@@ -1,6 +1,8 @@
 """Prévia rápida: um quadro de cada beat (no meio dele) + o cartão de voto, numa folha só.
 
-Uso: python ferramentas/previa.py episodios/<serie>/parte-01.json saida/previa.png
+Uso: python ferramentas/previa.py episodios/<serie>/parte-01.json saida/previa.png [largura_da_miniatura]
+Mostra o quadro como sai no vídeo (mãos do POV, lente, grão, legenda), sem a câmera tremendo.
+Com largura 540 dá para conferir detalhes; o padrão 270 mostra o episódio inteiro numa folha.
 """
 import importlib
 import json
@@ -14,7 +16,7 @@ from PIL import Image  # noqa: E402
 from fabrica import render, visual  # noqa: E402
 
 
-def previa(caminho_ep, destino, momento=0.6):
+def previa(caminho_ep, destino, momento=0.6, w=270):
     with open(caminho_ep, encoding="utf-8") as f:
         ep = json.load(f)
     cen = importlib.import_module(f"fabrica.cenas.{ep['cenario']}").Cenario()
@@ -23,6 +25,10 @@ def previa(caminho_ep, destino, momento=0.6):
     estado.update(getattr(cen, "ESTADO_INICIAL", {}))
     y_leg = {**render.Y_LEGENDA, **getattr(cen, "Y_LEGENDA", {})}
     quadros = []
+    acab = visual.Acabamento(curvatura=getattr(cen, "CURVATURA", 0.07), grao=getattr(cen, "GRAO", 7.0),
+                             poeira=getattr(cen, "POEIRA", 28))
+    maos, maos_cores = getattr(cen, "MAOS", {}), getattr(cen, "MAOS_CORES", {})
+    cor_fala = getattr(cen, "COR_FALA", {})
     for b, tm in zip(ep["beats"], tempos):
         estado["relogio"] = b.get("relogio", estado["relogio"])
         estado["bpm"] = b.get("bpm", estado["bpm"])
@@ -30,17 +36,23 @@ def previa(caminho_ep, destino, momento=0.6):
             cen.inicio_beat(b, estado)
         estado["dur_beat"] = tm["dur"]
         lt = min(tm["dur"] * momento, 2.5)
-        img = cen.desenhar(b["plano"], tm["inicio"] + lt, lt, b, estado)
-        visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], tm["inicio"] + lt)
-        visual.legenda(img, b["texto"], b.get("destaque", []), y_leg.get(b["plano"], 1180), lt)
+        t = tm["inicio"] + lt
+        img = render._camera(cen.desenhar(b["plano"], t, lt, b, estado), 1.05, 0, 0)
+        if b["plano"] in maos and not b.get("sem_maos"):
+            visual.maos_pov(img, t, maos[b["plano"]], tensao=max(0.0, (estado["bpm"] - 100) / 50), **maos_cores)
+        img = acab.aplicar(img, t, 0.0, getattr(cen, "COR_POEIRA", (255, 236, 200)))
+        visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
+        quem = b.get("voz", "narrador")
+        cor = visual.BRANCO if quem == "narrador" else cor_fala.get(quem, visual.ROSA)
+        visual.legenda(img, b["texto"], b.get("destaque", []), y_leg.get(b["plano"], 1180), lt, cor_base=cor, prog=0.7)
         quadros.append(img)
-    img = cen.desenhar(getattr(cen, "PLANO_FINAL", "onibus"), fim + 2, 5.0, ep["beats"][-1], estado)
+    img = acab.aplicar(render._camera(cen.desenhar(getattr(cen, "PLANO_FINAL", "onibus"), fim + 2, 5.0, ep["beats"][-1], estado), 1.035, 0, 0), fim + 2)
     visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], fim + 2)
-    visual.cartao_voto(img, ep["escolha"], 2.0, ep["parte"] + 1)
+    visual.cartao_voto(img, ep["escolha"], 2.0, ep["parte"] + 1, t=fim + 2, bpm=estado["bpm"])
     quadros.append(img)
-    col = 6
+    col = 6 if w <= 270 else 4
     lin = math.ceil(len(quadros) / col)
-    w, h = 270, 480
+    h = w * 16 // 9
     folha = Image.new("RGB", (w * col, h * lin), (0, 0, 0))
     for i, q in enumerate(quadros):
         folha.paste(q.convert("RGB").resize((w, h)), ((i % col) * w, (i // col) * h))
@@ -49,4 +61,4 @@ def previa(caminho_ep, destino, momento=0.6):
 
 
 if __name__ == "__main__":
-    previa(sys.argv[1], sys.argv[2])
+    previa(sys.argv[1], sys.argv[2], w=int(sys.argv[3]) if len(sys.argv) > 3 else 270)

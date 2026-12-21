@@ -27,6 +27,7 @@ class Cenario:
     Y_LEGENDA = {"porta": 1760, "fresta": 560, "macaneta": 1620, "quarto": 1720, "celular": 300}
     BALANCO = 0.45  # câmera na mão, sem o balanço do ônibus
     PLANO_FINAL = "porta"
+    MAOS = {"porta": "abertas", "fresta": "baixas"}
     ESTADO_INICIAL = {"chat": [], "relogio": "03:12", "bpm": 90}
 
     def __init__(self):
