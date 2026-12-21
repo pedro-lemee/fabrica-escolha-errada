@@ -220,12 +220,26 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #escolhaerrada #terror\n\nVozes sintéticas (Fish Audio).",
-    "titulo_youtube": "Minha mãe bateu na porta e me mandou mensagem: NÃO ABRE | Parte 1 #suspense #pov",
+    "legenda": "3h12 da manhã. Sua mãe bate na porta do seu quarto e pede pra você abrir.\nNo mesmo segundo, chega uma mensagem dela: NÃO ABRE. EU TÔ NO BANHEIRO.\n\nVocê decide a Parte 2: comenta SEGURAR ou CORRER.\nAmanhã: o que a maioria escolheu.\n\n#shorts #suspense #terror #pov #escolhaerrada\n\nVozes sintéticas (Fish Audio).",
+    "titulo_youtube": "3h12: minha mãe bateu na porta... e me mandou NÃO ABRE 😨 | Parte 1",
     "comentario_fixado": "Escreve sua escolha: SEGURAR ou CORRER. Amanhã: o que a maioria escolheu.",
-    "publicar": false,
+    "publicar": true,
     "redes": [
       "youtube"
+    ],
+    "horario": "10:30",
+    "data": "2026-12-21",
+    "tags_youtube": [
+      "suspense",
+      "terror",
+      "pov",
+      "historia de terror",
+      "escolha errada",
+      "voce decide",
+      "shorts",
+      "mae",
+      "porta",
+      "3 da manha"
     ]
   },
   "personagens": {

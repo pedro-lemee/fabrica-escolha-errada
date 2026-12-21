@@ -1,0 +1,25 @@
+name: publicar
+# Agenda no Zernio um episódio que a fábrica já renderizou (usa o vídeo do release), sem gerar de novo.
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        description: "caminho do JSON, ex.: episodios/nao-abre/parte-01.json"
+        required: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar o vídeo do release e agendar
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          EP: ${{ inputs.episodio }}
+        run: |
+          set -e
+          tag=$(python3 -c "import json,os;e=json.load(open(os.environ['EP']));print(f\"{e['serie']}-parte-{e['parte']:02d}\")")
+          mkdir -p saida
+          gh release download "$tag" -D saida -p '*.mp4' --clobber
+          python3 -c "import json,os;e=json.load(open(os.environ['EP']));assert e['post'].get('publicar'), 'publicar está false'"
+          python3 -m fabrica.postar "$EP" "saida/$tag.mp4"

@@ -37,13 +37,13 @@ def chamar(metodo, url, corpo=None, chave=None, extra=None):
         sys.exit(1)
 
 
-def subir_video(caminho, chave):
+def subir_video(caminho, chave, tipo="video/mp4"):
     tamanho = os.path.getsize(caminho)
     _, up = chamar("POST", BASE + "/media/uploads", {
-        "filename": os.path.basename(caminho), "contentType": "video/mp4", "size": tamanho}, chave)
+        "filename": os.path.basename(caminho), "contentType": tipo, "size": tamanho}, chave)
     with open(caminho, "rb") as f:
         req = urllib.request.Request(up["uploadUrl"], data=f.read(), method="PUT",
-                                     headers={"Content-Type": "video/mp4"})
+                                     headers={"Content-Type": tipo})
     with urllib.request.urlopen(req, timeout=600) as r:
         if r.status >= 300:
             sys.exit(f"Falha no envio do vídeo: {r.status}")
@@ -67,7 +67,7 @@ def proximo_horario(texto="19:30", data=None):
     return alvo.isoformat()
 
 
-def montar_corpo(ep, url, contas):
+def montar_corpo(ep, url, contas, capa=None):
     post = ep["post"]
     redes = post.get("redes", ["tiktok", "youtube"])
     plataformas = []
@@ -78,7 +78,10 @@ def montar_corpo(ep, url, contas):
     if "youtube" in redes:
         plataformas.append({"platform": "youtube", "accountId": contas["youtube"], "platformOptions": {
             "title": post["titulo_youtube"][:100], "visibility": "public", "madeForKids": False,
-            "containsSyntheticMedia": True, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"}})
+            "containsSyntheticMedia": True, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR",
+            "categoryId": "24",  # Entretenimento
+            **({"tags": post["tags_youtube"]} if post.get("tags_youtube") else {}),
+            **({"thumbnailUrl": capa} if capa else {})}})
     return {
         "content": post["legenda"],
         "mediaItems": [{"type": "video", "url": url, "mimeType": "video/mp4"}],
@@ -97,7 +100,10 @@ def postar(caminho_ep, video):
         contas = json.load(f)
     chave = os.environ["ZERNIO_API_KEY"]
     url = subir_video(video, chave) if os.path.isfile(video) else video
-    corpo = montar_corpo(ep, url, contas)
+    # capa: marca/capas/<serie>-parte-NN.jpg (ou "post.capa"), enviada ao Zernio e usada no YouTube
+    arq_capa = ep["post"].get("capa") or f"marca/capas/{ep['serie']}-parte-{ep['parte']:02d}.jpg"
+    capa = subir_video(arq_capa, chave, "image/jpeg") if os.path.isfile(arq_capa) else None
+    corpo = montar_corpo(ep, url, contas, capa)
     # uma publicação por parte de série: rodar de novo não duplica o post
     idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}".encode()).hexdigest()
     status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem})
