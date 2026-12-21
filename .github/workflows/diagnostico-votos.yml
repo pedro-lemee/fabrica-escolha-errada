@@ -1,0 +1,46 @@
+name: diagnostico-votos
+# Mostra, sem texto de comentário (repositório público), o que o Zernio devolve de métricas e votos por rede.
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as dt
+          from fabrica import metricas as m
+          k = os.environ["ZERNIO_API_KEY"]; contas = json.load(open("contas.json"))
+          eps = m.episodios(); hoje = dt.date.today()
+          def resumo(r): return {x: r.get(x) for x in ("pagination",) if x in r} | {"n": len(r.get("data", []))}
+          for rede, conta in contas.items():
+              st, r = m.get("/metrics/posts", k, accountId=conta, include="post",
+                            fromDate=(hoje - dt.timedelta(days=5)).isoformat(), toDate=hoje.isoformat(), limit=100)
+              print("METRICS", rede, st, resumo(r) if st == 200 else r)
+              for row in (r.get("data") or [])[:3]:
+                  print("   row keys", sorted(row.keys()), row.get("platform"), row.get("postId"), row.get("platformPostId"),
+                        (row.get("post") or {}).get("externalId"), row.get("metrics"))
+          # posts publicados pela fábrica (lista de posts do Zernio)
+          st, r = m.get("/posts", k, limit=50)
+          print("POSTS", st, len(r.get("posts", r.get("data", []))))
+          for p in r.get("posts", r.get("data", [])):
+              ext = p.get("externalId")
+              if not ext or ext not in eps: continue
+              ep = eps[ext]
+              for pl in p.get("platforms", []):
+                  rede = pl.get("platform"); conta = contas.get(rede)
+                  ppid = pl.get("platformPostId")
+                  for alvo_nome, alvo in (("zernioId", p.get("_id") or p.get("id")), ("platformPostId", ppid)):
+                      if not alvo: continue
+                      v = m.contar_votos(k, conta, alvo, ep)
+                      print("VOTOS", ext, rede, pl.get("status"), alvo_nome, v)
+          # caixa de comentários por conta (como o Zernio expõe)
+          for rede, conta in contas.items():
+              st, r = m.get("/comments", k, accountId=conta, limit=5)
+              print("COMMENTS-LIST", rede, st, resumo(r) if st == 200 else r)
+              for c in (r.get("data") or [])[:5]:
+                  print("   keys", sorted(c.keys()), "postId:", c.get("postId"), c.get("platformPostId"), "commentCount:", c.get("commentCount"))
+          PY
