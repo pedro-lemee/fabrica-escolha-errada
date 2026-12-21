@@ -1,0 +1,260 @@
+{
+  "serie": "alerta-extremo",
+  "titulo_serie": "Alerta Extremo",
+  "cenario": "janela",
+  "vozes": {
+    "narrador": "m-fish"
+  },
+  "parte": 2,
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "lanterna",
+      "relogio": "03:04",
+      "sfx": "clique",
+      "bpm": 140,
+      "texto": "Cobri a lanterna. A luz vazou entre os dedos.",
+      "destaque": [
+        "vazou"
+      ],
+      "tom": "[panting][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "olhar_chao": true,
+      "bpm": 130,
+      "texto": "Olhei só pro chão. Do outro lado, silêncio.",
+      "destaque": [
+        "chão.",
+        "silêncio."
+      ],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "alerta",
+      "sfx": "alerta",
+      "tela": {
+        "titulo": "ALERTA EXTREMO",
+        "corpo": "Quem cobre a luz ainda é visto."
+      },
+      "bpm": 126,
+      "texto": "O alerta chegou. Como se soubesse.",
+      "destaque": [
+        "soubesse."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "olhar_chao": true,
+      "bpm": 130,
+      "texto": "Minha mão ficou vermelha. Alguém respirava lá fora.",
+      "destaque": [
+        "vermelha.",
+        "respirar"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "predio",
+      "relogio": "03:05",
+      "sfx": "clique",
+      "moca": true,
+      "luz_frente": true,
+      "bpm": 134,
+      "texto": "A luz da janela da frente voltou. A moça tava lá.",
+      "destaque": [
+        "moça",
+        "lá."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "predio",
+      "moca": true,
+      "luz_frente": true,
+      "bpm": 136,
+      "texto": "Ela segurava uma folha. E apontava pra baixo.",
+      "destaque": [
+        "apontava",
+        "baixo."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "predio",
+      "moca": true,
+      "luz_frente": true,
+      "placa": "ELE TÁ NO SEU ANDAR",
+      "sfx": "susto",
+      "bpm": 140,
+      "texto": "Tava escrito: ELE TÁ NO SEU ANDAR.",
+      "destaque": [
+        "SEU",
+        "ANDAR."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "alerta",
+      "sfx": "alerta",
+      "tela": {
+        "titulo": "ALERTA EXTREMO",
+        "corpo": "Não confie em quem mostra papel na janela."
+      },
+      "bpm": 138,
+      "texto": "Mas o alerta dizia: no prédio. Não no andar.",
+      "destaque": [
+        "prédio.",
+        "andar."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "luz_frente": false,
+      "bpm": 142,
+      "texto": "Alguém arranhou a minha porta. Bem devagar. Por baixo.",
+      "destaque": [
+        "arranhou",
+        "baixo."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "luz_frente": false,
+      "bpm": 146,
+      "texto": "A lanterna esquentava. Eu não ia aguentar.",
+      "destaque": [
+        "esquentava"
+      ],
+      "tom": "[anxious][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "predio",
+      "relogio": "03:06",
+      "moca": true,
+      "luz_frente": true,
+      "placa": "OLHA PELO OLHO MÁGICO",
+      "sfx": "clique",
+      "bpm": 148,
+      "texto": "Outro papel: OLHA PELO OLHO MÁGICO.",
+      "destaque": [
+        "OLHA",
+        "MÁGICO."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "alerta",
+      "sfx": "alerta",
+      "tela": {
+        "titulo": "ALERTA EXTREMO",
+        "corpo": "Não olhe pelo olho mágico. Quem olha troca de lugar."
+      },
+      "bpm": 150,
+      "texto": "E o alerta disse exatamente o contrário.",
+      "destaque": [
+        "contrário."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "luz_frente": false,
+      "bpm": 152,
+      "texto": "O olho mágico, a um passo. Lá fora, alguém esperando.",
+      "destaque": [
+        "passo.",
+        "esperando."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto",
+      "relogio": "03:07",
+      "sfx": "clique",
+      "luz_frente": true,
+      "bpm": 156,
+      "texto": "Minha lanterna apagou sozinha. Agora só restava a luz dela.",
+      "destaque": [
+        "apagou",
+        "dela."
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "OLHAR",
+      "risco": "pelo olho mágico, cruzando o olhar"
+    },
+    "b": {
+      "palavra": "ESPERAR",
+      "risco": "no escuro, com ele na porta"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você cobriu a luz. Ela vazou entre os dedos e a moça da janela levantou outro papel: ELE TÁ NO SEU ANDAR.\nO alerta manda não olhar. Ela manda olhar pelo olho mágico. Alguém tá do outro lado da porta.\n\nVocê decide a Parte 3: comenta OLHAR ou ESPERAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Cobri a luz às 3h e a moça da janela mandou: olha pelo olho mágico 👁️ | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: OLHAR ou ESPERAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "19:30",
+    "data": "2026-12-21",
+    "tags_youtube": [
+      "alerta",
+      "janela",
+      "predio"
+    ],
+    "capa_texto": [
+      "A moça manda",
+      "olhar pelo",
+      "olho mágico"
+    ],
+    "capa_segundo": 40,
+    "hashtags_historia": [
+      "alertadeemergencia",
+      "janela"
+    ]
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "COBRIR",
+        "risco": "a luz com a mão, sem olhar"
+      },
+      "b": {
+        "palavra": "JOGAR",
+        "risco": "o celular longe e ficar sem alerta"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 1,
+      "b": 0
+    }
+  }
+}

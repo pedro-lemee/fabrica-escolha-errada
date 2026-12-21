@@ -4,7 +4,7 @@
   "series": [
     {
       "serie": "nao-abre",
-      "status": "piloto",
+      "status": "ativa",
       "partes": [
         {
           "parte": 1,
@@ -14,12 +14,22 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 2,
+          "publicada": "2026-12-21T19:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ]
     },
     {
       "serie": "alerta-extremo",
-      "status": "piloto",
+      "status": "ativa",
       "partes": [
         {
           "parte": 1,
@@ -29,12 +39,22 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 2,
+          "publicada": "2026-12-21T19:30:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ]
     },
     {
       "serie": "o-1204",
-      "status": "piloto",
+      "status": "ativa",
       "partes": [
         {
           "parte": 1,
@@ -44,12 +64,22 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 2,
+          "publicada": "2026-12-21T20:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ]
     },
     {
       "serie": "ultimo-onibus",
-      "status": "piloto",
+      "status": "parada",
       "partes": [
         {
           "parte": 1,

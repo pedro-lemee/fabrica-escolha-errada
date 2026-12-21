@@ -1,0 +1,266 @@
+{
+  "serie": "o-1204",
+  "titulo_serie": "O 1204",
+  "cenario": "portaria",
+  "vozes": {
+    "narrador": "m-fish",
+    "morador": "m-fish-radio"
+  },
+  "parte": 2,
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "abrindo": true,
+      "relogio": "03:00",
+      "sfx": "portao",
+      "bpm": 140,
+      "texto": "Saí da guarita e travei o portão.",
+      "destaque": [
+        "travei",
+        "portão"
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "bpm": 130,
+      "texto": "Ele parou. Do outro lado das grades, a um metro de mim.",
+      "destaque": [
+        "parou.",
+        "metro"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "bpm": 126,
+      "texto": "O homem do 1204. De casaco cinza. Sorrindo.",
+      "destaque": [
+        "Sorrindo."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "interfone",
+      "voz": "morador",
+      "display": "APTO 1204",
+      "sfx": "interfone",
+      "bpm": 130,
+      "texto": "Segura firme. Ele não pode passar da linha. Segura.",
+      "destaque": [
+        "Segura",
+        "firme."
+      ],
+      "tom": "[in a hurry tone][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "caderno",
+      "regra": 4,
+      "bpm": 132,
+      "texto": "O caderno dizia: depois das três, ninguém entra. Nem morador.",
+      "destaque": [
+        "sete",
+        "nunca"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "guarita",
+      "bpm": 130,
+      "texto": "E eu tava longe dos monitores. Sozinho, de madrugada.",
+      "destaque": [
+        "longe",
+        "Sozinho."
+      ],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "cam": "andar12",
+      "figura": false,
+      "relogio": "03:01",
+      "bpm": 134,
+      "texto": "No 12º andar, a porta do 1204 tava aberta. Vazia.",
+      "destaque": [
+        "aberta.",
+        "Vazia."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "bpm": 138,
+      "texto": "Então quem tava sorrindo pra mim no portão?",
+      "destaque": [
+        "quem",
+        "portão?"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "interfone",
+      "voz": "morador",
+      "display": "APTO 1204",
+      "sfx": "interfone",
+      "bpm": 140,
+      "texto": "Eu sei o seu nome inteiro. Quer que eu fale?",
+      "destaque": [
+        "nome",
+        "inteiro."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "caderno",
+      "regra": 4,
+      "bpm": 142,
+      "texto": "Se ele disser meu nome, desliga os monitores.",
+      "destaque": [
+        "nove:",
+        "nome,",
+        "desligue"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "sfx": "estatica",
+      "relogio": "03:02",
+      "bpm": 146,
+      "texto": "Os monitores piscaram: o portão, e eu, de costas.",
+      "destaque": [
+        "mesmo",
+        "de costas."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "guarita",
+      "bpm": 150,
+      "texto": "Atrás de mim, na tela, a luz da guarita tava acesa.",
+      "destaque": [
+        "luz",
+        "acesa."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "guarita",
+      "sfx": "susto",
+      "bpm": 154,
+      "texto": "E tinha alguém sentado na minha cadeira.",
+      "destaque": [
+        "minha",
+        "cadeira."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "interfone",
+      "voz": "morador",
+      "display": "APTO 1204",
+      "sfx": "interfone",
+      "bpm": 158,
+      "texto": "Decide agora. Desliga tudo, ou sobe até aqui.",
+      "destaque": [
+        "agora.",
+        "sobe"
+      ],
+      "tom": "[in a hurry tone][whispering]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "DESLIGAR",
+      "risco": "os monitores, e ficar às cegas"
+    },
+    "b": {
+      "palavra": "SUBIR",
+      "risco": "até o 12º, largando o portão"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você saiu da guarita e travou o portão. Ele tá a um metro, do outro lado das grades, sorrindo.\nNa câmera, a porta do 1204 tá aberta e vazia. E tem alguém sentado na sua cadeira.\n\nVocê decide a Parte 3: comenta DESLIGAR ou SUBIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Travei o portão às 3h. Ele sorriu a 1 metro de mim 😨 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: DESLIGAR ou SUBIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "20:00",
+    "data": "2026-12-21",
+    "tags_youtube": [
+      "porteiro",
+      "interfone",
+      "predio"
+    ],
+    "capa_texto": [
+      "Tem alguém",
+      "na cadeira",
+      "do porteiro"
+    ],
+    "capa_segundo": 46,
+    "hashtags_historia": [
+      "porteiro",
+      "interfone"
+    ]
+  },
+  "personagens": {
+    "morador": {
+      "cor_legenda": [
+        120,
+        220,
+        200
+      ],
+      "etiqueta": "INTERFONE · 1204",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "TRAVAR",
+        "risco": "o portão na mão, fora da guarita"
+      },
+      "b": {
+        "palavra": "ATENDER",
+        "risco": "o 1204, com o portão abrindo"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 1,
+      "b": 0
+    }
+  }
+}

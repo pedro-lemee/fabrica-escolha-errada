@@ -1,0 +1,253 @@
+{
+  "serie": "nao-abre",
+  "titulo_serie": "Não Abre",
+  "cenario": "quarto",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "parte": 2,
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "macaneta",
+      "relogio": "03:14",
+      "sfx": "porta",
+      "bpm": 140,
+      "texto": "Abri a porta e corri. Ela não tava lá.",
+      "destaque": [
+        "corri."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 130,
+      "texto": "O corredor tava vazio. A luz acesa. A porta do banheiro, aberta.",
+      "destaque": [
+        "vazio.",
+        "aberta."
+      ],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "celular",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "digitando..."
+      },
+      "bpm": 126,
+      "texto": "E no chão, o celular da minha mãe. Ainda digitando.",
+      "destaque": [
+        "Ainda",
+        "digitando."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 122,
+      "texto": "Então quem me mandava mensagem?",
+      "destaque": [
+        "quem",
+        "mensagem"
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "03:15",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "NÃO PEGA. Ela tá vendo a tela."
+      },
+      "bpm": 120,
+      "texto": "O meu celular vibrou na mão.",
+      "destaque": [
+        "vibrou"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 124,
+      "texto": "Eu enfiei a mão no bolso. Meu celular tava aceso, e ela via tudo.",
+      "destaque": [
+        "aceso,",
+        "via",
+        "tudo."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 128,
+      "texto": "Senti um ar frio nas costas. Do meu quarto.",
+      "destaque": [
+        "frio",
+        "quarto."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta",
+      "sfx": "porta",
+      "sombra": false,
+      "bpm": 134,
+      "texto": "Lá atrás, a porta do meu quarto fechou sozinha.",
+      "destaque": [
+        "fechou",
+        "sozinha."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta",
+      "sombra": false,
+      "bpm": 130,
+      "texto": "Eu tinha aberto a porta pra ela. Sem perceber.",
+      "destaque": [
+        "aberta",
+        "ela."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "porta",
+      "voz": "mae",
+      "sombra": false,
+      "sfx": "susto",
+      "bpm": 136,
+      "texto": "Valeu, filho. Era só isso que eu queria.",
+      "destaque": [
+        "só",
+        "isso"
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 140,
+      "texto": "A voz dela, dentro do meu quarto. E minha mãe, onde?",
+      "destaque": [
+        "dentro",
+        "verdade,"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "liga pra mim. Rápido."
+      },
+      "bpm": 146,
+      "texto": "Meu celular tocou outra vez.",
+      "destaque": [
+        "tocou"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 150,
+      "texto": "Ligar fazia o celular do chão tocar alto.",
+      "destaque": [
+        "tocar",
+        "alto."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "celular",
+      "bpm": 154,
+      "texto": "Apagar me deixava no escuro, com ela.",
+      "destaque": [
+        "escuro,",
+        "porta."
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "APAGAR",
+      "risco": "a tela e ficar no escuro"
+    },
+    "b": {
+      "palavra": "LIGAR",
+      "risco": "pra mãe, e tudo toca alto"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você correu. O corredor tava vazio e a porta do quarto ficou aberta atrás de você.\nO celular da sua mãe tá no chão, digitando. E a voz dela já tá dentro do seu quarto.\n\nVocê decide a Parte 3: comenta APAGAR ou LIGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Corri pro corredor às 3h14... e a voz dela já tava no meu quarto 😱 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: APAGAR ou LIGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "19:00",
+    "data": "2026-12-21",
+    "tags_youtube": [
+      "mae",
+      "porta",
+      "3 da manha"
+    ],
+    "capa_texto": [
+      "A voz dela",
+      "já tá no",
+      "seu quarto"
+    ],
+    "capa_segundo": 44,
+    "hashtags_historia": [
+      "madrugada",
+      "batidanaporta"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "ATRÁS DA PORTA"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "SEGURAR",
+        "risco": "a maçaneta, com ela do outro lado"
+      },
+      "b": {
+        "palavra": "CORRER",
+        "risco": "abrir e passar por ela"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b"
+  }
+}
