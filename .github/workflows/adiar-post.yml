@@ -1,0 +1,34 @@
+name: adiar-post
+# Muda o horário de posts ainda agendados no Zernio (segurar sem apagar).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "ids dos posts no Zernio, separados por espaço"
+        required: true
+      quando:
+        description: "novo horário, AAAA-MM-DDTHH:MM (São Paulo)"
+        required: true
+jobs:
+  adiar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          IDS: ${{ inputs.ids }}
+          QUANDO: ${{ inputs.quando }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          H = {"Authorization": "Bearer " + os.environ["ZERNIO_API_KEY"], "Content-Type": "application/json"}
+          falhou = False
+          for pid in os.environ["IDS"].split():
+              r = urllib.request.Request("https://api.zernio.com/v2/posts/" + pid, method="PATCH", headers=H,
+                  data=json.dumps({"scheduledFor": os.environ["QUANDO"] + ":00", "timezone": "America/Sao_Paulo"}).encode())
+              try:
+                  p = json.load(urllib.request.urlopen(r)); p = p.get("post", p)
+                  print(pid, "ok", p.get("status"), p.get("scheduledFor"))
+              except urllib.error.HTTPError as x:
+                  print(pid, "erro", x.code, x.read()[:300]); falhou = True
+          raise SystemExit(1 if falhou else 0)
+          PY
