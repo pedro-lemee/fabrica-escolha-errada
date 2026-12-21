@@ -53,8 +53,16 @@ def pasta_vozes(ep):
     return os.path.join("vozes", "geradas", ep["serie"], f"parte-{ep['parte']:02d}")
 
 
+RECAP_S, SILENCIO_S, CARTELA_S = 3.5, 0.3, 1.0  # abertura da Parte 2 em diante
+
+
+def abertura(ep):
+    """Duração da abertura (recap da escolha anterior + silêncio + cartela PARTE N); 0 no piloto."""
+    return RECAP_S + SILENCIO_S + CARTELA_S if ep.get("recap") and ep["parte"] >= 2 else 0.0
+
+
 def calcular_tempos(ep):
-    tempos, t = [], 0.0
+    tempos, t = [], abertura(ep)
     pasta = pasta_vozes(ep)
     fator = ep.get("velocidade", VELOCIDADE_FALA)
     for i, b in enumerate(ep["beats"]):
@@ -73,7 +81,7 @@ def calcular_tempos(ep):
     # o TikTok só paga vídeos com mais de 1 minuto: o cartão de voto estica até 62 s se preciso
     ep["escolha"]["segundos"] = max(ep["escolha"].get("segundos", 9), 62 - fim_historia)
     if ep["escolha"]["segundos"] > 11:
-        print(f"aviso de ritmo: história com {fim_historia:.1f} s; o cartão de voto fica parado "
+        print(f"aviso de ritmo: história (com abertura) de {fim_historia:.1f} s; o cartão de voto fica parado "
               f"{ep['escolha']['segundos']:.1f} s. Acrescente uma virada (alvo: história de 52 s ou mais).", flush=True)
     total = t + ep["escolha"]["segundos"]
     return tempos, fim_historia, total
@@ -132,6 +140,41 @@ def sfx(nome):
     return s.astype(np.float32)
 
 
+def _filtro(x, baixo=None, alto=None):
+    """Passa-banda por FFT (simples e suficiente para efeito de voz)."""
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    m = np.ones_like(f)
+    if baixo:
+        m *= 1 / (1 + (baixo / np.maximum(f, 1)) ** 4)
+    if alto:
+        m *= 1 / (1 + (f / alto) ** 4)
+    return np.fft.irfft(X * m, len(x)).astype(np.float32)
+
+
+def efeito_voz(f, efeito, rng):
+    """radio: banda de telefone/rádio, saturação, chiado e clique de PTT no começo e no fim.
+    sussurro: mais baixo, sem grave e com reverb curto."""
+    if efeito == "radio":
+        pico = np.abs(f).max() + 1e-9
+        y = _filtro(f / pico, 300, 3400)
+        y = np.tanh(y * 3.0) * 0.55
+        y += _filtro(rng.standard_normal(len(y)).astype(np.float32), 2000, 7000) * 0.025
+        clique = rng.standard_normal(int(0.012 * SR)).astype(np.float32) * 0.5
+        cauda = (rng.standard_normal(int(0.09 * SR)) * np.exp(-np.arange(int(0.09 * SR)) / (0.03 * SR))).astype(np.float32) * 0.25
+        return (np.concatenate([clique, y, cauda]) * pico).astype(np.float32)
+    if efeito == "sussurro":
+        y = _filtro(f, 250, None) * 0.6
+        n_ir = int(0.25 * SR)
+        ir = (rng.standard_normal(n_ir) * np.exp(-np.arange(n_ir) / (0.06 * SR))).astype(np.float32)
+        ir /= np.abs(ir).sum() / 4 + 1e-9
+        tam = len(y) + n_ir
+        molhado = np.fft.irfft(np.fft.rfft(y, tam) * np.fft.rfft(ir, tam), tam)[:tam].astype(np.float32)
+        seco = np.concatenate([y, np.zeros(n_ir, np.float32)])
+        return seco * 0.75 + molhado * 0.35
+    return f
+
+
 def batida_coracao():
     n = int(SR * 0.35)
     tt = np.arange(n) / SR
@@ -159,10 +202,11 @@ def montar_audio(ep, tempos, fim_historia, total, destino, cen=None):
     amb = (cen.ambiente(n, tt, rng) if hasattr(cen, "ambiente") else ambiente_padrao(n, tt, rng)).astype(np.float32)
     voz = np.zeros(n, dtype=np.float32)
     efeitos = np.zeros(n, dtype=np.float32)
+    personagens = ep.get("personagens", {})
     for b, tm in zip(ep["beats"], tempos):
         i0 = int(tm["inicio"] * SR)
         if tm["fala"] is not None:
-            f = tm["fala"]
+            f = efeito_voz(tm["fala"], personagens.get(b.get("voz", "narrador"), {}).get("efeito"), rng)
             j = i0 + int(0.08 * SR)
             voz[j:j + len(f)] += f[: max(0, n - j)]
         if b.get("sfx"):
@@ -190,18 +234,45 @@ def montar_audio(ep, tempos, fim_historia, total, destino, cen=None):
     # abaixa o ambiente quando há fala
     env_voz = np.convolve(np.abs(voz), np.ones(4410) / 4410, "same")
     duck = 1 - 0.55 * np.clip(env_voz * 12, 0, 1)
+    ab = abertura(ep)
+    if ab:
+        i_r = int(RECAP_S * SR)
+        amb[:i_r] *= 0.5  # recap: só ambiente baixo e um ding quando a escolha acende
+        s = sfx("ding")
+        k = int(1.25 * SR)
+        efeitos[k:k + len(s)] += s[: max(0, n - k)]
+        i_s, i_c = i_r, int((RECAP_S + SILENCIO_S) * SR)
+        amb[i_s:i_c] = 0
+        efeitos[i_s:i_c] = 0  # silêncio total antes da cartela: corte dramático
+        s = sfx("susto") * 0.8
+        efeitos[i_c:i_c + len(s)] += s[: max(0, n - i_c)]
     mix = amb * duck + voz * 1.0 + efeitos * 0.8
+    mix[int(fim_historia * SR):] *= 0.5  # cartão de voto: só ambiente e tique-taque, baixo
     mix = mix[: int(SR * total)]
-    # nível próximo de -14 LUFS (aproximação por RMS) e limite de pico
-    rms = np.sqrt(np.mean(mix ** 2)) + 1e-9
-    mix *= (10 ** (-12 / 20)) / rms
-    mix = np.tanh(mix * 1.2) / np.tanh(1.2)
+    # normaliza só o pico aqui; o nível final (-14 LUFS, sem achatar a dinâmica) é feito pelo loudnorm do ffmpeg
+    mix *= 0.9 / (np.abs(mix).max() + 1e-9)
     pcm = (np.clip(mix, -0.98, 0.98) * 32767).astype(np.int16)
     with wave.open(destino, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
+
+
+def loudnorm(wav):
+    """Duas passadas do loudnorm em modo linear: -14 LUFS integrado, pico -1,5 dBTP, dinâmica preservada."""
+    alvo = "I=-14:LRA=20:TP=-1.5"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", f"loudnorm={alvo}:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    try:
+        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+        filtro = (f"loudnorm={alvo}:measured_I={m['input_i']}:measured_LRA={m['input_lra']}:measured_TP={m['input_tp']}"
+                  f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    except (ValueError, KeyError):
+        filtro = f"loudnorm={alvo}"
+    saida = wav.replace(".wav", "-lufs.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", filtro, "-ar", str(SR), saida], check=True)
+    os.replace(saida, wav)
 
 
 # ------------------------------------------------------------------ vídeo
@@ -215,6 +286,7 @@ def renderizar(caminho_ep, pasta_saida):
     wav = os.path.join(pasta_saida, nome + ".wav")
     mp4 = os.path.join(pasta_saida, nome + ".mp4")
     montar_audio(ep, tempos, fim_historia, total, wav, cen)
+    loudnorm(wav)
 
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
@@ -236,8 +308,36 @@ def renderizar(caminho_ep, pasta_saida):
     idx = 0
     ultimo_plano = None
     quadro_anterior, beat_anterior, fundo_voto, corte_de = None, -1, None, None
+    ab = abertura(ep)
+    med = ep.get("medidor")
+    estado["med"] = med["inicio"] if med else 0
+    luz_atual, bob_hz, bob_fase = 1.0, getattr(cen, "BOB_HZ", 0.3), 0.0
+    preto = Image.new("RGB", (W, H), (0, 0, 0))
+    fundo_recap = None
+
+    def medidor_hud():
+        if not med:
+            return None
+        parado = estado.get("med_parado", False)
+        return (f"{med['rotulo']}: {int(round(estado['med']))} {med.get('unidade', '')}".strip(),
+                estado["med"] <= med.get("perigo", -1), parado)
+
     for fr in range(n_frames):
         t = fr / FPS
+        if t < ab:  # abertura da Parte 2+: recap, silêncio, cartela
+            if t < RECAP_S:
+                if fundo_recap is None:
+                    fundo_recap = acab.aplicar(_camera(cen.desenhar(plano_final, 0.0, 5.0, ep["beats"][0], estado),
+                                                       1.035, 0, 0), 0.0)
+                img = _camera(fundo_recap, 1.0 + 0.02 * t / RECAP_S, 0, 0)
+                visual.recap_voto(img, ep["recap"], t, ep["parte"] - 1, t=t)
+            elif t < RECAP_S + SILENCIO_S:
+                img = preto.copy()
+            else:
+                img = preto.copy()
+                visual.cartela_parte(img, ep["parte"], t - RECAP_S - SILENCIO_S)
+            proc.stdin.write(img.convert("RGB").tobytes())
+            continue
         if t < fim_historia:
             while idx + 1 < len(tempos) and t >= tempos[idx + 1]["inicio"]:
                 idx += 1
@@ -250,9 +350,20 @@ def renderizar(caminho_ep, pasta_saida):
                     estado["letreiro"] = b["letreiro"]
                 if hasattr(cen, "inicio_beat"):
                     cen.inicio_beat(b, estado)
+                estado["med_ini"] = estado["med"]
+                estado["med_alvo"] = b.get("medidor", estado["med"])
+                estado["med_parado"] = bool(b.get("medidor_parado"))
             estado["dur_beat"] = tm["dur"]
+            if med and not estado["med_parado"]:
+                estado["med"] = estado["med_ini"] + (estado["med_alvo"] - estado["med_ini"]) * min(1.0, lt / tm["dur"])
             plano = b["plano"]
             img = cen.desenhar(plano, t, lt, b, estado)
+            # luz do beat (0 = breu) com transição suave, e silhuetas que aparecem mesmo no escuro
+            luz_atual += (b.get("luz", 1.0) - luz_atual) * min(1.0, 4.0 / FPS)
+            if luz_atual < 0.995:
+                img = Image.blend(preto, img.convert("RGB"), max(0.0, luz_atual))
+            if b.get("silhuetas"):
+                visual.silhuetas(img, t, lt, b["silhuetas"], luz_atual, seed=idx)
             ultimo_plano = (plano, b)
             # câmera: balanço (ônibus) ou mão tremendo (cenários parados), pequeno avanço a cada corte
             # e soco de zoom no susto; o tremor cresce com os batimentos
@@ -260,11 +371,16 @@ def renderizar(caminho_ep, pasta_saida):
             zoom = 1.035 + 0.035 * math.exp(-lt * 4) + (0.07 * math.exp(-lt * 6) if b.get("sfx") == "susto" else 0)
             zoom += 0.02 * min(1.0, lt / max(1.0, tm["dur"]))  # empurra devagar durante o beat
             amp = balanco * (1 + tensao)
-            dx = (math.sin(t * 2.1) * 6 + math.sin(t * 23) * 2) * amp
-            dy = (math.sin(t * 1.7) * 8 + math.sin(t * 19) * 2) * amp
+            # balanço contínuo do corpo: correr ~2,2 Hz, andar ~1,2 Hz, parado ~0,3 Hz (bob_hz no beat)
+            bob_hz += (b.get("bob_hz", getattr(cen, "BOB_HZ", 0.3)) - bob_hz) * min(1.0, 3.0 / FPS)
+            bob_fase += 2 * math.pi * bob_hz / FPS
+            a_bob = 3 + 10 * min(1.0, bob_hz / 2.2)
+            dx = (math.sin(t * 2.1) * 6 + math.sin(t * 23) * 2) * amp + a_bob * 0.4 * math.sin(bob_fase / 2)
+            dy = (math.sin(t * 1.7) * 8 + math.sin(t * 19) * 2) * amp + a_bob * math.sin(bob_fase)
             img = _camera(img, zoom, dx, dy)
             if plano in maos and not b.get("sem_maos"):
-                visual.maos_pov(img, t, maos[plano], tensao=tensao, **maos_cores)
+                visual.maos_pov(img, t, maos[plano], tensao=tensao, **{"bob": a_bob * 1.6 * math.sin(bob_fase + 0.6),
+                                                                         **maos_cores})
             susto = math.exp(-lt * 7) if b.get("sfx") == "susto" else 0.0
             img = acab.aplicar(img, t, susto, cor_poeira)
             if b.get("sfx") == "susto" and lt < 0.07:
@@ -276,19 +392,21 @@ def renderizar(caminho_ep, pasta_saida):
             if corte_de is not None and lt < 0.13:
                 img = Image.blend(corte_de, img, min(1.0, lt / 0.13))
             quadro_anterior = img.copy()
-            visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
+            visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t, medidor_hud())
             quem = b.get("voz", "narrador")
-            cor = visual.BRANCO if quem == "narrador" else cor_fala.get(quem, visual.ROSA)
+            info = ep.get("personagens", {}).get(quem, {})
+            cor = visual.BRANCO if quem == "narrador" else tuple(info.get("cor_legenda", cor_fala.get(quem, visual.ROSA)))
             fala_dur = len(tm["fala"]) / SR if tm["fala"] is not None else len(b["texto"].split()) * 0.30
             prog = (lt - 0.08) / max(0.5, fala_dur * 0.96)
-            visual.legenda(img, b["texto"], b.get("destaque", []), y_legenda.get(plano, 1180), lt, cor_base=cor, prog=prog)
+            visual.legenda(img, b["texto"], b.get("destaque", []), y_legenda.get(plano, 1180), lt, cor_base=cor, prog=prog,
+                           etiqueta=info.get("etiqueta") if quem != "narrador" else None)
         else:
             lt = t - fim_historia
             plano, b = (plano_final, ep["beats"][-1])
             if fundo_voto is None:
                 fundo_voto = acab.aplicar(_camera(cen.desenhar(plano, t, 5.0, b, estado), 1.035, 0, 0), t)
             img = _camera(fundo_voto, 1.0 + 0.03 * min(1.0, lt / 10), math.sin(t * 1.7) * 4, math.sin(t * 1.3) * 4)
-            visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
+            visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t, medidor_hud())
             visual.cartao_voto(img, ep["escolha"], lt, ep["parte"] + 1, t=t, bpm=estado["bpm"])
         proc.stdin.write(img.convert("RGB").tobytes())
     proc.stdin.close()

@@ -3,46 +3,224 @@
   "titulo_serie": "Não Abre",
   "parte": 1,
   "cenario": "quarto",
-  "vozes": {"narrador": "m-clip", "mae": "f-clip"},
+  "vozes": {
+    "narrador": "m-clip",
+    "mae": "f-clip"
+  },
   "beats": [
-    {"tipo": "narra", "plano": "porta", "sombra": true, "relogio": "03:12", "bpm": 96, "sfx": "porta",
-     "texto": "Três e doze da manhã. Minha mãe bateu na porta do meu quarto.", "destaque": ["mãe", "porta"]},
-    {"tipo": "fala", "voz": "mae", "plano": "porta", "sombra": true, "bpm": 100,
-     "texto": "Filho? Abre a porta. Sou eu.", "destaque": ["Abre"]},
-    {"tipo": "tela", "plano": "celular", "bpm": 114, "sfx": "vibra",
-     "tela": {"de": "mae", "texto": "NÃO ABRE. Eu tô trancada no banheiro."},
-     "texto": "No mesmo segundo, ela me mandou isso.", "destaque": ["mesmo", "segundo,"]},
-    {"tipo": "narra", "plano": "quarto", "bpm": 116,
-     "texto": "O banheiro fica do outro lado do corredor.", "destaque": ["outro", "lado"]},
-    {"tipo": "fala", "voz": "mae", "plano": "porta", "sombra": true, "bpm": 120, "sfx": "porta",
-     "texto": "Por que você não abre? Eu tô ouvindo você respirar.", "destaque": ["respirar."]},
-    {"tipo": "tela", "plano": "celular", "relogio": "03:13", "bpm": 122,
-     "tela": {"de": "eu", "texto": "Se é você, qual o nome do nosso cachorro?"},
-     "texto": "Eu escrevi sem fazer barulho.", "destaque": ["sem", "barulho."]},
-    {"tipo": "tela", "plano": "celular", "bpm": 126, "sfx": "vibra",
-     "tela": {"de": "mae", "texto": "Bolota. Não fala nada. Ela tá vendo a sua tela."},
-     "texto": "A resposta chegou na hora.", "destaque": ["na", "hora."]},
-    {"tipo": "fala", "voz": "mae", "plano": "porta", "sombra": true, "bpm": 134, "sfx": "susto",
-     "texto": "O Bolota tá aqui comigo, filho. Abre.", "destaque": ["Bolota"]},
-    {"tipo": "evento", "plano": "fresta", "sombra": false, "bpm": 138,
-     "texto": "Pela fresta da porta... não tinha sombra de pé nenhum.", "destaque": ["sombra", "nenhum."]},
-    {"tipo": "evento", "plano": "macaneta", "relogio": "03:14", "bpm": 146, "sfx": "clique",
-     "texto": "Aí eu ouvi um clique. A maçaneta começou a girar.", "destaque": ["girar."]},
-    {"tipo": "tela", "plano": "celular", "bpm": 150, "sfx": "vibra",
-     "tela": {"de": "mae", "texto": "segura a maçaneta. ou corre pra cá. AGORA"},
-     "texto": "Só que pra correr, eu ia ter que passar por ela.", "destaque": ["passar", "por", "ela."]}
+    {
+      "tipo": "narra",
+      "plano": "porta",
+      "sombra": false,
+      "relogio": "03:12",
+      "bpm": 96,
+      "sfx": "porta",
+      "texto": "Três e doze da manhã. Minha mãe bateu na porta do meu quarto.",
+      "destaque": [
+        "mãe",
+        "porta"
+      ]
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "porta",
+      "sombra": false,
+      "bpm": 100,
+      "texto": "Filho? Abre a porta. Sou eu.",
+      "destaque": [
+        "Abre"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta",
+      "sombra": false,
+      "bpm": 106,
+      "texto": "Era a voz dela. Igualzinha. Até a respiração.",
+      "destaque": [
+        "voz",
+        "dela."
+      ]
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 114,
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "NÃO ABRE. Eu tô trancada no banheiro."
+      },
+      "texto": "No mesmo segundo, ela me mandou isso.",
+      "destaque": [
+        "mesmo",
+        "segundo,"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 116,
+      "texto": "O banheiro fica do outro lado do corredor.",
+      "destaque": [
+        "outro",
+        "lado"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 118,
+      "texto": "E a luz do corredor tava acesa. Ela odeia luz acesa de madrugada.",
+      "destaque": [
+        "acesa."
+      ]
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "porta",
+      "sombra": false,
+      "bpm": 120,
+      "sfx": "porta",
+      "texto": "Por que você não abre? Eu tô ouvindo você respirar.",
+      "destaque": [
+        "respirar."
+      ]
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "03:13",
+      "bpm": 122,
+      "tela": {
+        "de": "eu",
+        "texto": "Se é você, qual o nome do nosso cachorro?"
+      },
+      "texto": "Eu escrevi sem fazer barulho.",
+      "destaque": [
+        "sem",
+        "barulho."
+      ]
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 126,
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "Bolota. Não fala nada. Ela tá vendo a sua tela."
+      },
+      "texto": "A resposta chegou na hora.",
+      "destaque": [
+        "na",
+        "hora."
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 130,
+      "texto": "Eu virei a tela pra baixo. O quarto ficou todo escuro.",
+      "destaque": [
+        "tela",
+        "escuro."
+      ]
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "porta",
+      "sombra": false,
+      "bpm": 134,
+      "sfx": "susto",
+      "texto": "O Bolota tá aqui comigo, filho. Abre.",
+      "destaque": [
+        "Bolota"
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "fresta",
+      "sombra": false,
+      "bpm": 138,
+      "texto": "Pela fresta da porta... não tinha sombra de pé nenhum.",
+      "destaque": [
+        "sombra",
+        "nenhum."
+      ]
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "porta",
+      "sombra": false,
+      "bpm": 142,
+      "sfx": "porta",
+      "texto": "Filho, tá frio aqui fora. Abre pra mãe.",
+      "destaque": [
+        "frio"
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "macaneta",
+      "relogio": "03:14",
+      "bpm": 146,
+      "sfx": "clique",
+      "texto": "Aí eu ouvi um clique. A maçaneta começou a girar.",
+      "destaque": [
+        "girar."
+      ]
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 150,
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "segura a maçaneta. ou corre pra cá. AGORA"
+      },
+      "texto": "Só que pra correr, eu ia ter que passar por ela.",
+      "destaque": [
+        "passar",
+        "por",
+        "ela."
+      ]
+    }
   ],
   "escolha": {
-    "pergunta": "O QUE VOCÊ FARIA?",
-    "a": {"palavra": "SEGURAR", "risco": "a maçaneta, com ela do outro lado"},
-    "b": {"palavra": "CORRER", "risco": "abrir e passar por ela"},
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "SEGURAR",
+      "risco": "a maçaneta, com ela do outro lado"
+    },
+    "b": {
+      "palavra": "CORRER",
+      "risco": "abrir e passar por ela"
+    },
     "segundos": 10
   },
   "post": {
     "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (IA).",
     "titulo_youtube": "Minha mãe bateu na porta e me mandou mensagem: NÃO ABRE | Parte 1 #suspense #pov",
-    "comentario_fixado": "Comenta uma palavra: SEGURAR ou CORRER. A mais votada vira a Parte 2.",
+    "comentario_fixado": "Escreve sua escolha: SEGURAR ou CORRER. Amanhã: o que a maioria escolheu.",
     "publicar": false,
-    "redes": ["youtube"]
+    "redes": [
+      "youtube"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "ATRÁS DA PORTA"
+    }
   }
 }

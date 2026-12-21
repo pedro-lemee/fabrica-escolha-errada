@@ -14,7 +14,8 @@
       ],
       "relogio": "23:52",
       "bpm": 88,
-      "sfx": "freio"
+      "sfx": "freio",
+      "medidor": 790
     },
     {
       "tipo": "narra",
@@ -24,7 +25,8 @@
         "Último",
         "ônibus"
       ],
-      "bpm": 90
+      "bpm": 90,
+      "medidor": 770
     },
     {
       "tipo": "narra",
@@ -33,7 +35,18 @@
       "destaque": [
         "senhora"
       ],
-      "bpm": 92
+      "bpm": 92,
+      "medidor": 750
+    },
+    {
+      "tipo": "narra",
+      "plano": "onibus",
+      "bpm": 93,
+      "texto": "Lá fora, a rua tava vazia. Nem um carro.",
+      "destaque": [
+        "vazia."
+      ],
+      "medidor": 720
     },
     {
       "tipo": "evento",
@@ -44,7 +57,9 @@
         "apagou"
       ],
       "bpm": 94,
-      "sfx": "ding"
+      "sfx": "ding",
+      "medidor": 690,
+      "luz": 0.55
     },
     {
       "tipo": "narra",
@@ -54,7 +69,21 @@
         "Nada."
       ],
       "bpm": 98,
-      "sfx": "botao"
+      "sfx": "botao",
+      "medidor": 660
+    },
+    {
+      "tipo": "fala",
+      "voz": "central",
+      "plano": "onibus",
+      "bpm": 100,
+      "sfx": "estatica",
+      "texto": "Circular 13, responde. Essa linha não roda desde 98.",
+      "destaque": [
+        "desde",
+        "98."
+      ],
+      "medidor": 620
     },
     {
       "tipo": "tela",
@@ -71,7 +100,8 @@
       ],
       "relogio": "23:53",
       "bpm": 104,
-      "sfx": "vibra"
+      "sfx": "vibra",
+      "medidor": 580
     },
     {
       "tipo": "fala",
@@ -82,7 +112,8 @@
         "Não",
         "olha"
       ],
-      "bpm": 110
+      "bpm": 110,
+      "medidor": 530
     },
     {
       "tipo": "narra",
@@ -91,7 +122,8 @@
       "destaque": [
         "olhei."
       ],
-      "bpm": 114
+      "bpm": 114,
+      "medidor": 480
     },
     {
       "tipo": "evento",
@@ -101,7 +133,8 @@
         "vazio."
       ],
       "bpm": 124,
-      "sfx": "susto"
+      "sfx": "susto",
+      "medidor": 420
     },
     {
       "tipo": "tela",
@@ -117,7 +150,26 @@
       ],
       "relogio": "23:54",
       "bpm": 128,
-      "sfx": "vibra"
+      "sfx": "vibra",
+      "medidor": 350
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 130,
+      "sfx": "vibra",
+      "texto": "Dizia só: desce antes da ponte.",
+      "destaque": [
+        "antes",
+        "da",
+        "ponte."
+      ],
+      "tela": {
+        "app": "Mensagens",
+        "titulo": "Número desconhecido",
+        "corpo": "desce antes da ponte"
+      },
+      "medidor": 270
     },
     {
       "tipo": "fala",
@@ -129,7 +181,21 @@
         "1998."
       ],
       "bpm": 134,
-      "sfx": "susto"
+      "sfx": "susto",
+      "medidor": 190
+    },
+    {
+      "tipo": "fala",
+      "voz": "central",
+      "plano": "onibus",
+      "bpm": 140,
+      "sfx": "estatica",
+      "texto": "Circular 13, mantém a velocidade. Não para antes da ponte.",
+      "destaque": [
+        "Não",
+        "para"
+      ],
+      "medidor": 100
     },
     {
       "tipo": "evento",
@@ -141,11 +207,12 @@
       ],
       "relogio": "23:55",
       "bpm": 142,
-      "sfx": "ding"
+      "sfx": "ding",
+      "medidor": 100
     }
   ],
   "escolha": {
-    "pergunta": "O QUE VOCÊ FARIA?",
+    "pergunta": "E AGORA?",
     "a": {
       "palavra": "PUXAR",
       "risco": "o freio de emergência"
@@ -159,10 +226,38 @@
   "post": {
     "legenda": "Último ônibus da noite, e ele não para no seu ponto. Suspense POV: você decide a Parte 2. Comenta PUXAR ou FICAR. #suspense #pov #oquevocefaria #ultimoonibus",
     "titulo_youtube": "Último Ônibus — Parte 1 | Você decide: PUXAR ou FICAR? #suspense #pov",
-    "comentario_fixado": "Comenta uma palavra: PUXAR ou FICAR. A mais votada vira a Parte 2.",
+    "comentario_fixado": "Escreve sua escolha: PUXAR ou FICAR. Amanhã: o que a maioria escolheu.",
     "publicar": false,
     "redes": [
       "youtube"
     ]
+  },
+  "medidor": {
+    "rotulo": "PONTE",
+    "unidade": "m",
+    "inicio": 800,
+    "perigo": 100
+  },
+  "personagens": {
+    "lurdes": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "DONA LURDES"
+    },
+    "central": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "RÁDIO · CENTRAL",
+      "efeito": "radio"
+    }
+  },
+  "vozes": {
+    "central": "m-ttspt"
   }
 }

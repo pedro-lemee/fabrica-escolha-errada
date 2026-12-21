@@ -19,6 +19,15 @@ O Circular 13 é o ônibus que caiu da ponte em 1998. Toda noite ele refaz o tra
 4. Dona Lurdes revela que desceu uma vez e voltou ao ônibus na noite seguinte. Escolha: CONFIAR nela ou no MOTORISTA.
 5. O motorista fala pela primeira vez: "Última parada antes da ponte." Escolha final da temporada.
 
+**Voz-guia:** a Central da empresa, pelo rádio do motorista (legenda âmbar com a etiqueta "RÁDIO · CENTRAL", efeito `radio`). Parece ajudar ("Circular 13, responde"), mas sempre fala da linha no passado: "essa linha não roda desde 98". No meio da temporada (Parte 4 ou 5) ela passa a errar de propósito: manda ficar quando devia mandar descer.
+
+**Medidor da série (HUD):** "PONTE: 800 m" no lugar do relógio, descendo a cada beat (campo `medidor` no episódio). Fica vermelho e pisca abaixo de 100 m (zona de perigo) e congela quando o ônibus para (`medidor_parado: true`). A Parte 1 termina em 100 m.
+
+**Placas no cenário (entregam a premissa sem fala):**
+- Adesivo âmbar abaixo do letreiro: "CIRCULAR NOTURNO 13".
+- Aviso colado no vidro do motorista: "NÃO DESÇA ANTES DO PONTO FINAL".
+- Plaqueta de metal no alto da parede: "EM SERVIÇO DESDE 1998".
+
 **Os dois caminhos de cada voto levam a uma parte boa.** O gerente escreve a Parte N+1 nas duas versões antes de publicar a Parte N e grava só a mais votada.
 
 **Paleta:** azul-noite (#0B1020), amarelo de poste (#FFB627), verde-água do LED (#2EC4B6), branco.

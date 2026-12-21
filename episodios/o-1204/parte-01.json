@@ -185,7 +185,7 @@
     }
   ],
   "escolha": {
-    "pergunta": "O QUE VOCÊ FARIA?",
+    "pergunta": "E AGORA?",
     "a": {
       "palavra": "TRAVAR",
       "risco": "o portão na mão, fora da guarita"
@@ -199,10 +199,21 @@
   "post": {
     "legenda": "Primeira noite como porteiro. O interfone do 1204 toca. O 1204 tá vazio faz onze anos. Você decide a Parte 2: comenta TRAVAR ou ATENDER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (IA); a do morador baseada em TTS-Portuguese Corpus (CC BY 4.0).",
     "titulo_youtube": "Primeira noite como porteiro: o 1204 (vazio há 11 anos) me chamou | Parte 1 #suspense #pov",
-    "comentario_fixado": "Comenta uma palavra: TRAVAR ou ATENDER. A mais votada vira a Parte 2.",
+    "comentario_fixado": "Escreve sua escolha: TRAVAR ou ATENDER. Amanhã: o que a maioria escolheu.",
     "publicar": false,
     "redes": [
       "youtube"
     ]
+  },
+  "personagens": {
+    "morador": {
+      "cor_legenda": [
+        120,
+        220,
+        200
+      ],
+      "etiqueta": "INTERFONE · 1204",
+      "efeito": "radio"
+    }
   }
 }

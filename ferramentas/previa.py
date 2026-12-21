@@ -41,11 +41,22 @@ def previa(caminho_ep, destino, momento=0.6, w=270):
         if b["plano"] in maos and not b.get("sem_maos"):
             visual.maos_pov(img, t, maos[b["plano"]], tensao=max(0.0, (estado["bpm"] - 100) / 50), **maos_cores)
         img = acab.aplicar(img, t, 0.0, getattr(cen, "COR_POEIRA", (255, 236, 200)))
-        visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t)
+        med = ep.get("medidor")
+        mtxt = None
+        if med:
+            v = b.get("medidor", med["inicio"])
+            mtxt = (f"{med['rotulo']}: {v} {med.get('unidade', '')}".strip(), v <= med.get("perigo", -1), bool(b.get("medidor_parado")))
+        visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t, mtxt)
         quem = b.get("voz", "narrador")
-        cor = visual.BRANCO if quem == "narrador" else cor_fala.get(quem, visual.ROSA)
-        visual.legenda(img, b["texto"], b.get("destaque", []), y_leg.get(b["plano"], 1180), lt, cor_base=cor, prog=0.7)
+        info = ep.get("personagens", {}).get(quem, {})
+        cor = visual.BRANCO if quem == "narrador" else tuple(info.get("cor_legenda", cor_fala.get(quem, visual.ROSA)))
+        visual.legenda(img, b["texto"], b.get("destaque", []), y_leg.get(b["plano"], 1180), lt, cor_base=cor, prog=0.7,
+                       etiqueta=info.get("etiqueta") if quem != "narrador" else None)
         quadros.append(img)
+    if ep.get("recap") and ep["parte"] >= 2:  # quadro do recap, com a escolha já acesa
+        rimg = acab.aplicar(render._camera(cen.desenhar(getattr(cen, "PLANO_FINAL", "onibus"), 0.0, 5.0, ep["beats"][0], estado), 1.035, 0, 0), 0.0)
+        visual.recap_voto(rimg, ep["recap"], 2.5, ep["parte"] - 1, t=2.5)
+        quadros.insert(0, rimg)
     img = acab.aplicar(render._camera(cen.desenhar(getattr(cen, "PLANO_FINAL", "onibus"), fim + 2, 5.0, ep["beats"][-1], estado), 1.035, 0, 0), fim + 2)
     visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], fim + 2)
     visual.cartao_voto(img, ep["escolha"], 2.0, ep["parte"] + 1, t=fim + 2, bpm=estado["bpm"])

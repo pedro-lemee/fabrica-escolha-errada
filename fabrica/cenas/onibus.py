@@ -22,6 +22,8 @@ def _lerp(a, b, t):
 
 
 class Cenario:
+    BOB_HZ = 0.9  # o ônibus trepida de leve o tempo todo
+
     def __init__(self):
         self.base_geral = self._base_geral()
         self.luz = brilho(90, POSTE, 0.9)
@@ -69,7 +71,35 @@ class Cenario:
                 d.line([(x, vy - 260 + 20 * (1 - esc)), (x, vy + 120 + 650 * esc)], fill=(214, 170, 40), width=max(3, int(18 * esc)))
         # letreiro de LED (moldura)
         d.rounded_rectangle((vx - 230, 330, vx + 230, 420), radius=14, fill=(5, 6, 8), outline=CONTORNO, width=8)
+        self._placas(d)
         return img
+
+    def _placas(self, d):
+        """Placas da série: entregam a premissa no primeiro quadro, sem fala."""
+        vx, vy = VP
+        # 1. adesivo da linha, logo abaixo do letreiro
+        f = fonte("black", 34)
+        txt = "CIRCULAR NOTURNO 13"
+        w = d.textlength(txt, font=f)
+        d.rounded_rectangle((vx - w / 2 - 22, 432, vx + w / 2 + 22, 486), radius=10, fill=AMBAR, outline=CONTORNO, width=5)
+        d.text((vx - w / 2, 438), txt, font=f, fill=PRETO)
+        # 2. aviso colado no vidro do motorista
+        f2 = fonte("black", 19)
+        linhas = ["NÃO DESÇA", "ANTES DO", "PONTO FINAL"]
+        larg = max(d.textlength(l, font=f2) for l in linhas) + 20
+        x0, y0 = vx - 128, vy - 224
+        d.rectangle((x0, y0, x0 + larg, y0 + 82), fill=(240, 232, 210), outline=CONTORNO, width=3)
+        for i, l in enumerate(linhas):
+            wl = d.textlength(l, font=f2)
+            d.text((x0 + larg / 2 - wl / 2, y0 + 6 + i * 24), l, font=f2, fill=(170, 30, 40))
+        # 3. plaqueta de metal no alto da parede: a data fixa no passado
+        f3 = fonte("xb", 28)
+        t3 = "EM SERVIÇO DESDE 1998"
+        w3 = d.textlength(t3, font=f3)
+        d.rounded_rectangle((W - w3 - 74, 212, W - 30, 258), radius=8, fill=(150, 156, 166), outline=CONTORNO, width=4)
+        for px in (W - w3 - 62, W - 42):
+            d.ellipse((px - 5, 230, px + 5, 240), fill=(90, 94, 100))
+        d.text((W - w3 - 52, 218), t3, font=f3, fill=(30, 32, 40))
 
     # ---------- elementos que se movem ----------
     def _rua(self, img, t, velocidade=1.0):

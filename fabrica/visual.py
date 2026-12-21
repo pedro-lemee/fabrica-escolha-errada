@@ -66,8 +66,9 @@ def pilula(d, caixa, cor, raio=None):
     d.rounded_rectangle(caixa, radius=raio or (y1 - y0) // 2, fill=cor)
 
 
-def hud(img, serie, parte, relogio, bpm, t):
-    """Selos do topo: nome da série + PARTE N à esquerda; relógio e batimentos à direita."""
+def hud(img, serie, parte, relogio, bpm, t, medidor=None):
+    """Selos do topo: nome da série + PARTE N à esquerda; relógio (ou medidor da série) e batimentos à direita.
+    medidor: (texto, perigo, parado). Borda teal; vermelha e piscando quando trava ou entra no perigo."""
     d = ImageDraw.Draw(img)
     f_serie = fonte("xb", 30)
     f_parte = fonte("anton", 44)
@@ -77,13 +78,24 @@ def hud(img, serie, parte, relogio, bpm, t):
     wp = d.textlength(txt, font=f_parte)
     pilula(d, (44, 112, 44 + wp + 40, 176), AMBAR, raio=14)
     d.text((64, 116), txt, font=f_parte, fill=PRETO)
-    # relógio
-    f_rel = fonte("black", 46)
-    wr = d.textlength(relogio, font=f_rel)
     x1 = W - 44
-    pilula(d, (x1 - wr - 70, 64, x1, 126), (20, 34, 40), raio=14)
-    d.ellipse((x1 - wr - 54, 86, x1 - wr - 36, 104), fill=TEAL if int(t * 2) % 2 == 0 else (20, 80, 74))
-    d.text((x1 - wr - 24, 66), relogio, font=f_rel, fill=TEAL)
+    if medidor:
+        texto, perigo, parado = medidor
+        f_m = fonte("black", 40)
+        wm = d.textlength(texto, font=f_m)
+        alerta = perigo or parado
+        cor_m = VERMELHO if alerta else TEAL
+        piscando = alerta and int(t * 3) % 2 == 0
+        d.rounded_rectangle((x1 - wm - 44, 62, x1, 128), radius=16, fill=(40, 14, 18) if alerta else (20, 34, 40),
+                            outline=cor_m if not piscando else BRANCO, width=5)
+        d.text((x1 - wm - 22, 70), texto, font=f_m, fill=cor_m)
+    else:
+        # relógio
+        f_rel = fonte("black", 46)
+        wr = d.textlength(relogio, font=f_rel)
+        pilula(d, (x1 - wr - 70, 64, x1, 126), (20, 34, 40), raio=14)
+        d.ellipse((x1 - wr - 54, 86, x1 - wr - 36, 104), fill=TEAL if int(t * 2) % 2 == 0 else (20, 80, 74))
+        d.text((x1 - wr - 24, 66), relogio, font=f_rel, fill=TEAL)
     # batimentos: coração pulsando no ritmo do bpm
     fase = (t * bpm / 60.0) % 1.0
     pulso = 1.0 + 0.25 * math.exp(-fase * 9)
@@ -116,7 +128,7 @@ def _quebrar(d, palavras, fnt, largura):
 ROSA = (255, 128, 178)  # fala de personagem (o narrador fica em branco)
 
 
-def legenda(img, texto, destaque, y_centro, lt, cor_base=BRANCO, tam=68, prog=None):
+def legenda(img, texto, destaque, y_centro, lt, cor_base=BRANCO, tam=68, prog=None, etiqueta=None):
     """Legenda com palavras-chave em âmbar. Com prog (0..1 da fala), as palavras entram no ritmo da voz,
     cada uma com um pequeno salto; as que ainda não foram ditas ficam apagadas."""
     d = ImageDraw.Draw(img)
@@ -130,6 +142,13 @@ def legenda(img, texto, destaque, y_centro, lt, cor_base=BRANCO, tam=68, prog=No
     total = alt * len(linhas)
     y = y_centro - total / 2 + (1 - min(1, lt / 0.12)) * 18  # pop de entrada
     marcas = {w.strip(".,!?…").lower() for w in destaque}
+    if etiqueta:  # pílula com o nome de quem fala, na cor do personagem (entende quem assiste sem som)
+        f_e = fonte("xb", 32)
+        we = d.textlength(etiqueta, font=f_e)
+        ye = y - 66
+        d.rounded_rectangle(((W - we) / 2 - 22, ye, (W + we) / 2 + 22, ye + 50), radius=25, fill=cor_base,
+                            outline=(0, 0, 0), width=4)
+        d.text(((W - we) / 2, ye + 6), etiqueta, font=f_e, fill=PRETO)
     # peso de cada palavra pelo número de letras: a palavra k começa em inicio[k] (fração da fala)
     pesos = [len(p) + 2 for p in palavras]
     acum = np.cumsum([0] + pesos) / sum(pesos)
@@ -208,7 +227,7 @@ def _tom(cor, f):
     return tuple(max(0, min(255, int(c * f))) for c in cor)
 
 
-def maos_pov(img, t, pose="abertas", pele=(176, 120, 86), manga=(46, 52, 70), tensao=0.0, y_base=None):
+def maos_pov(img, t, pose="abertas", pele=(176, 120, 86), manga=(46, 52, 70), tensao=0.0, y_base=None, bob=0.0):
     """Mãos do POV na parte de baixo da tela, com manga, sombra, unhas e tremor que cresce com a tensão.
     pose: 'abertas' (mãos erguidas, palmas para a frente) ou 'baixas' (só o começo das mãos, discretas)."""
     camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -221,7 +240,7 @@ def maos_pov(img, t, pose="abertas", pele=(176, 120, 86), manga=(46, 52, 70), te
     for lado in (-1, 1):
         tremor = math.sin(t * 31 + lado) * 3 * tensao + math.sin(t * 1.3 + lado) * 6
         cx = W / 2 + lado * 300 + tremor
-        cy = y0 + math.sin(t * 1.1 + lado * 2) * 8 + tremor * 0.5
+        cy = y0 + math.sin(t * 1.1 + lado * 2) * 8 + tremor * 0.5 + bob
         # manga
         d.rounded_rectangle((cx - 150, cy + 210, cx + 150, cy + 520), radius=60, fill=tuple(manga) + (255,),
                             outline=contorno, width=8)
@@ -332,7 +351,7 @@ def cartao_voto(img, escolha, lt, parte_seguinte, t=0.0, bpm=120):
     wq = d.textlength(q, font=f_q)
     d.text(((W - wq) / 2, 470 - (1 - entra) * 40), q, font=f_q, fill=BRANCO)
     f_c = fonte("black", 44)
-    c = "COMENTA UMA PALAVRA ↓"
+    c = "ESCREVE SUA ESCOLHA ↓"
     wc = d.textlength(c, font=f_c)
     d.text(((W - wc) / 2, 620), c, font=f_c, fill=AMBAR)
     f_w = fonte("anton", 120)
@@ -361,7 +380,7 @@ def cartao_voto(img, escolha, lt, parte_seguinte, t=0.0, bpm=120):
     wn = d.textlength(sn, font=f_n)
     d.text(((W - wn) / 2, 1600), sn, font=f_n, fill=cor_b, stroke_width=6, stroke_fill=(0, 0, 0))
     f_f = fonte("xb", 46)
-    rod = f"A mais votada decide a PARTE {parte_seguinte}"
+    rod = "Amanhã: o que a maioria escolheu"
     wf = d.textlength(rod, font=f_f)
     d.text(((W - wf) / 2, 1500), rod, font=f_f, fill=BRANCO)
 
@@ -402,3 +421,78 @@ def maos_segurando(d, cx, cy, escala=1.0, pele=(176, 120, 86)):
             fy = cy - 30 * s + k * 52 * s
             fx0 = x - lado * 95 * s
             d.rounded_rectangle((min(fx0, fx0 - lado * 70 * s), fy, max(fx0, fx0 - lado * 70 * s), fy + 46 * s), radius=int(22 * s), fill=pele, outline=contorno, width=int(7 * s))
+
+
+# ------------------------------------------------------------------ recap (Parte 2 em diante)
+def recap_voto(img, recap, lt, parte_anterior, t=0.0):
+    """Cartão da parte anterior escurecido; aos ~1,4 s a opção que a maioria escolheu acende, com o placar real."""
+    esc = recap["escolha"]
+    cartao_voto(img, {**esc, "segundos": 9}, 3.0, parte_anterior + 1, t=t, bpm=90)
+    vence = recap.get("vencedora", "a")
+    placar = recap.get("placar", {})
+    escuro = Image.new("RGBA", img.size, (0, 0, 0, 120))
+    img.paste(escuro, (0, 0), escuro)
+    d = ImageDraw.Draw(img)
+    f_s = fonte("black", 46)
+    selo = f"ONTEM, NA PARTE {parte_anterior}"
+    ws = d.textlength(selo, font=f_s)
+    pilula(d, ((W - ws) / 2 - 30, 330, (W + ws) / 2 + 30, 400), (30, 32, 42), raio=20)
+    d.text(((W - ws) / 2, 338), selo, font=f_s, fill=CINZA)
+    acende = max(0.0, min(1.0, (lt - 1.2) / 0.35))
+    if acende > 0:
+        i = 0 if vence == "a" else 1
+        cor = AMBAR if i == 0 else TEAL
+        y0 = 740 + i * 330
+        g = brilho(420, cor, 0.55 * acende).resize((1080, 520))
+        img.paste(g, (0, y0 - 125), g)
+        d = ImageDraw.Draw(img)
+        pulo = 1 + 0.06 * math.exp(-max(0.0, lt - 1.2) * 5)
+        d.rounded_rectangle((100 - 10 * pulo, y0 - 10 * pulo, W - 100 + 10 * pulo, y0 + 270 + 10 * pulo), radius=40,
+                            outline=cor, width=14)
+        f_w = fonte("anton", int(120 * pulo))
+        palavra = esc[vence]["palavra"]
+        ww = d.textlength(palavra, font=f_w)
+        d.text(((W - ww) / 2, y0 + 18), palavra, font=f_w, fill=cor)
+        f_m = fonte("black", 58)
+        m = "A MAIORIA ESCOLHEU"
+        wm = d.textlength(m, font=f_m)
+        pilula(d, ((W - wm) / 2 - 34, 1420, (W + wm) / 2 + 34, 1510), cor, raio=24)
+        d.text(((W - wm) / 2, 1432), m, font=f_m, fill=PRETO)
+        if placar:
+            f_p = fonte("anton", 110)
+            p = f"{placar.get('a', 0)} × {placar.get('b', 0)}"
+            wp = d.textlength(p, font=f_p)
+            d.text(((W - wp) / 2, 1540), p, font=f_p, fill=BRANCO, stroke_width=6, stroke_fill=(0, 0, 0))
+
+
+def cartela_parte(img, parte, lt):
+    """Cartela de 1 s: PARTE N em âmbar sobre preto, com um soco de zoom."""
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, H), fill=PRETO)
+    esc = 1 + 0.12 * math.exp(-lt * 7)
+    f = fonte("anton", int(190 * esc))
+    txt = f"PARTE {parte}"
+    wt = d.textlength(txt, font=f)
+    alt = f.size * 1.25
+    pilula(d, ((W - wt) / 2 - 50, H / 2 - alt / 2, (W + wt) / 2 + 50, H / 2 + alt / 2), AMBAR, raio=34)
+    d.text(((W - wt) / 2, H / 2 - alt / 2 + f.size * 0.08), txt, font=f, fill=PRETO)
+
+
+def silhuetas(img, t, lt, n=3, luz=1.0, seed=0):
+    """Personagens pretos com o contorno levemente mais claro, andando devagar. Aparecem mesmo no escuro."""
+    d = ImageDraw.Draw(img)
+    rng = np.random.default_rng(seed)
+    contorno = (70, 78, 92)
+    for k in range(int(n)):
+        base_x = rng.uniform(0.15, 0.85) * W
+        esc = rng.uniform(0.7, 1.15)
+        vel = rng.uniform(-30, 30)
+        x = base_x + vel * lt + math.sin(t * 1.4 + k) * 10
+        y = 980 + (esc - 0.9) * 260 + abs(math.sin(t * 2.4 + k)) * 8
+        s = esc
+        d.rounded_rectangle((x - 95 * s, y + 40 * s, x + 95 * s, y + 560 * s), radius=int(80 * s), fill=(4, 4, 7),
+                            outline=contorno, width=4)
+        d.ellipse((x - 62 * s, y - 100 * s, x + 62 * s, y + 40 * s), fill=(4, 4, 7), outline=contorno, width=4)
+        if (t * 0.7 + k) % 4 < 3.7:  # dois pontinhos de reflexo nos olhos, piscando de vez em quando
+            for lado in (-1, 1):
+                d.ellipse((x + lado * 22 * s - 5, y - 40 * s - 5, x + lado * 22 * s + 5, y - 40 * s + 5), fill=(150, 160, 170))
