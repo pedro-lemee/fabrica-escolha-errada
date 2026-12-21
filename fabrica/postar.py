@@ -69,12 +69,14 @@ def proximo_horario(texto="19:30", data=None):
 
 def montar_corpo(ep, url, contas, capa=None):
     post = ep["post"]
-    redes = post.get("redes", ["tiktok", "youtube"])
+    redes = os.environ.get("REDES", "").split() or post.get("redes", ["tiktok", "youtube"])
     plataformas = []
     if "tiktok" in redes:
         plataformas.append({"platform": "tiktok", "accountId": contas["tiktok"], "platformOptions": {
             "privacyLevel": "PUBLIC_TO_EVERYONE", "allowComment": True, "allowDuet": True, "allowStitch": True,
-            "commercialContentType": "none", "expressConsentGiven": True, "videoMadeWithAi": True}})
+            "commercialContentType": "none", "expressConsentGiven": True, "videoMadeWithAi": True,
+            # capa do TikTok: um quadro do próprio vídeo (thumbnailUrl entraria como 1º quadro em conta pessoal)
+            **({"videoCoverTimestampMs": int(post["capa_segundo"] * 1000)} if post.get("capa_segundo") is not None else {})}})
     if "youtube" in redes:
         plataformas.append({"platform": "youtube", "accountId": contas["youtube"], "platformOptions": {
             "title": post["titulo_youtube"][:100], "visibility": "public", "madeForKids": False,
@@ -82,11 +84,14 @@ def montar_corpo(ep, url, contas, capa=None):
             "categoryId": "24",  # Entretenimento
             **({"tags": post["tags_youtube"]} if post.get("tags_youtube") else {}),
             **({"thumbnailUrl": capa} if capa else {})}})
+    legenda = post["legenda"] if "youtube" in redes else post["legenda"].replace("#shorts ", "")
+    quando = {"publishNow": True} if os.environ.get("AGORA") == "1" else {
+        "scheduledFor": proximo_horario(post.get("horario", "19:30"), post.get("data"))}
     return {
-        "content": post["legenda"],
+        "content": legenda,
         "mediaItems": [{"type": "video", "url": url, "mimeType": "video/mp4"}],
         "platforms": plataformas,
-        "scheduledFor": proximo_horario(post.get("horario", "19:30"), post.get("data")),
+        **quando,
         "timezone": "America/Sao_Paulo",
         "externalId": f"{ep['serie']}-parte-{ep['parte']:02d}",  # metricas.py liga o post ao episódio por aqui
         "tags": [ep["serie"]],
@@ -108,7 +113,8 @@ def postar(caminho_ep, video):
     capa = subir_video(arq_capa, chave, "image/jpeg") if arq_capa and os.path.isfile(arq_capa) else None
     corpo = montar_corpo(ep, url, contas, capa)
     # uma publicação por parte de série: rodar de novo não duplica o post
-    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}".encode()).hexdigest()
+    redes = "-".join(sorted(p["platform"] for p in corpo["platforms"]))
+    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}-{redes}".encode()).hexdigest()
     status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem})
     print(status, json.dumps(resp, ensure_ascii=False)[:500])
 

@@ -21,7 +21,7 @@ jobs:
               p = p.get("post", p)
               print(i, p.get("status"), p.get("scheduledFor"), p.get("timezone"))
               for d in p.get("platforms", p.get("destinations", [])):
-                  print("    raw:", json.dumps(d, ensure_ascii=False)[:900])
+                  print("   ", d.get("platform"), d.get("status"), d.get("platformPostUrl"), d.get("platformError") or d.get("error"))
                   o = d.get("platformOptions", {})
                   print("   ", d.get("platform"), d.get("status"), "|", o.get("title"), "| capa:", bool(o.get("thumbnailUrl")), "| cat:", o.get("categoryId"))
           PY
