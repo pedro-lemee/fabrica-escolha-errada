@@ -11,10 +11,10 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 - **Custo zero:** nada pago. GitHub Actions (grátis em repositório público) renderiza; Zernio (2 contas grátis) publica; Claude (plano do Pedro) é o gerente.
 - **Redes:** TikTok e YouTube (as duas que pagam por view no Brasil). Instagram só com o @ reservado. Página do Facebook criada e **vazia**: o Creator Fast Track exige nenhum Reel no Facebook nos últimos 6 meses (entra com 20 mil seguidores no TikTok).
 - **Monetização:** só por views. Sem afiliados e sem publicidade com marcas.
-- **Voz:** Fish Audio pela API, modelo grátis `s3-pro-free` (`fabrica/fish.py`, segredo `FISH_API_KEY`): narrador Ethan (PT-BR), vozes femininas escolhidas pelo contexto, expressões por fala no campo `"tom"`. Crédito "Vozes sintéticas (Fish Audio)." na legenda. Sem voz reserva: se o Fish Audio falhar, o episódio não sai. (ElevenLabs grátis ficou robótica e com sotaque; as vozes da biblioteca exigem plano pago.)
-- **Episódio:** 62 a 75 s (o TikTok só paga acima de 1 min). Post às 19h30. Série com no máximo 9 partes.
+- **Voz:** Fish Audio pela API, modelo grátis `s3-pro-free` (`fabrica/fish.py`, segredo `FISH_API_KEY`): narrador Ethan (PT-BR), vozes femininas escolhidas pelo contexto, expressões por fala no campo `"tom"`. Sem crédito de voz na legenda ou descrição (decisão do Pedro). Sem voz reserva: se o Fish Audio falhar, o episódio não sai. (ElevenLabs grátis ficou robótica e com sotaque; as vozes da biblioteca exigem plano pago.)
+- **Episódio:** 62 a 75 s (o TikTok só paga acima de 1 min). Três posts por noite: 19h, 19h30 e 20h, no TikTok e no YouTube. Série com no máximo 9 partes.
 - **Interação:** nenhuma interação automática nas contas (comentar, curtir, fixar, responder). A fábrica só posta.
-- **Primeiros 2 pilotos no TikTok:** o Pedro posta pelo app, com a legenda que você deixar pronta. No YouTube a fábrica posta desde o primeiro.
+- **Postagem 100% automática (21/dez):** a fábrica posta no TikTok e no YouTube pelo Zernio, com capa, título e descrição. O Pedro não precisa mexer em nada; a operação roda com o computador dele desligado (gerente na nuvem às 16h40, render e postagem no GitHub Actions).
 - **Aquecimento das contas:** só o Pedro, pelo celular, 10 min/dia nos 5 primeiros dias. Não automatizar (termos do TikTok proíbem interação automatizada).
 - **Nome:** Escolha Errada (@escolhaerrada). Bio: "Escolha Errada — suspense em que você decide. Vota nos comentários. Parte nova todo dia."
 

@@ -14,3 +14,4 @@ Uma linha por decisão: data, o que mudou e por quê.
 - 2026-12-21: Pedro aprovou o padrão final dos pilotos (Fish Audio + tons + visual de 21/dez). Não mudar nada nas próximas partes e pilotos.
 - 2026-12-21: a pedido do Pedro, o Não Abre (Parte 1) foi postado no TikTok pela fábrica (Zernio), não pelo app. YouTube: 10h08 (antecipado); outros 3 pilotos agendados 11h, 11h30 e 12h só no YouTube.
 - 2026-12-21: teste do caminho do gerente (ramo claude/ → integrar → main).
+- 2026-12-21: Pedro: sem crédito de voz nas descrições; outros 3 pilotos também no TikTok (11h, 11h30, 12h); noites com 3 posts (19h, 19h30, 20h) no TikTok e no YouTube; fábrica 100% autônoma; se as 3 histórias forem ruins, trocar por pilotos novos da fila (estratégia em gerente.md).

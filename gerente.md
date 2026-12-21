@@ -6,13 +6,14 @@
 4. **Decidir com as regras da aba "Retenção e roteiros":**
    - Nenhuma série é julgada antes de 48 h e 2 partes publicadas.
    - Parte 2 com ~60% das views da Parte 1 é normal. Série para se uma parte ficar abaixo de 30% da Parte 1, ou abaixo da média do canal em 2 partes seguidas.
-   - Cerca de 70% dos episódios continuam séries que estão indo bem; 30% são pilotos novos. No máximo 3 séries ativas (exceção: o teste de 21/dez com 4 pilotos, ver `estado.json`).
-   - Partes novas no mesmo dia em horários separados: 19h30, 20h, 20h30, 21h (`"post.horario"`), a série que vai melhor no primeiro horário. `"post.redes": ["youtube"]` enquanto o Pedro posta o TikTok pelo app.
+   - Cerca de 70% dos episódios continuam séries que estão indo bem; 30% são pilotos novos. No máximo 3 séries ativas.
+   - **Três episódios por noite, às 19:00, 19:30 e 20:00** (`"post.horario"` e `"post.data"` = hoje), a série que vai melhor no primeiro horário. `"post.redes": ["tiktok", "youtube"]` (a fábrica posta nas duas; o Pedro não posta mais pelo app).
+   - Teste de 21/dez: das 4 Partes 1 no ar, as 3 com melhor desempenho (views somadas + retenção) ganham a Parte 2; a 4ª fica parada em `estado.json` e só volta se crescer sozinha.
    - Uma série tem no máximo 9 partes. A Parte 9 fecha o mistério com a resposta da bíblia (as Partes 6 a 9 ganham ganchos novos na bíblia antes de serem escritas).
    - Piloto que perde muita gente nos 5 primeiros segundos mas segura depois volta em 2 dias com outra abertura.
 5. **Escrever:** a próxima parte de cada série escolhida, seguindo a bíblia e o roteiro de 62–75 s, com `"publicar": true`. Série nova ganha bíblia em `series/` e cenário em `fabrica/cenas/` antes do piloto.
 6. **Conferir antes de enviar:** o checklist do "Padrão de qualidade" abaixo, 4 viradas, escolha com duas opções perigosas, nada de marcas, pessoas reais, crianças em perigo ou violência gráfica, texto da legenda diferente dos últimos posts.
-7. **Enviar:** commit num ramo novo `claude/gerente-AAAA-MM-DD` e push desse ramo (a tarefa agendada só pode enviar para ramos `claude/`). O workflow `integrar` junta na main e dispara a fábrica, que gera e agenda o post para 19h30. Só mexa em `episodios/`, `series/`, `fabrica/cenas/`, `estado.json` e `decisoes.md`: qualquer outro arquivo faz o `integrar` recusar tudo.
+7. **Enviar:** commit num ramo novo `claude/gerente-AAAA-MM-DD` e push desse ramo (a tarefa agendada só pode enviar para ramos `claude/`). O workflow `integrar` junta na main e dispara a fábrica, que gera voz, vídeo e capa e agenda o post no horário de `"post.horario"`. Episódio novo só pode ser enviado até 18h20 (a fábrica leva ~20 min e precisa de 20 min de folga antes do horário). Só mexa em `episodios/`, `series/`, `fabrica/cenas/`, `estado.json` e `decisoes.md`: qualquer outro arquivo faz o `integrar` recusar tudo.
 8. **Sem interação automática:** não comentar, curtir, fixar nem responder nada nas contas (decisão do Pedro). O voto é pedido no próprio vídeo e na legenda.
 9. **Alertas:** se a fábrica falhar 2 vezes seguidas, se uma conta pedir novo login, ou se o log da fábrica tiver "alerta de voz" (Fish Audio recusou ou fora do ar; o episódio não foi gerado), avisar o Pedro.
 10. **Segunda-feira:** relatório de 10 minutos para o Pedro (alertas, placar, séries, próximos pilotos para aprovar ou vetar, uma decisão).
@@ -24,9 +25,25 @@ O Pedro aprovou os pilotos finais de 21/dez ("ficaram muito bons, não mude nada
 - **Roteiro:** 14 a 16 beats, 4 viradas ou mais, informação nova a cada 4–6 s, falas de até 12 palavras em português falado ("tava", "aí", "pra"), reticências onde a voz deve hesitar. Uma linha de prenúncio que só faz sentido depois.
 - **Duração:** rode `python ferramentas/previa.py <episódio>` antes de enviar. A prévia precisa mostrar **história de 58 s ou mais** (a voz real sai ~10% mais curta que a estimativa) e total entre 62 e 75 s. Menos que isso: acrescente virada, nunca estique o cartão de voto.
 - **Cenário de série nova** (`fabrica/cenas/<nome>.py`): mesmo nível de detalhe do `quarto.py`: luz em camadas (fonte, sombra, brilho), objetos de cena que contam a história, 2–3 placas, algo se mexendo em todo plano (nada parado por 3 s), mãos POV quando o personagem segura algo, rostos com expressão. Confira as miniaturas da prévia antes de enviar.
-- **Capa:** todo episódio tem `"post": {"capa_texto": ["linha 1", "LINHA FORTE", "linha 3"], "capa_segundo": <segundo do vídeo com a imagem mais forte>}` (frases curtas, maiúsculas, a do meio é o gancho). A fábrica monta a capa sozinha no padrão dos pilotos. Título do YouTube até 100 caracteres, com gancho + emoji + `| Parte N`; descrição em 2 linhas de história + voto + `#shorts #suspense #terror #pov #escolhaerrada` + crédito de voz; `"tags_youtube"` como nos pilotos.
-- **Vozes (Fish Audio, modelo grátis s3-pro-free):** narrador `"m-fish"` (Ethan PT-BR), mulher madura/mãe/senhora `"f-fish-madura"`, mulher adulta jovem `"f-fish"`, rádio/interfone/segundo homem `"m-fish-radio"` com `"efeito": "radio"`. Escolha a voz feminina pelo contexto do personagem. `"velocidade": 1.05`. Sem voz reserva. Uma série nunca troca de voz entre partes. Legenda termina com `Vozes sintéticas (Fish Audio).`
+- **Capa:** todo episódio tem `"post": {"capa_texto": ["linha 1", "LINHA FORTE", "linha 3"], "capa_segundo": <segundo do vídeo com a imagem mais forte>}` (frases curtas, maiúsculas, a do meio é o gancho). A fábrica monta a capa sozinha no padrão dos pilotos. Título do YouTube até 100 caracteres, com gancho + emoji + `| Parte N`; descrição em 2 linhas de história + voto + `#shorts #suspense #terror #pov #escolhaerrada` (sem crédito de voz: decisão do Pedro); `"tags_youtube"` como nos pilotos.
+- **Vozes (Fish Audio, modelo grátis s3-pro-free):** narrador `"m-fish"` (Ethan PT-BR), mulher madura/mãe/senhora `"f-fish-madura"`, mulher adulta jovem `"f-fish"`, rádio/interfone/segundo homem `"m-fish-radio"` com `"efeito": "radio"`. Escolha a voz feminina pelo contexto do personagem. `"velocidade": 1.05`. Sem voz reserva. Uma série nunca troca de voz entre partes. Nada de crédito de voz na legenda ou descrição (decisão do Pedro, 21/dez).
 - **Expressão em toda fala:** cada beat tem `"tom"` com 1 a 3 tags em inglês entre colchetes, que vão só para a voz (nunca para a legenda): `[calm]`, `[uncertain]`, `[nervous]`, `[worried]`, `[anxious]`, `[scared]`, `[sad]`, `[surprised]`, `[whispering]`, `[soft tone]`, `[in a hurry tone]`, `[shouting]`, `[gasping]`, `[panting]`, `[sighing]`, `[break]`. A tensão sobe com a história: começo calmo ou desconfiado, meio sussurrado e nervoso, fim com `[scared]` + `[gasping]`/`[panting]`. Escuro e esconderijo pedem `[whispering]`.
+
+## Quando as histórias vão mal: estratégia de virada
+
+- **Quando julgar:** cada Parte 1 com 24 h ou mais no ar. **Ruim** = menos de 500 views somando TikTok e YouTube em 24 h, **ou** retenção aos 3 s abaixo de 50% no TikTok. **Boa** = 2x a média do canal ou retenção aos 3 s acima de 60%.
+- **Se as 3 séries ativas forem ruins:** no dia seguinte, os 3 horários da noite viram 3 pilotos novos tirados de `estado.json` → `"fila_premissas"` (as de maior `"potencial"` primeiro). As séries ruins param e ficam registradas em `decisoes.md` com o motivo.
+- **Se 1 ou 2 forem ruins:** só elas são trocadas por pilotos novos; as boas seguem com a próxima parte.
+- **O que torna um piloto mais viral** (use tudo em cada piloto novo):
+  - Gancho de 0 a 2 s com **ameaça + regra quebrada + hora**, na primeira fala e na capa ("3h12. Minha mãe bateu na porta. Ela tá no banheiro.").
+  - Uma **regra simples que todo mundo entende** e quer saber se quebraria ("não olhe", "não abra", "não responda").
+  - Algo **cotidiano e brasileiro** que o público usa toda noite (celular, interfone, portão, grupo da família, Wi-Fi, câmera de segurança). Quanto mais comum, mais gente se coloca no lugar.
+  - **Contradição impossível** até 10 s (a pessoa está em dois lugares; o número é o seu; a casa está vazia há anos).
+  - Escolha final em que **as duas opções dão medo** e geram discussão nos comentários.
+  - Título e capa com a contradição, não com a resposta.
+- **Aprender com os números:** em `decisoes.md`, para cada piloto, registre o gancho usado, views em 24 h e retenção aos 3 s. Antes de escrever piloto novo, compare: repita o tipo de gancho, cenário e ameaça dos que foram melhor e evite os que foram pior. Atualize o `"potencial"` (1 a 5) das premissas da fila com isso.
+- **Fila sempre cheia:** quando a fila tiver menos de 10 premissas, escreva novas na mesma fórmula (cotidiano brasileiro + regra que quebra + relógio correndo), com `"potencial"` e `"por_que"`. Nunca elevador, corrida de app, loja de conveniência 24h, túnel de metrô, crianças em perigo, marcas ou pessoas reais.
+- **Piloto novo:** bíblia em `series/<serie>.md`, cenário novo em `fabrica/cenas/<serie>.py` no nível do `quarto.py` (confira as miniaturas da prévia), Parte 1 no padrão de qualidade acima.
 
 ## Regras de roteiro e de tela (valem para toda parte nova)
 
