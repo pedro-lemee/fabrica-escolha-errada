@@ -12,3 +12,4 @@ Uma linha por decisão: data, o que mudou e por quê.
 - 2026-12-21: plano grátis da ElevenLabs não libera vozes da biblioteca (Lucas Z, Rafaella) pela API. Pedro: usar as vozes padrão grátis da ElevenLabs e nunca a voz reserva. Brian (narrador), Sarah (feminina), Daniel (rádio).
 - 2026-12-21: vozes grátis da ElevenLabs reprovadas (robóticas, com sotaque). Pedro: usar Fish Audio, narrador Ethan, voz feminina pelo contexto, expressões em cada fala. Modelo s3-pro-free.
 - 2026-12-21: Pedro aprovou o padrão final dos pilotos (Fish Audio + tons + visual de 21/dez). Não mudar nada nas próximas partes e pilotos.
+- 2026-12-21: a pedido do Pedro, o Não Abre (Parte 1) foi postado no TikTok pela fábrica (Zernio), não pelo app. YouTube: 10h08 (antecipado); outros 3 pilotos agendados 11h, 11h30 e 12h só no YouTube.
