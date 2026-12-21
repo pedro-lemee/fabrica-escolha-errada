@@ -3,35 +3,197 @@
   "titulo_serie": "O 1204",
   "parte": 1,
   "cenario": "portaria",
-  "vozes": {"narrador": "m-clip", "morador": "m-ttspt"},
+  "vozes": {
+    "narrador": "m-clip",
+    "morador": "m-ttspt"
+  },
   "beats": [
-    {"tipo": "evento", "plano": "interfone", "display": "APTO 1204", "relogio": "02:47", "bpm": 96, "sfx": "interfone",
-     "texto": "Duas e quarenta e sete. O interfone do 1204 tocou.", "destaque": ["1204"]},
-    {"tipo": "narra", "plano": "guarita", "bpm": 100,
-     "texto": "O 1204 tá vazio faz onze anos. E é a minha primeira noite aqui.", "destaque": ["vazio", "onze", "anos."]},
-    {"tipo": "fala", "voz": "morador", "plano": "interfone", "display": "APTO 1204", "bpm": 106,
-     "texto": "Boa noite. Não abre o portão pra mim, tá bom?", "destaque": ["Não", "abre"]},
-    {"tipo": "evento", "plano": "camera", "cam": "portao", "figura": true, "bpm": 112, "sfx": "estatica",
-     "texto": "Na câmera do portão, tinha um homem olhando pra lente.", "destaque": ["olhando"]},
-    {"tipo": "narra", "plano": "caderno", "regra": 4, "relogio": "02:52", "bpm": 116,
-     "texto": "O caderno do porteiro antigo dizia: depois das três, ninguém entra. Nem morador.", "destaque": ["ninguém", "entra."]},
-    {"tipo": "fala", "voz": "morador", "plano": "camera", "cam": "portao", "figura": true, "bpm": 122,
-     "texto": "Abre aí, amigo. Eu moro no 1204. Esqueci a chave.", "destaque": ["1204."]},
-    {"tipo": "evento", "plano": "camera", "cam": "andar12", "figura": true, "relogio": "02:55", "bpm": 132, "sfx": "susto",
-     "texto": "Na câmera do décimo segundo andar, a porta do 1204 tava aberta.", "destaque": ["aberta."]},
-    {"tipo": "narra", "plano": "camera", "cam": "andar12", "figura": true, "bpm": 136,
-     "texto": "E o mesmo homem tava lá dentro, segurando o interfone.", "destaque": ["mesmo", "homem"]},
-    {"tipo": "fala", "voz": "morador", "plano": "interfone", "display": "APTO 1204", "bpm": 140,
-     "texto": "Eu sei o seu nome. Não abre pra ele.", "destaque": ["seu", "nome."]},
-    {"tipo": "evento", "plano": "camera", "cam": "portao", "figura": true, "abrindo": true, "relogio": "02:59", "bpm": 150, "sfx": "portao",
-     "texto": "Duas e cinquenta e nove. O portão começou a abrir sozinho.", "destaque": ["sozinho."]},
-    {"tipo": "evento", "plano": "interfone", "display": "APTO 1204", "bpm": 154, "sfx": "interfone",
-     "texto": "E o interfone do 1204 tocou de novo.", "destaque": ["de", "novo."]}
+    {
+      "tipo": "evento",
+      "plano": "interfone",
+      "display": "APTO 1204",
+      "relogio": "02:47",
+      "bpm": 96,
+      "sfx": "interfone",
+      "texto": "Duas e quarenta e sete. O interfone do 1204 tocou.",
+      "destaque": [
+        "1204"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "guarita",
+      "bpm": 100,
+      "texto": "O 1204 tá vazio faz onze anos. E é a minha primeira noite aqui.",
+      "destaque": [
+        "vazio",
+        "onze",
+        "anos."
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "guarita",
+      "bpm": 102,
+      "texto": "O Seu Dito largou o emprego ontem. Só me deixou um caderno.",
+      "destaque": [
+        "caderno."
+      ]
+    },
+    {
+      "tipo": "fala",
+      "voz": "morador",
+      "plano": "interfone",
+      "display": "APTO 1204",
+      "bpm": 106,
+      "texto": "Boa noite. Não abre o portão pra mim, tá bom?",
+      "destaque": [
+        "Não",
+        "abre"
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "bpm": 112,
+      "sfx": "estatica",
+      "texto": "Na câmera do portão, tinha um homem olhando pra lente.",
+      "destaque": [
+        "olhando"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "bpm": 114,
+      "texto": "Uniforme cinza. Crachá no peito. Igual ao meu.",
+      "destaque": [
+        "Igual",
+        "meu."
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "caderno",
+      "regra": 4,
+      "relogio": "02:52",
+      "bpm": 116,
+      "texto": "O caderno do porteiro antigo dizia: depois das três, ninguém entra. Nem morador.",
+      "destaque": [
+        "ninguém",
+        "entra."
+      ]
+    },
+    {
+      "tipo": "fala",
+      "voz": "morador",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "bpm": 122,
+      "texto": "Abre aí, amigo. Eu moro no 1204. Esqueci a chave.",
+      "destaque": [
+        "1204."
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "interfone",
+      "display": "APTO 1204",
+      "bpm": 126,
+      "texto": "Mas a linha do 1204 continuava aberta. Respirando.",
+      "destaque": [
+        "Respirando."
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "cam": "andar12",
+      "figura": false,
+      "relogio": "02:55",
+      "bpm": 132,
+      "sfx": "susto",
+      "texto": "Na câmera do décimo segundo andar, a porta do 1204 tava aberta.",
+      "destaque": [
+        "aberta."
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "camera",
+      "cam": "andar12",
+      "figura": true,
+      "bpm": 136,
+      "texto": "E o mesmo homem tava lá dentro, segurando o interfone.",
+      "destaque": [
+        "mesmo",
+        "homem"
+      ]
+    },
+    {
+      "tipo": "fala",
+      "voz": "morador",
+      "plano": "interfone",
+      "display": "APTO 1204",
+      "bpm": 140,
+      "texto": "Eu sei o seu nome. Não abre pra ele.",
+      "destaque": [
+        "seu",
+        "nome."
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "guarita",
+      "bpm": 146,
+      "sfx": "estatica",
+      "texto": "Todos os monitores piscaram ao mesmo tempo.",
+      "destaque": [
+        "piscaram"
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "cam": "portao",
+      "figura": true,
+      "abrindo": true,
+      "relogio": "02:59",
+      "bpm": 150,
+      "sfx": "portao",
+      "texto": "Duas e cinquenta e nove. O portão começou a abrir sozinho.",
+      "destaque": [
+        "sozinho."
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "interfone",
+      "display": "APTO 1204",
+      "bpm": 154,
+      "sfx": "interfone",
+      "texto": "E o interfone do 1204 tocou de novo.",
+      "destaque": [
+        "de",
+        "novo."
+      ]
+    }
   ],
   "escolha": {
     "pergunta": "O QUE VOCÊ FARIA?",
-    "a": {"palavra": "TRAVAR", "risco": "o portão na mão, fora da guarita"},
-    "b": {"palavra": "ATENDER", "risco": "o 1204, com o portão abrindo"},
+    "a": {
+      "palavra": "TRAVAR",
+      "risco": "o portão na mão, fora da guarita"
+    },
+    "b": {
+      "palavra": "ATENDER",
+      "risco": "o 1204, com o portão abrindo"
+    },
     "segundos": 10
   },
   "post": {
@@ -39,6 +201,8 @@
     "titulo_youtube": "Primeira noite como porteiro: o 1204 (vazio há 11 anos) me chamou | Parte 1 #suspense #pov",
     "comentario_fixado": "Comenta uma palavra: TRAVAR ou ATENDER. A mais votada vira a Parte 2.",
     "publicar": false,
-    "redes": ["youtube"]
+    "redes": [
+      "youtube"
+    ]
   }
 }

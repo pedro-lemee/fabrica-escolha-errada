@@ -3,36 +3,190 @@
   "titulo_serie": "Alerta Extremo",
   "parte": 1,
   "cenario": "janela",
-  "vozes": {"narrador": "m-clip"},
+  "vozes": {
+    "narrador": "m-clip"
+  },
   "beats": [
-    {"tipo": "tela", "plano": "alerta", "relogio": "03:00", "bpm": 98, "sfx": "alerta",
-     "tela": {"titulo": "ALERTA EXTREMO", "corpo": "Não olhe pela janela. Não acenda nenhuma luz até as 4h00."},
-     "texto": "Três da manhã. Todo celular do prédio tocou junto.", "destaque": ["Todo", "celular"]},
-    {"tipo": "narra", "plano": "quarto", "bpm": 102,
-     "texto": "Dava pra ouvir o alarme vindo de todos os apartamentos.", "destaque": ["todos"]},
-    {"tipo": "narra", "plano": "quarto", "bpm": 104,
-     "texto": "Eu fiquei no escuro, olhando pro chão.", "destaque": ["escuro,"]},
-    {"tipo": "evento", "plano": "quarto", "luz_frente": true, "relogio": "03:01", "bpm": 112, "sfx": "clique",
-     "texto": "Aí alguém acendeu a luz no prédio da frente.", "destaque": ["acendeu", "luz"]},
-    {"tipo": "narra", "plano": "predio", "luz_frente": true, "moca": true, "bpm": 118,
-     "texto": "Uma moça, parada na janela. Olhando pra mim.", "destaque": ["Olhando"]},
-    {"tipo": "tela", "plano": "alerta", "relogio": "03:02", "bpm": 124, "sfx": "alerta",
-     "tela": {"titulo": "ALERTA EXTREMO", "corpo": "Se alguém acender a luz, não olhe para essa pessoa."},
-     "texto": "E chegou outro alerta.", "destaque": ["outro"]},
-    {"tipo": "evento", "plano": "predio", "luz_frente": true, "moca": true, "placa": "EU VI VOCÊ", "bpm": 134, "sfx": "susto",
-     "texto": "Ela levantou uma folha. Tava escrito: eu vi você.", "destaque": ["eu", "vi", "você."]},
-    {"tipo": "narra", "plano": "quarto", "luz_frente": false, "relogio": "03:03", "bpm": 138,
-     "texto": "Aí a luz dela apagou. E a janela ficou vazia.", "destaque": ["vazia."]},
-    {"tipo": "tela", "plano": "alerta", "bpm": 142, "sfx": "alerta",
-     "tela": {"titulo": "ALERTA EXTREMO", "corpo": "Ele está no prédio de vocês. Não deixe ele ver luz."},
-     "texto": "O terceiro alerta veio diferente.", "destaque": ["terceiro"]},
-    {"tipo": "evento", "plano": "lanterna", "relogio": "03:04", "bpm": 150, "sfx": "clique",
-     "texto": "E a lanterna do meu celular acendeu sozinha.", "destaque": ["acendeu", "sozinha."]}
+    {
+      "tipo": "tela",
+      "plano": "alerta",
+      "relogio": "03:00",
+      "bpm": 98,
+      "sfx": "alerta",
+      "tela": {
+        "titulo": "ALERTA EXTREMO",
+        "corpo": "Não olhe pela janela. Não acenda nenhuma luz até as 4h00."
+      },
+      "texto": "Três da manhã. Todo celular do prédio tocou junto.",
+      "destaque": [
+        "Todo",
+        "celular"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 102,
+      "texto": "Dava pra ouvir o alarme vindo de todos os apartamentos.",
+      "destaque": [
+        "todos"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "olhar_chao": true,
+      "bpm": 104,
+      "texto": "Eu fiquei no escuro, olhando pro chão.",
+      "destaque": [
+        "escuro,"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 106,
+      "texto": "Aí o alarme parou. E o prédio inteiro ficou em silêncio.",
+      "destaque": [
+        "silêncio."
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto",
+      "luz_frente": true,
+      "relogio": "03:01",
+      "bpm": 112,
+      "sfx": "clique",
+      "texto": "Aí alguém acendeu a luz no prédio da frente.",
+      "destaque": [
+        "acendeu",
+        "luz"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "predio",
+      "luz_frente": true,
+      "moca": true,
+      "bpm": 118,
+      "texto": "Uma moça, parada na janela. Olhando pra mim.",
+      "destaque": [
+        "Olhando"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "predio",
+      "luz_frente": true,
+      "moca": true,
+      "bpm": 120,
+      "texto": "Ela não piscava. E tava sorrindo.",
+      "destaque": [
+        "sorrindo."
+      ]
+    },
+    {
+      "tipo": "tela",
+      "plano": "alerta",
+      "relogio": "03:02",
+      "bpm": 124,
+      "sfx": "alerta",
+      "tela": {
+        "titulo": "ALERTA EXTREMO",
+        "corpo": "Se alguém acender a luz, não olhe para essa pessoa."
+      },
+      "texto": "E chegou outro alerta.",
+      "destaque": [
+        "outro"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "luz_frente": true,
+      "bpm": 128,
+      "texto": "Eu tentei não olhar. Aí ela bateu no vidro.",
+      "destaque": [
+        "bateu",
+        "vidro."
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "predio",
+      "luz_frente": true,
+      "moca": true,
+      "placa": "EU VI VOCÊ",
+      "bpm": 134,
+      "sfx": "susto",
+      "texto": "Ela levantou uma folha. Tava escrito: eu vi você.",
+      "destaque": [
+        "eu",
+        "vi",
+        "você."
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "luz_frente": false,
+      "relogio": "03:03",
+      "bpm": 138,
+      "texto": "Aí a luz dela apagou. E a janela ficou vazia.",
+      "destaque": [
+        "vazia."
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto",
+      "luz_frente": false,
+      "bpm": 140,
+      "sfx": "porta",
+      "texto": "Aí, lá embaixo, a porta do meu prédio bateu.",
+      "destaque": [
+        "meu",
+        "prédio"
+      ]
+    },
+    {
+      "tipo": "tela",
+      "plano": "alerta",
+      "bpm": 142,
+      "sfx": "alerta",
+      "tela": {
+        "titulo": "ALERTA EXTREMO",
+        "corpo": "Ele está no prédio de vocês. Não deixe ele ver luz."
+      },
+      "texto": "O terceiro alerta veio diferente.",
+      "destaque": [
+        "terceiro"
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "lanterna",
+      "relogio": "03:04",
+      "bpm": 150,
+      "sfx": "clique",
+      "texto": "E a lanterna do meu celular acendeu sozinha.",
+      "destaque": [
+        "acendeu",
+        "sozinha."
+      ]
+    }
   ],
   "escolha": {
     "pergunta": "O QUE VOCÊ FARIA?",
-    "a": {"palavra": "COBRIR", "risco": "a luz com a mão, sem olhar"},
-    "b": {"palavra": "JOGAR", "risco": "o celular longe e ficar sem alerta"},
+    "a": {
+      "palavra": "COBRIR",
+      "risco": "a luz com a mão, sem olhar"
+    },
+    "b": {
+      "palavra": "JOGAR",
+      "risco": "o celular longe e ficar sem alerta"
+    },
     "segundos": 10
   },
   "post": {
@@ -40,6 +194,8 @@
     "titulo_youtube": "Alerta às 3h: NÃO OLHE PELA JANELA. Aí alguém acendeu a luz | Parte 1 #suspense #pov",
     "comentario_fixado": "Comenta uma palavra: COBRIR ou JOGAR. A mais votada vira a Parte 2.",
     "publicar": false,
-    "redes": ["youtube"]
+    "redes": [
+      "youtube"
+    ]
   }
 }
