@@ -9,7 +9,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.request, urllib.error
           def get(u):
               r = urllib.request.Request(u, headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]})
               return json.load(urllib.request.urlopen(r))
@@ -22,4 +22,12 @@ jobs:
                   print("v2:", v["name"], v["voice_id"], v.get("category"))
               tok = d.get("next_page_token")
               if not d.get("has_more"): break
+          for vid in ["nu6uebl5s1lI4ALCM2AI", "J7YJHN3HA03m6jg4lzBk", "CwhRBWXzGAHq8TQ4Fs17"]:
+              r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}", method="POST",
+                  data=json.dumps({"text": "Oi.", "model_id": "eleven_multilingual_v2"}).encode(),
+                  headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
+              try:
+                  print("tts", vid, "ok", len(urllib.request.urlopen(r).read()))
+              except urllib.error.HTTPError as e:
+                  print("tts", vid, e.code, e.read()[:400])
           PY
