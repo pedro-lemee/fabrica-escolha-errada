@@ -1,0 +1,24 @@
+name: vozes-fish
+on: workflow_dispatch
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vozes do Fish Audio (busca pública, só nomes e ids)
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          def busca(**q):
+              u = "https://api.fish.audio/model?" + urllib.parse.urlencode(q, doseq=True)
+              r = urllib.request.Request(u, headers={"Authorization": "Bearer " + os.environ["FISH_API_KEY"]})
+              return json.load(urllib.request.urlopen(r))["items"]
+          def mostra(rot, itens):
+              for v in itens:
+                  print(rot, v["_id"], "|", v["title"][:50], "|", ",".join(v.get("languages", [])), "|", v.get("task_count"),
+                        "|", ",".join(v.get("tags", [])[:6]), "|", (v.get("description") or "")[:80].replace("\n", " "))
+          mostra("ETHAN", busca(title="Ethan", page_size=15, sort_by="task_count"))
+          mostra("ETHAN-PT", busca(title="Ethan", language="pt", page_size=15, sort_by="task_count"))
+          mostra("PT", busca(language="pt", page_size=60, sort_by="task_count"))
+          PY
