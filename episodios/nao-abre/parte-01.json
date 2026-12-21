@@ -4,8 +4,8 @@
   "parte": 1,
   "cenario": "quarto",
   "vozes": {
-    "narrador": "m-clip",
-    "mae": "f-clip"
+    "narrador": "m-eleven",
+    "mae": "f-eleven"
   },
   "beats": [
     {
@@ -205,7 +205,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (IA).",
+    "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #oquevocefaria #terror\n\nVozes: ElevenLabs (elevenlabs.io).",
     "titulo_youtube": "Minha mãe bateu na porta e me mandou mensagem: NÃO ABRE | Parte 1 #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: SEGURAR ou CORRER. Amanhã: o que a maioria escolheu.",
     "publicar": false,

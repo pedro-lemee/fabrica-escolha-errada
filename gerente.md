@@ -10,11 +10,21 @@
    - Uma série tem no máximo 9 partes. A Parte 9 fecha o mistério com a resposta da bíblia (as Partes 6 a 9 ganham ganchos novos na bíblia antes de serem escritas).
    - Piloto que perde muita gente nos 5 primeiros segundos mas segura depois volta em 2 dias com outra abertura.
 5. **Escrever:** a próxima parte de cada série escolhida, seguindo a bíblia e o roteiro de 62–75 s, com `"publicar": true`. Série nova ganha bíblia em `series/` e cenário em `fabrica/cenas/` antes do piloto.
-6. **Conferir antes de enviar:** 3 viradas, escolha com duas opções perigosas, nada de marcas, pessoas reais, crianças em perigo ou violência gráfica, texto da legenda diferente dos últimos posts.
+6. **Conferir antes de enviar:** o checklist do "Padrão de qualidade" abaixo, 4 viradas, escolha com duas opções perigosas, nada de marcas, pessoas reais, crianças em perigo ou violência gráfica, texto da legenda diferente dos últimos posts.
 7. **Enviar:** commit num ramo novo `claude/gerente-AAAA-MM-DD` e push desse ramo (a tarefa agendada só pode enviar para ramos `claude/`). O workflow `integrar` junta na main e dispara a fábrica, que gera e agenda o post para 19h30. Só mexa em `episodios/`, `series/`, `fabrica/cenas/`, `estado.json` e `decisoes.md`: qualquer outro arquivo faz o `integrar` recusar tudo.
 8. **Sem interação automática:** não comentar, curtir, fixar nem responder nada nas contas (decisão do Pedro). O voto é pedido no próprio vídeo e na legenda.
-9. **Alertas:** se a fábrica falhar 2 vezes seguidas, ou se uma conta pedir novo login, avisar o Pedro.
+9. **Alertas:** se a fábrica falhar 2 vezes seguidas, se uma conta pedir novo login, ou se o log da fábrica tiver "alerta de voz" (ElevenLabs sem créditos ou fora; o episódio saiu com a voz reserva), avisar o Pedro.
 10. **Segunda-feira:** relatório de 10 minutos para o Pedro (alertas, placar, séries, próximos pilotos para aprovar ou vetar, uma decisão).
+
+## Padrão de qualidade (os pilotos de 20/dez são o mínimo)
+
+O Pedro aprovou o nível dos pilotos de 20/dez; o **"Não Abre", Parte 1** (`episodios/nao-abre/parte-01.json` + `fabrica/cenas/quarto.py`) é a referência. Toda parte nova e todo piloto novo sai assim, sem pedir licença:
+
+- **Roteiro:** 14 a 16 beats, 4 viradas ou mais, informação nova a cada 4–6 s, falas de até 12 palavras em português falado ("tava", "aí", "pra"), reticências onde a voz deve hesitar. Uma linha de prenúncio que só faz sentido depois.
+- **Duração:** rode `python ferramentas/previa.py <episódio>` antes de enviar. A prévia precisa mostrar **história de 58 s ou mais** (a voz real sai ~10% mais curta que a estimativa) e total entre 62 e 75 s. Menos que isso: acrescente virada, nunca estique o cartão de voto.
+- **Cenário de série nova** (`fabrica/cenas/<nome>.py`): mesmo nível de detalhe do `quarto.py`: luz em camadas (fonte, sombra, brilho), objetos de cena que contam a história, 2–3 placas, algo se mexendo em todo plano (nada parado por 3 s), mãos POV quando o personagem segura algo, rostos com expressão. Confira as miniaturas da prévia antes de enviar.
+- **Vozes:** narrador `"m-eleven"` (Lucas) e voz feminina `"f-eleven"` (Rafaela), da conta ElevenLabs do Pedro. Terceira voz (rádio, interfone) `"m-ttspt"` com `"efeito": "radio"`. Uma série nunca troca de voz entre partes. Legenda termina com `Vozes: ElevenLabs (elevenlabs.io).` (+ crédito do TTS-Portuguese Corpus se usar `m-ttspt`).
+- **Créditos da ElevenLabs:** o plano grátis dá ~10 mil caracteres por mês (uns 13 episódios). Some os caracteres das falas do que vai enviar; se passar do que resta no mês, priorize a série que mais performa e avise o Pedro.
 
 ## Regras de roteiro e de tela (valem para toda parte nova)
 

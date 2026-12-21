@@ -2,7 +2,8 @@
 
 Uso: python -m fabrica.voz episodios/<serie>/parte-NN.json
 
-Timbres de referência: vozes-prontas/ (bancos CC BY 4.0 e Kokoro, ver CREDITOS.md) ou, para m-clip e
+Timbres "m-eleven" (Lucas) e "f-eleven" (Rafaela) vêm da conta ElevenLabs do Pedro (fabrica/eleven.py),
+com reserva automática no Chatterbox. Timbres de referência: vozes-prontas/ (bancos CC BY 4.0 e Kokoro, ver CREDITOS.md) ou, para m-clip e
 f-clip, segredos do GitHub decodificados em vozes-privadas/ (nunca no repositório).
 
 Quem fala cada beat: campo "voz" do beat (padrão "narrador"). O episódio pode mapear personagem ->
@@ -13,6 +14,8 @@ import hashlib
 import json
 import os
 import sys
+
+from fabrica import eleven
 
 PASTA_REFS = "vozes-prontas"
 PADRAO = {"narrador": "m-cml12710"}
@@ -57,8 +60,12 @@ def ajuste(timbre):
     return {}
 
 
-def referencia(ep, quem):
-    timbre = ep.get("vozes", {}).get(quem) or PADRAO.get(quem) or OUTRO
+def timbre_de(ep, quem):
+    return ep.get("vozes", {}).get(quem) or PADRAO.get(quem) or OUTRO
+
+
+def referencia(ep, quem, timbre=None):
+    timbre = timbre or timbre_de(ep, quem)
     if timbre in SEGREDOS:
         arq = os.path.join(PASTA_PRIVADA, f"ref-{timbre}.wav")
         if not os.path.exists(arq):
@@ -135,14 +142,43 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
     pasta = os.path.join("vozes", "geradas", ep["serie"], f"parte-{ep['parte']:02d}")
     os.makedirs(pasta, exist_ok=True)
     modelo = transcritor = None
-    for i, b in enumerate(ep["beats"]):
-        texto = b["texto"].replace("...", ", ").replace("…", ", ")
-        timbre, ref = referencia(ep, b.get("voz", "narrador"))
+    textos = [b["texto"].replace("...", ", ").replace("…", ", ") for b in ep["beats"]]
+
+    def marca_de(i, timbre):
+        return hashlib.sha1(f"{textos[i]}|{timbre}|{json.dumps(ajuste(timbre), sort_keys=True)}".encode()).hexdigest()[:12]
+
+    def pronta(i, timbre):
         destino = os.path.join(pasta, f"beat-{i:02d}.wav")
-        marca = hashlib.sha1(f"{texto}|{timbre}|{json.dumps(ajuste(timbre), sort_keys=True)}".encode()).hexdigest()[:12]
+        return os.path.exists(destino) and os.path.exists(destino + ".hash") and open(destino + ".hash").read() == marca_de(i, timbre)
+
+    # ElevenLabs (Lucas / Rafaela): confere créditos antes; sem créditos ou sem chave, o episódio inteiro vai para a reserva
+    falta = sum(len(textos[i]) for i, b in enumerate(ep["beats"])
+                if timbre_de(ep, b.get("voz", "narrador")) in eleven.VOZES and not pronta(i, timbre_de(ep, b.get("voz", "narrador"))))
+    usar_eleven = True
+    if falta:
+        usar_eleven, motivo = eleven.disponivel(falta)
+        if not usar_eleven:
+            print(f"alerta de voz: {motivo}. Usando a reserva (Chatterbox) no episódio inteiro.", file=sys.stderr, flush=True)
+    for i, b in enumerate(ep["beats"]):
+        texto = textos[i]
+        timbre = timbre_de(ep, b.get("voz", "narrador"))
+        if timbre in eleven.VOZES and not usar_eleven:
+            timbre = eleven.RESERVA[timbre]
+        destino = os.path.join(pasta, f"beat-{i:02d}.wav")
+        marca = marca_de(i, timbre)
         marca_arq = destino + ".hash"
-        if os.path.exists(destino) and os.path.exists(marca_arq) and open(marca_arq).read() == marca:
+        if pronta(i, timbre):
             continue
+        tenso = b.get("bpm", 90) >= 120
+        if timbre in eleven.VOZES:
+            audio, sr = eleven.falar(timbre, texto, tenso, antes=textos[i - 1] if i else "",
+                                     depois=textos[i + 1] if i + 1 < len(textos) else "")
+            sf.write(destino, aparar(audio, sr), sr)
+            with open(marca_arq, "w") as f:
+                f.write(marca)
+            print(f"fala {i:02d} ({timbre}, ElevenLabs): {texto[:50]}", flush=True)
+            continue
+        timbre, ref = referencia(ep, b.get("voz", "narrador"), timbre)
         if modelo is None:
             modelo = carregar_modelo()
             try:
@@ -150,7 +186,6 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
                 transcritor = WhisperModel("small", device="cpu", compute_type="int8")
             except Exception as e:  # sem transcritor, gera sem conferir
                 print("aviso: sem conferência de fala:", e, flush=True)
-        tenso = b.get("bpm", 90) >= 120
         aj = ajuste(timbre)
         exag = min(0.9, aj.get("exaggeration", 0.6) + (0.15 if tenso else 0.0))
         cfg = aj.get("cfg_weight", 0.5)

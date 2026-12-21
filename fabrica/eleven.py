@@ -1,0 +1,71 @@
+"""Vozes da conta ElevenLabs do Pedro (plano grátis), pela API.
+
+A chave fica só no segredo ELEVENLABS_API_KEY do GitHub; nunca é impressa.
+Timbres: "m-eleven" = Lucas, "f-eleven" = Rafaela (nomes como aparecem em My Voices na conta).
+Se a chave faltar, os créditos do mês não bastarem ou a API recusar, fabrica/voz.py usa a reserva
+(Chatterbox com m-clip / f-clip) no episódio inteiro, para não misturar vozes dentro da mesma parte.
+"""
+import json
+import os
+import subprocess
+import urllib.error
+import urllib.request
+
+API = "https://api.elevenlabs.io/v1"
+VOZES = {"m-eleven": "Lucas", "f-eleven": "Rafaela"}
+RESERVA = {"m-eleven": "m-clip", "f-eleven": "f-clip"}
+MODELO = "eleven_multilingual_v2"  # o mais natural em português; 1 crédito por caractere
+SR = 44100
+
+_ids = {}
+
+
+def _pedir(caminho, corpo=None, binario=False):
+    req = urllib.request.Request(API + caminho, method="POST" if corpo is not None else "GET",
+                                 data=json.dumps(corpo).encode() if corpo is not None else None,
+                                 headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"],
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        dados = r.read()
+    return dados if binario else json.loads(dados)
+
+
+def disponivel(caracteres):
+    """(True, "") se dá para gerar `caracteres` agora; senão (False, motivo)."""
+    if not os.environ.get("ELEVENLABS_API_KEY"):
+        return False, "sem o segredo ELEVENLABS_API_KEY"
+    try:
+        sub = _pedir("/user/subscription")
+        resta = sub["character_limit"] - sub["character_count"]
+        if resta < caracteres:
+            return False, f"créditos da ElevenLabs no mês: restam {resta}, o episódio precisa de {caracteres}"
+        for v in _pedir("/voices")["voices"]:
+            for timbre, nome in VOZES.items():
+                if timbre not in _ids and v["name"].strip().lower().startswith(nome.lower()):
+                    _ids[timbre] = v["voice_id"]
+        faltam = [VOZES[t] for t in VOZES if t not in _ids]
+        if faltam:
+            return False, f"vozes não encontradas na conta: {', '.join(faltam)}"
+        print(f"ElevenLabs: {resta} créditos no mês; episódio usa {caracteres}.", flush=True)
+        return True, ""
+    except urllib.error.HTTPError as e:
+        return False, f"ElevenLabs recusou ({e.code}): {e.read()[:200].decode(errors='ignore')}"
+    except Exception as e:
+        return False, f"ElevenLabs fora do ar: {e}"
+
+
+def falar(timbre, texto, tenso=False, antes="", depois=""):
+    """Gera a fala e devolve (audio float32 mono, SR)."""
+    import numpy as np
+    corpo = {
+        "text": texto,
+        "model_id": MODELO,
+        "previous_text": antes,
+        "next_text": depois,
+        "voice_settings": {"stability": 0.32 if tenso else 0.45, "similarity_boost": 0.8,
+                           "style": 0.4 if tenso else 0.2, "use_speaker_boost": True},
+    }
+    mp3 = _pedir(f"/text-to-speech/{_ids[timbre]}?output_format=mp3_44100_128", corpo, binario=True)
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+                         input=mp3, capture_output=True, check=True).stdout
+    return np.frombuffer(pcm, dtype=np.float32).copy(), SR

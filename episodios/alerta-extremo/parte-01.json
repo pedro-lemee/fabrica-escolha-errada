@@ -4,7 +4,7 @@
   "parte": 1,
   "cenario": "janela",
   "vozes": {
-    "narrador": "m-clip"
+    "narrador": "m-eleven"
   },
   "beats": [
     {
@@ -211,7 +211,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h da manhã todo celular do prédio toca: NÃO OLHE PELA JANELA. Um minuto depois, alguém acende a luz no prédio da frente. Você decide a Parte 2: comenta COBRIR ou JOGAR. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (IA).",
+    "legenda": "3h da manhã todo celular do prédio toca: NÃO OLHE PELA JANELA. Um minuto depois, alguém acende a luz no prédio da frente. Você decide a Parte 2: comenta COBRIR ou JOGAR. #suspense #pov #oquevocefaria #terror\n\nVozes: ElevenLabs (elevenlabs.io).",
     "titulo_youtube": "Alerta às 3h: NÃO OLHE PELA JANELA. Aí alguém acendeu a luz | Parte 1 #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: COBRIR ou JOGAR. Amanhã: o que a maioria escolheu.",
     "publicar": false,
