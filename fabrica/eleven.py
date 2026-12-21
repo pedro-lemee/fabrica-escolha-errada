@@ -1,7 +1,7 @@
 """Vozes da conta ElevenLabs do Pedro (plano grátis), pela API.
 
 A chave fica só no segredo ELEVENLABS_API_KEY do GitHub; nunca é impressa.
-Timbres: "m-eleven" = Lucas, "f-eleven" = Rafaela (nomes como aparecem em My Voices na conta).
+Timbres: "m-eleven" = Lucas Z, "f-eleven" = Rafaella (ids fixos em IDS).
 Se a chave faltar, os créditos do mês não bastarem ou a API recusar, fabrica/voz.py usa a reserva
 (Chatterbox com m-clip / f-clip) no episódio inteiro, para não misturar vozes dentro da mesma parte.
 """
@@ -12,12 +12,14 @@ import urllib.error
 import urllib.request
 
 API = "https://api.elevenlabs.io/v1"
-VOZES = {"m-eleven": "Lucas", "f-eleven": "Rafaela"}
+VOZES = {"m-eleven": "Lucas", "f-eleven": "Rafaella"}
+# ids fixos das vozes salvas na conta (coleção "videos"): Lucas Z e Rafaella
+IDS = {"m-eleven": "nu6uebl5s1lI4ALCM2AI", "f-eleven": "J7YJHN3HA03m6jg4lzBk"}
 RESERVA = {"m-eleven": "m-clip", "f-eleven": "f-clip"}
 MODELO = "eleven_multilingual_v2"  # o mais natural em português; 1 crédito por caractere
 SR = 44100
 
-_ids = {}
+_ids = dict(IDS)
 
 
 def _pedir(caminho, corpo=None, binario=False):
