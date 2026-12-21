@@ -11,7 +11,7 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 - **Custo zero:** nada pago. GitHub Actions (grátis em repositório público) renderiza; Zernio (2 contas grátis) publica; Claude (plano do Pedro) é o gerente.
 - **Redes:** TikTok e YouTube (as duas que pagam por view no Brasil). Instagram só com o @ reservado. Página do Facebook criada e **vazia**: o Creator Fast Track exige nenhum Reel no Facebook nos últimos 6 meses (entra com 20 mil seguidores no TikTok).
 - **Monetização:** só por views. Sem afiliados e sem publicidade com marcas.
-- **Voz:** Lucas (narrador) e Rafaela (feminina) da conta grátis do Pedro na ElevenLabs, pela API (`fabrica/eleven.py`, segredo `ELEVENLABS_API_KEY`), com crédito "Vozes: ElevenLabs (elevenlabs.io)" na legenda. Reserva automática: Chatterbox com as vozes m-clip/f-clip. Quando o canal monetizar, o Pedro grava vozes próprias ou assina um plano com licença comercial.
+- **Voz:** só ElevenLabs, vozes padrão liberadas no plano grátis pela API: Brian (narrador), Sarah (feminina), Daniel (rádio). `fabrica/eleven.py`, segredo `ELEVENLABS_API_KEY`, crédito "Vozes: ElevenLabs (elevenlabs.io)" na legenda. Sem voz reserva: se a ElevenLabs falhar, o episódio não sai. Lucas Z e Rafaella (biblioteca) exigem plano pago. Quando o canal monetizar, o Pedro grava vozes próprias ou assina um plano com licença comercial.
 - **Episódio:** 62 a 75 s (o TikTok só paga acima de 1 min). Post às 19h30. Série com no máximo 9 partes.
 - **Interação:** nenhuma interação automática nas contas (comentar, curtir, fixar, responder). A fábrica só posta.
 - **Primeiros 2 pilotos no TikTok:** o Pedro posta pelo app, com a legenda que você deixar pronta. No YouTube a fábrica posta desde o primeiro.

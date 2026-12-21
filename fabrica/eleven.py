@@ -1,9 +1,8 @@
 """Vozes da conta ElevenLabs do Pedro (plano grátis), pela API.
 
 A chave fica só no segredo ELEVENLABS_API_KEY do GitHub; nunca é impressa.
-Timbres: "m-eleven" = Lucas Z, "f-eleven" = Rafaella (ids fixos em IDS).
-Se a chave faltar, os créditos do mês não bastarem ou a API recusar, fabrica/voz.py usa a reserva
-(Chatterbox com m-clip / f-clip) no episódio inteiro, para não misturar vozes dentro da mesma parte.
+Timbres: "m-eleven" = Brian (narrador), "f-eleven" = Sarah, "m-eleven-radio" = Daniel (rádio, interfone).
+Decisão do Pedro (21/dez): sem voz reserva. Se a ElevenLabs recusar ou faltar crédito, o episódio falha e o gerente avisa.
 """
 import json
 import os
@@ -12,10 +11,9 @@ import urllib.error
 import urllib.request
 
 API = "https://api.elevenlabs.io/v1"
-VOZES = {"m-eleven": "Lucas", "f-eleven": "Rafaella"}
-# ids fixos das vozes salvas na conta (coleção "videos"): Lucas Z e Rafaella
-IDS = {"m-eleven": "nu6uebl5s1lI4ALCM2AI", "f-eleven": "J7YJHN3HA03m6jg4lzBk"}
-RESERVA = {"m-eleven": "m-clip", "f-eleven": "f-clip"}
+# vozes padrão da ElevenLabs (as únicas que o plano grátis libera pela API; Lucas Z e Rafaella são da biblioteca e dão 402)
+VOZES = {"m-eleven": "Brian", "f-eleven": "Sarah", "m-eleven-radio": "Daniel"}
+IDS = {"m-eleven": "nPczCjzI2devNBz1zQrb", "f-eleven": "EXAVITQu4vr4xnSDxMaL", "m-eleven-radio": "onwK4e9ZLuTAKqWW03F9"}
 MODELO = "eleven_multilingual_v2"  # o mais natural em português; 1 crédito por caractere
 SR = 44100
 

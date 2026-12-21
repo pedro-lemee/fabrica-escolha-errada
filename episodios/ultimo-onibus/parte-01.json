@@ -244,7 +244,7 @@
     "segundos": 9
   },
   "post": {
-    "legenda": "Último ônibus da noite, e ele não para no seu ponto. Suspense POV: você decide a Parte 2. Comenta PUXAR ou FICAR. #suspense #pov #oquevocefaria #ultimoonibus\n\nVozes: ElevenLabs (elevenlabs.io); a do rádio baseada em TTS-Portuguese Corpus (CC BY 4.0).",
+    "legenda": "Último ônibus da noite, e ele não para no seu ponto. Suspense POV: você decide a Parte 2. Comenta PUXAR ou FICAR. #suspense #pov #oquevocefaria #ultimoonibus\n\nVozes: ElevenLabs (elevenlabs.io).",
     "titulo_youtube": "Último Ônibus — Parte 1 | Você decide: PUXAR ou FICAR? #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: PUXAR ou FICAR. Amanhã: o que a maioria escolheu.",
     "publicar": false,
@@ -280,6 +280,6 @@
   "vozes": {
     "narrador": "m-eleven",
     "lurdes": "f-eleven",
-    "central": "m-ttspt"
+    "central": "m-eleven-radio"
   }
 }

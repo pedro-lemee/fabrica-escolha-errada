@@ -5,7 +5,7 @@
   "cenario": "portaria",
   "vozes": {
     "narrador": "m-eleven",
-    "morador": "m-ttspt"
+    "morador": "m-eleven-radio"
   },
   "beats": [
     {
@@ -197,7 +197,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "Primeira noite como porteiro. O interfone do 1204 toca. O 1204 tá vazio faz onze anos. Você decide a Parte 2: comenta TRAVAR ou ATENDER. #suspense #pov #oquevocefaria #terror\n\nVozes: ElevenLabs (elevenlabs.io); a do rádio baseada em TTS-Portuguese Corpus (CC BY 4.0).",
+    "legenda": "Primeira noite como porteiro. O interfone do 1204 toca. O 1204 tá vazio faz onze anos. Você decide a Parte 2: comenta TRAVAR ou ATENDER. #suspense #pov #oquevocefaria #terror\n\nVozes: ElevenLabs (elevenlabs.io).",
     "titulo_youtube": "Primeira noite como porteiro: o 1204 (vazio há 11 anos) me chamou | Parte 1 #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: TRAVAR ou ATENDER. Amanhã: o que a maioria escolheu.",
     "publicar": false,

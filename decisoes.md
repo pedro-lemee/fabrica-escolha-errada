@@ -9,3 +9,4 @@ Uma linha por decisão: data, o que mudou e por quê.
 - 2026-12-20: nenhuma interação automática nas contas (comentar, fixar, responder). Só postagem.
 - 2026-12-20: Pedro aprovou o nível dos pilotos ("Não Abre ficou muito bom"); vira o padrão mínimo de toda parte gerada pelo gerente.
 - 2026-12-20: vozes passam a ser Lucas e Rafaela da conta grátis do Pedro na ElevenLabs (decisão do Pedro, revoga "nada de ElevenLabs"). Reserva automática no Chatterbox se faltar crédito.
+- 2026-12-21: plano grátis da ElevenLabs não libera vozes da biblioteca (Lucas Z, Rafaella) pela API. Pedro: usar as vozes padrão grátis da ElevenLabs e nunca a voz reserva. Brian (narrador), Sarah (feminina), Daniel (rádio).

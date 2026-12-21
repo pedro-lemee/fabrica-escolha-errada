@@ -3,7 +3,7 @@
 Uso: python -m fabrica.voz episodios/<serie>/parte-NN.json
 
 Timbres "m-eleven" (Lucas) e "f-eleven" (Rafaela) vêm da conta ElevenLabs do Pedro (fabrica/eleven.py),
-com reserva automática no Chatterbox. Timbres de referência: vozes-prontas/ (bancos CC BY 4.0 e Kokoro, ver CREDITOS.md) ou, para m-clip e
+sem reserva (se a ElevenLabs falhar, o episódio falha). Timbres de referência: vozes-prontas/ (bancos CC BY 4.0 e Kokoro, ver CREDITOS.md) ou, para m-clip e
 f-clip, segredos do GitHub decodificados em vozes-privadas/ (nunca no repositório).
 
 Quem fala cada beat: campo "voz" do beat (padrão "narrador"). O episódio pode mapear personagem ->
@@ -159,12 +159,10 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
         usados = {timbre_de(ep, b.get("voz", "narrador")) for b in ep["beats"]}
         usar_eleven, motivo = eleven.disponivel(falta, usados)
         if not usar_eleven:
-            print(f"alerta de voz: {motivo}. Usando a reserva (Chatterbox) no episódio inteiro.", file=sys.stderr, flush=True)
+            sys.exit(f"alerta de voz: {motivo}. Sem voz reserva (decisão do Pedro): episódio não gerado.")
     for i, b in enumerate(ep["beats"]):
         texto = textos[i]
         timbre = timbre_de(ep, b.get("voz", "narrador"))
-        if timbre in eleven.VOZES and not usar_eleven:
-            timbre = eleven.RESERVA[timbre]
         destino = os.path.join(pasta, f"beat-{i:02d}.wav")
         marca = marca_de(i, timbre)
         marca_arq = destino + ".hash"
@@ -175,17 +173,9 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
             try:
                 audio, sr = eleven.falar(timbre, texto, tenso, antes=textos[i - 1] if i else "",
                                          depois=textos[i + 1] if i + 1 < len(textos) else "")
-            except Exception as e:  # 402 (plano), 401 (chave), 429 (créditos): episódio inteiro vai para a reserva
+            except Exception as e:  # 402 (plano), 401 (chave), 429 (créditos)
                 detalhe = e.read()[:200].decode(errors="ignore") if hasattr(e, "read") else str(e)
-                print(f"alerta de voz: ElevenLabs recusou a fala {i:02d}: {detalhe}. Refazendo o episódio com a reserva.",
-                      file=sys.stderr, flush=True)
-                for k in range(len(textos)):
-                    for ext in ("", ".hash"):
-                        arq = os.path.join(pasta, f"beat-{k:02d}.wav{ext}")
-                        if os.path.exists(arq):
-                            os.remove(arq)
-                os.environ.pop("ELEVENLABS_API_KEY", None)
-                return gerar(caminho_ep, tentativas, nota_minima)
+                sys.exit(f"alerta de voz: ElevenLabs recusou a fala {i:02d}: {detalhe}. Sem voz reserva: episódio não gerado.")
             sf.write(destino, aparar(audio, sr), sr)
             with open(marca_arq, "w") as f:
                 f.write(marca)
