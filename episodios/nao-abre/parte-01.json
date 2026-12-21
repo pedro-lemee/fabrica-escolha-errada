@@ -3,7 +3,7 @@
   "titulo_serie": "Não Abre",
   "parte": 1,
   "cenario": "quarto",
-  "vozes": {"narrador": "m-cml12710", "mae": "f-cml3050"},
+  "vozes": {"narrador": "m-clip", "mae": "f-clip"},
   "beats": [
     {"tipo": "narra", "plano": "porta", "sombra": true, "relogio": "03:12", "bpm": 96, "sfx": "porta",
      "texto": "Três e doze da manhã. Minha mãe bateu na porta do meu quarto.", "destaque": ["mãe", "porta"]},
@@ -39,7 +39,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas baseadas em TTS-Portuguese Corpus e CML-TTS (CC BY 4.0).",
+    "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (IA).",
     "titulo_youtube": "Minha mãe bateu na porta e me mandou mensagem: NÃO ABRE | Parte 1 #suspense #pov",
     "comentario_fixado": "Comenta uma palavra: SEGURAR ou CORRER. A mais votada vira a Parte 2.",
     "publicar": false,

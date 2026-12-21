@@ -2,9 +2,8 @@
 
 Uso: python -m fabrica.voz episodios/<serie>/parte-NN.json
 
-Nenhuma voz de pessoa real: os timbres de referência ficam em vozes-prontas/ e foram gerados com o
-Kokoro (Apache 2.0, vozes pm_alex e pf_dora, pt-BR) por ferramentas/teste_voz.py. O Chatterbox usa
-esse timbre e dá a entonação.
+Timbres de referência: vozes-prontas/ (bancos CC BY 4.0 e Kokoro, ver CREDITOS.md) ou, para m-clip e
+f-clip, segredos do GitHub decodificados em vozes-privadas/ (nunca no repositório).
 
 Quem fala cada beat: campo "voz" do beat (padrão "narrador"). O episódio pode mapear personagem ->
 timbre em "vozes", ex.: {"narrador": "pm_alex", "mae": "pf_dora"}. Sem mapa, o narrador é pm_alex e

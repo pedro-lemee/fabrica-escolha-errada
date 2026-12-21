@@ -3,7 +3,7 @@
   "titulo_serie": "O 1204",
   "parte": 1,
   "cenario": "portaria",
-  "vozes": {"narrador": "m-cml12710", "morador": "m-ttspt"},
+  "vozes": {"narrador": "m-clip", "morador": "m-ttspt"},
   "beats": [
     {"tipo": "evento", "plano": "interfone", "display": "APTO 1204", "relogio": "02:47", "bpm": 96, "sfx": "interfone",
      "texto": "Duas e quarenta e sete. O interfone do 1204 tocou.", "destaque": ["1204"]},
@@ -35,7 +35,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "Primeira noite como porteiro. O interfone do 1204 toca. O 1204 tá vazio faz onze anos. Você decide a Parte 2: comenta TRAVAR ou ATENDER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas baseadas em TTS-Portuguese Corpus e CML-TTS (CC BY 4.0).",
+    "legenda": "Primeira noite como porteiro. O interfone do 1204 toca. O 1204 tá vazio faz onze anos. Você decide a Parte 2: comenta TRAVAR ou ATENDER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (IA); a do morador baseada em TTS-Portuguese Corpus (CC BY 4.0).",
     "titulo_youtube": "Primeira noite como porteiro: o 1204 (vazio há 11 anos) me chamou | Parte 1 #suspense #pov",
     "comentario_fixado": "Comenta uma palavra: TRAVAR ou ATENDER. A mais votada vira a Parte 2.",
     "publicar": false,

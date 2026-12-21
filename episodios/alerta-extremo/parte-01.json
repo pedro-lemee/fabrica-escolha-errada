@@ -3,7 +3,7 @@
   "titulo_serie": "Alerta Extremo",
   "parte": 1,
   "cenario": "janela",
-  "vozes": {"narrador": "m-cml12710"},
+  "vozes": {"narrador": "m-clip"},
   "beats": [
     {"tipo": "tela", "plano": "alerta", "relogio": "03:00", "bpm": 98, "sfx": "alerta",
      "tela": {"titulo": "ALERTA EXTREMO", "corpo": "Não olhe pela janela. Não acenda nenhuma luz até as 4h00."},
@@ -36,7 +36,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h da manhã todo celular do prédio toca: NÃO OLHE PELA JANELA. Um minuto depois, alguém acende a luz no prédio da frente. Você decide a Parte 2: comenta COBRIR ou JOGAR. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas baseadas em TTS-Portuguese Corpus e CML-TTS (CC BY 4.0).",
+    "legenda": "3h da manhã todo celular do prédio toca: NÃO OLHE PELA JANELA. Um minuto depois, alguém acende a luz no prédio da frente. Você decide a Parte 2: comenta COBRIR ou JOGAR. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (IA).",
     "titulo_youtube": "Alerta às 3h: NÃO OLHE PELA JANELA. Aí alguém acendeu a luz | Parte 1 #suspense #pov",
     "comentario_fixado": "Comenta uma palavra: COBRIR ou JOGAR. A mais votada vira a Parte 2.",
     "publicar": false,
