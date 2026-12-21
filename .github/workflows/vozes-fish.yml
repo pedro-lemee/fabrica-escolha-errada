@@ -21,3 +21,33 @@ jobs:
           for t in ["female", "narration"]:
               mostra("F-"+t, [v for v in busca(language="pt", tag=["female", t] if t != "female" else "female", page_size=100, sort_by="task_count") if "female" in v.get("tags", [])])
           PY
+      - uses: actions/checkout@v4
+      - name: Amostra das vozes
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          linhas = {
+            "ethan-pt-tenso": ("ee7e5e540b6e40f291f590e5d925638e", "[scared][whispering] Pela fresta da porta... não tinha sombra de pé nenhum."),
+            "ethan-pt-natural": ("9a408277daac45f988599ecd4e2f07d9", "[scared][whispering] Pela fresta da porta... não tinha sombra de pé nenhum."),
+            "ethan-ingles-popular": ("536d3a5e000945adb7038665781a4aca", "[scared][whispering] Pela fresta da porta... não tinha sombra de pé nenhum."),
+            "ethan-pt-intenso": ("635397743cb04375b09a8a1d4a67ce88", "[scared][whispering] Pela fresta da porta... não tinha sombra de pé nenhum."),
+            "mae-senhora50": ("74f28613269e48d19d001f0c39e901dc", "[sad][soft tone] Filho, tá frio aqui fora. Abre pra mãe."),
+            "mulher-jovem": ("43cb828c735a4ef680599f4409e94004", "[nervous][whispering] Psiu. Não olha pro motorista."),
+          }
+          os.makedirs("amostras", exist_ok=True)
+          for nome, (vid, txt) in linhas.items():
+              r = urllib.request.Request("https://api.fish.audio/v1/tts", method="POST",
+                  data=json.dumps({"text": txt, "reference_id": vid, "format": "mp3", "mp3_bitrate": 192, "latency": "normal"}).encode(),
+                  headers={"Authorization": "Bearer " + os.environ["FISH_API_KEY"], "Content-Type": "application/json", "model": "s3-pro-free"})
+              try:
+                  open(f"amostras/{nome}.mp3", "wb").write(urllib.request.urlopen(r, timeout=120).read()); print("ok", nome)
+              except urllib.error.HTTPError as e:
+                  print("erro", nome, e.code, e.read()[:300])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amostras-fish
+          path: amostras/

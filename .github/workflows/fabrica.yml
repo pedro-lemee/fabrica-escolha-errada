@@ -60,6 +60,7 @@ jobs:
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           VOZ_CHAVE: ${{ secrets.VOZ_CHAVE }}
           VOZ_REF_M_B64: ${{ secrets.VOZ_REF_M_B64 }}
           VOZ_REF_F_B64: ${{ secrets.VOZ_REF_F_B64 }}

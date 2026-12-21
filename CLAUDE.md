@@ -11,7 +11,7 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 - **Custo zero:** nada pago. GitHub Actions (grátis em repositório público) renderiza; Zernio (2 contas grátis) publica; Claude (plano do Pedro) é o gerente.
 - **Redes:** TikTok e YouTube (as duas que pagam por view no Brasil). Instagram só com o @ reservado. Página do Facebook criada e **vazia**: o Creator Fast Track exige nenhum Reel no Facebook nos últimos 6 meses (entra com 20 mil seguidores no TikTok).
 - **Monetização:** só por views. Sem afiliados e sem publicidade com marcas.
-- **Voz:** só ElevenLabs, vozes padrão liberadas no plano grátis pela API: Brian (narrador), Sarah (feminina), Daniel (rádio). `fabrica/eleven.py`, segredo `ELEVENLABS_API_KEY`, crédito "Vozes: ElevenLabs (elevenlabs.io)" na legenda. Sem voz reserva: se a ElevenLabs falhar, o episódio não sai. Lucas Z e Rafaella (biblioteca) exigem plano pago. Quando o canal monetizar, o Pedro grava vozes próprias ou assina um plano com licença comercial.
+- **Voz:** Fish Audio pela API, modelo grátis `s3-pro-free` (`fabrica/fish.py`, segredo `FISH_API_KEY`): narrador Ethan (PT-BR), vozes femininas escolhidas pelo contexto, expressões por fala no campo `"tom"`. Crédito "Vozes sintéticas (Fish Audio)." na legenda. Sem voz reserva: se o Fish Audio falhar, o episódio não sai. (ElevenLabs grátis ficou robótica e com sotaque; as vozes da biblioteca exigem plano pago.)
 - **Episódio:** 62 a 75 s (o TikTok só paga acima de 1 min). Post às 19h30. Série com no máximo 9 partes.
 - **Interação:** nenhuma interação automática nas contas (comentar, curtir, fixar, responder). A fábrica só posta.
 - **Primeiros 2 pilotos no TikTok:** o Pedro posta pelo app, com a legenda que você deixar pronta. No YouTube a fábrica posta desde o primeiro.
@@ -21,7 +21,7 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 ## Segurança
 
 - O repositório é **público**. Nunca coloque chave, senha ou a gravação de voz no código.
-- Segredos do GitHub: `ZERNIO_API_KEY`, `ELEVENLABS_API_KEY`, `VOZ_CHAVE`, `VOZ_REF_M_B64`, `VOZ_REF_F_B64`. Para a chave do Zernio, o Pedro copia e você salva direto da área de transferência, sem exibir: macOS `pbpaste | gh secret set ZERNIO_API_KEY`; Windows (PowerShell) `Get-Clipboard | gh secret set ZERNIO_API_KEY`. Nunca imprima o valor.
+- Segredos do GitHub: `ZERNIO_API_KEY`, `FISH_API_KEY`, `ELEVENLABS_API_KEY`, `VOZ_CHAVE`, `VOZ_REF_M_B64`, `VOZ_REF_F_B64`. Para a chave do Zernio, o Pedro copia e você salva direto da área de transferência, sem exibir: macOS `pbpaste | gh secret set ZERNIO_API_KEY`; Windows (PowerShell) `Get-Clipboard | gh secret set ZERNIO_API_KEY`. Nunca imprima o valor.
 - Conta do TikTok tem de ser **pessoal**. Se o Zernio pedir para virar conta comercial, pare e avise o Pedro.
 - Publicação pública automática está aprovada pelo Pedro **depois** que ele aprovar o vídeo de teste com voz. Antes disso, só render com `"publicar": false`.
 

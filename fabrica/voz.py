@@ -15,7 +15,7 @@ import json
 import os
 import sys
 
-from fabrica import eleven
+from fabrica import eleven, fish
 
 PASTA_REFS = "vozes-prontas"
 PADRAO = {"narrador": "m-cml12710"}
@@ -144,22 +144,25 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
     modelo = transcritor = None
     textos = [b["texto"].replace("...", ", ").replace("…", ", ") for b in ep["beats"]]
 
-    def marca_de(i, timbre):
-        return hashlib.sha1(f"{textos[i]}|{timbre}|{json.dumps(ajuste(timbre), sort_keys=True)}".encode()).hexdigest()[:12]
-
     def pronta(i, timbre):
         destino = os.path.join(pasta, f"beat-{i:02d}.wav")
         return os.path.exists(destino) and os.path.exists(destino + ".hash") and open(destino + ".hash").read() == marca_de(i, timbre)
 
-    # ElevenLabs (Lucas / Rafaela): confere créditos antes; sem créditos ou sem chave, o episódio inteiro vai para a reserva
-    falta = sum(len(textos[i]) for i, b in enumerate(ep["beats"])
-                if timbre_de(ep, b.get("voz", "narrador")) in eleven.VOZES and not pronta(i, timbre_de(ep, b.get("voz", "narrador"))))
-    usar_eleven = True
-    if falta:
-        usados = {timbre_de(ep, b.get("voz", "narrador")) for b in ep["beats"]}
-        usar_eleven, motivo = eleven.disponivel(falta, usados)
-        if not usar_eleven:
-            sys.exit(f"alerta de voz: {motivo}. Sem voz reserva (decisão do Pedro): episódio não gerado.")
+    # vozes na nuvem (Fish Audio, ElevenLabs): sem voz reserva; se o serviço recusar, o episódio não sai
+    def servico(timbre):
+        return fish if timbre in fish.IDS else eleven if timbre in eleven.IDS else None
+
+    def marca_de(i, timbre):  # inclui o tom: mudar a expressão regera a fala
+        b = ep["beats"][i]
+        return hashlib.sha1(f"{textos[i]}|{timbre}|{b.get('tom', '')}|{json.dumps(ajuste(timbre), sort_keys=True)}".encode()).hexdigest()[:12]
+
+    for srv in (fish, eleven):
+        falta = sum(len(textos[i]) for i, b in enumerate(ep["beats"])
+                    if servico(timbre_de(ep, b.get("voz", "narrador"))) is srv and not pronta(i, timbre_de(ep, b.get("voz", "narrador"))))
+        if falta:
+            ok, motivo = srv.disponivel(falta, {timbre_de(ep, b.get("voz", "narrador")) for b in ep["beats"]})
+            if not ok:
+                sys.exit(f"alerta de voz: {motivo}. Sem voz reserva (decisão do Pedro): episódio não gerado.")
     for i, b in enumerate(ep["beats"]):
         texto = textos[i]
         timbre = timbre_de(ep, b.get("voz", "narrador"))
@@ -169,17 +172,19 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
         if pronta(i, timbre):
             continue
         tenso = b.get("bpm", 90) >= 120
-        if timbre in eleven.VOZES:
+        srv = servico(timbre)
+        if srv:
+            extra = {"tom": b.get("tom"), "bpm": b.get("bpm", 90)} if srv is fish else {}
             try:
-                audio, sr = eleven.falar(timbre, texto, tenso, antes=textos[i - 1] if i else "",
-                                         depois=textos[i + 1] if i + 1 < len(textos) else "")
-            except Exception as e:  # 402 (plano), 401 (chave), 429 (créditos)
-                detalhe = e.read()[:200].decode(errors="ignore") if hasattr(e, "read") else str(e)
-                sys.exit(f"alerta de voz: ElevenLabs recusou a fala {i:02d}: {detalhe}. Sem voz reserva: episódio não gerado.")
+                audio, sr = srv.falar(timbre, texto, tenso, antes=textos[i - 1] if i else "",
+                                      depois=textos[i + 1] if i + 1 < len(textos) else "", **extra)
+            except Exception as e:  # 402 (plano), 401 (chave), 429 (créditos ou limite)
+                detalhe = e.read()[:300].decode(errors="ignore") if hasattr(e, "read") else str(e)
+                sys.exit(f"alerta de voz: {srv.__name__} recusou a fala {i:02d}: {detalhe}. Sem voz reserva: episódio não gerado.")
             sf.write(destino, aparar(audio, sr), sr)
             with open(marca_arq, "w") as f:
                 f.write(marca)
-            print(f"fala {i:02d} ({timbre}, ElevenLabs): {texto[:50]}", flush=True)
+            print(f"fala {i:02d} ({timbre}, {srv.__name__}): {b.get('tom', '')} {texto[:50]}", flush=True)
             continue
         timbre, ref = referencia(ep, b.get("voz", "narrador"), timbre)
         if modelo is None:

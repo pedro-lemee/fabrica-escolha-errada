@@ -4,8 +4,8 @@
   "parte": 1,
   "cenario": "quarto",
   "vozes": {
-    "narrador": "m-eleven",
-    "mae": "f-eleven"
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
   },
   "beats": [
     {
@@ -19,7 +19,8 @@
       "destaque": [
         "mãe",
         "porta"
-      ]
+      ],
+      "tom": "[calm][soft tone]"
     },
     {
       "tipo": "fala",
@@ -30,7 +31,8 @@
       "texto": "Filho? Abre a porta. Sou eu.",
       "destaque": [
         "Abre"
-      ]
+      ],
+      "tom": "[calm][soft tone]"
     },
     {
       "tipo": "narra",
@@ -41,7 +43,8 @@
       "destaque": [
         "voz",
         "dela."
-      ]
+      ],
+      "tom": "[uncertain][whispering]"
     },
     {
       "tipo": "tela",
@@ -56,7 +59,8 @@
       "destaque": [
         "mesmo",
         "segundo,"
-      ]
+      ],
+      "tom": "[nervous][whispering]"
     },
     {
       "tipo": "narra",
@@ -66,7 +70,8 @@
       "destaque": [
         "outro",
         "lado"
-      ]
+      ],
+      "tom": "[worried][whispering]"
     },
     {
       "tipo": "narra",
@@ -75,7 +80,8 @@
       "texto": "E a luz do corredor tava acesa. Ela odeia luz acesa de madrugada.",
       "destaque": [
         "acesa."
-      ]
+      ],
+      "tom": "[anxious][whispering]"
     },
     {
       "tipo": "fala",
@@ -87,7 +93,8 @@
       "texto": "Por que você não abre? Eu tô ouvindo você respirar.",
       "destaque": [
         "respirar."
-      ]
+      ],
+      "tom": "[sad][soft tone]"
     },
     {
       "tipo": "tela",
@@ -102,7 +109,8 @@
       "destaque": [
         "sem",
         "barulho."
-      ]
+      ],
+      "tom": "[nervous][whispering]"
     },
     {
       "tipo": "tela",
@@ -117,7 +125,8 @@
       "destaque": [
         "na",
         "hora."
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "narra",
@@ -127,7 +136,8 @@
       "destaque": [
         "tela",
         "escuro."
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "fala",
@@ -139,7 +149,8 @@
       "texto": "O Bolota tá aqui comigo, filho. Abre.",
       "destaque": [
         "Bolota"
-      ]
+      ],
+      "tom": "[soft tone]"
     },
     {
       "tipo": "evento",
@@ -150,7 +161,8 @@
       "destaque": [
         "sombra",
         "nenhum."
-      ]
+      ],
+      "tom": "[scared][whispering][break]"
     },
     {
       "tipo": "fala",
@@ -162,7 +174,8 @@
       "texto": "Filho, tá frio aqui fora. Abre pra mãe.",
       "destaque": [
         "frio"
-      ]
+      ],
+      "tom": "[sad][soft tone]"
     },
     {
       "tipo": "evento",
@@ -173,7 +186,8 @@
       "texto": "Aí eu ouvi um clique. A maçaneta começou a girar.",
       "destaque": [
         "girar."
-      ]
+      ],
+      "tom": "[scared][gasping]"
     },
     {
       "tipo": "tela",
@@ -189,7 +203,8 @@
         "passar",
         "por",
         "ela."
-      ]
+      ],
+      "tom": "[scared][panting]"
     }
   ],
   "escolha": {
@@ -205,7 +220,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #oquevocefaria #terror\n\nVozes: ElevenLabs (elevenlabs.io).",
+    "legenda": "3h12 sua mãe bate na porta. No mesmo segundo, ela te manda mensagem: NÃO ABRE. Você decide a Parte 2: comenta SEGURAR ou CORRER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (Fish Audio).",
     "titulo_youtube": "Minha mãe bateu na porta e me mandou mensagem: NÃO ABRE | Parte 1 #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: SEGURAR ou CORRER. Amanhã: o que a maioria escolheu.",
     "publicar": false,
@@ -222,5 +237,6 @@
       ],
       "etiqueta": "ATRÁS DA PORTA"
     }
-  }
+  },
+  "velocidade": 1.05
 }

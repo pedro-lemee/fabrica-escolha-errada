@@ -15,7 +15,8 @@
       "relogio": "23:52",
       "bpm": 88,
       "sfx": "freio",
-      "medidor": 790
+      "medidor": 790,
+      "tom": "[surprised]"
     },
     {
       "tipo": "narra",
@@ -26,7 +27,8 @@
         "ônibus"
       ],
       "bpm": 90,
-      "medidor": 770
+      "medidor": 770,
+      "tom": "[calm]"
     },
     {
       "tipo": "narra",
@@ -36,7 +38,8 @@
         "senhora"
       ],
       "bpm": 92,
-      "medidor": 750
+      "medidor": 750,
+      "tom": "[uncertain]"
     },
     {
       "tipo": "narra",
@@ -46,7 +49,8 @@
       "destaque": [
         "vazia."
       ],
-      "medidor": 720
+      "medidor": 720,
+      "tom": "[worried]"
     },
     {
       "tipo": "evento",
@@ -59,7 +63,8 @@
       "bpm": 94,
       "sfx": "ding",
       "medidor": 690,
-      "luz": 0.55
+      "luz": 0.55,
+      "tom": "[nervous]"
     },
     {
       "tipo": "narra",
@@ -70,7 +75,8 @@
       ],
       "bpm": 98,
       "sfx": "botao",
-      "medidor": 660
+      "medidor": 660,
+      "tom": "[frustrated]"
     },
     {
       "tipo": "fala",
@@ -83,7 +89,8 @@
         "desde",
         "98."
       ],
-      "medidor": 620
+      "medidor": 620,
+      "tom": "[calm]"
     },
     {
       "tipo": "tela",
@@ -101,7 +108,8 @@
       "relogio": "23:53",
       "bpm": 104,
       "sfx": "vibra",
-      "medidor": 580
+      "medidor": 580,
+      "tom": "[confused][nervous]"
     },
     {
       "tipo": "fala",
@@ -113,7 +121,8 @@
         "olha"
       ],
       "bpm": 110,
-      "medidor": 530
+      "medidor": 530,
+      "tom": "[whispering]"
     },
     {
       "tipo": "narra",
@@ -123,7 +132,8 @@
         "olhei."
       ],
       "bpm": 114,
-      "medidor": 480
+      "medidor": 480,
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "evento",
@@ -134,7 +144,8 @@
       ],
       "bpm": 124,
       "sfx": "susto",
-      "medidor": 420
+      "medidor": 420,
+      "tom": "[scared][gasping]"
     },
     {
       "tipo": "tela",
@@ -151,7 +162,8 @@
       "relogio": "23:54",
       "bpm": 128,
       "sfx": "vibra",
-      "medidor": 350
+      "medidor": 350,
+      "tom": "[anxious]"
     },
     {
       "tipo": "tela",
@@ -169,7 +181,8 @@
         "titulo": "Número desconhecido",
         "corpo": "desce antes da ponte"
       },
-      "medidor": 270
+      "medidor": 270,
+      "tom": "[nervous][whispering]"
     },
     {
       "tipo": "fala",
@@ -182,7 +195,8 @@
       ],
       "bpm": 134,
       "sfx": "susto",
-      "medidor": 190
+      "medidor": 190,
+      "tom": "[sad][soft tone]"
     },
     {
       "tipo": "narra",
@@ -192,7 +206,8 @@
       "destaque": [
         "1998."
       ],
-      "medidor": 150
+      "medidor": 150,
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "fala",
@@ -205,7 +220,8 @@
         "Não",
         "para"
       ],
-      "medidor": 100
+      "medidor": 100,
+      "tom": "[calm]"
     },
     {
       "tipo": "narra",
@@ -215,7 +231,8 @@
       "destaque": [
         "atrás"
       ],
-      "medidor": 100
+      "medidor": 100,
+      "tom": "[scared][panting]"
     },
     {
       "tipo": "evento",
@@ -228,7 +245,8 @@
       "relogio": "23:55",
       "bpm": 142,
       "sfx": "ding",
-      "medidor": 100
+      "medidor": 100,
+      "tom": "[scared][whispering]"
     }
   ],
   "escolha": {
@@ -244,7 +262,7 @@
     "segundos": 9
   },
   "post": {
-    "legenda": "Último ônibus da noite, e ele não para no seu ponto. Suspense POV: você decide a Parte 2. Comenta PUXAR ou FICAR. #suspense #pov #oquevocefaria #ultimoonibus\n\nVozes: ElevenLabs (elevenlabs.io).",
+    "legenda": "Último ônibus da noite, e ele não para no seu ponto. Suspense POV: você decide a Parte 2. Comenta PUXAR ou FICAR. #suspense #pov #oquevocefaria #ultimoonibus\n\nVozes sintéticas (Fish Audio).",
     "titulo_youtube": "Último Ônibus — Parte 1 | Você decide: PUXAR ou FICAR? #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: PUXAR ou FICAR. Amanhã: o que a maioria escolheu.",
     "publicar": false,
@@ -278,8 +296,9 @@
     }
   },
   "vozes": {
-    "narrador": "m-eleven",
-    "lurdes": "f-eleven",
-    "central": "m-eleven-radio"
-  }
+    "narrador": "m-fish",
+    "lurdes": "f-fish-madura",
+    "central": "m-fish-radio"
+  },
+  "velocidade": 1.05
 }

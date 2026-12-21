@@ -4,8 +4,8 @@
   "parte": 1,
   "cenario": "portaria",
   "vozes": {
-    "narrador": "m-eleven",
-    "morador": "m-eleven-radio"
+    "narrador": "m-fish",
+    "morador": "m-fish-radio"
   },
   "beats": [
     {
@@ -18,7 +18,8 @@
       "texto": "Duas e quarenta e sete. O interfone do 1204 tocou.",
       "destaque": [
         "1204"
-      ]
+      ],
+      "tom": "[calm]"
     },
     {
       "tipo": "narra",
@@ -29,7 +30,8 @@
         "vazio",
         "onze",
         "anos."
-      ]
+      ],
+      "tom": "[nervous]"
     },
     {
       "tipo": "narra",
@@ -38,7 +40,8 @@
       "texto": "O Seu Dito largou o emprego ontem. Só me deixou um caderno.",
       "destaque": [
         "caderno."
-      ]
+      ],
+      "tom": "[uncertain]"
     },
     {
       "tipo": "fala",
@@ -50,7 +53,8 @@
       "destaque": [
         "Não",
         "abre"
-      ]
+      ],
+      "tom": "[calm][soft tone]"
     },
     {
       "tipo": "evento",
@@ -62,7 +66,8 @@
       "texto": "Na câmera do portão, tinha um homem olhando pra lente.",
       "destaque": [
         "olhando"
-      ]
+      ],
+      "tom": "[nervous]"
     },
     {
       "tipo": "narra",
@@ -74,7 +79,8 @@
       "destaque": [
         "Igual",
         "meu."
-      ]
+      ],
+      "tom": "[scared][break]"
     },
     {
       "tipo": "narra",
@@ -86,7 +92,8 @@
       "destaque": [
         "ninguém",
         "entra."
-      ]
+      ],
+      "tom": "[anxious]"
     },
     {
       "tipo": "fala",
@@ -98,7 +105,8 @@
       "texto": "Abre aí, amigo. Eu moro no 1204. Esqueci a chave.",
       "destaque": [
         "1204."
-      ]
+      ],
+      "tom": "[calm][soft tone]"
     },
     {
       "tipo": "narra",
@@ -108,7 +116,8 @@
       "texto": "Mas a linha do 1204 continuava aberta. Respirando.",
       "destaque": [
         "Respirando."
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "evento",
@@ -121,7 +130,8 @@
       "texto": "Na câmera do décimo segundo andar, a porta do 1204 tava aberta.",
       "destaque": [
         "aberta."
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "narra",
@@ -133,7 +143,8 @@
       "destaque": [
         "mesmo",
         "homem"
-      ]
+      ],
+      "tom": "[scared][gasping]"
     },
     {
       "tipo": "fala",
@@ -145,7 +156,8 @@
       "destaque": [
         "seu",
         "nome."
-      ]
+      ],
+      "tom": "[whispering]"
     },
     {
       "tipo": "evento",
@@ -155,7 +167,8 @@
       "texto": "Todos os monitores piscaram ao mesmo tempo.",
       "destaque": [
         "piscaram"
-      ]
+      ],
+      "tom": "[anxious][in a hurry tone]"
     },
     {
       "tipo": "evento",
@@ -169,7 +182,8 @@
       "texto": "Duas e cinquenta e nove. O portão começou a abrir sozinho.",
       "destaque": [
         "sozinho."
-      ]
+      ],
+      "tom": "[scared][panting]"
     },
     {
       "tipo": "evento",
@@ -181,7 +195,8 @@
       "destaque": [
         "de",
         "novo."
-      ]
+      ],
+      "tom": "[scared][whispering][break]"
     }
   ],
   "escolha": {
@@ -197,7 +212,7 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "Primeira noite como porteiro. O interfone do 1204 toca. O 1204 tá vazio faz onze anos. Você decide a Parte 2: comenta TRAVAR ou ATENDER. #suspense #pov #oquevocefaria #terror\n\nVozes: ElevenLabs (elevenlabs.io).",
+    "legenda": "Primeira noite como porteiro. O interfone do 1204 toca. O 1204 tá vazio faz onze anos. Você decide a Parte 2: comenta TRAVAR ou ATENDER. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (Fish Audio).",
     "titulo_youtube": "Primeira noite como porteiro: o 1204 (vazio há 11 anos) me chamou | Parte 1 #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: TRAVAR ou ATENDER. Amanhã: o que a maioria escolheu.",
     "publicar": false,
@@ -215,5 +230,6 @@
       "etiqueta": "INTERFONE · 1204",
       "efeito": "radio"
     }
-  }
+  },
+  "velocidade": 1.05
 }

@@ -4,7 +4,7 @@
   "parte": 1,
   "cenario": "janela",
   "vozes": {
-    "narrador": "m-eleven"
+    "narrador": "m-fish"
   },
   "beats": [
     {
@@ -21,7 +21,8 @@
       "destaque": [
         "Todo",
         "celular"
-      ]
+      ],
+      "tom": "[nervous]"
     },
     {
       "tipo": "narra",
@@ -30,7 +31,8 @@
       "texto": "Dava pra ouvir o alarme vindo de todos os apartamentos.",
       "destaque": [
         "todos"
-      ]
+      ],
+      "tom": "[anxious]"
     },
     {
       "tipo": "narra",
@@ -40,7 +42,8 @@
       "texto": "Eu fiquei no escuro, olhando pro chão.",
       "destaque": [
         "escuro,"
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "narra",
@@ -49,7 +52,8 @@
       "texto": "Aí o alarme parou. E o prédio inteiro ficou em silêncio.",
       "destaque": [
         "silêncio."
-      ]
+      ],
+      "tom": "[uncertain][whispering]"
     },
     {
       "tipo": "evento",
@@ -62,7 +66,8 @@
       "destaque": [
         "acendeu",
         "luz"
-      ]
+      ],
+      "tom": "[nervous][whispering]"
     },
     {
       "tipo": "narra",
@@ -73,7 +78,8 @@
       "texto": "Uma moça, parada na janela. Olhando pra mim.",
       "destaque": [
         "Olhando"
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "narra",
@@ -84,7 +90,8 @@
       "texto": "Ela não piscava. E tava sorrindo.",
       "destaque": [
         "sorrindo."
-      ]
+      ],
+      "tom": "[scared][whispering][break]"
     },
     {
       "tipo": "tela",
@@ -99,7 +106,8 @@
       "texto": "E chegou outro alerta.",
       "destaque": [
         "outro"
-      ]
+      ],
+      "tom": "[anxious]"
     },
     {
       "tipo": "narra",
@@ -110,7 +118,8 @@
       "destaque": [
         "bateu",
         "vidro."
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "evento",
@@ -125,7 +134,8 @@
         "eu",
         "vi",
         "você."
-      ]
+      ],
+      "tom": "[scared][gasping]"
     },
     {
       "tipo": "narra",
@@ -136,7 +146,8 @@
       "texto": "Aí a luz dela apagou. E a janela ficou vazia.",
       "destaque": [
         "vazia."
-      ]
+      ],
+      "tom": "[uncertain][whispering]"
     },
     {
       "tipo": "evento",
@@ -148,7 +159,8 @@
       "destaque": [
         "meu",
         "prédio"
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "narra",
@@ -158,7 +170,8 @@
       "texto": "Passos na escada. Devagar. Subindo até o meu andar.",
       "destaque": [
         "Subindo"
-      ]
+      ],
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "tela",
@@ -172,7 +185,8 @@
       "texto": "O terceiro alerta veio diferente.",
       "destaque": [
         "terceiro"
-      ]
+      ],
+      "tom": "[anxious][in a hurry tone]"
     },
     {
       "tipo": "narra",
@@ -183,7 +197,8 @@
       "destaque": [
         "minha",
         "porta."
-      ]
+      ],
+      "tom": "[scared][whispering][break]"
     },
     {
       "tipo": "evento",
@@ -195,7 +210,8 @@
       "destaque": [
         "acendeu",
         "sozinha."
-      ]
+      ],
+      "tom": "[scared][gasping]"
     }
   ],
   "escolha": {
@@ -211,12 +227,13 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "3h da manhã todo celular do prédio toca: NÃO OLHE PELA JANELA. Um minuto depois, alguém acende a luz no prédio da frente. Você decide a Parte 2: comenta COBRIR ou JOGAR. #suspense #pov #oquevocefaria #terror\n\nVozes: ElevenLabs (elevenlabs.io).",
+    "legenda": "3h da manhã todo celular do prédio toca: NÃO OLHE PELA JANELA. Um minuto depois, alguém acende a luz no prédio da frente. Você decide a Parte 2: comenta COBRIR ou JOGAR. #suspense #pov #oquevocefaria #terror\n\nVozes sintéticas (Fish Audio).",
     "titulo_youtube": "Alerta às 3h: NÃO OLHE PELA JANELA. Aí alguém acendeu a luz | Parte 1 #suspense #pov",
     "comentario_fixado": "Escreve sua escolha: COBRIR ou JOGAR. Amanhã: o que a maioria escolheu.",
     "publicar": false,
     "redes": [
       "youtube"
     ]
-  }
+  },
+  "velocidade": 1.05
 }
