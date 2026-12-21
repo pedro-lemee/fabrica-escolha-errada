@@ -18,7 +18,7 @@
 
 ## Padrão de qualidade (os pilotos de 20/dez são o mínimo)
 
-O Pedro aprovou o nível dos pilotos de 20/dez; o **"Não Abre", Parte 1** (`episodios/nao-abre/parte-01.json` + `fabrica/cenas/quarto.py`) é a referência. Toda parte nova e todo piloto novo sai assim, sem pedir licença:
+O Pedro aprovou os pilotos finais de 21/dez ("ficaram muito bons, não mude nada"): **"Não Abre", "Alerta Extremo" e "O 1204", Parte 1** (`episodios/<serie>/parte-01.json` + cenário em `fabrica/cenas/`) são a referência fixa. Toda continuação e todo piloto novo sai exatamente nesse padrão (cenário detalhado, mesmas vozes do Fish Audio, `"tom"` em toda fala, `"velocidade": 1.05`, mesma estrutura de tela e de cartão de voto), sem pedir licença e sem inventar mudança:
 
 - **Roteiro:** 14 a 16 beats, 4 viradas ou mais, informação nova a cada 4–6 s, falas de até 12 palavras em português falado ("tava", "aí", "pra"), reticências onde a voz deve hesitar. Uma linha de prenúncio que só faz sentido depois.
 - **Duração:** rode `python ferramentas/previa.py <episódio>` antes de enviar. A prévia precisa mostrar **história de 58 s ou mais** (a voz real sai ~10% mais curta que a estimativa) e total entre 62 e 75 s. Menos que isso: acrescente virada, nunca estique o cartão de voto.
