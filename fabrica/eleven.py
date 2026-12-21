@@ -35,10 +35,16 @@ def disponivel(caracteres):
     if not os.environ.get("ELEVENLABS_API_KEY"):
         return False, "sem o segredo ELEVENLABS_API_KEY"
     try:
-        sub = _pedir("/user/subscription")
-        resta = sub["character_limit"] - sub["character_count"]
-        if resta < caracteres:
-            return False, f"créditos da ElevenLabs no mês: restam {resta}, o episódio precisa de {caracteres}"
+        try:
+            sub = _pedir("/user/subscription")
+            resta = sub["character_limit"] - sub["character_count"]
+            if resta < caracteres:
+                return False, f"créditos da ElevenLabs no mês: restam {resta}, o episódio precisa de {caracteres}"
+        except urllib.error.HTTPError as e:  # chave sem "User: read": segue sem conferir os créditos
+            if e.code != 401:
+                raise
+            resta = "?"
+            print("aviso: a chave da ElevenLabs não lê os créditos (falta User: read); gerando sem conferir.", flush=True)
         for v in _pedir("/voices")["voices"]:
             for timbre, nome in VOZES.items():
                 if timbre not in _ids and v["name"].strip().lower().startswith(nome.lower()):
