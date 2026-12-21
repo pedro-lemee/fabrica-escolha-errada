@@ -50,8 +50,19 @@ def falar(timbre, texto, tenso=False, antes="", depois="", tom=None, bpm=90):
     req = urllib.request.Request(API, method="POST", data=json.dumps(corpo).encode(),
                                  headers={"Authorization": "Bearer " + os.environ["FISH_API_KEY"],
                                           "Content-Type": "application/json", "model": MODELO})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        mp3 = r.read()
+    import time
+    for tentativa in range(4):  # falha passageira (rede, 429, 5xx): tenta de novo; 401/402 não adianta repetir
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                mp3 = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 401, 402, 403) or tentativa == 3:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if tentativa == 3:
+                raise
+        time.sleep(15 * (tentativa + 1))
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
                          input=mp3, capture_output=True, check=True).stdout
     return np.frombuffer(pcm, dtype=np.float32).copy(), SR

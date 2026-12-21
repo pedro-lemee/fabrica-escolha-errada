@@ -1,6 +1,6 @@
 # Rotina do gerente (tarefa agendada diária, 16h40)
 
-1. **Ler o estado:** `estado.json`, as últimas 20 linhas de `decisoes.md` e a bíblia de cada série ativa em `series/`.
+1. **Ler o estado:** `estado.json`, as últimas 20 linhas de `decisoes.md`, `alertas.md` (falhas da fábrica: o episódio que falhou volta a ser enviado, com um ajuste mínimo no JSON para a fábrica rodar de novo) e a bíblia de cada série ativa em `series/`.
 2. **Ler `metricas.json`:** o workflow `metricas` grava ali todo dia às 16h as views, a retenção (TikTok: 3 s, 5 s, 10 s, 30 s) e o placar de votos de cada episódio, já somando as redes (um voto por conta). Se `atualizado` for de outro dia ou houver `avisos`, rode `gh workflow run metricas` ou avise o Pedro. Post que o Pedro fez pelo app e não aparece: peça o link e grave o id em `post.ids_externos` do episódio.
 3. **Votos:** use `placar`. Empate vai para a opção mais tensa.
 4. **Decidir com as regras da aba "Retenção e roteiros":**
