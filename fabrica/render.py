@@ -82,7 +82,7 @@ def calcular_tempos(ep):
     ep["escolha"]["segundos"] = max(ep["escolha"].get("segundos", 9), 62 - fim_historia)
     if ep["escolha"]["segundos"] > 11:
         print(f"aviso de ritmo: história (com abertura) de {fim_historia:.1f} s; o cartão de voto fica parado "
-              f"{ep['escolha']['segundos']:.1f} s. Acrescente uma virada (alvo: história de 52 s ou mais).", flush=True)
+              f"{ep['escolha']['segundos']:.1f} s. Acrescente uma virada (alvo: história de 52 s ou mais).", file=sys.stderr, flush=True)
     total = t + ep["escolha"]["segundos"]
     return tempos, fim_historia, total
 

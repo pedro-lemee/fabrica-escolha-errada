@@ -151,6 +151,16 @@
       ]
     },
     {
+      "tipo": "narra",
+      "plano": "quarto",
+      "luz_frente": false,
+      "bpm": 141,
+      "texto": "Passos na escada. Devagar. Subindo até o meu andar.",
+      "destaque": [
+        "Subindo"
+      ]
+    },
+    {
       "tipo": "tela",
       "plano": "alerta",
       "bpm": 142,
@@ -162,6 +172,17 @@
       "texto": "O terceiro alerta veio diferente.",
       "destaque": [
         "terceiro"
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "luz_frente": false,
+      "bpm": 146,
+      "texto": "Os passos pararam. Bem na frente da minha porta.",
+      "destaque": [
+        "minha",
+        "porta."
       ]
     },
     {

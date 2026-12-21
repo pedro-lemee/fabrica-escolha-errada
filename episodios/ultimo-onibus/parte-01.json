@@ -185,6 +185,16 @@
       "medidor": 190
     },
     {
+      "tipo": "narra",
+      "plano": "senhora",
+      "bpm": 136,
+      "texto": "No colo dela, um bilhete amarelado. Data: 1998.",
+      "destaque": [
+        "1998."
+      ],
+      "medidor": 150
+    },
+    {
       "tipo": "fala",
       "voz": "central",
       "plano": "onibus",
@@ -194,6 +204,16 @@
       "destaque": [
         "Não",
         "para"
+      ],
+      "medidor": 100
+    },
+    {
+      "tipo": "narra",
+      "plano": "onibus",
+      "bpm": 141,
+      "texto": "O ônibus acelerou. E alguém respirou atrás do meu banco.",
+      "destaque": [
+        "atrás"
       ],
       "medidor": 100
     },
@@ -258,6 +278,8 @@
     }
   },
   "vozes": {
+    "narrador": "m-clip",
+    "lurdes": "f-clip",
     "central": "m-ttspt"
   }
 }
