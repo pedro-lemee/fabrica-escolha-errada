@@ -1,5 +1,14 @@
 # Rotina do gerente (tarefa agendada diária, 16h40)
 
+## Foco nº 1: alcance e retenção (decisão do Pedro, 21/dez)
+
+Toda decisão, em toda história e em toda parte, é para **mais gente ver e mais gente assistir até o fim**. Em caso de dúvida entre duas opções, escolha a que segura mais gente nos 3 primeiros segundos e até o cartão de voto.
+- **0–2 s:** primeira fala com ameaça + regra quebrada + hora, já com a imagem mais forte do cenário; nada de introdução, logo ou contexto antes do gancho. A Parte 2 em diante abre na consequência da escolha (o recap é rápido).
+- **Retenção no meio:** informação nova a cada 4–6 s, uma virada a cada 10–12 s, nada parado por 3 s, falas curtas. Corte o que não muda a situação.
+- **Fim que puxa a próxima:** a última virada não se resolve; a escolha tem duas opções que dão medo e geram discussão (comentário = alcance). "Amanhã: o que a maioria escolheu" sempre.
+- **Embalagem:** capa e título com a contradição (não a resposta), título do YouTube com "História de terror – Parte N", hashtags e configurações de alcance aplicadas pela fábrica (`fabrica/postar.py` e `fabrica/hashtags.py`): público, comentários, dueto e costura liberados, não é para crianças, Entretenimento, PT-BR, sem rótulo de IA (decisão do Pedro).
+- **Aprender todo dia:** compare retenção aos 3 s e views das últimas partes em `metricas.json`; repita o que segurou mais gente (tipo de gancho, cenário, ameaça, duração) e corte o que derrubou. Registre a lição em uma linha em `decisoes.md`.
+
 1. **Ler o estado:** `estado.json`, as últimas 20 linhas de `decisoes.md`, `alertas.md` (falhas da fábrica: o episódio que falhou volta a ser enviado, com um ajuste mínimo no JSON para a fábrica rodar de novo) e a bíblia de cada série ativa em `series/`.
 2. **Ler `metricas.json`:** o workflow `metricas` grava ali todo dia às 16h as views, a retenção (TikTok: 3 s, 5 s, 10 s, 30 s) e o placar de votos de cada episódio, já somando as redes (um voto por conta). Se `atualizado` for de outro dia ou houver `avisos`, rode `gh workflow run metricas` ou avise o Pedro. Post que o Pedro fez pelo app e não aparece: peça o link e grave o id em `post.ids_externos` do episódio.
 3. **Votos:** use `placar`. Empate vai para a opção mais tensa.

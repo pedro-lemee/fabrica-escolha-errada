@@ -76,13 +76,16 @@ def montar_corpo(ep, url, contas, capa=None):
     if "tiktok" in redes:
         plataformas.append({"platform": "tiktok", "accountId": contas["tiktok"], "platformOptions": {
             "privacyLevel": "PUBLIC_TO_EVERYONE", "allowComment": True, "allowDuet": True, "allowStitch": True,
-            "commercialContentType": "none", "expressConsentGiven": True, "videoMadeWithAi": True,
+            "commercialContentType": "none", "expressConsentGiven": True,
+            # sem rótulo de IA (decisão do Pedro, 21/dez): animação 2D claramente fictícia; se a rede detectar, ela marca
+            "videoMadeWithAi": False,
             # capa do TikTok: um quadro do próprio vídeo (thumbnailUrl entraria como 1º quadro em conta pessoal)
             **({"videoCoverTimestampMs": int(post["capa_segundo"] * 1000)} if post.get("capa_segundo") is not None else {})}})
     if "youtube" in redes:
         plataformas.append({"platform": "youtube", "accountId": contas["youtube"], "platformOptions": {
             "title": hashtags.titulo_youtube(ep), "visibility": "public", "madeForKids": False,
-            "containsSyntheticMedia": True, "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR",
+            "containsSyntheticMedia": False,  # animação fictícia, sem pessoa real (decisão do Pedro, 21/dez)
+            "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR",
             "categoryId": "24",  # Entretenimento
             "tags": hashtags.tags_youtube(ep),
             **({"thumbnailUrl": capa} if capa else {})}})

@@ -17,6 +17,8 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 - **Postagem 100% automática (21/dez):** a fábrica posta no TikTok e no YouTube pelo Zernio, com capa, título e descrição. O Pedro não precisa mexer em nada; a operação roda com o computador dele desligado (gerente na nuvem às 16h40, render e postagem no GitHub Actions).
 - **Aquecimento das contas:** feito (21/dez: contas pessoais do Pedro convertidas em criador). Interação nas contas continua só manual (termos do TikTok proíbem interação automatizada).
 - **Hashtags:** estratégia de 21/dez em `fabrica/hashtags.py` (TikTok 5 tags do nicho; YouTube 10, com #historiasdeterror #terroranimado #terrorpsicologico primeiro). O episódio só dá 2 hashtags do cenário em `post.hashtags_historia`.
+- **Foco nº 1 (21/dez):** maximizar alcance e retenção em toda história e toda parte (regras no topo de `gerente.md`).
+- **Sem rótulo de IA (21/dez):** a fábrica posta com `videoMadeWithAi` e `containsSyntheticMedia` desligados (animação fictícia, sem pessoa real); se a rede detectar sozinha, ela marca.
 - **Nome:** Escolha Errada (@escolhaerrada). Bio: "Escolha Errada — suspense em que você decide. Vota nos comentários. Parte nova todo dia."
 
 ## Segurança
