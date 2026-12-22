@@ -1,0 +1,212 @@
+{
+  "serie": "plantao-quarto-14",
+  "titulo_serie": "Plantão do Quarto 14",
+  "parte": 1,
+  "cenario": "hospital",
+  "vozes": {
+    "narrador": "m-fish",
+    "neide": "f-fish-madura",
+    "vigia": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "camera": "close",
+      "foco": [0.5, 0.45],
+      "chamada": 14,
+      "relogio": "03:20",
+      "bpm": 96,
+      "sfx": "interfone",
+      "texto": "Três e vinte. Chamada do quarto catorze. Interditado desde 2016.",
+      "destaque": ["catorze.", "2016."],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta14",
+      "camera": "sobe",
+      "bpm": 100,
+      "texto": "Porta lacrada desde a reforma. Lá dentro não tem ninguém.",
+      "destaque": ["lacrada", "ninguém."],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "neide",
+      "plano": "neide",
+      "camera": "close",
+      "foco": [0.48, 0.46],
+      "expressao": "calma",
+      "bpm": 102,
+      "texto": "Cancela. Daqui a dez minutos ele chama de novo.",
+      "destaque": ["ele"],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "camera": "leve",
+      "foco": [0.5, 0.47],
+      "relogio": "03:30",
+      "bpm": 108,
+      "sfx": "interfone",
+      "texto": "Três e trinta. Catorze de novo.",
+      "destaque": ["Catorze"],
+      "tom": "[nervous][surprised]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "corredor",
+      "cortavel": true,
+      "bob_hz": 1.2,
+      "bpm": 110,
+      "texto": "Fim da ala. Só a luz do catorze acesa.",
+      "destaque": ["catorze"],
+      "tom": "[whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto14",
+      "camera": "detalhe",
+      "foco": [0.53, 0.6],
+      "bpm": 116,
+      "texto": "Pela fresta: cama coberta de plástico. E a campainha balançando.",
+      "destaque": ["balançando."],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "ficha",
+      "camera": "leve",
+      "foco": [0.5, 0.55],
+      "bpm": 120,
+      "sfx": "clique",
+      "texto": "Na ficha do leito, a alta assinada... pela Neide.",
+      "destaque": ["Neide."],
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "vigia",
+      "plano": "janela",
+      "camera": "close",
+      "foco": [0.38, 0.42],
+      "vulto": true,
+      "bpm": 126,
+      "sfx": "estatica",
+      "texto": "Posto? Tem alguém na janela do catorze.",
+      "destaque": ["alguém"],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "medicacao",
+      "camera": "detalhe",
+      "foco": [0.5, 0.68],
+      "relogio": "03:36",
+      "bpm": 130,
+      "texto": "Na medicação, um copinho separado: leito catorze, três e quarenta.",
+      "destaque": ["catorze,", "quarenta."],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "neide",
+      "plano": "copa",
+      "camera": "close",
+      "foco": [0.7, 0.5],
+      "expressao": "seria",
+      "relogio": "03:38",
+      "bpm": 132,
+      "texto": "Fui eu que separei. Hoje quem leva é você.",
+      "destaque": ["você."],
+      "tom": "[calm][sighing]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "neide",
+      "cortavel": true,
+      "expressao": "calma",
+      "bpm": 134,
+      "texto": "Ela nem piscou. Só olhava o relógio.",
+      "destaque": ["relógio."],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "camera": "close",
+      "foco": [0.45, 0.47],
+      "chamada": 13,
+      "relogio": "03:40",
+      "bpm": 142,
+      "sfx": "susto",
+      "texto": "Três e quarenta. O catorze apagou. E acendeu o treze.",
+      "destaque": ["treze."],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "posto",
+      "camera": "pan-dir",
+      "descendo": true,
+      "bpm": 148,
+      "sfx": "interfone",
+      "texto": "Treze, doze, onze... vindo até o posto.",
+      "destaque": ["posto."],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "neide",
+      "plano": "neide",
+      "camera": "detalhe",
+      "foco": [0.48, 0.45],
+      "chamada": 0,
+      "descendo": true,
+      "expressao": "medo",
+      "bpm": 152,
+      "texto": "Ou você leva o remédio... ou ele vem buscar.",
+      "destaque": ["remédio...", "buscar."],
+      "tom": "[whispering][anxious]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "LEVAR",
+      "risco": "o remédio, sozinho, até o catorze"
+    },
+    "b": {
+      "palavra": "DESLIGAR",
+      "risco": "o painel, e ele chega calado"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "3h20, plantão noturno. O painel chama o quarto 14 a cada 10 minutos.\nO 14 tá lacrado desde 2016. E a alta dele foi assinada pela sua colega.\n\nVocê decide a Parte 2: comenta LEVAR ou DESLIGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Plantão, 3h20: o painel chama o quarto 14. Ele tá lacrado desde 2016 🏥 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: LEVAR ou DESLIGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": ["tiktok", "youtube"],
+    "data": "2026-12-23",
+    "horario": "15:00",
+    "tags_youtube": ["hospital", "plantao", "enfermagem"],
+    "capa_texto": ["3h20. Chamada do quarto 14.", "ELE TÁ LACRADO", "desde 2016"],
+    "capa_segundo": 30,
+    "hashtags_historia": ["hospital", "plantao"]
+  },
+  "personagens": {
+    "neide": {
+      "cor_legenda": [255, 182, 39],
+      "etiqueta": "NEIDE · ENFERMEIRA"
+    },
+    "vigia": {
+      "cor_legenda": [140, 200, 255],
+      "etiqueta": "VIGIA · RÁDIO",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05
+}
