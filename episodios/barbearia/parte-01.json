@@ -1,0 +1,303 @@
+{
+  "serie": "barbearia",
+  "titulo_serie": "Barbearia",
+  "parte": 1,
+  "cenario": "barbearia",
+  "vozes": {
+    "narrador": "m-fish",
+    "dito": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "espelho",
+      "relogio": "20:00",
+      "bpm": 96,
+      "sfx": "clique",
+      "camera": "geral",
+      "dito": "fundos",
+      "texto": "Oito da noite. O barbeiro saiu. O reflexo dele ficou.",
+      "destaque": [
+        "saiu.",
+        "ficou."
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "fundos",
+      "bpm": 100,
+      "camera": "geral",
+      "texto": "Seu Dito tava nos fundos, no telefone. De costas.",
+      "destaque": [
+        "fundos,",
+        "costas."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "nuca",
+      "bpm": 106,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.72,
+        0.6
+      ],
+      "texto": "No espelho, ele atrás de mim. Navalha na nuca.",
+      "destaque": [
+        "Navalha",
+        "nuca."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "bancada",
+      "bpm": 110,
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.64
+      ],
+      "texto": "A navalha dele tava na bancada. Fechada.",
+      "destaque": [
+        "bancada.",
+        "Fechada."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "dito",
+      "plano": "telefone",
+      "bpm": 112,
+      "camera": "close",
+      "foco": [
+        0.6,
+        0.4
+      ],
+      "texto": "Fica paradinho aí, chefe! É rapidinho!",
+      "destaque": [
+        "paradinho"
+      ],
+      "tom": "[calm][in a hurry tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "reflexo",
+      "relogio": "20:01",
+      "bpm": 114,
+      "camera": "close",
+      "foco": [
+        0.6,
+        0.36
+      ],
+      "texto": "O reflexo não piscava. E a navalha tava na mão errada.",
+      "destaque": [
+        "piscava.",
+        "errada."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "maos",
+      "bpm": 118,
+      "sfx": "clique",
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.42
+      ],
+      "texto": "Mexi um dedo. A navalha apertou.",
+      "destaque": [
+        "dedo.",
+        "apertou."
+      ],
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "ombro",
+      "bpm": 122,
+      "cortavel": true,
+      "aperta": true,
+      "texto": "Respirar mexe o pescoço. Parei de respirar.",
+      "destaque": [
+        "Parei"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "calcada",
+      "bpm": 122,
+      "cortavel": true,
+      "camera": "geral",
+      "texto": "Rua vazia lá fora. Ninguém pra ver.",
+      "destaque": [
+        "Ninguém"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quadro",
+      "relogio": "20:02",
+      "bpm": 128,
+      "sfx": "clique",
+      "camera": "desce",
+      "foco": [
+        0.3,
+        0.6
+      ],
+      "texto": "Fotos do último cliente, desde 79. O de 2026: oito da noite.",
+      "destaque": [
+        "79.",
+        "2026:",
+        "oito"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "dito",
+      "plano": "telefone",
+      "mudo": true,
+      "bpm": 134,
+      "sfx": "estatica",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.34
+      ],
+      "texto": "Alô? Ninguém fala... só barulho de tesoura.",
+      "destaque": [
+        "tesoura."
+      ],
+      "tom": "[uncertain][worried]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta",
+      "relogio": "20:03",
+      "bpm": 140,
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.56,
+        0.24
+      ],
+      "texto": "No vidro da porta, ele também tava.",
+      "destaque": [
+        "vidro",
+        "também"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "nuca",
+      "bpm": 146,
+      "sobe": true,
+      "aperta": true,
+      "camera": "sobe",
+      "foco": [
+        0.7,
+        0.58
+      ],
+      "texto": "A navalha subiu pela nuca. Devagar.",
+      "destaque": [
+        "subiu",
+        "Devagar."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cadeira",
+      "bpm": 150,
+      "sfx": "clique",
+      "dito": "voltando",
+      "camera": "geral",
+      "texto": "Seu Dito desligou. Voltou pra trás da cadeira.",
+      "destaque": [
+        "desligou.",
+        "trás"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "espelho",
+      "bpm": 158,
+      "sfx": "susto",
+      "dito": "atras",
+      "dois": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "No espelho, agora... eram dois.",
+      "destaque": [
+        "eram",
+        "dois."
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "CONTAR",
+      "risco": "pro Dito, que não vê nada"
+    },
+    "b": {
+      "palavra": "VIRAR",
+      "risco": "o pescoço, contra a lâmina"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "20h, último cliente da barbearia. O barbeiro vai atender o telefone nos fundos. No espelho, o reflexo dele fica: atrás de você, com a navalha na sua nuca.\nSe você se mexe, ela aperta. E no quadro de fotos dos clientes, o espaço de 2026 já tem a hora: 20h.\n\nVocê decide a Parte 2: comenta CONTAR ou VIRAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "O barbeiro saiu pra atender o telefone. O reflexo dele ficou atrás de mim 💈 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: CONTAR ou VIRAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-23",
+    "horario": "21:30",
+    "tags_youtube": [
+      "barbearia",
+      "espelho",
+      "barbeiro"
+    ],
+    "capa_texto": [
+      "20h. O barbeiro saiu.",
+      "O REFLEXO DELE FICOU",
+      "com a navalha na minha nuca"
+    ],
+    "capa_segundo": 9,
+    "hashtags_historia": [
+      "barbearia",
+      "espelho"
+    ]
+  },
+  "personagens": {
+    "dito": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "SEU DITO"
+    }
+  },
+  "velocidade": 1.05
+}
