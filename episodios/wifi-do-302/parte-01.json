@@ -1,0 +1,175 @@
+{
+  "serie": "wifi-do-302",
+  "titulo_serie": "Wi-Fi do 302",
+  "parte": 1,
+  "cenario": "wifi",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura",
+    "avo": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "01:04",
+      "bpm": 96,
+      "sfx": "vibra",
+      "tela": {"rede": "EU TE VEJO DO 302"},
+      "texto": "Uma e quatro. O Wi-Fi da vó voltou. Ela morreu em março.",
+      "destaque": ["vó", "morreu"],
+      "tom": "[calm][uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "bpm": 100,
+      "texto": "Moro no 301. O 302 era dela... e tá sem luz.",
+      "destaque": ["dela...", "luz."],
+      "tom": "[uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "celular",
+      "bpm": 104,
+      "texto": "O nome da rede: eu te vejo do 302.",
+      "destaque": ["vejo", "302."],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "roteador",
+      "bpm": 106,
+      "texto": "Esse roteador era dela. O bilhete diz: não desliga nunca.",
+      "destaque": ["desliga", "nunca."],
+      "tom": "[sad][uncertain]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "01:05",
+      "bpm": 110,
+      "sfx": "vibra",
+      "tela": {"rede": "EU TE VEJO DO CORREDOR"},
+      "texto": "Uma e cinco. O nome da rede mudou sozinho.",
+      "destaque": ["mudou", "sozinho."],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "olho",
+      "bpm": 114,
+      "sfx": "clique",
+      "acende_luz": true,
+      "texto": "No olho mágico, a luz de sensor acendeu sozinha.",
+      "destaque": ["acendeu", "sozinha."],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "01:06",
+      "bpm": 120,
+      "sfx": "vibra",
+      "tela": {"rede": "OI, BIBO"},
+      "texto": "Mudou de novo. Bibo... só a vó me chamava assim.",
+      "destaque": ["Bibo...", "vó"],
+      "tom": "[scared][whispering][break]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "celular",
+      "bpm": 124,
+      "sfx": "vibra",
+      "texto": "Filho, não conecta. Sua vó via essa rede antes de morrer.",
+      "destaque": ["não", "conecta."],
+      "tom": "[worried][in a hurry tone]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 130,
+      "sfx": "susto",
+      "tela": {"conectado": true},
+      "texto": "Aí o meu celular conectou sozinho. Eu nem encostei.",
+      "destaque": ["conectou", "sozinho."],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "roteador",
+      "bpm": 134,
+      "apaga_roteador": true,
+      "roteador": false,
+      "texto": "O roteador piscou inteiro... e apagou.",
+      "destaque": ["apagou."],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "01:07",
+      "bpm": 138,
+      "sfx": "vibra",
+      "tela": {"rede": "EU TE VEJO DA SALA"},
+      "texto": "Uma e sete. A rede vinha de dentro de casa.",
+      "destaque": ["dentro", "casa."],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "avo",
+      "plano": "sala",
+      "bpm": 142,
+      "luz": 0.7,
+      "parede_viva": true,
+      "texto": "Bibo? Vem cá, meu bem. A vó tá no 302.",
+      "destaque": ["302."],
+      "tom": "[soft tone][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "reflexo",
+      "relogio": "01:08",
+      "bpm": 148,
+      "sfx": "susto",
+      "tela": {"rede": "TÔ ATRÁS DE VOCÊ"},
+      "texto": "Uma e oito. A tela apagou... e refletiu alguém no sofá.",
+      "destaque": ["alguém", "sofá."],
+      "tom": "[scared][gasping][break]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "reflexo",
+      "bpm": 154,
+      "texto": "Sentada atrás de mim. Do jeitinho que a vó sentava.",
+      "destaque": ["atrás", "vó"],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {"palavra": "OLHAR", "risco": "pra trás, pra quem tá sentada"},
+    "b": {"palavra": "FUGIR", "risco": "pro 302, de onde vem tudo"},
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "1h04. O Wi-Fi da sua vó aparece de novo no celular: EU TE VEJO DO 302.\nEla morreu em março. Você mora no 301, do lado.\n\nVocê decide a Parte 2: comenta OLHAR ou FUGIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "1h04: o Wi-Fi da minha vó voltou: \"EU TE VEJO\"... e ela morreu em março 😨 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: OLHAR ou FUGIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": ["tiktok", "youtube"],
+    "horario": "20:30",
+    "data": "2026-12-22",
+    "tags_youtube": ["suspense", "terror", "pov", "historia de terror", "escolha errada", "voce decide", "shorts", "wifi", "vizinho", "apartamento"],
+    "capa_texto": ["Wi-Fi da vó, 1h04:", "EU TE VEJO DO 302", "...ela morreu em março"],
+    "capa_segundo": 52,
+    "hashtags_historia": ["wifi", "vizinho"]
+  },
+  "personagens": {
+    "mae": {"cor_legenda": [255, 128, 178], "etiqueta": "ÁUDIO DA MÃE", "efeito": "radio"},
+    "avo": {"cor_legenda": [140, 200, 255], "etiqueta": "DE DENTRO DA PAREDE", "efeito": "sussurro"}
+  },
+  "velocidade": 1.05
+}
