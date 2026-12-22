@@ -28,28 +28,16 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 - Conta do TikTok tem de ser **pessoal**. Se o Zernio pedir para virar conta comercial, pare e avise o Pedro.
 - Publicação pública automática está aprovada pelo Pedro **depois** que ele aprovar o vídeo de teste com voz. Antes disso, só render com `"publicar": false`.
 
-## O que já está pronto (20/dez)
+## Como a operação roda (22/dez, 100% autônoma)
 
-- `fabrica/render.py` + `fabrica/visual.py` + `fabrica/cenas/onibus.py`: vídeo 1080x1920 em 2D (testado: 62 s, renderiza em ~1 min com 2 núcleos).
-- `fabrica/voz.py` (Chatterbox), `fabrica/postar.py` (API do Zernio), `.github/workflows/fabrica.yml`.
-- `series/ultimo-onibus.md` (bíblia) e `episodios/ultimo-onibus/parte-01.json` (piloto 1, `"publicar": false`).
-- `gerente.md`: rotina diária do gerente. `estado.json`, `decisoes.md`, `contas.json` (ids a preencher).
-- `marca/`: foto de perfil e banner do YouTube.
-- `ferramentas/preparar_voz.sh`: comprime a gravação do Pedro e salva como segredo.
-
-**Ainda não testado de verdade:** o Chatterbox rodando no GitHub Actions; os campos da API do Zernio (escritos pela documentação em docs.zernio.com); o Zernio aceitar a URL de release do GitHub (ela redireciona).
-
-## Próximos passos, em ordem
-
-1. Conferir `gh auth status`. Criar e enviar o repositório: `gh repo create fabrica-escolha-errada --public --source . --push`.
-2. Teste local: `pip install numpy pillow`, ter `ffmpeg`, rodar `python -m fabrica.render episodios/ultimo-onibus/parte-01.json saida`.
-3. Voz: o Pedro grava 20 s ("Eram 23h47 quando o elevador parou. A luz piscou, e uma mensagem de um número desconhecido chegou no meu celular."). Rodar `ferramentas/preparar_voz.sh <arquivo>`.
-4. Zernio: o Pedro cria a conta (plano grátis), conecta TikTok e YouTube e copia a chave; você salva o segredo. Pegar os ids das contas (painel do Zernio ou API, ver docs.zernio.com) e gravar em `contas.json`.
-5. Rodar o teste no GitHub: `gh workflow run fabrica -f episodio=episodios/ultimo-onibus/parte-01.json`, acompanhar com `gh run watch`, baixar o vídeo da release e mostrar ao Pedro. Corrigir o que falhar.
-6. Perfis (se não houver navegador automatizado, passe ao Pedro os textos e arquivos): YouTube com foto, banner, descrição, "não é para crianças", padrões de upload em português/Entretenimento e verificação por telefone; Página do Facebook vazia com foto e capa; TikTok com foto e bio. Instagram: só reservar o @, com compartilhamento para o Facebook desligado.
-7. Escrever mais 4 pilotos originais (bíblia + Parte 1 cada, cenário novo em `fabrica/cenas/`) seguindo as regras abaixo, e uma fila de 20 premissas em `estado.json`.
-8. Dia 5: legendas dos 2 primeiros pilotos para o Pedro postar no TikTok entre 19h e 21h; liberar `"publicar": true` no YouTube.
-9. Gerente diário: no claude.ai, criar uma tarefa agendada às 16h40 com o prompt "Siga gerente.md do repositório fabrica-escolha-errada". Requer GitHub conectado ao claude.ai (com o app do Claude no repositório) e o conector do Zernio (`https://mcp.zernio.com/mcp`).
+- **16h40, gerente (tarefa agendada do Claude na nuvem):** segue `gerente.md` à risca. Escreve os episódios da noite num ramo `claude/...` (um push só por ramo). O `gerente.md` manda mais que o prompt da tarefa quando os dois discordam.
+- **`integrar` (GitHub Actions):** junta o ramo na main (só aceita `episodios/`, `series/`, `fabrica/cenas/`, `estado.json`, `decisoes.md`) e dispara a `fabrica` para cada episódio novo.
+- **`fabrica`:** voz (Fish Audio), vídeo, capa e agendamento no Zernio nas duas redes. Antes de postar, confere no Zernio se a parte já tem post (não duplica). Falhas vão para `alertas.md`.
+- **`metricas` (15h20, 16h, 16h25):** grava `metricas.json` com views, tempo médio (s), conclusão, placar somado das redes (o oficial, decisão do Pedro), a agenda do Zernio e avisos. Se o Zernio falhar, não grava por cima.
+- **Na nuvem, `gh workflow run` não funciona:** use `gh api -X POST repos/pedro-lemee/fabrica-escolha-errada/actions/workflows/<arquivo>.yml/dispatches -f ref=main`.
+- **Workflows de apoio:** `adiar-post` (segura um post agendado sem apagar), `conferir-posts`, `diagnostico-votos`, `editar-post`, `publicar-agora`.
+- **Limites conhecidos:** a curva de retenção do TikTok não vem pela API do Zernio (o gerente julga por views e tempo médio); a API pode não trazer todos os comentários.
+- **O Pedro só entra** se o gerente avisar: fábrica falhou 2 vezes, conta pediu login, alerta de voz ou horário que ficou vazio mesmo com os pilotos de reserva (`series/prontos/`).
 
 ## Regras de roteiro e retenção (resumo da aba "Retenção e roteiros")
 

@@ -260,6 +260,12 @@ def coletar(chave):
             for i in itens:
                 if i.pop("segurado", False):
                     i["substituido"] = True
+        # duas versões da mesma parte no ar/agendadas: só a mais recente vale (a velha foi apagada ou trocada)
+        validos = sorted((i for i in itens if not i.get("substituido") and i.get("quando")),
+                         key=lambda i: i["quando"])
+        for i in validos[:-1]:
+            if set(i["redes"]) == set(validos[-1]["redes"]):
+                i["substituido"] = True
     # placar somando as redes (o placar oficial é o que o Zernio mostra; decisão do Pedro, 22/dez)
     for ep_id, redes in saida["episodios"].items():
         placar = {}
@@ -270,7 +276,9 @@ def coletar(chave):
         for rede, item in list(redes.items()):
             if not isinstance(item, dict) or rede == "placar":
                 continue
-            if "erro" in item:
+            if item.get("erro") == 404:
+                saida["avisos"].append(f"{ep_id} {rede}: post não encontrado na rede (provavelmente apagado)")
+            elif "erro" in item:
                 saida["avisos"].append(f"{ep_id} {rede}: comentários não lidos (erro {item['erro']})")
             elif (item.get("comentarios") or 0) > 0 and not item.get("comentarios_lidos"):
                 saida["avisos"].append(f"{ep_id} {rede}: {item['comentarios']} comentários na rede, nenhum lido pela API")
