@@ -157,7 +157,8 @@
       "ameaca": "vigia-escondido",
       "tela": "pareamento-bluetooth",
       "cenario": "casa",
-      "relacao": "sozinho"
+      "relacao": "sozinho",
+      "estrutura": "ja-esta-dentro"
     },
     {
       "serie": "entrega-errada",
@@ -170,7 +171,8 @@
       "ameaca": "alguem-escondido-dentro-de-casa",
       "tela": "app-de-entrega",
       "cenario": "casa",
-      "relacao": "desconhecido"
+      "relacao": "desconhecido",
+      "estrutura": "ja-esta-dentro"
     },
     {
       "serie": "apagao",
@@ -183,7 +185,8 @@
       "ameaca": "luz-atrai-a-coisa",
       "tela": "mensagens-dos-vizinhos",
       "cenario": "bairro",
-      "relacao": "vizinhos"
+      "relacao": "vizinhos",
+      "estrutura": "cerco"
     },
     {
       "serie": "telefone-fixo",
@@ -196,7 +199,8 @@
       "ameaca": "duplo-de-voce",
       "tela": "historico-de-chamadas",
       "cenario": "rua",
-      "relacao": "voce-mesmo"
+      "relacao": "voce-mesmo",
+      "estrutura": "aviso-para-nao-voltar"
     },
     {
       "serie": "gps-da-garagem",
@@ -209,7 +213,8 @@
       "ameaca": "algo-vem-ate-voce",
       "tela": "tela-do-gps",
       "cenario": "garagem-carro",
-      "relacao": "sozinho"
+      "relacao": "sozinho",
+      "estrutura": "algo-se-aproxima"
     },
     {
       "serie": "pedagio-km77",
@@ -222,7 +227,8 @@
       "ameaca": "perigo-adiante-na-estrada",
       "tela": "comprovante-e-placas-de-km",
       "cenario": "estrada",
-      "relacao": "desconhecido"
+      "relacao": "desconhecido",
+      "estrutura": "nao-pode-passar-do-limite"
     },
     {
       "serie": "plantao-quarto-14",
@@ -235,7 +241,8 @@
       "ameaca": "paciente-que-nao-existe",
       "tela": "painel-de-chamadas",
       "cenario": "hospital",
-      "relacao": "colegas"
+      "relacao": "colegas",
+      "estrutura": "chamado-impossivel"
     },
     {
       "serie": "caixa-eletronico",
@@ -248,7 +255,8 @@
       "ameaca": "perseguidor-atras-de-voce",
       "tela": "tela-do-caixa",
       "cenario": "rua-comercio",
-      "relacao": "desconhecido"
+      "relacao": "desconhecido",
+      "estrutura": "perseguicao"
     },
     {
       "serie": "orelhao",
@@ -261,7 +269,8 @@
       "ameaca": "voz-desconhecida-que-te-conhece",
       "tela": "orelhao",
       "cenario": "rua",
-      "relacao": "desconhecido"
+      "relacao": "desconhecido",
+      "estrutura": "chamado-impossivel"
     },
     {
       "serie": "estacionamento-subsolo",
@@ -274,7 +283,8 @@
       "ameaca": "coisa-no-escuro-avanca",
       "tela": "ticket-e-painel-de-luzes",
       "cenario": "estacionamento",
-      "relacao": "sozinho"
+      "relacao": "sozinho",
+      "estrutura": "preso-num-lugar-fechando"
     },
     {
       "serie": "faculdade-noturna",
@@ -287,7 +297,8 @@
       "ameaca": "professor-que-nao-deixa-sair",
       "tela": "quadro-e-grupo-da-turma",
       "cenario": "faculdade",
-      "relacao": "colegas"
+      "relacao": "colegas",
+      "estrutura": "preso-num-lugar-fechando"
     },
     {
       "serie": "hotel-quarto-7",
@@ -300,7 +311,8 @@
       "ameaca": "batida-proibida",
       "tela": "papel-do-hotel",
       "cenario": "hotel",
-      "relacao": "desconhecido"
+      "relacao": "desconhecido",
+      "estrutura": "alguem-quer-entrar"
     },
     {
       "serie": "vigia-da-obra",
@@ -313,7 +325,120 @@
       "ameaca": "alguem-no-predio-vazio",
       "tela": "radio-do-canteiro",
       "cenario": "obra",
-      "relacao": "colegas"
+      "relacao": "colegas",
+      "estrutura": "luz-onde-nao-devia"
+    },
+    {
+      "serie": "supermercado-fechando",
+      "titulo": "Supermercado Fechando",
+      "premissa": "21h58, supermercado fechando. O alto-falante chama seu nome e pede pra você ir ao caixa 3. Só tem você na loja, e o caixa 3 tá desligado desde o incêndio de 2009.",
+      "tela_da_serie": "alto-falante + cupom fiscal",
+      "potencial": 5,
+      "por_que": "lugar que todo mundo frequenta; voz no alto-falante sabe seu nome",
+      "gancho": "alto-falante-chama-seu-nome",
+      "ameaca": "funcionario-que-nao-existe",
+      "tela": "cupom-fiscal-e-alto-falante",
+      "cenario": "supermercado",
+      "relacao": "desconhecido",
+      "estrutura": "preso-num-lugar-fechando"
+    },
+    {
+      "serie": "sessao-das-23h",
+      "titulo": "Sessão das 23h",
+      "premissa": "Sessão das 23h, sala de cinema vazia. No meio do filme, a atriz na tela para de atuar, olha pra sua poltrona e diz: 'fileira G, assento 12. Não levanta'.",
+      "tela_da_serie": "telão + ingresso",
+      "potencial": 5,
+      "por_que": "a tela fala com você; cinema é programa de todo brasileiro",
+      "gancho": "a-tela-fala-com-voce",
+      "ameaca": "o-filme-sai-da-tela",
+      "tela": "telao-e-ingresso",
+      "cenario": "cinema",
+      "relacao": "sozinho",
+      "estrutura": "nao-pode-levantar"
+    },
+    {
+      "serie": "esteira-ao-lado",
+      "titulo": "Esteira ao Lado",
+      "premissa": "5h da manhã, academia vazia. A esteira do lado liga sozinha e acompanha o seu ritmo. O visor dela mostra: 'SE VOCÊ PARAR, ELE ALCANÇA'.",
+      "tela_da_serie": "visor da esteira",
+      "potencial": 4,
+      "por_que": "relógio embutido no próprio exercício; academia é rotina",
+      "gancho": "maquina-da-uma-ordem",
+      "ameaca": "algo-invisivel-correndo-ao-lado",
+      "tela": "visor-da-esteira",
+      "cenario": "academia",
+      "relacao": "sozinho",
+      "estrutura": "nao-pode-parar"
+    },
+    {
+      "serie": "lavanderia",
+      "titulo": "Lavanderia",
+      "premissa": "0h30, lavanderia de autoatendimento. A máquina 4 termina e, dentro dela, tem uma camisa sua que você nunca trouxe, com uma mancha e um bilhete: 'você esqueceu ontem'. Ontem você não saiu de casa.",
+      "tela_da_serie": "painel das máquinas",
+      "potencial": 4,
+      "por_que": "objeto seu onde não devia estar; mistério de várias partes",
+      "gancho": "objeto-seu-onde-nao-devia",
+      "ameaca": "alguem-vivendo-sua-vida",
+      "tela": "painel-das-maquinas",
+      "cenario": "lavanderia",
+      "relacao": "desconhecido",
+      "estrutura": "investigacao"
+    },
+    {
+      "serie": "rodoviaria",
+      "titulo": "Rodoviária",
+      "premissa": "2h, rodoviária. O painel anuncia seu ônibus: plataforma 9, destino 'NENHUM'. O guichê te entrega a última passagem, já impressa com seu nome.",
+      "tela_da_serie": "painel de partidas + passagem",
+      "potencial": 4,
+      "por_que": "passagem com seu nome = contradição imediata; viagem é cotidiano",
+      "gancho": "passagem-com-seu-nome",
+      "ameaca": "viagem-sem-volta",
+      "tela": "painel-de-partidas",
+      "cenario": "rodoviaria",
+      "relacao": "desconhecido",
+      "estrutura": "embarcar-ou-nao"
+    },
+    {
+      "serie": "barbearia",
+      "titulo": "Barbearia",
+      "premissa": "20h, último cliente da barbearia. O barbeiro para de cortar, mas no espelho o reflexo dele continua com a navalha na sua nuca.",
+      "tela_da_serie": "espelho + cadeira",
+      "potencial": 4,
+      "por_que": "reflexo que desobedece; perigo encostado no pescoço",
+      "gancho": "reflexo-desobedece",
+      "ameaca": "reflexo-que-age",
+      "tela": "espelho",
+      "cenario": "barbearia",
+      "relacao": "desconhecido",
+      "estrutura": "nao-pode-se-mexer"
+    },
+    {
+      "serie": "praia-a-noite",
+      "titulo": "Praia à Noite",
+      "premissa": "23h, praia vazia. O mar recua cem metros em dez segundos. A bandeira do posto do salva-vidas troca sozinha de verde pra preta, uma cor que não existe.",
+      "tela_da_serie": "bandeira e placa do posto",
+      "potencial": 3,
+      "por_que": "natureza quebrando a regra; lugar de férias de todo brasileiro",
+      "gancho": "natureza-quebra-a-regra",
+      "ameaca": "coisa-que-vem-do-mar",
+      "tela": "bandeira-do-posto",
+      "cenario": "praia",
+      "relacao": "sozinho",
+      "estrutura": "fuga"
+    },
+    {
+      "serie": "biblioteca",
+      "titulo": "Biblioteca",
+      "premissa": "22h01, biblioteca da faculdade. As luzes apagam com você lá dentro e o sistema de empréstimo imprime uma ficha: 'devolva o que você levou até 22h30'. Você não levou nada.",
+      "tela_da_serie": "ficha de empréstimo + relógio da parede",
+      "potencial": 3,
+      "por_que": "cobrança misteriosa com prazo; público universitário",
+      "gancho": "cobranca-misteriosa-com-prazo",
+      "ameaca": "dono-do-livro",
+      "tela": "ficha-de-emprestimo",
+      "cenario": "biblioteca",
+      "relacao": "sozinho",
+      "estrutura": "prazo"
     }
   ],
   "falhas_seguidas": 0,
@@ -330,7 +455,8 @@
       "ameaca": "imitador-de-voz",
       "tela": "conversa-no-celular",
       "cenario": "casa",
-      "relacao": "familia"
+      "relacao": "familia",
+      "estrutura": "alguem-quer-entrar"
     },
     "alerta-extremo": {
       "piloto": "2026-12-21 11:00",
@@ -338,7 +464,8 @@
       "ameaca": "coisa-la-fora-que-nao-se-pode-olhar",
       "tela": "alerta-de-emergencia",
       "cenario": "casa-janela",
-      "relacao": "sozinho"
+      "relacao": "sozinho",
+      "estrutura": "nao-pode-olhar"
     },
     "o-1204": {
       "piloto": "2026-12-21 11:30",
@@ -346,7 +473,8 @@
       "ameaca": "morto-que-quer-entrar",
       "tela": "cameras-e-caderno",
       "cenario": "trabalho-noturno",
-      "relacao": "desconhecido"
+      "relacao": "desconhecido",
+      "estrutura": "alguem-quer-entrar"
     },
     "ultimo-onibus": {
       "piloto": "2026-12-21 12:00",
@@ -354,7 +482,8 @@
       "ameaca": "passageiro-estranho",
       "tela": "letreiro-do-onibus",
       "cenario": "transporte",
-      "relacao": "desconhecido"
+      "relacao": "desconhecido",
+      "estrutura": "preso-em-movimento"
     },
     "grupo-da-familia": {
       "piloto": "2026-12-22 19:30",
@@ -362,7 +491,9 @@
       "ameaca": "imitador-de-voz",
       "tela": "conversa-no-celular",
       "cenario": "casa",
-      "relacao": "familia"
+      "relacao": "familia",
+      "estrutura": "alguem-quer-entrar",
+      "nota": "segurado no Zernio em 22/dez (clone da Não Abre); não foi ao ar"
     },
     "camera-da-sala": {
       "piloto": "2026-12-22 20:00",
@@ -370,7 +501,8 @@
       "ameaca": "presenca-invisivel",
       "tela": "app-de-camera",
       "cenario": "casa",
-      "relacao": "familia"
+      "relacao": "familia",
+      "estrutura": "ja-esta-dentro"
     },
     "wifi-do-302": {
       "piloto": "2026-12-22 20:30",
@@ -378,11 +510,41 @@
       "ameaca": "morto-que-se-aproxima",
       "tela": "lista-de-wifi",
       "cenario": "apartamento",
-      "relacao": "familia"
+      "relacao": "familia",
+      "estrutura": "algo-se-aproxima"
     }
   },
   "pilotos_descartados_parecidos": {
     "chamada-de-video": "avó + câmera: repete família (Não Abre, Wi-Fi) e câmera (Câmera da Sala)",
     "regras-do-apartamento": "regras escritas numeradas: repete O 1204"
-  }
+  },
+  "lugares_do_dia_a_dia": [
+    "supermercado",
+    "cinema",
+    "academia",
+    "lavanderia",
+    "rodoviaria",
+    "barbearia",
+    "praia",
+    "biblioteca",
+    "hospital",
+    "escola-faculdade",
+    "escritorio",
+    "padaria",
+    "feira",
+    "posto-de-gasolina",
+    "estacionamento",
+    "estrada",
+    "balsa-rio",
+    "sitio",
+    "shopping",
+    "estadio",
+    "festa",
+    "consultorio",
+    "banco",
+    "hotel",
+    "obra",
+    "onibus",
+    "trem"
+  ]
 }
