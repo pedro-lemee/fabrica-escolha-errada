@@ -5,6 +5,20 @@ Planos: app (o celular na mão com a imagem ao vivo da sala), tela_cheia (a imag
 cheia, com zoom), sofa (o lugar vazio do seu lado, olhando pela sala) e camera (a câmera na prateleira, com o
 alto-falante, os LEDs infravermelhos e a placa "SORRIA").
 
+Planos novos para as Partes 2 a 5 (a história sai do sofá):
+- mundo real, com as mãos do POV: corredor (lanterna do celular; "porta_abre": true abre a porta do fundo),
+  porta_quarto (mão na maçaneta do quarto da Mãe; "abrindo", "sombra" = pés passando por baixo, "frio"),
+  cozinha ("geladeira": true abre a geladeira), varanda (o app na mão; "mini": "seu_lugar" | "vazio"),
+  area_servico (quadro de luz e varal; "disjuntor": true puxa a luz, "sem_luz": true já escuro; a caixinha da
+  internet continua piscando) e porta_entrada (fechadura digital; "mae": "chegando" | true = a Mãe na fresta
+  da corrente; "fechadura": "trancada" | "aberta" | "desconhecida").
+- outras câmeras do app, cada uma com o seu carimbo de hora ("hora_cam" e "data_cam" trocam; "gravacao": true
+  mostra uma gravação antiga com barra de tempo): cam_sala_lado (CAM 01 girada para o corredor e a porta da rua;
+  "moca" / "voce": "meio" | "seu_lugar" | "sofa" | "em_pe" | "corredor" | "porta"; "fechadura": "aberta"),
+  cam_quarto (CAM 02, quarto da Mãe, preto e branco; "pose": "deitada" | "sentada" | "vazia"), cam_cozinha
+  (CAM 03 em cima da geladeira, olho de peixe; "voce": true | "frente", "moca": "porta" | "mesa" | "atras") e
+  cam_portaria (câmera do térreo do prédio; "mae": true | "parada", "moca": "porta" | "escada" | "atras").
+
 Paleta própria: vinho-noite da sala (#1C0E15), vermelho dos LEDs infravermelhos (#FF2D55), cinza-lilás da
 imagem noturna (#CFC4DC) e o azul de "SEM SINAL" da TV (#3A48D8). A Coisa só existe na imagem da câmera:
 no sofá de verdade só aparece a almofada afundando.
@@ -17,7 +31,7 @@ import math
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-from fabrica.visual import W, H, BRANCO, CINZA, brilho, gradiente_vertical, fonte
+from fabrica.visual import W, H, BRANCO, CINZA, brilho, gradiente_vertical, fonte, personagem
 
 # ------------------------------------------------------------------ paleta
 VINHO = (28, 14, 21)
@@ -46,6 +60,130 @@ FEED_W, FEED_H = 800, 880
 CAIXA_FIG = (468, 596, 656, 1240)
 CAIXA_FIG_OMBRO = (590, 612, 790, 1240)
 CAIXA_VOCE = (708, 600, 934, 1130)
+
+# câmeras novas do app (Partes 2 a 5): cada uma com o seu carimbo de hora (formato, segundos e canto próprios)
+CAMS = {
+    "cam_sala_lado": {"nome": "CAM 01 · SALA", "extra": "PTZ 70°", "data": "22-12-2026", "seg0": 7, "canto": "topo"},
+    "cam_quarto": {"nome": "CAM 02 · QUARTO DA MÃE", "extra": "P&B", "data": "2026/12/22", "seg0": 31, "canto": "topo"},
+    "cam_cozinha": {"nome": "CAM 03 · COZINHA", "extra": "IR", "data": "22.12.2026 TER", "seg0": 48, "canto": "baixo"},
+    "cam_portaria": {"nome": "PORTARIA · TÉRREO", "extra": "DVR CH4", "data": "22/12/26", "seg0": 3, "canto": "baixo"},
+}
+
+
+def _idx_barril(k=0.08):
+    """Índices da lente olho de peixe das câmeras de canto (calculados uma vez; os cantos ficam pretos)."""
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    nx, ny = (x - W / 2) / (W / 2), (y - H / 2) / (W / 2)
+    f = (1 + k * (nx * nx + ny * ny)) / (1 + k * (H / W) ** 2)
+    sx = (W / 2 + (x - W / 2) * f).astype(np.int32)
+    sy = (H / 2 + (y - H / 2) * f).astype(np.int32)
+    fora = (sx < 0) | (sx >= W) | (sy < 0) | (sy >= H)
+    return np.clip(sy, 0, H - 1), np.clip(sx, 0, W - 1), fora
+
+
+def _luz_ir(L, cx, cy, rx, ry, minimo=0.24, ganho=1.22):
+    """Luz do infravermelho da câmera: centro claro, bordas escuras."""
+    arr = np.asarray(L).astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    dist = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+    arr *= np.clip(ganho - dist * 0.8, minimo, 1.15)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(1.2))
+
+
+def _spr_em_pe(quem, passo=0):
+    """Pessoa de pé vista pela câmera (tons de cinza, 260x700, pés embaixo no centro).
+    quem: "moca" (a Moça, olhos brilhando), "voce" (de frente, celular aceso), "voce_costas", "mae" (uniforme)."""
+    spr = Image.new("RGBA", (260, 700), (0, 0, 0, 0))
+    d = ImageDraw.Draw(spr)
+    c = 130
+    g = _cinza
+    if quem == "moca":
+        pe = g(206)
+        d.rounded_rectangle((c - 34, 500, c - 14, 676), radius=9, fill=g(168))
+        d.rounded_rectangle((c + 14, 500, c + 34, 676), radius=9, fill=g(168))
+        d.ellipse((c - 42, 664, c - 6, 690), fill=pe)
+        d.ellipse((c + 6, 664, c + 42, 690), fill=pe)
+        d.polygon([(c - 44, 150), (c + 44, 150), (c + 66, 540), (c - 66, 540)], fill=g(178))
+        for x in (-22, 0, 22):
+            d.line((c + x, 180, c + x * 1.5, 530), fill=g(158), width=4)
+        d.line((c - 42, 160, c - 60, 340, c - 56, 500), fill=g(196), width=16, joint="curve")
+        d.line((c + 42, 160, c + 60, 340, c + 56, 500), fill=g(196), width=16, joint="curve")
+        for k in range(4):  # dedos compridos
+            d.line((c - 64 + k * 5, 496, c - 68 + k * 7, 550), fill=pe, width=4)
+            d.line((c + 48 + k * 5, 496, c + 46 + k * 7, 550), fill=pe, width=4)
+        d.polygon([(c - 58, 40), (c + 58, 40), (c + 64, 320), (c + 34, 330), (c + 20, 150), (c - 20, 150),
+                   (c - 34, 330), (c - 64, 320)], fill=g(34))
+        d.rectangle((c - 10, 120, c + 10, 160), fill=pe)
+        d.ellipse((c - 40, 22, c + 40, 136), fill=pe)
+        d.chord((c - 56, 0, c + 56, 100), 180, 360, fill=g(34))
+        d.polygon([(c - 56, 30), (c - 12, 18), (c - 30, 96), (c - 50, 160)], fill=g(34))  # mecha no rosto
+        for lado in (-1, 1):
+            ex = c + lado * 18 + 4
+            d.ellipse((ex - 12, 70, ex + 12, 90), fill=g(110))
+            d.ellipse((ex - 6, 74, ex + 6, 86), fill=g(255))
+        d.line((c - 8, 116, c + 14, 118), fill=g(120), width=3)
+    elif quem in ("voce", "voce_costas"):
+        d.rounded_rectangle((c - 40, 420, c - 6, 670), radius=14, fill=g(80))  # calça de moletom
+        d.rounded_rectangle((c + 6, 420, c + 40, 670), radius=14, fill=g(80))
+        d.ellipse((c - 50, 656, c - 2, 686), fill=g(140))  # chinelos
+        d.ellipse((c + 2, 656, c + 50, 686), fill=g(140))
+        d.rounded_rectangle((c - 70, 150, c + 70, 450), radius=50, fill=g(108))  # moletom
+        d.rectangle((c - 12, 130, c + 12, 160), fill=g(150))
+        if quem == "voce":
+            d.line((c, 170, c, 300), fill=g(96), width=4)
+            d.polygon([(c - 66, 190), (c - 40, 180), (c - 6, 330), (c - 26, 344)], fill=g(100))
+            d.polygon([(c + 66, 190), (c + 40, 180), (c + 6, 330), (c + 26, 344)], fill=g(100))
+            d.rounded_rectangle((c - 22, 300, c + 22, 344), radius=6, fill=g(252))  # celular aceso
+            d.ellipse((c - 38, 44, c + 38, 146), fill=g(196))  # rosto iluminado pelo celular
+            d.chord((c - 46, 16, c + 46, 120), 180, 360, fill=g(60))
+            for lado in (-1, 1):  # olhos arregalados, sobrancelha de medo
+                d.ellipse((c + lado * 17 - 8, 92, c + lado * 17 + 8, 106), fill=g(250))
+                d.ellipse((c + lado * 17 - 3, 96, c + lado * 17 + 3, 102), fill=g(30))
+                d.line((c + lado * 6, 80, c + lado * 28, 86), fill=g(70), width=4)
+            d.ellipse((c - 6, 120, c + 6, 134), fill=g(80))
+        else:
+            d.rounded_rectangle((c - 90, 172, c - 58, 420), radius=14, fill=g(100))
+            d.rounded_rectangle((c + 58, 172, c + 90, 420), radius=14, fill=g(100))
+            d.chord((c - 62, 136, c + 62, 230), 180, 360, fill=g(92))  # capuz
+            d.ellipse((c - 46, 18, c + 46, 144), fill=g(60))  # cabeça de costas: só cabelo
+            d.arc((c - 40, 24, c + 40, 120), 200, 300, fill=g(84), width=5)
+            d.rounded_rectangle((c + 60, 300, c + 92, 350), radius=6, fill=g(240))  # luz do celular na mão
+    elif quem == "mae":
+        p = 8 if passo else -8
+        d.rounded_rectangle((c - 38 + p, 420, c - 6 + p, 670), radius=12, fill=g(176))  # calça do uniforme
+        d.rounded_rectangle((c + 6 - p, 420, c + 38 - p, 670), radius=12, fill=g(176))
+        d.ellipse((c - 48 + p, 656, c - 2 + p, 686), fill=g(232))
+        d.ellipse((c + 2 - p, 656, c + 48 - p, 686), fill=g(232))
+        d.rounded_rectangle((c - 66, 150, c + 66, 450), radius=40, fill=g(192))  # blusa do uniforme
+        d.polygon([(c - 20, 150), (c + 20, 150), (c, 196)], fill=g(150))
+        d.polygon([(c - 72, 160), (c - 40, 150), (c - 44, 446), (c - 76, 436)], fill=g(112))  # casaco aberto
+        d.polygon([(c + 72, 160), (c + 40, 150), (c + 44, 446), (c + 76, 436)], fill=g(112))
+        d.line((c - 50, 156, c + 46, 330), fill=g(60), width=8)  # alça da bolsa
+        d.rounded_rectangle((c + 40, 300, c + 106, 404), radius=14, fill=g(84))
+        d.rectangle((c - 34, 232, c - 6, 254), fill=g(244))  # crachá
+        d.rectangle((c - 10, 118, c + 10, 156), fill=g(180))
+        d.ellipse((c - 40, 30, c + 40, 140), fill=g(198))
+        d.chord((c - 44, 20, c + 44, 104), 180, 360, fill=g(44))
+        d.ellipse((c - 20, 0, c + 20, 36), fill=g(44))  # coque
+        for lado in (-1, 1):  # olhar preocupado pra câmera
+            d.ellipse((c + lado * 16 - 7, 78, c + lado * 16 + 7, 92), fill=g(36))
+            d.line((c + lado * 6, 66, c + lado * 28, 72), fill=g(50), width=4)
+        d.arc((c - 12, 110, c + 12, 126), 200, 340, fill=g(90), width=3)
+    return spr
+
+
+def _colar_l(L, spr, pe_x, pe_y, esc, escurece=1.0, ate_y=None):
+    """Cola um sprite em pé (cinza) na imagem noturna L com os pés em (pe_x, pe_y) e escala esc.
+    ate_y corta o que fica abaixo dessa linha (pessoa atrás de uma mesa)."""
+    w, h = max(1, int(spr.width * esc)), max(1, int(spr.height * esc))
+    s = spr.resize((w, h), Image.BILINEAR)
+    x0, y0 = int(pe_x - w / 2), int(pe_y - h * 0.985)
+    if ate_y is not None and ate_y - y0 < h:
+        s = s.crop((0, 0, w, max(1, int(ate_y - y0))))
+    cinza = s.convert("L")
+    if escurece < 1.0:
+        cinza = cinza.point(lambda v: int(v * escurece))
+    L.paste(cinza, (x0, y0), s.getchannel("A"))
 
 
 # ------------------------------------------------------------------ auxiliares
@@ -108,7 +246,15 @@ def _cinza(v):
 
 # ------------------------------------------------------------------ cenário
 class Cenario:
-    Y_LEGENDA = {"app": 300, "tela_cheia": 1700, "sofa": 1745, "camera": 1660}
+    Y_LEGENDA = {"app": 300, "tela_cheia": 1700, "sofa": 1745, "camera": 1660,
+                 "corredor": 1300, "porta_quarto": 1010, "cozinha": 1560, "varanda": 1170, "area_servico": 1790,
+                 "porta_entrada": 1640, "cam_sala_lado": 1720, "cam_quarto": 1720, "cam_cozinha": 1720,
+                 "cam_portaria": 1720}
+    PLANOS_DE_TEXTO = ("cam_", "porta_entrada")  # imagem de câmera com carimbo e a tela da fechadura: close leve
+    LUGAR = {"app": "sala", "tela_cheia": "sala", "sofa": "sala", "camera": "sala", "cam_sala_lado": "sala",
+             "corredor": "corredor", "porta_quarto": "corredor", "cam_quarto": "quarto", "cozinha": "cozinha",
+             "cam_cozinha": "cozinha", "varanda": "varanda", "area_servico": "area de servico",
+             "porta_entrada": "entrada", "cam_portaria": "portaria"}
     BALANCO = 0.4  # sentado no sofá, celular na mão
     PLANO_FINAL = "camera"
     MAOS = {}  # as mãos do POV são desenhadas aqui (segurando o celular)
@@ -142,6 +288,7 @@ class Cenario:
         self.mancha_afunda = self._mancha_afunda()
         self.base_camera = self._base_camera()
         self._montar_app()
+        self._montar_novos()
 
     # ------------------------------------------------ som ambiente
     def ambiente(self, n, tt, rng):
@@ -1033,6 +1180,1159 @@ class Cenario:
         img.paste(reg, caixa[:2])
         d = ImageDraw.Draw(img)
         self._maos_app(d, ox, oy, t, False)
+        return img
+
+    # ================================================================== PLANOS NOVOS (Partes 2 a 5)
+    # A história sai do sofá. Mundo real (colorido, com as mãos do POV): corredor, porta_quarto, cozinha,
+    # varanda, area_servico. Outras câmeras do app, cada uma com o seu carimbo de hora: cam_sala_lado (a CAM 01
+    # girada, olhando o corredor e a porta da rua), cam_quarto (CAM 02, quarto da Mãe, preto e branco),
+    # cam_cozinha (CAM 03, lente olho de peixe em cima da geladeira) e cam_portaria (câmera do térreo do prédio).
+    # A Moça continua só existindo na lente: nos planos do mundo real ela nunca aparece.
+
+    def _montar_novos(self):
+        v = np.arange(256) / 255.0
+        self.lut_pb = list((8 + 240 * np.clip(v ** 1.15 * 1.06, 0, 1)).astype(int)) * 3
+        self.barril = _idx_barril(0.08)
+        self.pessoas = {q: _spr_em_pe(q) for q in ("moca", "voce", "voce_costas")}
+        self.pessoas["mae"] = _spr_em_pe("mae", 0)
+        self.pessoas["mae_2"] = _spr_em_pe("mae", 1)
+        self.base_quarto = self._base_cam_quarto()
+        self.base_cozinha_cam = self._base_cam_cozinha()
+        self.base_portaria = self._base_cam_portaria()
+        self.base_sala_lado = self._base_cam_sala_lado()
+        self._base_corredor()
+        self.base_porta_quarto = self._base_porta_quarto()
+        self.base_cozinha = self._base_cozinha()
+        self._base_varanda()
+        self.base_area = self._base_area_servico()
+        self._base_porta_entrada()
+
+    # ------------------------------------------------ comum às câmeras novas
+    def _cctv(self, L, t, lt, beat, olho=False, pb=False):
+        """Faixa rolando, chiado, lente olho de peixe (opcional) e a cor da visão noturna (lilás ou P&B)."""
+        yf = int((t * 380) % (H + 600)) - 300
+        L.paste(255, (0, yf), self.faixa)
+        L = ImageChops.add(L, self.ruidos[int(t * 15) % 4], 1.0, -12 if pb else -16)
+        if olho:
+            sy, sx, fora = self.barril
+            a = np.asarray(L)[sy, sx]
+            a[fora] = 0
+            L = Image.fromarray(a, "L")
+        img = L.convert("RGB").point(self.lut_pb if pb else self.lut)
+        if beat.get("sfx") == "susto" and lt < 0.45:  # a imagem chega em blocos tortos
+            rng = np.random.default_rng(int(lt * 30) + 7)
+            for _ in range(9):
+                yb = int(rng.uniform(0, H - 120))
+                hb = int(rng.uniform(30, 120))
+                img.paste(img.crop((0, yb, W, yb + hb)), (int(rng.uniform(-90, 90)), yb))
+        return img
+
+    def _moldura_cam(self, img, plano, estado, beat, t, lt):
+        """Carimbo de hora próprio de cada câmera, nome, REC (ou GRAVAÇÃO antiga com barra) e cantos."""
+        d = ImageDraw.Draw(img)
+        cam = CAMS[plano]
+        f = fonte("xb", 34)
+        x0, y0, x1, y1 = 30, 220, W - 30, 1530
+        hora = beat.get("hora_cam") or estado.get("relogio", "23:50")
+        data = beat.get("data_cam") or cam["data"]
+        carimbo = f"{data}  {hora}:{int(cam['seg0'] + t) % 60:02d}"
+        kw = {"font": f, "fill": (236, 230, 244), "stroke_width": 3, "stroke_fill": (0, 0, 0)}
+        yb = y1 - f.size - 18
+        if cam["canto"] == "topo":
+            d.text((x0 + 18, y0 + 12), carimbo, **kw)
+            d.text((x0 + 18, yb), cam["nome"], **kw)
+            d.text((x1 - d.textlength(cam["extra"], font=f) - 18, yb), cam["extra"], **kw)
+        else:
+            d.text((x0 + 18, y0 + 12), cam["nome"], **kw)
+            d.text((x1 - d.textlength(carimbo, font=f) - 18, yb), carimbo, **kw)
+            d.text((x0 + 18, yb), cam["extra"], **kw)
+        grav = beat.get("gravacao")
+        rot = "GRAVAÇÃO" if grav else "REC"
+        w = d.textlength(rot, font=f)
+        if grav:  # gravação antiga: ícone de play e barra de tempo andando
+            d.polygon([(x1 - w - 56, y0 + 16), (x1 - w - 30, y0 + 30), (x1 - w - 56, y0 + 44)], fill=(236, 230, 244),
+                      outline=(0, 0, 0))
+            p = min(1.0, 0.12 + 0.85 * lt / max(1.0, estado.get("dur_beat", 3.0)))
+            d.rectangle((x0 + 18, y1 + 14, x1 - 18, y1 + 24), fill=(70, 62, 80))
+            d.rectangle((x0 + 18, y1 + 14, x0 + 18 + (x1 - x0 - 36) * p, y1 + 24), fill=IR)
+        elif int(t * 2) % 2 == 0:
+            d.ellipse((x1 - w - 54, y0 + 18, x1 - w - 30, y0 + 42), fill=IR)
+        d.text((x1 - w - 18, y0 + 12), rot, **kw)
+        for (ax, ay, sx, sy) in ((30, 214, 1, 1), (W - 30, 214, -1, 1), (30, 1530, 1, -1), (W - 30, 1530, -1, -1)):
+            d.line((ax, ay, ax + sx * 70, ay), fill=(236, 230, 244), width=6)
+            d.line((ax, ay, ax, ay + sy * 70), fill=(236, 230, 244), width=6)
+        return img
+
+    # ================================================================== CAM 02: QUARTO DA MÃE (P&B)
+    def _base_cam_quarto(self):
+        L = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(L)
+        # câmera alta no canto: parede do fundo, parede da esquerda, teto e piso de tacos
+        d.rectangle((0, 0, W, 820), fill=90)
+        for x in range(240, W, 90):
+            d.line((x, 90, x, 820), fill=84, width=2)
+        d.polygon([(0, 0), (240, 90), (240, 860), (0, 1000)], fill=66)
+        d.polygon([(0, 0), (W, 0), (W, 90), (240, 90)], fill=50)
+        d.line((240, 90, 240, 860), fill=46, width=4)
+        d.polygon([(0, 1000), (240, 860), (W, 820), (W, H), (0, H)], fill=62)
+        for k in range(14):
+            d.line((240 + k * 70, 830, -500 + k * 170, H), fill=54, width=3)
+        d.rectangle((240, 806, W, 826), fill=112)  # rodapé
+        # janela com a luz da rua (a cortina mexe por cima)
+        d.rectangle((800, 170, 1040, 600), fill=156)
+        d.line((920, 170, 920, 600), fill=60, width=8)
+        d.line((800, 385, 1040, 385), fill=60, width=8)
+        d.rectangle((790, 160, 1050, 610), outline=40, width=10)
+        d.rectangle((770, 140, 1070, 156), fill=70)  # varão
+        # guarda-roupa com o uniforme da Mãe no cabide
+        d.polygon([(20, 150), (230, 200), (230, 1040), (20, 1120)], fill=98)
+        d.line((125, 176, 125, 1080), fill=70, width=5)
+        for x in (112, 140):
+            d.ellipse((x - 7, 600, x + 7, 614), fill=150)
+        d.line((150, 300, 175, 268, 200, 300), fill=170, width=4)
+        d.polygon([(132, 300), (218, 300), (228, 560), (122, 560)], fill=200)
+        d.polygon([(160, 300), (190, 300), (175, 340)], fill=150)
+        d.rectangle((140, 360, 164, 382), fill=120)  # crachá
+        # cabeceira capitonê e criados-mudos
+        d.rounded_rectangle((330, 520, 850, 800), radius=30, fill=84)
+        for i in range(6):
+            for j in range(2):
+                d.ellipse((380 + i * 80 - 6, 580 + j * 80 - 6, 380 + i * 80 + 6, 580 + j * 80 + 6), fill=64)
+        d.rectangle((880, 690, 1030, 900), fill=94)
+        d.line((880, 780, 1030, 780), fill=70, width=4)
+        d.ellipse((945, 730, 965, 750), fill=140)
+        d.rounded_rectangle((896, 632, 1000, 690), radius=10, fill=36)  # despertador (os números acendem por cima)
+        d.polygon([(946, 520), (1010, 520), (1024, 600), (932, 600)], fill=132)  # abajur
+        d.rectangle((972, 600, 982, 634), fill=80)
+        d.rectangle((250, 700, 326, 900), fill=94)  # criado-mudo da esquerda com porta-retrato
+        d.rectangle((262, 640, 310, 700), fill=120)
+        d.rectangle((268, 646, 304, 694), fill=170)
+        # cama de casal
+        d.polygon([(320, 780), (860, 780), (980, 1500), (200, 1500)], fill=132)
+        d.polygon([(200, 1500), (980, 1500), (980, 1580), (200, 1580)], fill=82)
+        for k in range(7):
+            d.line((320 + k * 90, 900, 200 + k * 130, 1500), fill=124, width=4)
+        d.rounded_rectangle((350, 750, 580, 870), radius=40, fill=186)
+        d.rounded_rectangle((600, 750, 830, 870), radius=40, fill=178)
+        # tapete e os chinelos da Mãe
+        d.rounded_rectangle((330, 1620, 860, 1860), radius=30, fill=74)
+        d.rounded_rectangle((350, 1640, 840, 1840), radius=24, outline=88, width=8)
+        for (cx, cy) in ((560, 1720), (620, 1730)):
+            d.rounded_rectangle((cx - 22, cy - 50, cx + 22, cy + 50), radius=20, fill=150)
+        # ventilador de pé (a cabeça vai e volta por cima)
+        d.line((120, 1180, 120, 1560), fill=70, width=14)
+        d.ellipse((50, 1540, 190, 1590), fill=60)
+        bases = {}
+        for pose in ("deitada", "sentada", "vazia"):
+            P = L.copy()
+            dp = ImageDraw.Draw(P)
+            if pose == "deitada":  # alguém deitado do lado da Mãe, virado pra parede; só o cabelo no travesseiro
+                dp.ellipse((400, 790, 540, 880), fill=36)  # nuca coberta de cabelo
+                for k in range(9):  # cabelo comprido espalhado no travesseiro
+                    x0 = 404 + k * 16
+                    dp.line((x0, 820, x0 - 30 + k * 4, 900 + (k % 3) * 26, x0 - 50 + k * 10, 950 + (k % 2) * 30),
+                            fill=34, width=6, joint="curve")
+                dp.polygon([(360, 900), (470, 870), (590, 920), (600, 1180), (560, 1420), (380, 1420), (340, 1160)],
+                           fill=148)  # corpo de lado embaixo da colcha (ombro, quadril, pernas)
+                dp.arc((330, 880, 610, 1060), 190, 350, fill=178, width=8)
+                dp.arc((360, 1080, 610, 1260), 200, 340, fill=170, width=7)
+                dp.line((380, 1000, 560, 1060), fill=134, width=5)
+                dp.line((390, 1270, 560, 1320), fill=134, width=5)
+            elif pose == "sentada":  # sentada na cama, de frente pra câmera
+                s, (x, y) = self.fig[0]
+                parte = s.crop((0, 0, s.width, 420))
+                parte = parte.resize((int(parte.width * 0.86), int(parte.height * 0.86)))
+                P.paste(parte.convert("L"), (466 - parte.width // 2, 640), parte.getchannel("A"))
+                dp = ImageDraw.Draw(P)
+                dp.polygon([(320, 990), (620, 990), (640, 1420), (300, 1420)], fill=156)  # colcha no colo
+                dp.arc((320, 960, 620, 1060), 180, 360, fill=184, width=8)
+            else:  # vazia: a colcha jogada e o lençol afundado
+                dp.polygon([(330, 900), (600, 880), (640, 1000), (340, 1040)], fill=176)
+                dp.ellipse((380, 1060, 580, 1360), fill=112)
+                dp.ellipse((420, 1120, 540, 1300), fill=100)
+            bases[pose] = _luz_ir(P, 560, 1000, 780, 900)
+        return bases
+
+    def plano_cam_quarto(self, t, lt, beat, estado):
+        L = self.base_quarto.get(beat.get("pose", "deitada"), self.base_quarto["deitada"]).copy()
+        d = ImageDraw.Draw(L)
+        # cortina mexendo com o vento do ventilador
+        for lado, xb in ((1, 784), (-1, 1056)):
+            o = math.sin(t * 1.4 + lado) * 16
+            xi = xb + lado * 70
+            d.polygon([(xb, 150), (xi + o, 150), (xi + o * 1.8 + lado * 10, 620), (xb, 632)], fill=104)
+            for k in range(3):
+                xx = xb + lado * (16 + k * 18)
+                d.line((xx, 156, xx + o * (0.5 + k * 0.4), 616), fill=88, width=4)
+        # cabeça do ventilador indo e voltando
+        a = math.sin(t * 0.8) * 1.0
+        rx = 84 * (0.35 + 0.65 * abs(math.cos(a)))
+        cx = 120 + math.sin(a) * 30
+        d.ellipse((cx - rx * 0.5 - 30 * math.sin(a), 1110, cx + rx * 0.5 - 30 * math.sin(a), 1210), fill=56)  # motor
+        d.ellipse((cx - rx, 1076, cx + rx, 1244), fill=96)
+        for k in range(3):
+            ang = t * 16 + k * 2.09
+            d.line((cx, 1160, cx + math.cos(ang) * rx * 0.85, 1160 + math.sin(ang) * 72), fill=140, width=14)
+        d.ellipse((cx - rx, 1076, cx + rx, 1244), outline=60, width=5)
+        for k in range(1, 4):
+            d.ellipse((cx - rx * k / 4, 1160 - 84 * k / 4, cx + rx * k / 4, 1160 + 84 * k / 4), outline=72, width=2)
+        # despertador com a hora acesa
+        d.text((906, 640), estado.get("relogio", "00:00"), font=fonte("xb", 34), fill=236)
+        img = self._cctv(L, t, lt, beat, olho=False, pb=True)
+        return self._moldura_cam(img, "cam_quarto", estado, beat, t, lt)
+
+    # ================================================================== CAM 03: COZINHA (olho de peixe, em cima da geladeira)
+    def _base_cam_cozinha(self):
+        L = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(L)
+        d.rectangle((0, 0, W, 720), fill=92)  # parede do fundo
+        for y in range(300, 720, 60):  # azulejos
+            d.line((200, y, W, y), fill=80, width=3)
+        for x in range(200, W, 60):
+            d.line((x, 300, x, 720), fill=80, width=3)
+        # janela com grade em cima da pia (prédio da frente lá fora)
+        d.rectangle((420, 70, 720, 300), fill=150)
+        for k in range(3):
+            for j in range(2):
+                d.rectangle((450 + k * 90, 110 + j * 80, 500 + k * 90, 150 + j * 80), fill=200 if (k + j) % 2 else 120)
+        for x in range(420, 721, 50):
+            d.line((x, 70, x, 300), fill=60, width=7)
+        d.rectangle((410, 60, 730, 310), outline=46, width=10)
+        # porta pro corredor na parede da esquerda (breu)
+        d.polygon([(0, 0), (200, 40), (200, 740), (0, 900)], fill=70)
+        d.polygon([(40, 150), (166, 182), (166, 720), (40, 790)], fill=14)
+        d.line((40, 150, 166, 182, 166, 720), fill=120, width=6)
+        # bancada: tampo, frente com portas, pia, fogão
+        d.rectangle((200, 520, W, 560), fill=136)
+        d.rectangle((200, 560, W, 730), fill=82)
+        for x in range(200, W, 160):
+            d.rectangle((x + 8, 572, x + 150, 720), outline=66, width=4)
+            d.rectangle((x + 130, 620, x + 138, 660), fill=140)
+        d.rounded_rectangle((440, 524, 640, 556), radius=8, fill=58)  # pia
+        d.line((540, 524, 540, 470, 580, 470, 580, 500), fill=170, width=8)  # torneira
+        for k, cx in enumerate((790, 870, 950, 1030)):  # fogão
+            d.ellipse((cx - 30, 526, cx + 30, 552), fill=60)
+            d.ellipse((cx - 14, 532, cx + 14, 546), fill=110)
+        d.rounded_rectangle((260, 470, 330, 524), radius=8, fill=150)  # micro-ondas (o relógio acende por cima)
+        d.rectangle((210, 440, 250, 524), fill=120)  # garrafa térmica
+        # piso quadriculado em perspectiva (câmera olhando de cima)
+        vx, vy = 640, 150
+        d.polygon([(0, 900), (200, 730), (W, 730), (W, H), (0, H)], fill=66)
+        ys = [730, 790, 870, 975, 1110, 1290, 1530, 1850, 2300]
+        xs = [-1400 + k * 230 for k in range(16)]
+        for i in range(len(ys) - 1):
+            for j in range(len(xs) - 1):
+                if (i + j) % 2:
+                    continue
+                def px(xb, y):
+                    return vx + (xb - vx) * (y - vy) / (H - vy)
+                pts = [(px(xs[j], ys[i]), ys[i]), (px(xs[j + 1], ys[i]), ys[i]),
+                       (px(xs[j + 1], ys[i + 1]), ys[i + 1]), (px(xs[j], ys[i + 1]), ys[i + 1])]
+                d.polygon(pts, fill=84)
+        d.polygon([(0, 0), (200, 40), (200, 740), (0, 900)], outline=50)
+        # mesa com toalha listrada, duas cadeiras e a marmita da Mãe
+        d.polygon([(380, 1120), (720, 1120), (790, 1380), (310, 1380)], fill=150)
+        for k in range(6):
+            d.line((380 + k * 68, 1120, 310 + k * 96, 1380), fill=134, width=6)
+        d.rectangle((310, 1380, 790, 1410), fill=96)
+        for x in (330, 760):
+            d.rectangle((x, 1410, x + 20, 1560), fill=70)
+        d.rounded_rectangle((480, 1180, 600, 1250), radius=10, fill=196)  # marmita
+        d.line((480, 1206, 600, 1206), fill=150, width=4)
+        d.ellipse((640, 1170, 700, 1210), fill=110)  # caneca
+        d.rounded_rectangle((420, 1430, 680, 1600), radius=20, fill=104)  # cadeira da frente (encosto)
+        d.rounded_rectangle((440, 1450, 660, 1500), radius=14, fill=120)
+        d.rounded_rectangle((440, 1040, 660, 1118), radius=14, fill=96)  # cadeira do fundo
+        # lateral da geladeira (onde está a câmera) entrando no quadro
+        d.polygon([(960, 820), (W, 760), (W, H), (930, H)], fill=150)
+        d.line((970, 1000, 990, 1400), fill=190, width=10)
+        return _luz_ir(L, 560, 900, 720, 820, minimo=0.26)
+
+    def plano_cam_cozinha(self, t, lt, beat, estado):
+        L = self.base_cozinha_cam.copy()
+        d = ImageDraw.Draw(L)
+        # relógio do micro-ondas piscando e a gota da torneira brilhando no infravermelho
+        if int(t * 2) % 2 == 0:
+            d.text((268, 482), estado.get("relogio", "00:00"), font=fonte("xb", 22), fill=240)
+        fase = (t * 0.9) % 1.0
+        d.ellipse((576, 500 + fase * 30, 584, 510 + fase * 30), fill=230 if fase < 0.85 else 0)
+        voce = beat.get("voce")
+        moca = beat.get("moca")
+        if moca == "porta":
+            _colar_l(L, self.pessoas["moca"], 104, 770, 0.74)
+        elif moca == "mesa":
+            _colar_l(L, self.pessoas["moca"], 550, 1360, 0.86, ate_y=1124)
+        if voce:
+            _colar_l(L, self.pessoas["voce_costas" if voce != "frente" else "voce"], 560, 900, 0.72)
+        if moca == "atras":
+            _colar_l(L, self.pessoas["moca"], 410, 1040, 0.84)
+        img = self._cctv(L, t, lt, beat, olho=True)
+        return self._moldura_cam(img, "cam_cozinha", estado, beat, t, lt)
+
+    # ================================================================== PORTARIA DO PRÉDIO (câmera do térreo)
+    def _base_cam_portaria(self):
+        L = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(L)
+        d.rectangle((0, 0, W, 900), fill=94)  # parede do fundo
+        d.polygon([(0, 0), (W, 0), (W, 60), (220, 60)], fill=56)  # teto
+        d.ellipse((470, 20, 610, 52), fill=210)  # luminária
+        # porta de vidro da entrada, com a rua lá fora (poste e calçada)
+        d.rectangle((310, 170, 770, 900), fill=150)
+        d.rectangle((320, 180, 540, 890), fill=118)
+        d.rectangle((548, 180, 760, 890), fill=112)
+        d.rectangle((320, 700, 760, 890), fill=90)  # calçada lá fora
+        d.line((420, 180, 420, 690), fill=70, width=10)  # poste
+        d.line((300, 170, 300, 900), fill=40, width=8)
+        d.rectangle((300, 160, 780, 176), fill=60)
+        d.line((544, 176, 544, 900), fill=60, width=10)
+        d.rectangle((510, 470, 530, 560), fill=200)  # puxadores
+        d.rectangle((558, 470, 578, 560), fill=200)
+        d.rounded_rectangle((330, 520, 450, 560), radius=8, fill=200)  # adesivo PUXE
+        d.text((352, 522), "PUXE", font=fonte("black", 30), fill=60)
+        # interfone e placa
+        d.rectangle((806, 470, 870, 640), fill=60)
+        for i in range(3):
+            for j in range(4):
+                d.ellipse((818 + i * 18, 520 + j * 26, 828 + i * 18, 530 + j * 26), fill=150)
+        d.rounded_rectangle((330, 60, 750, 150), radius=10, fill=196)
+        _texto_c(d, 540, 66, "MANTENHA O PORTÃO", fonte("black", 34), 40)
+        _texto_c(d, 540, 106, "SEMPRE FECHADO", fonte("black", 34), 40)
+        # caixas de correio na parede da esquerda
+        d.polygon([(0, 0), (220, 60), (220, 920), (0, 1060)], fill=78)
+        for i in range(3):
+            for j in range(6):
+                x0, x1 = 20 + i * 66, 74 + i * 66
+                yt0 = 160 + j * 90 + (x0 * 0.27)
+                d.polygon([(x0, yt0), (x1, yt0 + 14), (x1, yt0 + 82), (x0, yt0 + 70)], fill=108)
+                d.line((x0 + 10, yt0 + 18, x1 - 10, yt0 + 30), fill=50, width=5)
+        # escada subindo à direita, com corrimão e placa
+        for k in range(10):
+            y = 900 - k * 64
+            d.rectangle((880 + k * 8, y - 64, W, y), fill=100 + (k % 2) * 16)
+            d.line((880 + k * 8, y - 64, W, y - 64), fill=130, width=4)
+        d.line((870, 860, 1060, 240), fill=150, width=10)
+        d.rounded_rectangle((900, 130, 1060, 190), radius=8, fill=190)
+        _texto_c(d, 980, 140, "ESCADA", fonte("black", 34), 40)
+        # piso de granito em placas
+        d.polygon([(0, 1060), (220, 920), (W, 900), (W, H), (0, H)], fill=104)
+        for y in (960, 1040, 1150, 1300, 1500, 1760):
+            d.line((0, y, W, y), fill=88, width=4)
+        for k in range(12):
+            d.line((540 + (k - 6) * 60, 900, 540 + (k - 6) * 300, H), fill=88, width=4)
+        d.rounded_rectangle((380, 920, 700, 1010), radius=10, fill=70)  # capacho
+        # vaso de palmeira ao lado da porta
+        d.polygon([(200, 900), (290, 900), (278, 1010), (212, 1010)], fill=80)
+        for k in range(7):
+            a = -2.6 + k * 0.36
+            d.line((245, 900, 245 + math.cos(a) * 150, 900 + math.sin(a) * 210), fill=60 + (k % 2) * 20, width=12)
+        # guarita na frente da câmera: balcão, caderno de visitas aberto e a cadeira vazia do porteiro
+        d.polygon([(0, 1330), (560, 1420), (520, 1470), (0, 1380)], fill=150)
+        d.polygon([(0, 1380), (520, 1470), (520, H), (0, H)], fill=108)
+        d.polygon([(120, 1350), (300, 1380), (290, 1420), (110, 1390)], fill=220)
+        d.line((205, 1366, 196, 1406), fill=150, width=3)
+        for k in range(4):
+            d.line((128, 1360 + k * 8, 196, 1372 + k * 8), fill=170, width=2)
+        d.rounded_rectangle((360, 1290, 470, 1390), radius=8, fill=50)  # monitor do porteiro (de costas)
+        d.rounded_rectangle((600, 1560, 800, 1660), radius=30, fill=80)  # cadeira vazia
+        d.rounded_rectangle((620, 1440, 780, 1570), radius=24, fill=70)
+        return _luz_ir(L, 540, 900, 820, 960, minimo=0.3, ganho=1.25)
+
+    def plano_cam_portaria(self, t, lt, beat, estado):
+        L = self.base_portaria.copy()
+        d = ImageDraw.Draw(L)
+        # poste lá fora piscando e a trava magnética da porta (LED)
+        pisca = 0.75 + 0.25 * math.sin(t * 9) * math.sin(t * 2.3)
+        d.ellipse((390, 170, 450, 210), fill=int(255 * pisca))
+        d.ellipse((520, 440, 534, 454), fill=250 if beat.get("mae") or int(t * 1.5) % 2 else 90)
+        dur = max(1.0, estado.get("dur_beat", 3.0))
+        moca = beat.get("moca")
+        if moca == "porta":  # do lado de fora do vidro, escura
+            _colar_l(L, self.pessoas["moca"], 660, 880, 0.62, escurece=0.55)
+        elif moca == "escada":
+            _colar_l(L, self.pessoas["moca"], 960, 452, 0.46)
+        mae = beat.get("mae")
+        if mae:
+            p = 0.55 if mae == "parada" else _ease(lt / dur)
+            mx, my = 560 + 60 * p, 930 + 460 * p
+            esc = 0.62 + 0.38 * p
+            passo = int(t * 3.4) % 2 if mae != "parada" else 0
+            if moca == "atras":
+                _colar_l(L, self.pessoas["moca"], mx - 100, my - 40, esc * 0.96)
+            _colar_l(L, self.pessoas["mae_2" if passo else "mae"], mx, my, esc)
+        elif moca == "atras":
+            _colar_l(L, self.pessoas["moca"], 540, 1200, 0.8)
+        img = self._cctv(L, t, lt, beat, olho=True)
+        return self._moldura_cam(img, "cam_portaria", estado, beat, t, lt)
+
+    # ================================================================== CAM 01 GIRADA: SALA, CORREDOR E PORTA DA RUA
+    def _base_cam_sala_lado(self):
+        L = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(L)
+        d.rectangle((0, 0, W, 990), fill=96)  # parede listrada (a mesma da sala)
+        for x in range(0, W, 64):
+            d.rectangle((x, 0, x + 30, 990), fill=101)
+        d.rectangle((0, 960, W, 992), fill=128)
+        d.polygon([(0, 0), (W, 0), (W, 40), (0, 40)], fill=56)
+        # vão do corredor (breu) com a porta do quarto da Mãe lá no fundo
+        d.rectangle((380, 320, 610, 990), fill=20)
+        d.polygon([(380, 320), (450, 440), (450, 900), (380, 990)], fill=34)
+        d.polygon([(610, 320), (540, 440), (540, 900), (610, 990)], fill=28)
+        d.rectangle((462, 560, 530, 900), fill=46)
+        d.rectangle((370, 310, 620, 324), fill=130)
+        d.line((372, 320, 372, 992), fill=130, width=10)
+        d.line((618, 320, 618, 992), fill=130, width=10)
+        # porta da rua com fechadura digital, olho mágico e corrente
+        d.rectangle((690, 290, 930, 990), fill=118)
+        d.rectangle((680, 280, 940, 296), fill=140)
+        d.rectangle((712, 330, 908, 620), outline=104, width=6)
+        d.rectangle((712, 660, 908, 960), outline=104, width=6)
+        d.ellipse((800, 420, 818, 438), fill=40)
+        d.rounded_rectangle((870, 560, 912, 700), radius=8, fill=60)
+        d.line((760, 520, 800, 560, 840, 540), fill=170, width=4)
+        # sapateira e o guarda-chuva da Mãe
+        d.rectangle((950, 820, 1070, 990), fill=86)
+        d.line((950, 900, 1070, 900), fill=70, width=4)
+        d.line((990, 600, 1010, 820), fill=60, width=8)
+        # janela com persiana na esquerda (a mesma da sala)
+        d.rectangle((40, 220, 300, 760), fill=40)
+        for k in range(20):
+            d.line((44, 232 + k * 26, 296, 250 + k * 26), fill=88, width=6)
+        d.rectangle((40, 220, 300, 760), outline=30, width=8)
+        # piso de tacos
+        d.rectangle((0, 992, W, H), fill=64)
+        for k in range(16):
+            d.line((540 + (k - 8) * 40, 992, 540 + (k - 8) * 200, H), fill=54, width=3)
+        d.ellipse((-200, 1480, 700, 2000), fill=76)  # tapete
+        # mesa de centro com a tigela de pipoca (embaixo, à esquerda)
+        d.polygon([(40, 1560), (430, 1560), (470, 1680), (0, 1680)], fill=106)
+        d.ellipse((120, 1574, 250, 1630), fill=150)
+        for k in range(16):
+            px, py = 140 + (k * 37) % 90, 1572 + (k * 13) % 30
+            d.ellipse((px - 9, py - 8, px + 9, py + 8), fill=210)
+        # o sofá visto de lado: encosto, dois assentos (o do meio e o seu), braço e a manta
+        d.polygon([(400, 1090), (W, 1010), (W, 1320), (400, 1330)], fill=88)
+        d.polygon([(380, 1320), (W, 1290), (W, 1560), (340, 1580)], fill=116)
+        d.line((700, 1306, 700, 1570), fill=96, width=6)
+        d.line((380, 1320, W, 1290), fill=140, width=6)
+        d.rounded_rectangle((330, 1180, 450, 1700), radius=40, fill=100)
+        d.polygon([(340, 1580), (W, 1560), (W, 1700), (340, 1700)], fill=72)
+        d.polygon([(900, 1040), (W, 1030), (W, 1500), (960, 1520)], fill=126)  # manta
+        for k in range(6):
+            d.line((906, 1080 + k * 70, W, 1074 + k * 70), fill=104, width=5)
+        return _luz_ir(L, 640, 1000, 760, 880)
+
+    def plano_cam_sala_lado(self, t, lt, beat, estado):
+        L = self.base_sala_lado.copy()
+        d = ImageDraw.Draw(L)
+        # ventilador de teto girando bem perto da lente
+        for k in range(4):
+            a = t * 3.1 + k * math.pi / 2
+            ca, sa = math.cos(a), math.sin(a)
+            pts = [(540 + (ca * r - sa * w) * 1.4, 120 + (sa * r + ca * w) * 0.22 * 1.4)
+                   for (r, w) in ((30, 18), (260, 46), (300, 30), (300, -30), (260, -46), (30, -18))]
+            d.polygon(pts, fill=34)
+        d.ellipse((500, 96, 580, 144), fill=50)
+        # a luz da TV (atrás da câmera) piscando no chão e o teclado da fechadura aceso
+        fl = int(14 * (0.5 + 0.5 * math.sin(t * 5.3) * math.sin(t * 1.7)))
+        L = ImageChops.add(L, Image.new("L", (W, H), fl))
+        d = ImageDraw.Draw(L)
+        aberta = beat.get("fechadura") == "aberta"
+        for j in range(4):
+            d.rectangle((878, 574 + j * 28, 904, 590 + j * 28), fill=240 if aberta or int(t * 2 + j) % 3 else 140)
+        if aberta:
+            d.rectangle((690, 290, 712, 990), fill=10)  # a porta descolou do batente
+        voce = beat.get("voce")
+        moca = beat.get("moca")
+        if moca == "corredor":
+            _colar_l(L, self.pessoas["moca"], 496, 990, 0.62)
+        elif moca == "porta":
+            _colar_l(L, self.pessoas["moca"], 800, 1000, 0.7)
+        if voce == "em_pe":
+            _colar_l(L, self.pessoas["voce"], 240, 1500, 0.86)
+        elif voce == "corredor":
+            _colar_l(L, self.pessoas["voce_costas"], 496, 990, 0.6)
+        if voce == "sofa":
+            sv, pv = self.voce
+            L.paste(sv.convert("L"), (pv[0] + 42, pv[1] + 340 + int(math.sin(t * 1.9) * 3)), sv.getchannel("A"))
+        if moca in ("meio", "seu_lugar"):
+            sf, pf = self.fig[0]
+            dx = 0 if moca == "meio" else 300
+            L.paste(sf.convert("L"), (pf[0] + dx, pf[1] + 340), sf.getchannel("A"))
+            if moca == "seu_lugar":  # pegou um celular igual ao seu: a luz acende o rosto de baixo
+                d = ImageDraw.Draw(L)
+                d.rounded_rectangle((836, 1350, 884, 1400), radius=6, fill=252)
+        img = self._cctv(L, t, lt, beat, olho=True)
+        if moca == "seu_lugar":
+            _colar(img, self.brilho_tela.resize((300, 300)), (710, 1220), 0.6 + 0.1 * math.sin(t * 3))
+        return self._moldura_cam(img, "cam_sala_lado", estado, beat, t, lt)
+
+    # ================================================================== CORREDOR (POV com a lanterna do celular)
+    def _base_corredor(self):
+        img = gradiente_vertical(W, H, (46, 24, 34), (26, 13, 19))
+        d = ImageDraw.Draw(img)
+        vx0, vy0, vx1, vy1 = 400, 600, 680, 1120  # parede do fundo
+
+        def esq(x, f):  # ponto na parede da esquerda (f: 0 = teto, 1 = chão)
+            yt, yb = x * 1.5, H - 2 * x
+            return (x, yt + (yb - yt) * f)
+
+        def dir_(x, f):
+            u = W - x
+            yt, yb = u * 1.5, H - 2 * u
+            return (x, yt + (yb - yt) * f)
+
+        d.polygon([(0, 0), (W, 0), (vx1, vy0), (vx0, vy0)], fill=TETO, outline=CONTORNO)
+        d.polygon([(0, 0), (vx0, vy0), (vx0, vy1), (0, H)], fill=PAREDE, outline=CONTORNO)
+        d.polygon([(W, 0), (vx1, vy0), (vx1, vy1), (W, H)], fill=_tom(PAREDE, 0.82), outline=CONTORNO)
+        for k in range(1, 12):  # listras do papel de parede fugindo pro fundo
+            x = vx0 - vx0 / (1 + 0.42 * k)
+            d.line((esq(x, 0), esq(x, 1)), fill=PAREDE_CL, width=max(2, int(14 / (1 + 0.3 * k))))
+            x = vx1 + (W - vx1) / (1 + 0.42 * k)
+            d.line((dir_(x, 0), dir_(x, 1)), fill=_tom(PAREDE_CL, 0.85), width=max(2, int(14 / (1 + 0.3 * k))))
+        d.rectangle((vx0, vy0, vx1, vy1), fill=PAREDE_CL, outline=CONTORNO, width=4)
+        # piso de tacos e passadeira
+        d.polygon([(0, H), (vx0, vy1), (vx1, vy1), (W, H)], fill=(64, 40, 36), outline=CONTORNO)
+        for k in range(-7, 8):
+            d.line((540 + k * 20, vy1, 540 + k * 150, H), fill=(52, 32, 30), width=3)
+        for y in (1150, 1200, 1270, 1370, 1510, 1710):
+            hw = 140 + (y - vy1) * 0.5
+            d.line((540 - hw, y, 540 + hw, y), fill=(52, 32, 30), width=3)
+        d.polygon([(350, H), (482, 1150), (598, 1150), (730, H)], fill=(104, 38, 50), outline=CONTORNO)
+        for y in (1190, 1290, 1450, 1700):
+            hw = 58 + (y - 1150) * 0.247
+            d.line((540 - hw + 10, y, 540 + hw - 10, y), fill=_tom(MOSTARDA, 0.7), width=max(3, int((y - 1100) / 50)))
+        # plafon apagado
+        d.ellipse((480, 250, 600, 290), fill=(70, 50, 60), outline=CONTORNO, width=4)
+        # porta do banheiro (esquerda), fechada
+        d.polygon([esq(150, 0.24), esq(330, 0.24), esq(330, 0.99), esq(150, 0.99)], fill=(120, 104, 116),
+                  outline=CONTORNO, width=8)
+        d.polygon([esq(170, 0.3), esq(310, 0.3), esq(310, 0.58), esq(170, 0.58)], outline=(96, 82, 94), width=5)
+        x, y = esq(300, 0.62)
+        d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=(170, 160, 150), outline=CONTORNO, width=3)
+        # porta-retratos da família (direita) e o interruptor
+        for (xa, xb, f0, f1) in ((720, 790, 0.30, 0.42), (840, 960, 0.27, 0.45)):
+            d.polygon([dir_(xa, f0), dir_(xb, f0), dir_(xb, f1), dir_(xa, f1)], fill=MADEIRA, outline=CONTORNO, width=4)
+            d.polygon([dir_(xa + 8, f0 + 0.02), dir_(xb - 8, f0 + 0.02), dir_(xb - 8, f1 - 0.02), dir_(xa + 8, f1 - 0.02)],
+                      fill=(130, 150, 170))
+            cx, cy = dir_((xa + xb) / 2, (f0 + f1) / 2)
+            r = (xb - xa) * 0.14
+            for dx, rr in ((-r * 1.1, r), (r * 1.1, r * 0.75)):
+                d.ellipse((cx + dx - rr, cy - rr * 1.6, cx + dx + rr, cy - rr * 0.2), fill=PELE)
+                d.rectangle((cx + dx - rr * 1.2, cy - rr * 0.2, cx + dx + rr * 1.2, cy + rr * 1.6), fill=(150, 60, 80))
+        d.polygon([dir_(1000, 0.45), dir_(1030, 0.45), dir_(1030, 0.5), dir_(1000, 0.5)], fill=(190, 184, 180),
+                  outline=CONTORNO, width=3)
+        # porta do quarto da Mãe no fundo, com a plaquinha
+        d.rectangle((440, 700, 640, vy1), fill=(116, 74, 58), outline=CONTORNO, width=5)
+        for (a, b, c_, e) in ((462, 724, 618, 900), (462, 930, 618, 1100)):
+            d.rectangle((a, b, c_, e), outline=(92, 58, 46), width=4)
+        d.ellipse((610, 900, 626, 916), fill=(190, 170, 130), outline=CONTORNO, width=2)
+        d.rectangle((486, 760, 594, 810), fill=(236, 226, 206), outline=CONTORNO, width=3)
+        _texto_c(d, 540, 772, "SILÊNCIO", fonte("black", 22), (170, 24, 44))
+        self.cor_lit = img.point(lambda v: min(255, int(v * 1.55 + 6)))
+        self.cor_dark = Image.blend(img, Image.new("RGB", (W, H), (8, 4, 7)), 0.55)
+        m = Image.new("L", (800, 800), 0)
+        ImageDraw.Draw(m).ellipse((120, 120, 680, 680), fill=255)
+        self.facho = m.filter(ImageFilter.GaussianBlur(70))
+        # mão segurando o celular de costas, com o flash aceso
+        def mao(d, spr):
+            d.polygon([(1100, H), (1100, 1600), (930, 1690), (860, H)], fill=MANGA, outline=CONTORNO)
+            d.line((1100, 1600, 930, 1690, 860, H), fill=CONTORNO, width=8)
+            d.rounded_rectangle((640, 1430, 870, 1880), radius=34, fill=(34, 30, 40), outline=(84, 80, 96), width=6)
+            d.rounded_rectangle((664, 1454, 780, 1590), radius=26, fill=(20, 18, 26), outline=CONTORNO, width=4)
+            for (lx, ly) in ((696, 1490), (696, 1552), (746, 1490)):
+                d.ellipse((lx - 20, ly - 20, lx + 20, ly + 20), fill=(10, 10, 14), outline=(90, 90, 110), width=4)
+            d.ellipse((738, 1540, 758, 1560), fill=(255, 250, 230))
+            d.rounded_rectangle((820, 1640, 1000, 1900), radius=60, fill=_tom(PELE, 0.86), outline=CONTORNO, width=7)
+            for k in range(3):
+                fy = 1500 + k * 72
+                d.rounded_rectangle((590, fy, 680, fy + 60), radius=28, fill=_tom(PELE, 0.8), outline=CONTORNO, width=7)
+            d.line((900, 1700, 860, 1580), fill=CONTORNO, width=60)
+            d.line((900, 1700, 860, 1580), fill=_tom(PELE, 0.9), width=44)
+        self.mao_lanterna = _sprite(mao)
+        self.flash = (748, 1550)
+        self.brilho_flash = brilho(60, (255, 250, 230), 1.0)
+
+    def plano_corredor(self, t, lt, beat, estado):
+        tre = 1 + max(0.0, (estado.get("bpm", 90) - 100) / 40)
+        jx = math.sin(t * 0.9) * 70 + math.sin(t * 7.3) * 6 * tre
+        jy = math.sin(t * 0.7 + 1) * 46 + math.sin(t * 6.1) * 5 * tre
+        cx, cy = 540 + jx, 900 + jy
+        mask = Image.new("L", (W, H), 0)
+        mask.paste(self.facho, (int(cx - 400), int(cy - 400)))
+        img = Image.composite(self.cor_lit, self.cor_dark, mask)
+        d = ImageDraw.Draw(img)
+        # a porta do fundo: rangendo entreaberta, ou abrindo devagar ("porta_abre")
+        dur = max(1.0, estado.get("dur_beat", 3.0))
+        k = _ease(lt / dur) if beat.get("porta_abre") else 0.12 + 0.06 * math.sin(t * 0.8)
+        g = int(6 + 120 * k)
+        p = 0.55 + 0.45 * math.sin(t * 2.4)
+        d.rectangle((640 - g, 702, 638, 1118), fill=(10, 4, 8))
+        d.rectangle((640 - g + 4, 1000, 640 - g + 10 + g * 0.3, 1118), fill=_mix((60, 10, 20), IR, p * 0.5))
+        d.line((444, 1118, 636, 1118), fill=_mix((90, 20, 30), IR, p), width=5)  # luz vermelha da CAM 02 por baixo
+        _colar(img, self.brilho_ir_grande.resize((420, 160)), (330, 1050), 0.4 + 0.4 * p)
+        # facho de luz saindo do flash (camadas, para a borda ficar macia)
+        ox = int(math.sin(t * 6.1) * 3 * tre)
+        oy = int(math.sin(t * 1.1) * 6 + math.sin(t * 7.7) * 3 * tre)
+        fx, fy = self.flash[0] + ox, self.flash[1] + oy
+        cone = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dc = ImageDraw.Draw(cone)
+        for r, a in ((260, 10), (190, 10), (120, 12)):
+            dc.polygon([(fx - 10, fy), (fx + 10, fy), (cx + r, cy), (cx - r, cy)], fill=(255, 240, 220, a))
+        img.paste(cone, (0, 0), cone)
+        d = ImageDraw.Draw(img)
+        rng = np.random.default_rng(5)  # poeira no facho
+        for _ in range(16):
+            a0, rr, vel = rng.uniform(0, 6.3), rng.uniform(40, 260), rng.uniform(0.2, 0.5)
+            px, py = cx + math.cos(a0 + t * vel) * rr, cy + math.sin(a0 + t * vel * 0.7) * rr * 0.8
+            d.ellipse((px - 3, py - 3, px + 3, py + 3), fill=(230, 210, 200))
+        spr, pos = self.mao_lanterna
+        img.paste(spr, (pos[0] + ox, pos[1] + oy), spr)
+        _colar(img, self.brilho_flash, (fx - 60, fy - 60), 1.0)
+        return img
+
+    # ================================================================== PORTA DO QUARTO DA MÃE (close, mão na maçaneta)
+    def _base_porta_quarto(self):
+        img = gradiente_vertical(W, H, (40, 20, 30), (22, 11, 17)).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        for x in range(0, W, 70):
+            d.rectangle((x, 0, x + 32, 1780), fill=(46, 23, 34))
+        d.rectangle((120, 60, 960, 1790), fill=_tom(MADEIRA, 0.8), outline=CONTORNO, width=8)
+        d.rectangle((160, 100, 920, 1782), fill=(104, 66, 52), outline=CONTORNO, width=6)
+        for (x0, y0, x1, y1) in ((220, 170, 520, 820), (580, 170, 860, 820), (220, 900, 520, 1700), (580, 900, 860, 1700)):
+            d.rectangle((x0, y0, x1, y1), fill=(96, 60, 48), outline=CONTORNO, width=4)
+            d.line((x0 + 6, y0 + 6, x1 - 6, y0 + 6), fill=(130, 86, 66), width=6)
+            d.line((x0 + 6, y0 + 6, x0 + 6, y1 - 6), fill=(126, 82, 62), width=6)
+            d.line((x0 + 6, y1 - 6, x1 - 6, y1 - 6), fill=(70, 42, 34), width=6)
+        d.rectangle((0, 1790, W, H), fill=(54, 34, 30))
+        for x in range(-100, W, 150):
+            d.line((x, 1790, x - 60, H), fill=(44, 28, 26), width=3)
+        # plaquinha pendurada num prego
+        d.ellipse((364, 200, 380, 216), fill=(150, 150, 160), outline=CONTORNO, width=2)
+        pl = Image.new("RGBA", (400, 230), (0, 0, 0, 0))
+        dp = ImageDraw.Draw(pl)
+        dp.rounded_rectangle((0, 0, 399, 229), radius=18, fill=(236, 226, 206), outline=CONTORNO, width=6)
+        _texto_c(dp, 200, 14, "SILÊNCIO", fonte("black", 66), (170, 24, 44))
+        _texto_c(dp, 200, 104, "MÃE DE PLANTÃO", fonte("black", 38), (40, 30, 34))
+        _texto_c(dp, 200, 160, "dormindo até as 14h", fonte("xb", 32), (90, 70, 70))
+        pl = pl.rotate(-4, resample=Image.BICUBIC, expand=True)
+        img.paste(pl, (176, 270), pl)
+        d = ImageDraw.Draw(img)
+        d.line((372, 210, 200, 290), fill=(200, 190, 170), width=4)
+        d.line((372, 210, 560, 280), fill=(200, 190, 170), width=4)
+        # jaleco da Mãe no gancho da porta, com o crachá
+        d.ellipse((714, 190, 742, 218), fill=(160, 160, 170), outline=CONTORNO, width=3)
+        d.line((728, 210, 728, 250, 640, 290, 820, 290, 728, 250), fill=(170, 170, 180), width=5)
+        d.polygon([(632, 296), (824, 296), (850, 880), (606, 880)], fill=(196, 190, 206), outline=CONTORNO)
+        d.line((632, 296, 824, 296, 850, 880, 606, 880, 632, 296), fill=CONTORNO, width=6)
+        d.polygon([(700, 296), (756, 296), (728, 420)], fill=(150, 144, 164), outline=CONTORNO)
+        d.line((728, 420, 728, 876), fill=(160, 154, 176), width=4)
+        d.rectangle((640, 620, 712, 690), outline=(150, 144, 164), width=4)  # bolso
+        d.rounded_rectangle((748, 470, 828, 560), radius=8, fill=BRANCO, outline=CONTORNO, width=3)
+        d.rectangle((758, 482, 786, 516), fill=(150, 170, 190))
+        d.text((758, 522), "ENF.", font=fonte("black", 26), fill=(40, 60, 120))
+        # maçaneta (a mão fica por cima) e o espelho com o buraco da chave
+        d.rounded_rectangle((790, 1220, 850, 1440), radius=14, fill=(150, 140, 126), outline=CONTORNO, width=5)
+        d.ellipse((812, 1380, 828, 1396), fill=(10, 4, 8))
+        d.rectangle((816, 1392, 824, 1414), fill=(10, 4, 8))
+        # sombra em cima e luz lilás fraca da janela do corredor (camadas)
+        sombra = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(sombra).polygon([(0, 0), (W, 0), (W, 360), (0, 600)], fill=90)
+        img.paste(Image.new("RGBA", (W, H), (8, 4, 8, 255)), (0, 0), sombra.filter(ImageFilter.GaussianBlur(60)))
+        _colar(img, self.brilho_tela.resize((900, 900)), (-420, 500), 0.5)
+        return img
+
+    def plano_porta_quarto(self, t, lt, beat, estado):
+        img = self.base_porta_quarto.copy()
+        d = ImageDraw.Draw(img)
+        p = 0.55 + 0.45 * math.sin(t * 2.4)
+        # luz vermelha da câmera do quarto vazando por baixo e pelo buraco da chave
+        d.line((164, 1786, 916, 1786), fill=_mix((90, 20, 30), IR, p), width=7)
+        _colar(img, self.brilho_ir_grande.resize((1000, 300)), (40, 1660), 0.45 + 0.35 * p)
+        _colar(img, self.brilho_ir.resize((70, 70)), (785, 1362), 0.5 + 0.5 * p)
+        d = ImageDraw.Draw(img)
+        d.ellipse((814, 1382, 826, 1394), fill=_mix((90, 20, 30), IR, p))
+        if beat.get("sombra"):  # dois pés passando do outro lado (cortam a luz)
+            sx = 260 + (lt * 90) % 560
+            sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ds = ImageDraw.Draw(sombra)
+            for k in (0, 1):  # cada pé corta a luz e joga uma sombra comprida no piso de cá
+                x0 = sx + k * 110
+                ds.rectangle((x0, 1776, x0 + 70, 1794), fill=(6, 2, 4, 255))
+                ds.polygon([(x0, 1794), (x0 + 70, 1794), (x0 + 130, H), (x0 - 60, H)], fill=(6, 2, 4, 190))
+            img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(5)))
+            d = ImageDraw.Draw(img)
+        # mão na maçaneta: gira quando "abrindo"
+        dur = max(1.0, estado.get("dur_beat", 3.0))
+        tre = max(0.0, (estado.get("bpm", 90) - 100) / 40)
+        rot = _ease((lt - 0.3) / dur) if beat.get("abrindo") else 0.0
+        ox = math.sin(t * 23) * 3 * tre
+        oy = math.sin(t * 1.3) * 4 + rot * 26
+        pele, cla = _tom(PELE, 0.86), _tom(PELE, 1.05)
+        d.polygon([(1100, H), (1100, 1420), (960, 1360 + oy), (860, H)], fill=MANGA, outline=CONTORNO)
+        d.line((1100, 1420, 960, 1360 + oy, 860, H), fill=CONTORNO, width=8)
+        d.ellipse((780 + ox, 1250 + oy, 960 + ox, 1400 + oy), fill=pele, outline=CONTORNO, width=7)  # punho
+        for k in range(4):  # dedos enrolados na maçaneta
+            fy = 1262 + k * 32 + oy + rot * k * 6
+            d.rounded_rectangle((736 + ox + k * 4, fy, 846 + ox, fy + 34), radius=16, fill=pele, outline=CONTORNO, width=6)
+            d.rounded_rectangle((744 + ox + k * 4, fy + 8, 770 + ox + k * 4, fy + 26), radius=8, fill=cla)
+        d.line((900 + ox, 1300 + oy, 820 + ox, 1240 + oy - rot * 20), fill=CONTORNO, width=50)  # polegar
+        d.line((900 + ox, 1300 + oy, 820 + ox, 1240 + oy - rot * 20), fill=pele, width=36)
+        # respiração no frio
+        if beat.get("frio"):
+            for j in range(3):
+                fase = (t * 0.6 + j * 0.33) % 1.0
+                r = 40 + fase * 110
+                bx, by = 540 + math.sin(t + j) * 30, 1500 - fase * 500
+                a = int(60 * math.sin(fase * math.pi))
+                cam = Image.new("RGBA", (int(2 * r), int(1.4 * r)), (0, 0, 0, 0))
+                ImageDraw.Draw(cam).ellipse((0, 0, 2 * r - 1, 1.4 * r - 1), fill=(220, 214, 230, a))
+                cam = cam.filter(ImageFilter.GaussianBlur(14))
+                img.paste(cam, (int(bx - r), int(by - 0.7 * r)), cam)
+        return img
+
+    # ================================================================== COZINHA (POV, de madrugada)
+    def _base_cozinha(self):
+        rng = np.random.default_rng(71)
+        img = gradiente_vertical(W, H, (44, 24, 34), (26, 13, 20)).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        for y in range(0, 1100, 96):  # azulejos
+            for x in range(0, W, 96):
+                d.rectangle((x + 3, y + 3, x + 93, y + 93), fill=(58, 34, 44))
+        for x in range(0, W, 96):  # faixa de azulejo decorado
+            d.rectangle((x + 3, 771, x + 93, 861), fill=(72, 40, 54))
+            d.polygon([(x + 48, 780), (x + 88, 816), (x + 48, 852), (x + 8, 816)], fill=(96, 50, 64))
+            d.ellipse((x + 38, 806, x + 58, 826), fill=_tom(MOSTARDA, 0.6))
+        # janela com grade e o prédio da frente
+        d.rectangle((380, 200, 780, 640), fill=(26, 20, 44), outline=CONTORNO, width=10)
+        d.rectangle((430, 300, 690, 640), fill=(38, 26, 46))
+        self.jan_coz = [(450 + i * 60, 330 + j * 70) for i in range(4) for j in range(4)]
+        for (wx, wy) in self.jan_coz:
+            d.rectangle((wx, wy, wx + 34, wy + 40), fill=(22, 16, 28))
+        for x in range(400, 780, 50):
+            d.line((x, 210, x, 632), fill=(30, 20, 26), width=7)
+        d.line((388, 420, 772, 420), fill=(30, 20, 26), width=7)
+        d.rectangle((360, 640, 800, 672), fill=(90, 70, 74), outline=CONTORNO, width=4)
+        d.polygon([(690, 570), (750, 570), (742, 640), (698, 640)], fill=(150, 80, 56), outline=CONTORNO)
+        for k in range(6):
+            a = -2.4 + k * 0.32
+            d.line((720, 572, 720 + math.cos(a) * 70, 572 + math.sin(a) * 90), fill=(70, 104, 90), width=10)
+        # geladeira com bilhete e a câmera da cozinha em cima
+        d.rectangle((0, 360, 300, H), fill=(150, 144, 160), outline=CONTORNO, width=8)
+        d.line((0, 760, 300, 760), fill=CONTORNO, width=6)
+        for (y0, y1) in ((420, 700), (820, 1200)):
+            d.rounded_rectangle((262, y0, 282, y1), radius=8, fill=(206, 202, 216), outline=CONTORNO, width=3)
+        bil = Image.new("RGBA", (230, 240), (0, 0, 0, 0))
+        db = ImageDraw.Draw(bil)
+        db.rectangle((0, 0, 229, 239), fill=(250, 226, 110), outline=CONTORNO, width=4)
+        for i, lin in enumerate(("FILHO,", "JANTA NO", "POTE AZUL.")):
+            _texto_c(db, 115, 18 + i * 50, lin, fonte("black", 34), (40, 40, 110))
+        db.text((96, 178), "Bj, Mãe", font=fonte("xb", 30), fill=(60, 40, 30))
+        bil = bil.rotate(-4, resample=Image.BICUBIC, expand=True)
+        img.paste(bil, (24, 860), bil)
+        d = ImageDraw.Draw(img)
+        for (mx, my, c) in ((140, 866, (200, 40, 60)), (60, 1150, MOSTARDA), (200, 1240, (70, 104, 90))):
+            d.ellipse((mx - 16, my - 16, mx + 16, my + 16), fill=c, outline=CONTORNO, width=3)
+        d.rounded_rectangle((100, 330, 200, 362), radius=6, fill=(214, 212, 220), outline=CONTORNO, width=4)
+        d.ellipse((108, 250, 192, 334), fill=(228, 226, 232), outline=CONTORNO, width=5)
+        d.ellipse((130, 270, 170, 310), fill=(16, 14, 20))
+        self.leds_coz = [(150 + math.cos(k / 6 * 2 * math.pi) * 30, 290 + math.sin(k / 6 * 2 * math.pi) * 30) for k in range(6)]
+        # bancada de granito, armários, pia, torneira, escorredor, garrafa térmica e micro-ondas
+        d.rectangle((300, 1100, W, 1170), fill=(120, 112, 118), outline=CONTORNO, width=6)
+        for _ in range(140):
+            x, y = rng.uniform(306, W - 6), rng.uniform(1106, 1164)
+            d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(90, 84, 92) if rng.random() < 0.5 else (150, 142, 150))
+        d.rectangle((300, 1170, W, H), fill=(70, 40, 46))
+        for (x0, x1) in ((320, 560), (580, 820), (840, 1060)):
+            d.rectangle((x0, 1200, x1, 1900), fill=(78, 46, 52), outline=CONTORNO, width=5)
+            d.rectangle((x1 - 40, 1240, x1 - 26, 1340), fill=(170, 160, 150), outline=CONTORNO, width=2)
+        d.rounded_rectangle((420, 1104, 720, 1150), radius=12, fill=(50, 48, 56), outline=CONTORNO, width=4)
+        d.line((600, 1104, 600, 960), fill=CONTORNO, width=22)
+        d.line((600, 1104, 600, 960), fill=(180, 180, 192), width=12)
+        d.arc((600, 940, 680, 1020), 180, 360, fill=CONTORNO, width=22)
+        d.arc((600, 940, 680, 1020), 180, 360, fill=(180, 180, 192), width=12)
+        d.line((680, 980, 680, 1010), fill=(180, 180, 192), width=12)
+        self.gota_coz = (680, 1014)
+        for k in range(4):  # pratos no escorredor
+            d.ellipse((740 + k * 26, 990, 780 + k * 26, 1104), fill=(196, 190, 200), outline=CONTORNO, width=3)
+        d.rounded_rectangle((330, 960, 400, 1100), radius=14, fill=(150, 34, 54), outline=CONTORNO, width=5)
+        d.rounded_rectangle((344, 930, 386, 966), radius=8, fill=(60, 50, 56), outline=CONTORNO, width=4)
+        d.rectangle((860, 900, 1070, 1100), fill=(40, 36, 44), outline=CONTORNO, width=6)
+        d.rectangle((876, 920, 1000, 1080), fill=(18, 16, 22), outline=CONTORNO, width=3)
+        d.line((886, 930, 930, 1070), fill=(60, 56, 70), width=6)
+        d.rectangle((1006, 930, 1062, 962), fill=(10, 14, 12))
+        for k in range(4):
+            d.ellipse((1024, 980 + k * 26, 1044, 1000 + k * 26), fill=(80, 76, 90))
+        # luz da janela no tampo (camada de luz)
+        luz = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(luz).polygon([(400, 640), (780, 640), (900, 1170), (300, 1170)], fill=34)
+        img.paste(Image.new("RGBA", (W, H), (190, 170, 230, 255)), (0, 0), luz.filter(ImageFilter.GaussianBlur(24)))
+        self.brilho_morno = brilho(500, (255, 220, 160), 0.5)
+        return img
+
+    def plano_cozinha(self, t, lt, beat, estado):
+        img = self.base_cozinha.copy()
+        d = ImageDraw.Draw(img)
+        # janelas do prédio da frente acendendo e apagando, uma com TV
+        for i, (wx, wy) in enumerate(self.jan_coz):
+            on = (i * 7 + int(t / 2.7 + i * 0.37)) % 5 == 0
+            if i == 6:
+                d.rectangle((wx, wy, wx + 34, wy + 40), fill=_tom(SEM_SINAL, 0.6 + 0.4 * math.sin(t * 7) * math.sin(t * 2.2)))
+            elif on:
+                d.rectangle((wx, wy, wx + 34, wy + 40), fill=(220, 170, 90))
+        # relógio do micro-ondas (dois pontos piscando)
+        hora = estado.get("relogio", "00:00").replace(":", ":" if int(t * 2) % 2 else " ")
+        d.text((1010, 932), hora, font=fonte("xb", 22), fill=VERDE_OK)
+        _colar(img, self.brilho_verde.resize((120, 80)), (976, 906), 0.6)
+        # LEDs da câmera em cima da geladeira
+        p = 0.6 + 0.4 * math.sin(t * 2.4)
+        d = ImageDraw.Draw(img)
+        for (lx, ly) in self.leds_coz:
+            d.ellipse((lx - 5, ly - 5, lx + 5, ly + 5), fill=_mix((90, 20, 30), IR, p))
+        _colar(img, self.brilho_ir_grande.resize((260, 260)), (20, 160), 0.4 + 0.4 * p)
+        # gota pingando da torneira
+        d = ImageDraw.Draw(img)
+        gx, gy = self.gota_coz
+        fase = (t * 0.85) % 1.0
+        if fase < 0.7:
+            yy = gy + (fase / 0.7) ** 2 * 100
+            d.ellipse((gx - 7, yy - 9, gx + 7, yy + 9), fill=(200, 210, 240), outline=CONTORNO, width=2)
+        else:
+            r = (fase - 0.7) * 160
+            d.arc((gx - r, 1116 - r * 0.25, gx + r, 1116 + r * 0.25), 180, 360, fill=(180, 190, 220), width=3)
+        # pano de prato balançando no puxador
+        a = math.sin(t * 1.6) * 10
+        d.polygon([(500, 1240), (560, 1240), (566 + a, 1420), (494 + a, 1420)], fill=(200, 190, 180), outline=CONTORNO)
+        for k in range(3):
+            d.line((498 + a * (0.3 + k * 0.2), 1300 + k * 36, 562 + a * (0.3 + k * 0.2), 1300 + k * 36), fill=(170, 40, 56),
+                   width=6)
+        # geladeira aberta: luz quente saindo e a porta com as prateleiras
+        if beat.get("geladeira"):
+            k = _ease(lt / 0.6)
+            d.rectangle((8, 368, 292, 752), fill=_mix((150, 144, 160), (250, 236, 200), k))
+            d.rectangle((8, 768, 292, H), fill=_mix((150, 144, 160), (250, 236, 200), k))
+            for y in (520, 900, 1100, 1300):
+                d.line((8, y, 292, y), fill=(200, 190, 170), width=6)
+            d.rounded_rectangle((60, 1030, 200, 1100), radius=10, fill=(60, 110, 200), outline=CONTORNO, width=4)
+            d.polygon([(300, 360), (300 + 70 * k, 330), (300 + 70 * k, H + 40), (300, H)], fill=(170, 166, 180),
+                      outline=CONTORNO)
+            _colar(img, self.brilho_morno, (-350, 500), 0.8 * k)
+        return img
+
+    # ================================================================== VARANDA (POV: a cidade e o app na mão)
+    def _base_varanda(self):
+        rng = np.random.default_rng(83)
+        img = gradiente_vertical(W, H, (20, 10, 20), (70, 34, 52)).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        for _ in range(40):
+            x, y = rng.uniform(0, W), rng.uniform(0, 500)
+            d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(200, 190, 220))
+        _colar(img, brilho(600, (230, 140, 150), 0.25), (-60, 900), 1.0)
+        # prédio da frente com caixa d'água e antena
+        d.rectangle((300, 70, 430, 170), fill=(34, 20, 30), outline=CONTORNO, width=5)
+        d.line((780, 170, 780, 20), fill=CONTORNO, width=6)
+        d.line((740, 60, 820, 60), fill=CONTORNO, width=5)
+        d.rectangle((120, 170, 880, 1500), fill=(42, 24, 36), outline=CONTORNO, width=8)
+        d.rectangle((100, 160, 900, 190), fill=(54, 32, 44), outline=CONTORNO, width=5)
+        self.jan_var = [(170 + i * 140, 240 + j * 120) for j in range(9) for i in range(5)]
+        for (wx, wy) in self.jan_var:
+            d.rectangle((wx, wy, wx + 84, wy + 72), fill=(20, 14, 24), outline=CONTORNO, width=4)
+            d.line((wx + 42, wy, wx + 42, wy + 72), fill=CONTORNO, width=3)
+        d.rectangle((900, 420, W, 1500), fill=(30, 16, 26), outline=CONTORNO, width=6)
+        # porta de vidro da sala (esquerda), com a luz da TV lá dentro
+        d.rectangle((0, 560, 190, 1260), fill=(24, 22, 52), outline=(70, 50, 60), width=14)
+        d.line((96, 560, 96, 1260), fill=(70, 50, 60), width=10)
+        # grade da varanda, mureta de pastilha
+        d.rectangle((0, 1240, W, 1272), fill=(110, 96, 104), outline=CONTORNO, width=5)
+        for x in range(20, W, 56):
+            d.rectangle((x, 1272, x + 12, 1700), fill=(90, 78, 88), outline=CONTORNO, width=2)
+        d.rectangle((0, 1700, W, H), fill=(60, 36, 44), outline=CONTORNO, width=5)
+        for x in range(0, W, 40):
+            for y in range(1704, H, 40):
+                d.rectangle((x + 2, y + 2, x + 38, y + 38), fill=(66, 40, 50))
+        # cadeira de plástico e o vaso de samambaia (as folhas mexem por cima)
+        d.rounded_rectangle((850, 1330, 1060, 1440), radius=20, fill=(110, 104, 108), outline=CONTORNO, width=6)
+        for k in range(4):
+            d.line((870 + k * 50, 1350, 870 + k * 50, 1430), fill=(90, 84, 90), width=8)
+        d.polygon([(850, 1500), (1060, 1500), (1080, 1540), (830, 1540)], fill=(120, 114, 118), outline=CONTORNO)
+        d.line((870, 1440, 860, 1500), fill=CONTORNO, width=14)
+        d.line((1040, 1440, 1050, 1500), fill=CONTORNO, width=14)
+        d.polygon([(200, 1150), (340, 1150), (326, 1244), (214, 1244)], fill=(150, 80, 56), outline=CONTORNO)
+        self.base_varanda = img
+        # minis da câmera da sala para a tela do celular (a Moça no seu lugar, com você fora)
+        self.var_tela = (400, 1390, 680, 1830)
+        tw, th = self.var_tela[2] - self.var_tela[0], self.var_tela[3] - self.var_tela[1]
+        L = self.feed_base.copy()
+        sf, pf = self.fig[0]
+        L.paste(sf.convert("L"), (pf[0] + 258, pf[1]), sf.getchannel("A"))
+        self.var_mini = {"seu_lugar": self._colorir(L.crop((300, 420, 1040, 1450)).resize((tw, th)))}
+        self.var_mini["vazio"] = self._colorir(self.feed_base.crop((300, 420, 1040, 1450)).resize((tw, th)))
+
+    def plano_varanda(self, t, lt, beat, estado):
+        img = self.base_varanda.copy()
+        d = ImageDraw.Draw(img)
+        for i, (wx, wy) in enumerate(self.jan_var):
+            est = (i * 13 + int(t / 3.1 + i * 0.29)) % 9
+            if i == 17:
+                d.rectangle((wx + 4, wy + 4, wx + 80, wy + 68), fill=_tom(SEM_SINAL, 0.5 + 0.4 * math.sin(t * 6.3)))
+            elif est == 0:
+                d.rectangle((wx + 4, wy + 4, wx + 80, wy + 68), fill=(220, 170, 96))
+            elif est == 4 and i % 3 == 0:
+                d.rectangle((wx + 4, wy + 4, wx + 80, wy + 68), fill=(120, 96, 140))
+        # farol de carro passando lá embaixo, varrendo o prédio
+        fx = ((t * 260) % 2400) - 600
+        _colar(img, self.brilho_tela.resize((600, 300)), (int(fx), 1250), 0.5)
+        # luz da TV na porta de vidro da sala
+        fl = 0.5 + 0.3 * math.sin(t * 5.3) * math.sin(t * 1.7)
+        _colar(img, self.brilho_tv.resize((400, 700)), (-200, 560), fl)
+        d = ImageDraw.Draw(img)
+        # samambaia no vento
+        for k in range(9):
+            a = -2.9 + k * 0.33 + math.sin(t * 1.5 + k) * 0.08
+            comp = 150 + (k % 3) * 40
+            x1, y1 = 270 + math.cos(a) * comp, 1150 + math.sin(a) * comp * 0.8 + 60 * abs(math.cos(a))
+            d.line((270, 1150, x1, y1), fill=(70, 104, 90), width=12)
+            for j in range(4):
+                u = 0.3 + j * 0.18
+                bx, by = 270 + (x1 - 270) * u, 1150 + (y1 - 1150) * u
+                d.line((bx, by, bx + 14, by + 16), fill=(80, 124, 100), width=6)
+        # celular nas mãos com a sala ao vivo
+        x0, y0, x1, y1 = self.var_tela
+        d.rounded_rectangle((x0 - 20, y0 - 50, x1 + 20, y1 + 50), radius=40, fill=(10, 10, 14), outline=(70, 70, 84), width=5)
+        img.paste(self.var_mini.get(beat.get("mini", "seu_lugar"), self.var_mini["seu_lugar"]), (x0, y0))
+        d = ImageDraw.Draw(img)
+        f = fonte("xb", 22)
+        d.text((x0 + 10, y0 + 8), "CAM 01 · SALA", font=f, fill=(236, 230, 244), stroke_width=2, stroke_fill=(0, 0, 0))
+        if int(t * 2) % 2 == 0:
+            d.ellipse((x1 - 28, y0 + 12, x1 - 12, y0 + 28), fill=IR)
+        if beat.get("mini", "seu_lugar") == "seu_lugar":
+            cx = x0 + int((818 - 300) / 740 * (x1 - x0))
+            d.rectangle((cx - 40, y0 + 120, cx + 40, y0 + 330), outline=VERDE_OK, width=4)
+            d.rectangle((cx - 40, y0 + 92, cx + 30, y0 + 120), fill=VERDE_OK)
+            d.text((cx - 34, y0 + 92), "VOCÊ", font=fonte("black", 22), fill=(12, 10, 14))
+        _colar(img, self.brilho_tela.resize((600, 600)), (240, 1310), 0.5 + 0.1 * math.sin(t * 3))
+        d = ImageDraw.Draw(img)
+        pele = _tom(PELE, 0.85)
+        d.rounded_rectangle((300, 1700, 440, 1940), radius=50, fill=pele, outline=CONTORNO, width=7)
+        d.line((380, 1880, 420, 1740), fill=CONTORNO, width=60)
+        d.line((380, 1880, 420, 1740), fill=pele, width=44)
+        for k in range(3):
+            fy = 1540 + k * 70 + math.sin(t * 1.4 + k) * 2
+            d.rounded_rectangle((664, fy, 750, fy + 60), radius=28, fill=pele, outline=CONTORNO, width=7)
+        return img
+
+    # ================================================================== ÁREA DE SERVIÇO (quadro de luz, varal, cobogó)
+    def _base_area_servico(self):
+        img = gradiente_vertical(W, H, (58, 34, 46), (30, 16, 24)).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 900, W, 1650), fill=(70, 58, 70))  # azulejo branco no escuro
+        for x in range(0, W, 80):
+            for y in range(900, 1650, 80):
+                d.rectangle((x + 3, y + 3, x + 77, y + 77), fill=(96, 84, 98))
+        d.rectangle((0, 1650, W, H), fill=(52, 38, 44))
+        for k in range(-6, 14):
+            d.line((k * 120, 1650, k * 120 - 300, H), fill=(44, 30, 36), width=3)
+        # cobogó na parede: a luz da rua passa pelos furos
+        d.rectangle((620, 160, 1040, 620), fill=(40, 26, 34), outline=CONTORNO, width=6)
+        self.furos = []
+        for i in range(4):
+            for j in range(4):
+                x0, y0 = 630 + i * 102, 170 + j * 112
+                d.rectangle((x0, y0, x0 + 98, y0 + 108), fill=(120, 110, 118), outline=CONTORNO, width=4)
+                for (a, b) in ((24, 26), (74, 26), (24, 82), (74, 82)):
+                    self.furos.append((x0 + a, y0 + b))
+                    d.ellipse((x0 + a - 18, y0 + b - 18, x0 + a + 18, y0 + b + 18), fill=(150, 130, 190), outline=CONTORNO, width=3)
+        # quadro de luz aberto, com a fita da Mãe embaixo
+        d.rectangle((300, 520, 520, 860), fill=(150, 146, 156), outline=CONTORNO, width=6)
+        d.polygon([(300, 520), (226, 540), (226, 840), (300, 860)], fill=(170, 166, 176), outline=CONTORNO)
+        d.rectangle((318, 540, 502, 842), fill=(40, 38, 46))
+        self.disj = []
+        for j in range(2):
+            for k in range(5):
+                x, y = 330 + k * 34, 570 + j * 130
+                d.rectangle((x, y, x + 26, y + 80), fill=(200, 200, 206), outline=CONTORNO, width=3)
+                self.disj.append((x, y))
+        d.rectangle((330 + 4 * 34, 570 + 130 + 84, 330 + 4 * 34 + 26, 570 + 130 + 104), fill=(200, 30, 50))
+        fita = Image.new("RGBA", (340, 90), (0, 0, 0, 0))
+        df = ImageDraw.Draw(fita)
+        df.rectangle((0, 0, 339, 89), fill=(222, 206, 160), outline=(150, 130, 100), width=2)
+        _texto_c(df, 170, 8, "CÂMERA:", fonte("black", 30), (180, 20, 40))
+        _texto_c(df, 170, 44, "NÃO DESLIGA!", fonte("black", 32), (30, 30, 40))
+        fita = fita.rotate(3, resample=Image.BICUBIC, expand=True)
+        img.paste(fita, (240, 872), fita)
+        d = ImageDraw.Draw(img)
+        # caixinha da internet ao lado (os LEDs continuam piscando sem luz)
+        d.rounded_rectangle((540, 640, 600, 840), radius=10, fill=(30, 28, 34), outline=CONTORNO, width=5)
+        self.leds_net = [(570, 670 + k * 34) for k in range(5)]
+        d.line((570, 840, 580, 1000), fill=CONTORNO, width=6)
+        # máquina de lavar com porta redonda
+        d.rounded_rectangle((40, 1050, 420, 1700), radius=20, fill=(176, 172, 184), outline=CONTORNO, width=7)
+        d.rectangle((40, 1050, 420, 1150), fill=(150, 146, 160), outline=CONTORNO, width=5)
+        d.ellipse((330, 1072, 386, 1128), fill=(120, 116, 130), outline=CONTORNO, width=4)
+        d.rectangle((90, 1080, 200, 1118), fill=(14, 16, 18))
+        d.ellipse((90, 1250, 370, 1530), fill=(140, 136, 150), outline=CONTORNO, width=7)
+        d.ellipse((120, 1280, 340, 1500), fill=(30, 30, 44), outline=CONTORNO, width=5)
+        d.chord((130, 1380, 330, 1490), 0, 180, fill=(150, 60, 80))  # roupa lá dentro
+        d.arc((140, 1300, 300, 1460), 200, 260, fill=(200, 200, 220), width=8)
+        # tanque de cimento com esfregador, torneira, balde e rodo
+        d.rectangle((600, 1160, 1040, 1360), fill=(128, 122, 126), outline=CONTORNO, width=7)
+        d.rectangle((630, 1150, 1010, 1190), fill=(70, 66, 72), outline=CONTORNO, width=4)
+        for k in range(8):
+            d.line((640, 1210 + k * 16, 760, 1210 + k * 16), fill=(104, 98, 104), width=5)
+        d.rectangle((640, 1360, 680, 1650), fill=(110, 104, 110), outline=CONTORNO, width=5)
+        d.rectangle((960, 1360, 1000, 1650), fill=(110, 104, 110), outline=CONTORNO, width=5)
+        d.line((900, 1150, 900, 1020, 860, 1020), fill=CONTORNO, width=20)
+        d.line((900, 1150, 900, 1020, 860, 1020), fill=(180, 180, 190), width=10)
+        self.gota_area = (860, 1030)
+        d.polygon([(700, 1560), (860, 1560), (840, 1760), (720, 1760)], fill=(58, 72, 150), outline=CONTORNO)
+        d.arc((700, 1500, 860, 1620), 180, 360, fill=CONTORNO, width=5)
+        d.line((1050, 1000, 1010, 1800), fill=(150, 110, 70), width=14)
+        d.rounded_rectangle((950, 1780, 1080, 1820), radius=8, fill=(60, 60, 70), outline=CONTORNO, width=4)
+        # fio da lâmpada e o varal
+        d.line((540, 0, 540, 130), fill=CONTORNO, width=6)
+        d.line((0, 250, W, 290), fill=(150, 146, 156), width=4)
+        d.line((0, 330, W, 370), fill=(150, 146, 156), width=4)
+        self.brilho_lampada = brilho(520, (255, 210, 150), 0.45)
+        self.luz_furos = brilho(40, (190, 170, 240), 0.8)
+        return img
+
+    def plano_area_servico(self, t, lt, beat, estado):
+        img = self.base_area.copy()
+        d = ImageDraw.Draw(img)
+        dur = max(1.0, estado.get("dur_beat", 3.0))
+        k = _ease((lt - 0.7) / 0.25) if beat.get("disjuntor") else 0.0  # puxou o disjuntor: a luz cai
+        if beat.get("sem_luz"):
+            k = 1.0
+        # roupa no varal balançando (o uniforme branco da Mãe, toalhas)
+        for (x, w, h, cor, linha) in ((80, 150, 300, (196, 192, 212), 0), (260, 120, 220, MOSTARDA, 0),
+                                      (430, 160, 360, (196, 192, 212), 1), (640, 130, 240, (70, 104, 90), 1),
+                                      (820, 90, 120, (150, 60, 70), 0)):
+            ya = 250 + x * 40 / W + linha * 80
+            a = math.sin(t * 1.3 + x * 0.01) * 16
+            d.polygon([(x, ya), (x + w, ya + 6), (x + w + a, ya + h), (x + a, ya + h)], fill=cor, outline=CONTORNO)
+            d.line((x, ya, x + w, ya + 6, x + w + a, ya + h, x + a, ya + h, x, ya), fill=CONTORNO, width=5)
+            for px in (x + 14, x + w - 14):
+                d.rectangle((px - 5, ya - 14, px + 5, ya + 10), fill=(200, 60, 80), outline=CONTORNO, width=2)
+        # lâmpada pendurada balançando
+        bx = 540 + math.sin(t * 0.9) * 10
+        d.line((540, 120, bx, 140), fill=CONTORNO, width=5)
+        d.ellipse((bx - 30, 130, bx + 30, 200), fill=_mix((255, 230, 180), (60, 50, 50), k), outline=CONTORNO, width=4)
+        if k < 1.0:
+            _colar(img, self.brilho_lampada, (int(bx - 520), -350), 1.0 - k)
+        # gota do tanque
+        d = ImageDraw.Draw(img)
+        gx, gy = self.gota_area
+        fase = (t * 0.8) % 1.0
+        yy = gy + (fase ** 2) * 120
+        if fase < 0.9:
+            d.ellipse((gx - 6, yy - 8, gx + 6, yy + 8), fill=(200, 210, 240), outline=CONTORNO, width=2)
+        # mão puxando o disjuntor geral (o primeiro; o da fita vermelha fica), vindo da esquerda: não tapa a fita
+        if beat.get("disjuntor"):
+            alc = _ease(lt / 0.6)
+            dx, dy = self.disj[0]
+            alavanca = 14 if lt < 0.7 else 50
+            hx, hy = dx + 13 - (1 - alc) * 520, dy + alavanca + 10
+            pele = _tom(PELE, 0.86)
+            d.polygon([(-60, hy + 70), (-60, hy + 250), (hx - 50, hy + 90), (hx - 60, hy - 10)], fill=MANGA,
+                      outline=CONTORNO)
+            d.line((-60, hy + 70, hx - 60, hy - 10), fill=CONTORNO, width=8)
+            d.line((-60, hy + 250, hx - 50, hy + 90), fill=CONTORNO, width=8)
+            d.ellipse((hx - 110, hy - 30, hx + 10, hy + 100), fill=pele, outline=CONTORNO, width=7)  # punho
+            d.rectangle((dx + 4, dy + alavanca, dx + 22, dy + alavanca + 20), fill=CONTORNO)  # alavanca
+            d.rounded_rectangle((hx - 40, hy - 20, hx + 26, hy + 12), radius=14, fill=pele, outline=CONTORNO, width=6)
+            d.rounded_rectangle((hx - 46, hy + 14, hx + 18, hy + 44), radius=14, fill=pele, outline=CONTORNO, width=6)
+        # escurece tudo quando a luz cai (cobogó e caixinha da internet continuam)
+        if k > 0:
+            img = Image.blend(img, Image.new("RGBA", (W, H), (6, 3, 6, 255)), 0.72 * k)
+        fl = 0.7 + 0.3 * math.sin(t * 8.1) * math.sin(t * 1.9)
+        for i, (fx, fy) in enumerate(self.furos[::3]):
+            _colar(img, self.luz_furos, (int(fx - 40), int(fy - 40)), fl * (0.35 + 0.65 * k))
+        d = ImageDraw.Draw(img)
+        for i, (lx, ly) in enumerate(self.leds_net):
+            on = ((t * (2.3 + i)) % 1) < 0.55 if i > 1 else True
+            d.ellipse((lx - 7, ly - 7, lx + 7, ly + 7), fill=VERDE_OK if on else (20, 50, 36))
+            if on:
+                _colar(img, self.brilho_verde, (lx - 18, ly - 18), 0.7 + 0.3 * k)
+        return img
+
+    # ================================================================== PORTA DE ENTRADA (a Mãe chegando do plantão)
+    def _base_porta_entrada(self):
+        img = gradiente_vertical(W, H, (40, 20, 30), (20, 10, 16)).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        for x in range(0, W, 70):
+            d.rectangle((x, 0, x + 32, 1800), fill=(46, 23, 34))
+        d.rectangle((0, 1800, W, H), fill=(54, 34, 30))
+        for x in range(-100, W, 150):
+            d.line((x, 1800, x - 60, H), fill=(44, 28, 26), width=3)
+        d.rectangle((150, 70, 940, 1800), fill=_tom(MADEIRA, 0.8), outline=CONTORNO, width=8)
+        # hall do prédio lá fora (luz fria de corredor), só aparece pela fresta
+        hall = gradiente_vertical(710, 1690, (100, 96, 126), (54, 48, 66))
+        dh = ImageDraw.Draw(hall)
+        dh.rectangle((420, 0, 710, 1690), fill=(70, 64, 88))  # porta do vizinho da frente
+        dh.rectangle((440, 60, 690, 1690), outline=(50, 44, 64), width=6)
+        dh.rectangle((0, 1500, 710, 1690), fill=(80, 74, 90))
+        img.paste(hall, (190, 110))
+        # chinelos e o tapete de dentro
+        d.rounded_rectangle((260, 1810, 860, 1900), radius=20, fill=(104, 38, 50), outline=CONTORNO, width=5)
+        self.base_porta_entrada = img
+        self.porta_dir = img.crop((900, 0, W, H))
+        # a porta (fica por cima da Mãe): abre só até a corrente
+        porta = Image.new("RGBA", (730, 1690), (0, 0, 0, 0))
+        dp = ImageDraw.Draw(porta)
+        dp.rectangle((0, 0, 710, 1689), fill=(98, 60, 50), outline=CONTORNO, width=6)
+        for (a, b, c_, e) in ((50, 60, 540, 720), (50, 800, 540, 1620)):
+            dp.rectangle((a, b, c_, e), fill=(90, 56, 46), outline=CONTORNO, width=4)
+            dp.line((a + 6, b + 6, c_ - 6, b + 6), fill=(124, 80, 62), width=6)
+            dp.line((a + 6, b + 6, a + 6, e - 6), fill=(120, 76, 58), width=6)
+        dp.ellipse((282, 330, 314, 362), fill=(20, 14, 18), outline=(150, 150, 160), width=5)  # olho mágico
+        dp.rounded_rectangle((580, 740, 690, 1090), radius=14, fill=(26, 24, 30), outline=CONTORNO, width=5)
+        for i in range(3):
+            for j in range(4):
+                dp.ellipse((594 + i * 30, 880 + j * 48, 612 + i * 30, 898 + j * 48), fill=(90, 90, 110))
+        dp.rectangle((560, 600, 600, 640), fill=(150, 150, 160), outline=CONTORNO, width=3)  # trinco da corrente
+        dp.rectangle((710, 0, 729, 1689), fill=(60, 36, 30), outline=CONTORNO, width=3)
+        self.porta_spr = porta
+        self.tela_fech = (592, 760, 678, 846)
+        self.brilho_hall = brilho(300, (200, 196, 240), 0.5)
+        self.brilho_fech = {c: brilho(90, c, 0.6) for c in (VERDE_OK, IR, (120, 130, 200))}
+
+    def plano_porta_entrada(self, t, lt, beat, estado):
+        img = self.base_porta_entrada.copy()
+        mae = beat.get("mae")
+        k = (_ease(lt / 0.9) if mae == "chegando" else 1.0) if mae else 0.0
+        w = int(730 * (1 - 0.42 * k))
+        if mae:  # a Mãe na fresta, com a corrente passada
+            gx = 190 + w + (710 - w) / 2
+            _colar(img, self.brilho_hall, (int(gx - 300), 300), 0.6)
+            personagem(img, gx + 10, 700, 0.95, t, pele=(196, 140, 108), cabelo=(40, 26, 22), roupa=(176, 196, 206),
+                       falando=beat.get("voz") == "mae", olhar=(-0.7, 0.1), expressao="medo", cabelo_longo=True)
+            img.paste(self.porta_dir, (900, 0))
+        porta = self.porta_spr if w >= 730 else self.porta_spr.resize((w, 1690), Image.BILINEAR)
+        img.paste(porta, (190, 110), porta)
+        d = ImageDraw.Draw(img)
+        e = w / 730
+        if mae:
+            cx0, cy0 = 190 + 580 * e, 730
+            meio = (cx0 + 900) / 2
+            d.line((cx0, cy0, meio, cy0 + 40 + math.sin(t * 2) * 4, 900, cy0), fill=(190, 186, 200), width=8)
+        # luz do hall entrando por baixo da porta (a minuteria do prédio falha) e o olho mágico brilhando
+        fl = 0.55 + 0.45 * math.sin(t * 1.7) * math.sin(t * 5.3 + 1.0)
+        d.line((196, 1797, 190 + w - 6, 1797), fill=_mix((60, 50, 70), (210, 206, 240), fl), width=6)
+        _colar(img, self.brilho_hall.resize((700, 140)), (int(190 + w / 2 - 350), 1730), 0.25 + 0.35 * fl)
+        d = ImageDraw.Draw(img)
+        ox, oy = 190 + 298 * e, 110 + 346
+        d.ellipse((ox - 7, oy - 7, ox + 7, oy + 7), fill=_mix((40, 36, 50), (220, 216, 250), fl))
+        # tela da fechadura: o que ela reconheceu
+        x0, y0, x1, y1 = self.tela_fech
+        x0, x1 = 190 + x0 * e, 190 + x1 * e
+        y0, y1 = 110 + y0, 110 + y1
+        msg = beat.get("fechadura", "trancada")
+        cor = {"aberta": VERDE_OK, "desconhecida": IR}.get(msg, (120, 130, 200))
+        if msg != "desconhecida" or int(t * 3) % 2:
+            d.rectangle((x0, y0, x1, y1), fill=_tom(cor, 0.55), outline=CONTORNO, width=3)
+            f = fonte("black", max(12, int(22 * e)))
+            for i, ln in enumerate({"aberta": ("ABERTA",), "desconhecida": ("ROSTO", "???")}.get(msg, ("TRAN-", "CADA"))):
+                _texto_c(d, (x0 + x1) / 2, y0 + 14 + i * 30, ln, f, BRANCO)
+        _colar(img, self.brilho_fech[cor], (int((x0 + x1) / 2 - 90), int((y0 + y1) / 2 - 90)), 0.55 + 0.25 * math.sin(t * 2.2))
         return img
 
     # ------------------------------------------------------------------
