@@ -6,8 +6,7 @@
   "vozes": {
     "narrador": "m-fish",
     "nilza": "f-fish-madura",
-    "katia": "f-fish",
-    "altofalante": "m-fish-radio"
+    "katia": "f-fish"
   },
   "beats": [
     {
@@ -98,17 +97,19 @@
       "tom": "[worried][in a hurry tone]"
     },
     {
-      "tipo": "fala",
-      "voz": "altofalante",
-      "plano": "altofalante",
+      "tipo": "evento",
+      "plano": "portao",
+      "motor": true,
       "relogio": "02:04",
       "bpm": 110,
-      "sfx": "interfone",
-      "texto": "Poltrona nove, embarque imediato. Plataforma nove.",
+      "sfx": "freio",
+      "camera": "geral",
+      "texto": "Lá no fundo, um ônibus ligou o motor.",
       "destaque": [
-        "nove."
+        "ligou",
+        "motor."
       ],
-      "tom": "[calm]"
+      "tom": "[nervous][whispering]"
     },
     {
       "tipo": "narra",
@@ -198,7 +199,7 @@
       "plano": "plataforma9",
       "bpm": 138,
       "camera": "pan-dir",
-      "texto": "Na neblina, um ônibus parado. De porta aberta.",
+      "texto": "Luz de antigamente. Um ônibus parado, de porta aberta.",
       "destaque": [
         "porta",
         "aberta."
@@ -285,7 +286,7 @@
         150,
         200
       ],
-      "etiqueta": "DONA NILZA · GUICHÊ 3"
+      "etiqueta": "DONA NILZA · GUICHÊ 7"
     },
     "katia": {
       "cor_legenda": [
@@ -294,15 +295,6 @@
         120
       ],
       "etiqueta": "MOÇA DA LANCHONETE"
-    },
-    "altofalante": {
-      "cor_legenda": [
-        255,
-        182,
-        39
-      ],
-      "etiqueta": "ALTO-FALANTE",
-      "efeito": "radio"
     }
   },
   "velocidade": 1.05

@@ -1,15 +1,17 @@
 """Cenário da série Rodoviária: rodoviária de cidade média às 2h, quase vazia. Saguão de granilite com o painel
-de partidas, a fileira de guichês (só o Guichê 3 aceso), a lanchonete fechando, o banheiro, o guarda-volumes,
-o corredor das plataformas 1 a 8 e, no fim dele, a plataforma 9, que não deveria existir, com neblina lilás e um
-ônibus parado ao longe.
+de partidas, a fileira de guichês (só o Guichê 7 aceso), a lanchonete fechando, o banheiro, o guarda-volumes,
+o portão de vidro das plataformas, o corredor das plataformas 1 a 8 e, no fim dele, a plataforma 9, que não deveria
+existir: acesa por lâmpada de sódio laranja de 1994 (a rodoviária de hoje é toda LED branco), com a fumaça do diesel
+rente ao chão e um ônibus parado ao longe, de motor ligado.
 
 Planos (12, em 7 espaços):
 - saguao: plano geral do saguão (painel lá no fundo, bancos de fibra verdes, guichês à esquerda, lanchonete à
   direita, pombo andando no granilite). Mostra a lanchonete e o guichê fechados quando o estado manda.
 - painel: close do painel de partidas de LED (tela da série). A linha "02:10 NENHUM 09" pisca em magenta.
 - relogio: o relógio de estação de duas faces, pendurado no teto (ponteiros pela hora do beat).
-- altofalante: a corneta de alumínio na coluna de pastilha, vibrando quando "voz": "altofalante" (voz-guia).
-- guiche: a Dona Nilza atrás do vidro do Guichê 3 (furo de falar, impressora matricial, luminária). Campos:
+- portao: as duas folhas de vidro do acesso às plataformas ("SÓ COM PASSAGEM"); pelo vidro, o corredor escuro.
+  "motor": true acende faróis e luz de sódio lá no fundo, o vidro treme e o copo de café no chão tomba.
+- guiche: a Dona Nilza atrás do vidro do Guichê 7 (furo de falar, impressora matricial, luminária). Campos:
   "impressora": true (a passagem sai pela fenda), "fechado": true (persiana de ferro baixada, placa FECHADO).
 - passagem: POV, as duas mãos segurando a passagem (tela da série). "verso": true mostra o carimbo TRANSFERIDA e
   "titular anterior: Nilza"; "data": true circula a data 23/12/1994. O polegar cobre o nome do passageiro.
@@ -19,14 +21,14 @@ Planos (12, em 7 espaços):
   "etiqueta": true aproxima a etiqueta escrita à mão.
 - banheiro: espelho comprido, pias, torneira pingando, luz piscando; "fila": true mostra no espelho, atrás de você,
   uma fila de vultos de mala na mão.
-- plataformas: o corredor das plataformas 1 a 8 em perspectiva; "nove": true acende a placa 9 no fim, na neblina.
-- plataforma9: o portão da plataforma 9 aberto, neblina lilás, placa enferrujada e o ônibus parado ao longe, de
+- plataformas: o corredor das plataformas 1 a 8 em perspectiva; "nove": true acende a placa 9 no fim, na luz de sódio.
+- plataforma9: o portão da plataforma 9 aberto, luz de sódio laranja, fumaça de diesel, placa enferrujada e o ônibus parado ao longe, de
   porta aberta e letreiro NENHUM (nunca anda).
-- ombro: por cima do seu ombro, olhando o corredor até a neblina; "nilza": true põe a Dona Nilza ao seu lado.
+- ombro: por cima do seu ombro, olhando o corredor até a luz laranja do fundo; "nilza": true põe a Dona Nilza ao seu lado.
 
 Paleta própria: pastilha salmão das colunas (#D98466), chumbo-azulado do granilite (#3A3F47), verde-bandeira dos
-bancos de fibra (#1E8C4E), branco-frio do LED (#E8F0FF) com o "NENHUM" em magenta (#FF3D9A) e a neblina lilás da
-plataforma 9 (#9C93B0). Diferente do roxo/laranja do Não Abre, do azul-gelo do Alerta Extremo, do verde de CCTV do
+bancos de fibra (#1E8C4E), branco-frio do LED (#E8F0FF) com o "NENHUM" em magenta (#FF3D9A) e o laranja de sódio da
+plataforma 9 (#E8923A), com fumaça de diesel cinza-quente (#8A8078). Diferente do roxo/laranja do Não Abre, do azul-gelo do Alerta Extremo, do verde de CCTV do
 O 1204, dos bordôs de Grupo, Câmera e Wi-Fi, do barro/ferrugem da Balsa e do anil/cal do Sítio.
 Tudo que é estático é desenhado e iluminado uma vez no __init__; desenhar() só cola as camadas e anima o resto.
 """
@@ -46,7 +48,8 @@ BANDEIRA = (30, 140, 78)
 BANDEIRA_ESC = (16, 84, 48)
 LED = (232, 240, 255)
 MAGENTA = (255, 61, 154)
-NEVOA = (156, 147, 176)
+FUMACA = (138, 128, 120)
+SODIO = (232, 146, 58)
 FLUOR = (222, 234, 242)
 TETO = (22, 24, 32)
 PAPEL = (238, 230, 206)
@@ -55,7 +58,7 @@ CONTORNO = (12, 10, 14)
 PELE = (150, 100, 72)
 MANGA = (52, 70, 104)  # jaqueta jeans
 NILZA_PELE = (200, 146, 116)
-NILZA_CABELO = (150, 146, 142)
+NILZA_CABELO = (128, 50, 38)  # acaju de tintura, permanente dos anos 90
 NILZA_ROUPA = (36, 48, 92)
 KATIA_PELE = (120, 80, 58)
 KATIA_CABELO = (28, 20, 18)
@@ -195,11 +198,11 @@ def _pombo(d, x, y, t, s=1.0, vira=1):
 
 
 class Cenario:
-    Y_LEGENDA = {"saguao": 1690, "painel": 1720, "relogio": 1700, "altofalante": 1700, "guiche": 1720,
+    Y_LEGENDA = {"saguao": 1690, "painel": 1720, "relogio": 1700, "portao": 1430, "guiche": 1720,
                  "passagem": 330, "lanchonete": 1720, "guardavolumes": 1720, "banheiro": 1730,
                  "plataformas": 1700, "plataforma9": 1690, "ombro": 1720}
     PLANOS_DE_TEXTO = ("painel", "passagem", "relogio")
-    LUGAR = {"saguao": "saguao", "painel": "saguao", "relogio": "saguao", "altofalante": "saguao",
+    LUGAR = {"saguao": "saguao", "painel": "saguao", "relogio": "saguao", "portao": "plataformas",
              "guiche": "guiches", "passagem": "guiches", "lanchonete": "lanchonete",
              "guardavolumes": "guarda-volumes", "banheiro": "banheiro", "plataformas": "plataformas",
              "ombro": "plataformas", "plataforma9": "plataforma 9"}
@@ -207,7 +210,7 @@ class Cenario:
     PLANO_FINAL = "plataforma9"
     ESTADO_INICIAL = {"relogio": "02:01", "bpm": 92, "porta": False, "fechado": False, "armario": False,
                       "nove": False}
-    COR_FALA = {"nilza": (255, 150, 200), "katia": (255, 196, 120), "altofalante": (255, 182, 39)}
+    COR_FALA = {"nilza": (255, 150, 200), "katia": (255, 196, 120)}
     POEIRA = 22
     COR_POEIRA = (230, 226, 255)
     GRAO = 7.0
@@ -232,13 +235,13 @@ class Cenario:
         self._prep_saguao()
         self._prep_painel()
         self._prep_relogio()
-        self._prep_altofalante()
         self._prep_guiche()
         self._prep_passagem()
         self._prep_lanchonete()
         self._prep_guardavolumes()
         self._prep_banheiro()
         self._prep_plataformas()
+        self._prep_portao()
         self._prep_plataforma9()
         self._prep_ombro()
 
@@ -522,68 +525,77 @@ class Cenario:
         img.paste((255, 255, 255), (0, 0), ref.filter(ImageFilter.GaussianBlur(8)))
         return img
 
-    # ================================================ ALTO-FALANTE (voz-guia)
-    def _prep_altofalante(self):
-        img = Image.new("RGB", (W, H), TETO)
-        d = ImageDraw.Draw(img)
-        # saguão desfocado lá atrás
-        fundo = self.base_saguao.crop((140, 300, 940, 1400)).resize((W, H)).filter(ImageFilter.GaussianBlur(14))
-        img.paste(fundo.point(lambda v: int(v * 0.55)), (0, 0))
-        d = ImageDraw.Draw(img)
-        # coluna de pastilha
-        _pastilhas(img, (330, 0, 750, H), 51, SALMAO, 30)
-        d.rectangle((330, 0, 750, H), outline=CONTORNO, width=6)
-        # suporte e corneta de alumínio
-        d.rectangle((500, 620, 580, 700), fill=METAL, outline=CONTORNO, width=5)
-        d.line((540, 700, 540, 800), fill=METAL, width=24)
-        self.corneta = (540, 900)
-        cx, cy = self.corneta
-        d.polygon([(cx - 70, cy - 80), (cx + 70, cy - 80), (cx + 260, cy + 120), (cx - 260, cy + 120)],
-                  fill=(176, 182, 186), outline=CONTORNO)
-        d.polygon([(cx - 70, cy - 80), (cx + 70, cy - 80), (cx + 260, cy + 120), (cx - 260, cy + 120)], outline=CONTORNO, width=7)
-        d.ellipse((cx - 260, cy + 70, cx + 260, cy + 170), fill=(60, 64, 70), outline=CONTORNO, width=7)
-        d.ellipse((cx - 200, cy + 86, cx + 200, cy + 154), fill=(24, 26, 30))
-        d.rectangle((cx - 80, cy - 150, cx + 80, cy - 80), fill=(140, 146, 150), outline=CONTORNO, width=6)
-        for k in range(3):  # ferrugem e cocô de pombo
-            d.ellipse((cx - 160 + k * 120, cy + 10 + k * 8, cx - 130 + k * 120, cy + 30 + k * 8), fill=(150, 90, 50))
-        d.ellipse((cx + 30, cy - 82, cx + 60, cy - 70), fill=(230, 230, 220))
-        # fio descendo pela coluna
-        d.line((560, 700, 600, 760, 600, H), fill=(20, 20, 24), width=8)
-        _placa(d, (360, 1180, 720, 1300), ["INFORMAÇÕES", "AO PASSAGEIRO"], (30, 60, 110), (255, 255, 255), 36)
-        _placa(d, (380, 1340, 700, 1420), ["PLATAFORMA ↑"], (240, 200, 60), (20, 20, 24), 36)
-        luz = _luz([(540, 420, 500, 600, (0.95, 1.0, 1.05), 0.6, 1.2)], (0.45, 0.45, 0.54))
-        self.base_altofalante = _iluminar(img, luz)
+    # ================================================ PORTÃO DAS PLATAFORMAS (o motor que liga lá no fundo)
+    def _prep_portao(self):
+        # pelo vidro: o corredor das plataformas, escuro e desfocado
+        fundo = self.base_plataformas.crop((140, 300, 940, 1700)).resize((W, H)).filter(ImageFilter.GaussianBlur(6))
+        self.fundo_portao = fundo.point(lambda v: int(v * 0.6))
+        fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        df = ImageDraw.Draw(fr)
+        # parede de pastilha em volta do vão e granilite embaixo
+        _pastilhas(fr, (0, 0, W, 250), 121, SALMAO, 28)
+        _pastilhas(fr, (0, 250, 70, 1600), 122, SALMAO, 28)
+        _pastilhas(fr, (1010, 250, W, 1600), 123, SALMAO, 28)
+        df.rectangle((0, 1600, W, H), fill=CHUMBO + (255,))
+        _granilite(fr, (0, 1600, W, H), 124, CHUMBO, 400)
+        df.line((0, 1600, W, 1600), fill=CONTORNO + (255,), width=6)
+        # placa do acesso
+        df.rounded_rectangle((200, 40, 880, 200), radius=12, fill=(30, 60, 110, 255), outline=CONTORNO + (255,), width=6)
+        f = fonte("black", 56)
+        for i, s in enumerate(("ACESSO ÀS", "PLATAFORMAS 1 A 8")):
+            df.text((540 - df.textlength(s, font=f) / 2, 52 + i * 70), s, font=f, fill=(255, 255, 255, 255))
+        self.portao_folhas = []
+        for k, (x0, x1) in enumerate(((70, 540), (540, 1010))):
+            folha = Image.new("RGBA", (x1 - x0, 1350), (0, 0, 0, 0))
+            dd = ImageDraw.Draw(folha)
+            dd.rectangle((0, 0, x1 - x0 - 1, 1349), fill=(170, 200, 220, 34), outline=(150, 156, 160, 255), width=26)
+            dd.polygon([(60, 26), (150, 26), (40, 1320), (26, 1320), (26, 600)], fill=(255, 255, 255, 34))
+            # barra antipânico e adesivo
+            dd.rectangle((40, 760, x1 - x0 - 40, 800), fill=(186, 190, 194, 255), outline=CONTORNO + (255,), width=5)
+            dd.ellipse((60 if k else x1 - x0 - 230, 360, 230 if k else x1 - x0 - 60, 530), fill=(240, 200, 60, 255),
+                       outline=CONTORNO + (255,), width=5)
+            ax = 145 if k else x1 - x0 - 145
+            fa = fonte("black", 26)
+            for j, s in enumerate(("SÓ COM", "PASSAGEM")):
+                dd.text((ax - dd.textlength(s, font=fa) / 2, 410 + j * 32), s, font=fa, fill=(20, 20, 24, 255))
+            self.portao_folhas.append((folha, x0))
+        _placa(df, (300, 1650, 780, 1730), ["FECHA À 1h"], (200, 40, 50), (255, 255, 255), 40)
+        luz = _luz([(540, 120, 600, 300, (0.95, 1.0, 1.05), 0.5, 1.2), (540, 1700, 700, 400, (0.8, 0.85, 0.9), 0.3, 1.3)],
+                   (0.5, 0.5, 0.58))
+        self.frente_portao = _iluminar(fr, luz)
+        self.portao_folhas = [(_iluminar(fl, luz[250:1600, x0:x0 + fl.width]), x0) for fl, x0 in self.portao_folhas]
 
-    def plano_altofalante(self, t, lt, beat, estado):
-        img = self.base_altofalante.copy()
+    def plano_portao(self, t, lt, beat, estado):
+        img = self.fundo_portao.copy()
+        motor = beat.get("motor")
+        liga = _ease(lt / 1.2) if motor else 0.0
+        # lá no fundo do corredor: faróis acendendo e luz de sódio que não é desta rodoviária
+        _brilhar(img, self.g_farol_g, SODIO, 560, 760, 0.15 + 0.35 * liga)
+        for xx in (520, 600):
+            _brilhar(img, self.g_farol, (255, 246, 226), xx, 800, (0.15 + 0.75 * liga) * (0.85 + 0.15 * math.sin(t * 9)))
+        self._fumaca(img, t, 820, 4, FUMACA, 30 + int(40 * liga), 16, 380)
+        img.paste(self.frente_portao, (0, 0), self.frente_portao)
+        # as duas folhas de vidro tremendo com o motor
+        trem = (math.sin(t * 61) * 3 + math.sin(t * 37) * 2) * liga
+        for k, (folha, x0) in enumerate(self.portao_folhas):
+            img.paste(folha, (int(x0 + trem * (1 if k else -1)), 250), folha)
         d = ImageDraw.Draw(img)
-        cx, cy = self.corneta
-        fala = beat.get("voz") == "altofalante"
-        if fala:
-            camada = Image.new("L", (W, H), 0)
-            dc = ImageDraw.Draw(camada)
-            for k in range(5):
-                rr = ((t * 240 + k * 70) % 350) + 40
-                dc.arc((cx - rr * 1.6, cy + 120 - rr * 0.4, cx + rr * 1.6, cy + 120 + rr * 1.2), 20, 160, fill=110, width=8)
-            img.paste((255, 200, 120), (0, 0), camada.filter(ImageFilter.GaussianBlur(3)))
-            d.ellipse((cx - 200, cy + 86, cx + 200, cy + 154), fill=(40 + int(30 * abs(math.sin(t * 14))), 30, 30))
-        # poeira caindo da corneta quando vibra
-        for k in range(8):
-            fase = (t * 0.7 + k / 8) % 1
-            px = cx - 150 + k * 40 + math.sin(t * 2 + k) * 10
-            py = cy + 160 + fase * 600
-            if fala or k % 3 == 0:
-                d.ellipse((px - 3, py - 3, px + 3, py + 3), fill=(200, 196, 190))
-        # pombo em cima da corneta (sai voando quando ela fala)
-        if fala and lt > 0.3:
-            v = min(1.0, (lt - 0.3) / 1.2)
-            px, py = cx + 60 + v * 500, cy - 110 - v * 600
-            asa = math.sin(t * 30) * 40
-            d.polygon([(px, py), (px - 60, py - asa), (px - 10, py + 10)], fill=(110, 116, 128))
-            d.polygon([(px, py), (px + 60, py - asa), (px + 10, py + 10)], fill=(110, 116, 128))
-            d.ellipse((px - 20, py - 14, px + 20, py + 14), fill=(120, 124, 136))
+        if motor:
+            for k in range(3):  # linhas de vibração no vidro
+                yy = 600 + k * 260 + math.sin(t * 20 + k) * 6
+                d.line((90, yy, 300, yy + 6), fill=(220, 230, 240), width=3)
+                d.line((780, yy + 30, 990, yy + 24), fill=(220, 230, 240), width=3)
+        # copo de café no chão tremendo até tombar
+        cx = 760 + (int(t * 40) % 3 - 1) * 2 * liga
+        if motor and lt > 1.6:
+            d.polygon([(cx - 40, 1770), (cx + 40, 1756), (cx + 46, 1786), (cx - 34, 1800)], fill=(236, 232, 222), outline=CONTORNO)
+            d.ellipse((cx + 30, 1790, cx + 110, 1812), fill=(60, 40, 30))
         else:
-            _pombo(d, cx + 10, cy - 110, t * 0.5, 1.2, -1)
+            d.polygon([(cx - 28, 1700), (cx + 28, 1700), (cx + 20, 1790), (cx - 20, 1790)], fill=(236, 232, 222), outline=CONTORNO)
+            d.rectangle((cx - 28, 1700, cx + 28, 1712), fill=(120, 40, 40))
+        _pombo(d, 260 + math.sin(t * 0.5) * 80, 1820, t, 0.8, 1 if math.cos(t * 0.5) > 0 else -1)
+        if self._tubo_pisca(t, 7.0) < 1:
+            img.paste((0, 0, 0), (0, 0), Image.new("L", (W, H), 70))
         return img
 
     # ================================================ GUICHÊ (Dona Nilza)
@@ -618,9 +630,9 @@ class Cenario:
         # placas
         df.rounded_rectangle((300, 60, 780, 220), radius=12, fill=(30, 60, 110, 255), outline=CONTORNO + (255,), width=6)
         f = fonte("black", 92)
-        df.text((540 - df.textlength("GUICHÊ 3", font=f) / 2, 80), "GUICHÊ 3", font=f, fill=(255, 255, 255, 255))
+        df.text((540 - df.textlength("GUICHÊ 7", font=f) / 2, 80), "GUICHÊ 7", font=f, fill=(255, 255, 255, 255))
         df.rounded_rectangle((120, 240, 520, 310), radius=8, fill=(240, 236, 220, 255), outline=CONTORNO + (255,), width=4)
-        df.text((140, 252), "VIAÇÃO VALE DO RIO", font=fonte("black", 36), fill=(120, 30, 50, 255))
+        df.text((140, 252), "VIAÇÃO SERRA FRIA", font=fonte("black", 36), fill=(120, 30, 50, 255))
         df.rounded_rectangle((600, 1290, 980, 1360), radius=8, fill=(240, 200, 60, 255), outline=CONTORNO + (255,), width=4)
         df.text((618, 1302), "PAGAMENTO EM DINHEIRO", font=fonte("black", 30), fill=(20, 20, 24, 255))
         # vidro: reflexo, furo de falar com grade
@@ -654,16 +666,24 @@ class Cenario:
     def _nilza(self, img, cx, cy, esc, t, falando, expressao="sorriso", olhar=(0.0, 0.2)):
         s = esc
         d = ImageDraw.Draw(img)
-        # coque grisalho atrás da cabeça
-        d.ellipse((cx - 70 * s, cy - 230 * s, cx + 70 * s, cy - 110 * s), fill=NILZA_CABELO, outline=CONTORNO, width=max(3, int(7 * s)))
+        # permanente acaju dos anos 90: cachos fofos em volta da cabeça (ela parou em 1994)
+        lw = max(3, int(6 * s))
+        for ang in range(-200, 25, 18):
+            a = math.radians(ang)
+            hx, hy = cx + math.cos(a) * 140 * s, cy - 20 * s + math.sin(a) * 150 * s
+            d.ellipse((hx - 46 * s, hy - 46 * s, hx + 46 * s, hy + 46 * s), fill=NILZA_CABELO, outline=CONTORNO, width=lw)
         personagem(img, cx, cy, esc, t, pele=NILZA_PELE, cabelo=NILZA_CABELO, roupa=NILZA_ROUPA, falando=falando,
                    olhar=olhar, expressao=expressao)
         d = ImageDraw.Draw(img)
-        # óculos de armação fina e lenço magenta do uniforme
+        for k in range(5):  # cachos da franja por cima
+            hx = cx - 100 * s + k * 50 * s
+            d.ellipse((hx - 34 * s, cy - 168 * s, hx + 34 * s, cy - 100 * s), fill=NILZA_CABELO, outline=CONTORNO, width=lw)
+        # brincos de argola dourados e batom; lenço magenta do uniforme
         for lado in (-1, 1):
-            ex = cx + lado * 52 * s
-            d.ellipse((ex - 40 * s, cy - 32 * s, ex + 40 * s, cy + 38 * s), outline=(120, 60, 80), width=max(2, int(6 * s)))
-        d.line((cx - 12 * s, cy, cx + 12 * s, cy), fill=(120, 60, 80), width=max(2, int(6 * s)))
+            bx = cx + lado * 116 * s
+            balanca = math.sin(t * 2.4 + lado) * 4 * s
+            d.ellipse((bx - 22 * s + balanca, cy + 30 * s, bx + 22 * s + balanca, cy + 78 * s), outline=(226, 178, 60),
+                      width=max(2, int(6 * s)))
         d.polygon([(cx - 70 * s, cy + 170 * s), (cx + 70 * s, cy + 170 * s), (cx, cy + 260 * s)], fill=MAGENTA, outline=CONTORNO)
         # crachá
         d.rectangle((cx + 90 * s, cy + 280 * s, cx + 170 * s, cy + 330 * s), fill=(240, 240, 240), outline=CONTORNO, width=3)
@@ -715,7 +735,7 @@ class Cenario:
             d.ellipse((xx - 6, -6, xx + 6, 6), fill=(0, 0, 0, 0))
         d.rectangle((0, 0, pw - 1, ph - 1), outline=(150, 140, 120, 255), width=4)
         d.rectangle((0, 0, pw, 96), fill=(30, 60, 110, 255))
-        d.text((30, 18), "VIAÇÃO VALE DO RIO", font=fonte("black", 54), fill=(255, 255, 255, 255))
+        d.text((30, 18), "VIAÇÃO SERRA FRIA", font=fonte("black", 54), fill=(255, 255, 255, 255))
         d.line((660, 96, 660, ph), fill=(150, 140, 120, 255), width=3)
         for yy in range(110, ph, 26):
             d.line((664, yy, 676, yy), fill=(150, 140, 120, 255), width=2)
@@ -1121,7 +1141,7 @@ class Cenario:
         self.base_plataformas = _iluminar(img, luz)
         self.vp = (vx, vy)
 
-    def _neblina(self, img, t, y0, faixas, cor, forca=60, vel=14, larg=520):
+    def _fumaca(self, img, t, y0, faixas, cor, forca=60, vel=14, larg=520):
         e = 6
         neb = Image.new("L", (W // e, H // e), 0)
         dn = ImageDraw.Draw(neb)
@@ -1137,9 +1157,10 @@ class Cenario:
         d = ImageDraw.Draw(img)
         vx, vy = self.vp
         nove = beat.get("nove") or estado.get("nove")
-        # fundo do corredor: neblina entrando
-        self._neblina(img, t, vy - 140, 5, NEVOA, 40 + (40 if nove else 0), 10, 400)
+        # fundo do corredor: fumaça de diesel e luz de sódio quando a 9 aparece
+        self._fumaca(img, t, vy - 60, 3, FUMACA, 25 + (30 if nove else 0), 14, 300)
         if nove:
+            _brilhar(img, self.g_farol_g, SODIO, vx, vy - 40, 0.45 * (_ease(lt / 0.8) if beat.get("nove") else 1.0))
             ac = _ease(lt / 0.8) if beat.get("nove") else 1.0
             px, py, pl = vx - 40, vy - 150, 70
             _brilhar(img, self.g_mag, MAGENTA, px + pl * 0.6, py + pl / 2, 0.5 * ac + 0.15 * math.sin(t * 5))
@@ -1160,8 +1181,8 @@ class Cenario:
     def _prep_plataforma9(self):
         img = Image.new("RGB", (W, H), (20, 18, 28))
         d = ImageDraw.Draw(img)
-        # pátio escuro e céu de neblina
-        topo, base = (26, 22, 36), (96, 88, 112)
+        # pátio escuro com a luz laranja de sódio, de antigamente
+        topo, base = (18, 12, 10), (104, 58, 26)
         for yy in range(0, 1100):
             f = yy / 1100
             d.line((0, yy, W, yy), fill=tuple(int(topo[i] + (base[i] - topo[i]) * f) for i in range(3)))
@@ -1200,20 +1221,29 @@ class Cenario:
             fx, fy, fr = rr.uniform(10, 400), rr.uniform(10, 160), rr.uniform(5, 16)
             dp.ellipse((fx - fr, fy - fr * 0.7, fx + fr, fy + fr * 0.7), fill=(140, 80, 44, 220))
             dp.line((fx, fy, fx + rr.uniform(-4, 4), fy + fr * 3), fill=(120, 64, 36, 160), width=3)
-        luz = _luz([(540, 960, 400, 260, (1.0, 0.95, 1.1), 0.4, 1.3), (540, 140, 600, 300, (0.9, 0.95, 1.05), 0.4, 1.2)],
-                   (0.55, 0.52, 0.62))
+        for xx in (250, 830):  # postes de sódio de 1994
+            d.rectangle((xx - 8, 420, xx + 8, 1110), fill=(40, 36, 34), outline=CONTORNO, width=3)
+            d.polygon([(xx - 50, 420), (xx + 50, 420), (xx + 30, 450), (xx - 30, 450)], fill=(60, 52, 46), outline=CONTORNO)
+        self.postes9 = (250, 830)
+        luz = _luz([(540, 960, 400, 260, (1.1, 0.9, 0.7), 0.4, 1.3), (540, 140, 600, 300, (0.9, 0.95, 1.05), 0.4, 1.2),
+                    (250, 700, 300, 500, (1.2, 0.75, 0.35), 0.35, 1.3), (830, 700, 300, 500, (1.2, 0.75, 0.35), 0.35, 1.3)],
+                   (0.55, 0.5, 0.48))
         self.base_plataforma9 = _iluminar(img, luz)
 
     def plano_plataforma9(self, t, lt, beat, estado):
         img = self.base_plataforma9.copy()
         d = ImageDraw.Draw(img)
         bx0, by0, bx1, by1 = self.onibus
-        # letreiro NENHUM correndo e faróis pulsando na neblina
+        # lâmpadas de sódio zumbindo (uma engasga) e o letreiro NENHUM correndo
         f = fonte("black", 26)
         msg = "NENHUM  ·  NENHUM  ·  "
         larg = d.textlength(msg, font=f)
         let = Image.new("RGB", (bx1 - bx0 - 24, 30), (14, 10, 14))
         ImageDraw.Draw(let).text((-(t * 50 % larg), 0), msg * 3, font=f, fill=MAGENTA)
+        for i, xx in enumerate(self.postes9):
+            g = 0.55 if i == 0 else (0.55 if math.sin(t * 3.1) < 0.85 else 0.15)
+            _brilhar(img, self.g_farol_g, SODIO, xx, 470, g)
+            _brilhar(img, self.g_peq, (255, 210, 140), xx, 446, g + 0.2)
         img.paste(let, (bx0 + 12, by0 + 8))
         _brilhar(img, self.g_mag, MAGENTA, (bx0 + bx1) / 2, by0 + 22, 0.3)
         pul = 0.75 + 0.15 * math.sin(t * 2.2)
@@ -1222,9 +1252,9 @@ class Cenario:
             _brilhar(img, self.g_farol, (255, 250, 240), xx, by0 + 150, 0.9 * pul)
         # porta aberta com luz de dentro
         d.rectangle((bx1 - 90, by0 + 60, bx1 - 40, by1 - 14), fill=(230, 220, 200))
-        # neblina lilás em camadas
-        self._neblina(img, t, 780, 7, NEVOA, 70, 12, 600)
-        self._neblina(img, t * 1.4 + 9, 1100, 5, _tom(NEVOA, 1.1), 50, 18, 700)
+        # fumaça do escapamento rente ao chão, saindo de trás do ônibus
+        self._fumaca(img, t, 1010, 4, FUMACA, 55, 22, 380)
+        self._fumaca(img, t * 1.4 + 9, 1120, 3, _tom(FUMACA, 1.1), 35, 30, 520)
         # placa enferrujada balançando na corrente
         ang = math.sin(t * 1.3) * 4
         p = self._placa9.rotate(ang, resample=Image.BICUBIC, expand=True)
@@ -1251,7 +1281,8 @@ class Cenario:
 
     def plano_ombro(self, t, lt, beat, estado):
         img = self.fundo_ombro.copy()
-        self._neblina(img, t, 420, 6, NEVOA, 60, 10, 500)
+        _brilhar(img, self.g_farol_g, SODIO, 600, 600, 0.4 + 0.05 * math.sin(t * 7))
+        self._fumaca(img, t, 640, 4, FUMACA, 40, 12, 400)
         d = ImageDraw.Draw(img)
         # o 9 aceso lá no fundo
         _brilhar(img, self.g_mag, MAGENTA, 600, 560, 0.4 + 0.1 * math.sin(t * 5))
