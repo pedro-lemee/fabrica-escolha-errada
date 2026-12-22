@@ -1,0 +1,276 @@
+{
+  "serie": "grupo-da-familia",
+  "titulo_serie": "Grupo da Família",
+  "parte": 1,
+  "cenario": "grupo",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura",
+    "pai": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "03:00",
+      "bpm": 96,
+      "sfx": "vibra",
+      "tela": {
+        "de": "eu",
+        "texto": "não deixa ele entrar",
+        "hora": "04:00"
+      },
+      "texto": "Três da manhã. Meu número mandou no grupo: não deixa ele entrar.",
+      "destaque": [
+        "número",
+        "entrar."
+      ],
+      "tom": "[uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "bpm": 102,
+      "texto": "Meu celular tava na minha mão. E a mensagem era das quatro.",
+      "destaque": [
+        "minha",
+        "mão.",
+        "quatro."
+      ],
+      "tom": "[nervous][uncertain]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 106,
+      "tela": {
+        "visto": 5,
+        "fixada": true
+      },
+      "texto": "Todo mundo visualizou. Ninguém respondeu. É a regra da minha vó.",
+      "destaque": [
+        "visualizou.",
+        "Ninguém",
+        "regra"
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta",
+      "relogio": "03:01",
+      "bpm": 116,
+      "sfx": "porta",
+      "texto": "Aí bateram na porta. Três batidas. Devagar.",
+      "destaque": [
+        "porta.",
+        "Devagar."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "pai",
+      "plano": "porta",
+      "sombra": true,
+      "bpm": 120,
+      "texto": "Filho? É o pai. Voltei cedo. Abre aí.",
+      "destaque": [
+        "pai."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "celular",
+      "bpm": 124,
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "audio": "0:05"
+      },
+      "texto": "Filho, não abre. Seu pai tá dormindo aqui do meu lado.",
+      "destaque": [
+        "dormindo",
+        "lado."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "relogio": "03:02",
+      "bpm": 126,
+      "texto": "Meus pais moram a cinco horas. A chave do pai fica comigo.",
+      "destaque": [
+        "cinco",
+        "horas.",
+        "chave"
+      ],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "pai",
+      "plano": "porta",
+      "sombra": true,
+      "bpm": 130,
+      "sfx": "porta",
+      "texto": "Tô vendo a luz do seu celular por baixo da porta.",
+      "destaque": [
+        "luz",
+        "celular"
+      ],
+      "tom": "[calm][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "olho",
+      "bpm": 134,
+      "texto": "No olho mágico, a jaqueta do meu pai. Lendo o celular.",
+      "destaque": [
+        "jaqueta",
+        "pai."
+      ],
+      "tom": "[scared][whispering]",
+      "relogio": "03:03"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 140,
+      "tela": {
+        "de": "eu",
+        "texto": "mãe, ele leu seu áudio. depois daqui ele vai aí",
+        "hora": "04:00",
+        "sozinho": true
+      },
+      "texto": "Aí o teclado começou a digitar sozinho.",
+      "destaque": [
+        "digitar",
+        "sozinho."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "olho",
+      "vira": true,
+      "bpm": 144,
+      "sfx": "susto",
+      "texto": "Lá fora, ele guardou o celular. E virou pra porta.",
+      "destaque": [
+        "virou"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta",
+      "relogio": "03:04",
+      "chave": true,
+      "figura": true,
+      "gancho_vazio": true,
+      "bpm": 148,
+      "sfx": "clique",
+      "texto": "Uma chave girou na fechadura. A do pai, que ficava aqui dentro.",
+      "destaque": [
+        "chave",
+        "pai,",
+        "dentro."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "03:05",
+      "bpm": 152,
+      "sfx": "vibra",
+      "tela": {
+        "de": "eu",
+        "texto": "não é ele na porta. ele já tá aqui dentro",
+        "hora": "04:00"
+      },
+      "texto": "E chegou outra mensagem do meu número.",
+      "destaque": [
+        "meu",
+        "número."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "sofa",
+      "afunda": true,
+      "bpm": 156,
+      "sfx": "susto",
+      "texto": "Aí, atrás de mim, o sofá rangeu. Como se alguém sentasse.",
+      "destaque": [
+        "atrás",
+        "sentasse."
+      ],
+      "tom": "[scared][gasping][break]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ABRIR",
+      "risco": "pra quem tá lá fora"
+    },
+    "b": {
+      "palavra": "VIRAR",
+      "risco": "e ver quem sentou no sofá"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "3h da manhã. Chega no grupo da família uma mensagem do SEU número: \"não deixa ele entrar\".\nSeu celular tá na sua mão. Todo mundo visualiza. Ninguém responde.\n\nVocê decide a Parte 2: comenta ABRIR ou VIRAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "3h: chegou no grupo da família uma mensagem do MEU número 📱 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: ABRIR ou VIRAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-22",
+    "horario": "19:30",
+    "tags_youtube": [
+      "grupo da familia",
+      "mensagem",
+      "olho magico"
+    ],
+    "capa_texto": [
+      "3h. Grupo da família:",
+      "DO MEU NÚMERO",
+      "\"não deixa ele entrar\""
+    ],
+    "capa_segundo": 43,
+    "hashtags_historia": [
+      "grupodafamilia",
+      "mensagem"
+    ]
+  },
+  "personagens": {
+    "pai": {
+      "cor_legenda": [
+        120,
+        180,
+        255
+      ],
+      "etiqueta": "NA PORTA"
+    },
+    "mae": {
+      "cor_legenda": [
+        255,
+        140,
+        180
+      ],
+      "etiqueta": "ÁUDIO · MÃE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05
+}
