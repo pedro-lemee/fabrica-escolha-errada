@@ -1,0 +1,322 @@
+{
+  "serie": "sessao-das-23h",
+  "titulo_serie": "Sessão das 23h",
+  "parte": 1,
+  "cenario": "cinema",
+  "vozes": {
+    "narrador": "m-fish",
+    "atriz": "f-fish",
+    "lanterninha": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "sala",
+      "atriz": "olha",
+      "relogio": "23:40",
+      "bpm": 96,
+      "sfx": "clique",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.33
+      ],
+      "texto": "Onze e quarenta. A atriz do filme parou... e olhou pra mim.",
+      "destaque": [
+        "parou...",
+        "mim."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "atriz",
+      "plano": "tela",
+      "atriz": "fala",
+      "bpm": 104,
+      "sfx": "estatica",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Fileira G, assento doze. Não levanta.",
+      "destaque": [
+        "doze.",
+        "Não",
+        "levanta."
+      ],
+      "tom": "[calm][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "ingresso",
+      "bpm": 112,
+      "sfx": "clique",
+      "camera": "detalhe",
+      "foco": [
+        0.38,
+        0.43
+      ],
+      "texto": "Meu ingresso. Fileira G... assento doze.",
+      "destaque": [
+        "G...",
+        "doze."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "painel",
+      "bpm": 112,
+      "texto": "Sessão única, no painel. Filme de oitenta e três.",
+      "destaque": [
+        "única,",
+        "oitenta",
+        "três."
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "corredor",
+      "bpm": 110,
+      "cortavel": true,
+      "texto": "Corredor vazio. Ninguém mais comprou ingresso.",
+      "destaque": [
+        "vazio.",
+        "Ninguém"
+      ],
+      "tom": "[uncertain]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "atriz",
+      "plano": "tela",
+      "atriz": "fala",
+      "bpm": 116,
+      "camera": "pan-esq",
+      "texto": "Ele tá saindo do filme. Levantou, ele te acha.",
+      "destaque": [
+        "saindo",
+        "Levantou,",
+        "acha."
+      ],
+      "tom": "[worried][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "tela",
+      "atriz": "estufa",
+      "bpm": 124,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.68,
+        0.39
+      ],
+      "texto": "Aí a tela estufou. Como se empurrassem de dentro.",
+      "destaque": [
+        "estufou.",
+        "dentro."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "fileira",
+      "assentos": 1,
+      "relogio": "23:42",
+      "bpm": 128,
+      "sfx": "clique",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "texto": "Lá na frente, uma poltrona abaixou sozinha.",
+      "destaque": [
+        "abaixou",
+        "sozinha."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "assentos": 3,
+      "bpm": 132,
+      "sfx": "clique",
+      "camera": "desce",
+      "texto": "Fileira B. Fileira C. Sempre o assento doze.",
+      "destaque": [
+        "Sempre",
+        "doze."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "lanterninha",
+      "plano": "lanterninha",
+      "lanterninha": "perto",
+      "bpm": 136,
+      "camera": "close",
+      "foco": [
+        0.4,
+        0.4
+      ],
+      "texto": "Sessão encerrada, moço. Pode levantar.",
+      "destaque": [
+        "Pode",
+        "levantar."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quadro",
+      "bpm": 140,
+      "sfx": "clique",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.68
+      ],
+      "texto": "Ele tá num quadro do saguão. Lanterninha... até noventa e oito.",
+      "destaque": [
+        "quadro",
+        "noventa",
+        "oito."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cabine",
+      "projetor_off": true,
+      "bpm": 144,
+      "sfx": "estatica",
+      "camera": "pan-dir",
+      "texto": "A cabine tava apagada. E o filme continuava.",
+      "destaque": [
+        "apagada.",
+        "continuava."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "atriz",
+      "plano": "tela",
+      "atriz": "grita",
+      "sem_lanterna_filme": true,
+      "relogio": "23:43",
+      "bpm": 148,
+      "camera": "close",
+      "foco": [
+        0.42,
+        0.36
+      ],
+      "texto": "Ele não tá mais no filme. Não levanta!",
+      "destaque": [
+        "não",
+        "Não",
+        "levanta!"
+      ],
+      "tom": "[scared][shouting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "saida",
+      "saida_pisca": true,
+      "bpm": 150,
+      "cortavel": true,
+      "texto": "A única saída... fica colada no telão.",
+      "destaque": [
+        "única",
+        "telão."
+      ],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "poltrona",
+      "g11": true,
+      "lanterna": true,
+      "bpm": 158,
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.3,
+        0.5
+      ],
+      "texto": "Aí a poltrona do meu lado abaixou. E a lanterna acendeu.",
+      "destaque": [
+        "meu",
+        "lado",
+        "lanterna"
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "FICAR",
+      "risco": "sentado, com ele do seu lado"
+    },
+    "b": {
+      "palavra": "CORRER",
+      "risco": "pra saída, colada no telão"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "23h40, sessão única, sala vazia. No meio do filme, a atriz para de atuar, olha pra sua poltrona e diz: \"Fileira G, assento 12. Não levanta.\"\nVocê confere o ingresso: fileira G, assento 12. E lá na frente, as poltronas começam a abaixar sozinhas.\n\nVocê decide a Parte 2: comenta FICAR ou CORRER.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Cinema vazio, 23h40: a atriz parou o filme e disse o número da MINHA poltrona 🎬 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: FICAR ou CORRER. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-23",
+    "horario": "17:00",
+    "tags_youtube": [
+      "cinema",
+      "sessao",
+      "poltrona"
+    ],
+    "capa_texto": [
+      "Sessão das 23h. Sala vazia.",
+      "A ATRIZ OLHOU PRA MIM",
+      "e disse a minha poltrona"
+    ],
+    "capa_segundo": 25,
+    "hashtags_historia": [
+      "cinema",
+      "sessao"
+    ]
+  },
+  "personagens": {
+    "atriz": {
+      "cor_legenda": [
+        196,
+        204,
+        216
+      ],
+      "etiqueta": "A ATRIZ · NA TELA",
+      "efeito": "radio"
+    },
+    "lanterninha": {
+      "cor_legenda": [
+        198,
+        160,
+        78
+      ],
+      "etiqueta": "LANTERNINHA"
+    }
+  },
+  "velocidade": 1.05
+}
