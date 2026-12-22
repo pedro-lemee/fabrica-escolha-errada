@@ -1,31 +1,32 @@
 """Cenário da série Supermercado Fechando: supermercado de bairro às 21h58, dois minutos antes de fechar.
-O alto-falante do teto chama você pelo nome para o caixa 3, que está queimado e interditado desde o incêndio
+O alto-falante do teto chama você pelo nome para o caixa 6, que está queimado desde o incêndio
 de 2009. A loja anda inteira: entrada com portas automáticas, carrinhos e a grade de enrolar; corredor de
-enlatados; congelados com névoa; açougue com a balança; a fila de caixas e o caixa 3 queimado; o estoque nos
+enlatados; congelados com névoa; açougue com a balança; a fila de caixas e o caixa 6 queimado; o estoque nos
 fundos; e o estacionamento visto pelo vidro.
 
 Planos (13), por espaço (LUGAR):
 - corredor: corredor (gôndolas de enlatados em perspectiva, alto-falante no teto, placa pendurada balançando,
   uma lata rolando), altofalante (close do alto-falante do teto: a grade vibra quando a voz fala), carrinho (POV
   com as mãos no carrinho: pão de forma, leite e pilha).
-- frente: entrada (portas automáticas, fila de carrinhos, quadro "FUNCIONÁRIO DO MÊS: WALTER" sem foto, a grade
-  descendo; "grade": true), estacionamento (lá fora pelo vidro e pela grade; "neide_fora": true mostra a fiscal
+- frente: entrada (portas automáticas, fila de carrinhos, quadro "FUNCIONÁRIO DO MÊS: RUBENS" sem foto, a grade
+  descendo; "grade": true), estacionamento (lá fora pelo vidro e pela grade; "fiscal_fora": true mostra a fiscal
   indo embora pro único carro).
-- caixas: caixas (os quatro caixas, o 3 preto de fuligem com fita; "caixa3_luz": true acende a luminária "3"),
-  caixa3 (close do caixa queimado; "imprimindo": true faz a impressora cuspir o cupom), cupom (POV com as mãos
-  segurando o cupom de 2009: tela da série), fiscal (close da Dona Neide, colete mostarda, crachá e rádio;
-  "expressao": "medo"|"raiva"|"sorriso"), ombro (por cima do ombro dela, olhando o caixa 3 lá no fundo).
+- caixas: caixas (os quatro caixas, o 6 preto de fuligem com fita; "caixa6_luz": true acende a luminária "6"),
+  caixa6 (close do caixa queimado; "imprimindo": true faz a impressora cuspir o cupom), cupom (POV com as mãos
+  segurando o cupom das 22h00, um minuto no futuro: tela da série), fiscal (close da Jaque, colete mostarda,
+  crachá e rádio;
+  "expressao": "medo"|"raiva"|"sorriso"), ombro (por cima do ombro dela, olhando o caixa 6 lá no fundo).
 - congelados: freezer (portas de vidro em perspectiva, luz menta, névoa rasteira andando).
 - acougue: acougue (balcão refrigerado com bandejas embaladas, balança com visor vermelho, porta vaivém balançando).
 - estoque: estoque (estantes de aço, palete, lâmpada pendurada balançando; "colete": true = o colete de fiscal
-  vazio, com o crachá WALTER, andando na sua direção).
+  vazio, com o crachá RUBENS, andando na sua direção).
 
-Placas próprias: "CAIXA 3 · FORA DE SERVIÇO" (com fita zebrada de 2009), "A LOJA FECHA ÀS 22H" e o quadro
-"FUNCIONÁRIO DO MÊS · WALTER" sem rosto. A ameaça é ouvida antes de ser vista: só a voz, o cupom e o colete vazio.
+Placas próprias: "CAIXA 6 · FORA DE SERVIÇO" (com fita zebrada "NÃO UTILIZAR"), "A LOJA FECHA ÀS 22H" e o quadro
+"FUNCIONÁRIO DO MÊS · RUBENS" sem rosto. A ameaça é ouvida antes de ser vista: só a voz, o cupom e o colete vazio.
 
 Paleta própria: azul-petróleo da loja quando as luzes apagam (#10262C), mostarda das gôndolas e do colete
 (#E3A81E), verde-menta gelado dos freezers e da luminária do caixa (#7FF2C9), magenta das etiquetas de preço
-(#E2337A) e a fuligem do caixa 3 (#1A1512). Diferente do roxo/laranja do Não Abre, do azul-gelo do Alerta
+(#E2337A) e a fuligem do caixa 6 (#1A1512). Diferente do roxo/laranja do Não Abre, do azul-gelo do Alerta
 Extremo, do verde de CCTV e sódio do O 1204, do azul-marinho do Último Ônibus, dos bordôs de Grupo, Câmera e
 Wi-Fi, do barro/ferrugem da Balsa e do anil/cal do Sítio.
 Tudo que é estático é desenhado e iluminado uma vez no __init__; desenhar() só cola as camadas e anima o resto.
@@ -50,6 +51,8 @@ CONTORNO = (10, 12, 14)
 PELE = (186, 128, 92)
 MANGA = (62, 70, 92)  # moletom azul-acinzentado do POV
 PAPEL = (240, 236, 222)
+PELE_J = (138, 90, 64)  # Jaque, a fiscal
+CABELO_J = (30, 20, 18)
 VERMELHO_LED = (255, 52, 40)
 F_PERSP, VPY = 560, 860  # distância focal e linha do horizonte do corredor
 
@@ -146,7 +149,7 @@ def _placa(img, cx, cy, linhas, tam, fundo, cor, ang=0.0, borda=CONTORNO, pad=18
     img.paste(c, (int(cx - c.width / 2), int(cy - c.height / 2)), c)
 
 
-def _colete(img, cx, cy, s, t, cracha="WALTER", vazio=True, cor=MOSTARDA):
+def _colete(img, cx, cy, s, t, cracha="RUBENS", vazio=True, cor=MOSTARDA):
     """Colete de fiscal de loja. vazio=True: sem ninguém dentro (gola e cavas escuras, nada de pescoço)."""
     camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(camada)
@@ -174,7 +177,7 @@ def _colete(img, cx, cy, s, t, cracha="WALTER", vazio=True, cor=MOSTARDA):
     d.rectangle((bx + 8 * s, by + 8 * s, bx + 38 * s, by + 46 * s), fill=(90, 96, 100, 255))  # foto vazia
     f = fonte("black", max(10, int(19 * s)))
     d.text((bx + 44 * s, by + 12 * s), cracha, font=f, fill=(20, 20, 20, 255))
-    d.text((bx + 44 * s, by + 40 * s), "OP 03", font=fonte("xb", max(9, int(15 * s))), fill=(150, 30, 60, 255))
+    d.text((bx + 44 * s, by + 40 * s), "OP 06", font=fonte("xb", max(9, int(15 * s))), fill=(150, 30, 60, 255))
     img.paste(camada, (0, 0), camada)
 
 
@@ -224,17 +227,17 @@ def _maos_papel(img, t, caixa, tensao, bob=0.0):
 
 class Cenario:
     Y_LEGENDA = {"corredor": 1700, "altofalante": 1690, "carrinho": 700, "entrada": 1720, "estacionamento": 1700,
-                 "caixas": 1700, "caixa3": 1720, "cupom": 1730, "fiscal": 1730, "ombro": 1730, "freezer": 1700,
+                 "caixas": 1700, "caixa6": 1720, "cupom": 1730, "fiscal": 1730, "ombro": 1730, "freezer": 1700,
                  "acougue": 1720, "estoque": 1700}
     PLANOS_DE_TEXTO = ("cupom", "altofalante")
     LUGAR = {"corredor": "corredor", "altofalante": "corredor", "carrinho": "corredor", "entrada": "frente",
-             "estacionamento": "frente", "caixas": "caixas", "caixa3": "caixas", "cupom": "caixas", "fiscal": "caixas",
+             "estacionamento": "frente", "caixas": "caixas", "caixa6": "caixas", "cupom": "caixas", "fiscal": "caixas",
              "ombro": "caixas", "freezer": "congelados", "acougue": "acougue", "estoque": "estoque"}
     BALANCO = 0.4
     BOB_HZ = 0.3
-    PLANO_FINAL = "caixa3"
-    ESTADO_INICIAL = {"relogio": "21:58", "bpm": 92, "grade": 0.0, "caixa3_luz": False, "imprimindo": False,
-                      "cupom_mm": 0.0, "colete": False, "neide_fora": False}
+    PLANO_FINAL = "caixa6"
+    ESTADO_INICIAL = {"relogio": "21:58", "bpm": 92, "grade": 0.0, "caixa6_luz": False, "imprimindo": False,
+                      "cupom_mm": 0.0, "colete": False, "fiscal_fora": False}
     COR_FALA = {"altofalante": MENTA, "fiscal": MOSTARDA}
     POEIRA = 22
     COR_POEIRA = (220, 255, 236)
@@ -260,7 +263,7 @@ class Cenario:
         self._prep_entrada()
         self._prep_estacionamento()
         self._prep_caixas()
-        self._prep_caixa3()
+        self._prep_caixa6()
         self._prep_cupom()
         self._prep_fiscal()
         self._prep_ombro()
@@ -279,7 +282,7 @@ class Cenario:
 
     # ------------------------------------------------ estado
     def inicio_beat(self, beat, estado):
-        for k in ("caixa3_luz", "colete", "neide_fora"):
+        for k in ("caixa6_luz", "colete", "fiscal_fora"):
             if beat.get(k):
                 estado[k] = True
         if beat.get("grade"):
@@ -289,7 +292,7 @@ class Cenario:
             estado["grade_anim"] = False
         if beat.get("imprimindo"):
             estado["imprimindo"] = True
-            estado["caixa3_luz"] = True
+            estado["caixa6_luz"] = True
 
     def _grade(self, lt, estado):
         if estado.get("grade_anim"):
@@ -608,8 +611,8 @@ class Cenario:
         d.ellipse((915, 640, 975, 700), fill=(140, 140, 138))  # silhueta sem rosto
         d.rounded_rectangle((895, 700, 995, 790), radius=40, fill=(140, 140, 138))
         d.rectangle((885, 760, 1005, 780), fill=(200, 200, 196))
-        _texto_c(d, 945, 800, "WALTER", fonte("black", 36), (20, 20, 20))
-        _texto_c(d, 945, 844, "CAIXA 03", fonte("xb", 22), (90, 90, 90))
+        _texto_c(d, 945, 800, "RUBENS", fonte("black", 36), (20, 20, 20))
+        _texto_c(d, 945, 844, "CAIXA 06", fonte("xb", 22), (90, 90, 90))
         d.rectangle((860, 940, 1040, 1180), fill=(250, 250, 240), outline=CONTORNO, width=4)  # aviso de horário
         _texto_c(d, 950, 956, "AVISO", fonte("black", 30), (180, 20, 40))
         for k, s_ in enumerate(("Às 22h a grade", "fecha sozinha.", "Dirija-se", "ao caixa.")):
@@ -742,8 +745,8 @@ class Cenario:
         sx = (t * 90) % (W + 300) - 150
         sy = 1500 + math.sin(t * 2.3) * 60
         d.polygon([(sx, sy), (sx + 50, sy - 30 + math.sin(t * 9) * 10), (sx + 90, sy + 10), (sx + 40, sy + 40)], fill=(226, 230, 224))
-        # Dona Neide indo embora (colete mostarda), sem olhar pra trás
-        if estado.get("neide_fora") or beat.get("neide_fora"):
+        # a Jaque indo embora (colete mostarda, cabelo preso em coque afro), sem olhar pra trás
+        if estado.get("fiscal_fora") or beat.get("fiscal_fora"):
             f = min(1.0, lt / 3.0)
             nx = 330 + f * 140
             ny = 1240 - f * 40
@@ -754,13 +757,15 @@ class Cenario:
             d.rounded_rectangle((nx - 34 * s, ny - 60 * s, nx + 34 * s, ny + 70 * s), radius=int(16 * s), fill=MOSTARDA,
                                 outline=CONTORNO, width=3)
             d.line((nx - 34 * s, ny + 10 * s, nx + 34 * s, ny + 10 * s), fill=(220, 226, 220), width=int(8 * s))
-            d.ellipse((nx - 24 * s, ny - 110 * s, nx + 24 * s, ny - 58 * s), fill=(150, 104, 80))
-            d.ellipse((nx - 22 * s, ny - 118 * s, nx + 22 * s, ny - 86 * s), fill=(168, 164, 160))  # coque grisalho
+            d.ellipse((nx - 24 * s, ny - 110 * s, nx + 24 * s, ny - 58 * s), fill=PELE_J)
+            d.ellipse((nx - 24 * s, ny - 112 * s, nx + 24 * s, ny - 84 * s), fill=CABELO_J)
+            for k, (ox, oy) in enumerate(((-14, -128), (0, -136), (14, -128), (-6, -120), (8, -120))):  # coque afro
+                d.ellipse((nx + (ox - 13) * s, ny + (oy - 13) * s, nx + (ox + 13) * s, ny + (oy + 13) * s), fill=CABELO_J)
         # a grade, por dentro do vidro
         self._grade_metal(img, (0, 0, W, 1660), 1.0 if estado.get("grade", 0) > 0.5 else 0.0, t)
         return img
 
-    # ================================================ CAIXAS (os quatro, o 3 queimado)
+    # ================================================ CAIXAS (os quatro, o 6 queimado)
     def _caixa(self, d, img, x, y, s, n, queimado=False):
         """Um caixa de frente: balcão, esteira, monitor, luminária numerada no poste."""
         cor = FULIGEM if queimado else (230, 232, 226)
@@ -807,16 +812,16 @@ class Cenario:
             yy = 980 + 20 + k * k * 11
             d.line((0, yy, W, yy), fill=(150, 156, 144), width=3)
         self.caixa_xy = []
-        for k, n in enumerate((1, 2, 3, 4)):
+        for k, n in enumerate((4, 5, 6, 7)):
             x = 150 + k * 260
-            self._caixa(d, img, x, 1180, 0.82, n, queimado=(n == 3))
+            self._caixa(d, img, x, 1180, 0.82, n, queimado=(n == 6))
             self.caixa_xy.append((x, 1180))
         # fuligem em volta do 3
         m = Image.new("L", (W, H), 0)
         ImageDraw.Draw(m).ellipse((520, 700, 860, 1500), fill=170)
         img.paste(FULIGEM, (0, 0), m.filter(ImageFilter.GaussianBlur(50)))
         d = ImageDraw.Draw(img)
-        _placa(img, 690, 1530, ["CAIXA 3", "FORA DE SERVIÇO"], 34, (250, 250, 240), (180, 20, 40))
+        _placa(img, 690, 1530, ["CAIXA 6", "FORA DE SERVIÇO"], 34, (250, 250, 240), (180, 20, 40))
         img = _iluminar(img, _luz([(200, 900, 500, 700, (255, 255, 240), 0.6, 1.4),
                                    (900, 900, 400, 700, (255, 255, 240), 0.4, 1.4)], (0.45, 0.5, 0.5)))
         self.b_caixas = img
@@ -830,12 +835,12 @@ class Cenario:
         for k in range(8):
             xx = x - 120 + ((k * 34 + t * 60) % 250)
             d.line((xx, y - 14, xx, y + 2), fill=(70, 70, 72), width=3)
-        # luminária do caixa 3 acende sozinha (menta, piscando)
+        # luminária do caixa 6 acende sozinha (menta, piscando)
         x3, y3 = self.caixa_xy[2]
         lx, ly = x3 - 115 * 0.82, y3 - 305 * 0.82
-        if estado.get("caixa3_luz") or beat.get("caixa3_luz") or (lt > 1.0 and int(t * 4) % 5 == 0):
-            _brilhar(img, self.g_lamp, MENTA, lx, ly, 0.9 if estado.get("caixa3_luz") else 0.4)
-            _texto_c(d, lx, ly - 55, "3", fonte("black", 74), MENTA)
+        if estado.get("caixa6_luz") or beat.get("caixa6_luz") or (lt > 1.0 and int(t * 4) % 5 == 0):
+            _brilhar(img, self.g_lamp, MENTA, lx, ly, 0.9 if estado.get("caixa6_luz") else 0.4)
+            _texto_c(d, lx, ly - 55, "6", fonte("black", 74), MENTA)
         # sacolas balançando no caixa 4
         x4, y4 = self.caixa_xy[3]
         for k in range(3):
@@ -845,14 +850,14 @@ class Cenario:
         return img
 
     # ================================================ CAIXA 3 (close do queimado)
-    def _prep_caixa3(self):
+    def _prep_caixa6(self):
         img = Image.new("RGB", (W, H), (44, 50, 50))
         d = ImageDraw.Draw(img)
         d.rectangle((0, 0, W, 760), fill=(70, 84, 84))
         # poste com a luminária numerada
         d.rectangle((140, 230, 170, 1100), fill=(50, 50, 50))
         d.rounded_rectangle((60, 60, 260, 260), radius=20, fill=(24, 22, 20), outline=CONTORNO, width=6)
-        self.lum3 = (160, 160)
+        self.lum6 = (160, 160)
         # balcão
         d.polygon([(0, 1000), (W, 960), (W, H), (0, H)], fill=(60, 54, 50))
         d.polygon([(0, 1000), (W, 960), (W, 1080), (0, 1120)], fill=(30, 26, 24))
@@ -890,29 +895,29 @@ class Cenario:
         d = ImageDraw.Draw(img)
         # placa da série colada com fita
         d.rectangle((300, 360, 660, 560), fill=(250, 248, 236), outline=CONTORNO, width=5)
-        _texto_c(d, 480, 380, "CAIXA 3", fonte("black", 60), (180, 20, 40))
+        _texto_c(d, 480, 380, "CAIXA 6", fonte("black", 60), (180, 20, 40))
         _texto_c(d, 480, 450, "FORA DE SERVIÇO", fonte("black", 34), (20, 20, 20))
         _texto_c(d, 480, 500, "desde 22/12/2009", fonte("xb", 28), (90, 90, 90))
         for xx in (300, 620):
             d.polygon([(xx - 10, 350), (xx + 50, 340), (xx + 54, 370), (xx - 6, 380)], fill=(220, 210, 170))
         img = _iluminar(img, _luz([(540, 700, 800, 700, (255, 255, 240), 0.45, 1.3)], (0.5, 0.56, 0.56)))
-        self.b_caixa3 = img
+        self.b_caixa6 = img
         self.fita = Image.new("RGBA", (1500, 70), (0, 0, 0, 0))
         df = ImageDraw.Draw(self.fita)
         for k in range(0, 1500, 70):
             df.polygon([(k, 0), (k + 35, 0), (k + 70, 70), (k + 35, 70)], fill=(240, 200, 30, 255))
             df.polygon([(k + 35, 0), (k + 70, 0), (k + 105, 70), (k + 70, 70)], fill=(20, 20, 20, 255))
-        _texto_c(df, 750, 14, "INTERDITADO   ·   INTERDITADO", fonte("black", 36), (180, 20, 40, 255))
+        _texto_c(df, 750, 14, "NÃO UTILIZAR   ·   NÃO UTILIZAR", fonte("black", 36), (180, 20, 40, 255))
 
-    def plano_caixa3(self, t, lt, beat, estado):
-        img = self.b_caixa3.copy()
+    def plano_caixa6(self, t, lt, beat, estado):
+        img = self.b_caixa6.copy()
         d = ImageDraw.Draw(img)
-        lx, ly = self.lum3
-        aceso = estado.get("caixa3_luz") or beat.get("caixa3_luz")
+        lx, ly = self.lum6
+        aceso = estado.get("caixa6_luz") or beat.get("caixa6_luz")
         piscar = 1.0 if (math.sin(t * 13) > -0.3 or not aceso) else 0.2
         if aceso:
             _brilhar(img, self.g_lamp, MENTA, lx, ly, 0.9 * piscar)
-        _texto_c(d, lx, ly - 80, "3", fonte("black", 150), MENTA if aceso and piscar > 0.5 else (60, 54, 50))
+        _texto_c(d, lx, ly - 80, "6", fonte("black", 150), MENTA if aceso and piscar > 0.5 else (60, 54, 50))
         # cupom saindo da impressora
         bx, by = self.boca_impressora
         if estado.get("imprimindo"):
@@ -945,20 +950,23 @@ class Cenario:
     CUPOM = (250, 300, 830, 1500)
 
     def _prep_cupom(self):
-        fundo = self.b_caixa3.filter(ImageFilter.GaussianBlur(10))
+        fundo = self.b_caixa6.filter(ImageFilter.GaussianBlur(10))
         img = Image.blend(fundo, Image.new("RGB", (W, H), PETROLEO_ESC), 0.45)
         x0, y0, x1, y1 = self.CUPOM
         papel = Image.new("RGB", (x1 - x0, y1 - y0), PAPEL)
         dp = ImageDraw.Draw(papel)
         f, fb, fg = fonte("xb", 30), fonte("black", 32), fonte("black", 46)
-        linhas = [("c", "SUPERMERCADO CENTRAL", fb), ("c", "CUPOM · CAIXA 03", f), ("l", "-" * 34, f),
-                  ("l", "22/12/2009      21:58", fb), ("l", "OPERADOR: 03 WALTER", fb), ("l", "-" * 34, f),
+        linhas = [("c", "SUPERMERCADO CENTRAL", fb), ("c", "CUPOM · CAIXA 06", f), ("l", "-" * 34, f),
+                  ("l", "23/12/2026      22:00", fb), ("l", "OPERADOR: 06 RUBENS", fb), ("l", "-" * 34, f),
                   ("l", "PAO DE FORMA      7,49", f), ("l", "LEITE INTEGRAL 1L 5,99", f), ("l", "PILHA AA C/2      5,42", f),
                   ("l", "-" * 34, f), ("l", "TOTAL      R$ 18,90", fg), ("l", "-" * 34, f),
-                  ("l", "CLIENTE:", f), ("l", "LUCAS MOREIRA", fg), ("l", "PAGAMENTO: PENDENTE", fb),
+                  ("l", "PAGAMENTO:", f), ("l", "PENDENTE", fg), ("l", "TURNO: NOITE", fb),
                   ("c", "OBRIGADO E VOLTE SEMPRE", f)]
         y = 34
+        self.cupom_marcas = {}
         for al, s, fn in linhas:
+            if s in ("23/12/2026      22:00", "PENDENTE"):
+                self.cupom_marcas[s] = y
             if al == "c":
                 _texto_c(dp, (x1 - x0) / 2, y, s, fn, (30, 30, 34))
             else:
@@ -969,7 +977,7 @@ class Cenario:
         for k in range(60):  # código de barras
             if (k * 7) % 5 < 3:
                 dp.rectangle((60 + k * 7.5, y, 60 + k * 7.5 + (5 if k % 3 else 2), y + 90), fill=(30, 30, 34))
-        _texto_c(dp, (x1 - x0) / 2, y + 100, "0003 0003 2209 2158", f, (30, 30, 34))
+        _texto_c(dp, (x1 - x0) / 2, y + 100, "0006 0006 2312 2200", f, (30, 30, 34))
         _tex(papel, (0, 0, papel.width, papel.height), 0.03, 71, 2, 2)
         self.papel = papel
         # borda serrilhada de cima
@@ -989,35 +997,57 @@ class Cenario:
         d = ImageDraw.Draw(img)
         for k in range(0, x1 - x0, 24):  # serrilhado do corte
             d.polygon([(x0 + dx + k, y0 + dy), (x0 + dx + k + 12, y0 + dy - 12), (x0 + dx + k + 24, y0 + dy)], fill=PAPEL)
-        # o nome pisca como se a impressão estivesse ainda quente
+        # a hora (um minuto no futuro) e o PENDENTE piscam, como impressão ainda quente
         if int(t * 2.5) % 2 == 0 and lt > 0.8:
-            nome_y = y0 + dy + 34 + sum(int(fn * 1.42) for fn in (32, 30, 30, 32, 32, 30, 30, 30, 30, 30, 46, 30, 30))
-            d.rectangle((x0 + dx + 24, nome_y - 4, x0 + dx + 430, nome_y + 58), outline=MAGENTA, width=5)
+            for k, (txt, larg, alt) in enumerate((("23/12/2026      22:00", 540, 44), ("PENDENTE", 300, 62))):
+                yy = y0 + dy + self.cupom_marcas[txt]
+                if k == 0 or lt > 1.6:
+                    d.rectangle((x0 + dx + 24, yy - 4, x0 + dx + 24 + larg, yy + alt), outline=MAGENTA, width=5)
         _maos_papel(img, t, (x0 + dx, y0 + dy, x1 + dx, y1 + dy), tens + 0.3)
         return img
 
-    # ================================================ FISCAL (Dona Neide, close)
+    # ================================================ FISCAL (Jaque, close)
     def _prep_fiscal(self):
         fundo = self.b_caixas.resize((int(W * 1.5), int(H * 1.5)), Image.BILINEAR).crop((300, 500, 300 + W, 500 + H))
         self.b_fiscal = Image.blend(fundo.filter(ImageFilter.GaussianBlur(12)), Image.new("RGB", (W, H), PETROLEO_ESC), 0.35)
 
-    def _neide(self, img, cx, cy, s, t, beat, olhar=(0.0, 0.0)):
+    def _jaque(self, img, cx, cy, s, t, beat, olhar=(0.0, 0.0)):
+        """Jaque, fiscal de caixa (uns 35 anos): cachos pretos presos num coque afro alto com elástico magenta,
+        argolas, colete mostarda por cima da camisa branca, rádio no ombro. O crachá tem foto, mas sem matrícula."""
+        d = ImageDraw.Draw(img)
+        lw = max(3, int(6 * s))
+        balanca = math.sin(t * 1.9) * 4 * s
+        # coque afro atrás da cabeça (cachos em bolinhas)
+        for k, (ox, oy, r) in enumerate(((-70, -190, 62), (0, -220, 70), (70, -190, 62), (-40, -250, 52), (40, -250, 52),
+                                         (0, -150, 66))):
+            d.ellipse((cx + ox * s - r * s + balanca, cy + oy * s - r * s, cx + ox * s + r * s + balanca, cy + oy * s + r * s),
+                      fill=CABELO_J, outline=CONTORNO, width=lw)
         fala = beat.get("voz") == "fiscal"
-        personagem(img, cx, cy, s, t, pele=(196, 140, 108), cabelo=(170, 166, 160), roupa=MOSTARDA, falando=fala,
+        personagem(img, cx, cy, s, t, pele=PELE_J, cabelo=CABELO_J, roupa=MOSTARDA, falando=fala,
                    olhar=olhar, expressao=beat.get("expressao", "medo"))
         d = ImageDraw.Draw(img)
-        # coque grisalho, gola da camisa branca por baixo do colete, faixa refletiva
-        d.ellipse((cx - 70 * s, cy - 230 * s, cx + 70 * s, cy - 120 * s), fill=(170, 166, 160), outline=CONTORNO, width=max(3, int(6 * s)))
+        # elástico magenta na base do coque e cachinhos soltos na testa
+        d.rounded_rectangle((cx - 64 * s, cy - 172 * s, cx + 64 * s, cy - 146 * s), radius=int(12 * s), fill=MAGENTA,
+                            outline=CONTORNO, width=max(2, int(4 * s)))
+        for k in range(5):
+            x = cx - 90 * s + k * 42 * s
+            d.arc((x, cy - 140 * s, x + 40 * s, cy - 96 * s), 0, 300, fill=CABELO_J, width=max(3, int(9 * s)))
+        # argolas
+        for lado in (-1, 1):
+            ax = cx + lado * 118 * s
+            d.ellipse((ax - 22 * s, cy + 30 * s, ax + 22 * s, cy + 80 * s), outline=(236, 196, 80), width=max(3, int(6 * s)))
+        # gola da camisa branca por baixo do colete, faixa refletiva
         d.polygon([(cx - 60 * s, cy + 150 * s), (cx, cy + 260 * s), (cx + 60 * s, cy + 150 * s), (cx + 30 * s, cy + 140 * s),
                    (cx, cy + 200 * s), (cx - 30 * s, cy + 140 * s)], fill=(240, 240, 236))
         d.rectangle((cx - 226 * s, cy + 400 * s, cx + 226 * s, cy + 440 * s), fill=(214, 220, 214))
-        # crachá
+        # crachá (foto, nome, e a matrícula em branco)
         bx, by = cx + 60 * s, cy + 250 * s
         d.rounded_rectangle((bx, by, bx + 130 * s, by + 86 * s), radius=int(8 * s), fill=(244, 244, 236), outline=CONTORNO,
                             width=max(2, int(4 * s)))
-        d.rectangle((bx + 8 * s, by + 8 * s, bx + 40 * s, by + 50 * s), fill=(196, 140, 108))
-        d.text((bx + 46 * s, by + 10 * s), "NEIDE", font=fonte("black", max(10, int(22 * s))), fill=(20, 20, 20))
-        d.text((bx + 46 * s, by + 44 * s), "FISCAL", font=fonte("xb", max(9, int(16 * s))), fill=(150, 30, 60))
+        d.rectangle((bx + 8 * s, by + 8 * s, bx + 40 * s, by + 50 * s), fill=PELE_J)
+        d.ellipse((bx + 10 * s, by + 2 * s, bx + 38 * s, by + 22 * s), fill=CABELO_J)
+        d.text((bx + 46 * s, by + 10 * s), "JAQUE", font=fonte("black", max(10, int(22 * s))), fill=(20, 20, 20))
+        d.text((bx + 46 * s, by + 44 * s), "MAT: ____", font=fonte("xb", max(9, int(14 * s))), fill=(150, 30, 60))
         # rádio comunicador no ombro, com LED
         rx, ry = cx - 190 * s, cy + 200 * s
         d.rounded_rectangle((rx, ry, rx + 70 * s, ry + 130 * s), radius=int(10 * s), fill=(30, 30, 32), outline=CONTORNO, width=3)
@@ -1026,19 +1056,18 @@ class Cenario:
             d.line((rx + 12 * s, ry + 30 * s + k * 14 * s, rx + 58 * s, ry + 30 * s + k * 14 * s), fill=(70, 70, 74), width=3)
         if int(t * 2) % 2 == 0:
             d.ellipse((rx + 10 * s, ry + 8 * s, rx + 24 * s, ry + 22 * s), fill=(120, 255, 140))
-        # óculos pendurados na gola
-        d.ellipse((cx - 70 * s, cy + 290 * s, cx - 20 * s, cy + 330 * s), outline=CONTORNO, width=max(2, int(4 * s)))
-        d.ellipse((cx - 14 * s, cy + 290 * s, cx + 36 * s, cy + 330 * s), outline=CONTORNO, width=max(2, int(4 * s)))
+        # caneta presa no bolso do colete
+        d.rectangle((cx - 120 * s, cy + 300 * s, cx - 108 * s, cy + 370 * s), fill=MAGENTA, outline=CONTORNO, width=2)
 
     def plano_fiscal(self, t, lt, beat, estado):
         img = self.b_fiscal.copy()
         self._tubos(img, t, [(300, 120, 0.9), (800, 120, 0.9)])
-        _brilhar(img, self.g_lamp, MENTA, 900, 520, 0.35 if estado.get("caixa3_luz") else 0.12)
+        _brilhar(img, self.g_lamp, MENTA, 900, 520, 0.35 if estado.get("caixa6_luz") else 0.12)
         olhar = (0.8, -0.2) if beat.get("expressao") != "raiva" else (0.0, 0.0)
-        self._neide(img, 520, 860, 1.6, t, beat, olhar=olhar)
+        self._jaque(img, 520, 900, 1.6, t, beat, olhar=olhar)
         return img
 
-    # ================================================ OMBRO (por cima do ombro da fiscal, o caixa 3 no fundo)
+    # ================================================ OMBRO (por cima do ombro da fiscal, o caixa 6 no fundo)
     def _prep_ombro(self):
         fundo = self.b_caixas.resize((int(W * 1.35), int(H * 1.35)), Image.BILINEAR).crop((230, 300, 230 + W, 300 + H))
         self.b_ombro = fundo.filter(ImageFilter.GaussianBlur(1.5))
@@ -1046,21 +1075,25 @@ class Cenario:
     def plano_ombro(self, t, lt, beat, estado):
         img = self.b_ombro.copy()
         d = ImageDraw.Draw(img)
-        # luminária do caixa 3 piscando lá no fundo
+        # luminária do caixa 6 piscando lá no fundo
         lx, ly = (150 + 2 * 260 - 94) * 1.35 - 230, (1180 - 250) * 1.35 - 300
-        if estado.get("caixa3_luz") or int(t * 3) % 4 == 0:
+        if estado.get("caixa6_luz") or int(t * 3) % 4 == 0:
             _brilhar(img, self.g_lamp, MENTA, lx, ly, 0.7)
-        # nuca e ombro da Dona Neide em primeiro plano (contraluz)
+        # nuca e ombro da Jaque em primeiro plano (contraluz)
         vira = math.sin(t * 0.7) * 10
         cor = _tom(MOSTARDA, 0.55)
         d.rounded_rectangle((-200, 1260, 640, 2200), radius=260, fill=cor, outline=CONTORNO, width=10)
         d.rectangle((-200, 1560, 640, 1610), fill=(120, 124, 120))
-        d.rounded_rectangle((120 + vira, 1150, 330 + vira, 1330), radius=60, fill=(110, 80, 64), outline=CONTORNO, width=8)  # pescoço
-        d.ellipse((40 + vira, 760, 420 + vira, 1240), fill=(120, 118, 114), outline=CONTORNO, width=10)  # cabeça (cabelo)
-        d.ellipse((140 + vira, 640, 320 + vira, 820), fill=(140, 136, 130), outline=CONTORNO, width=8)  # coque
-        for k in range(5):
-            d.arc((70 + vira + k * 20, 800 + k * 30, 390 + vira - k * 20, 1200 - k * 10), 200, 330, fill=(160, 156, 150), width=4)
-        d.ellipse((380 + vira, 980, 430 + vira, 1060), fill=(150, 104, 80), outline=CONTORNO, width=6)  # orelha
+        d.rounded_rectangle((120 + vira, 1150, 330 + vira, 1330), radius=60, fill=_tom(PELE_J, 0.8), outline=CONTORNO, width=8)  # pescoço
+        d.ellipse((40 + vira, 760, 420 + vira, 1240), fill=CABELO_J, outline=CONTORNO, width=10)  # cabeça (cachos)
+        for k, (ox, oy, r) in enumerate(((150, 640, 90), (250, 600, 100), (340, 660, 84), (200, 540, 80), (300, 520, 74))):
+            d.ellipse((ox + vira - r, oy - r, ox + vira + r, oy + r), fill=CABELO_J, outline=CONTORNO, width=8)  # coque afro
+        d.rounded_rectangle((140 + vira, 700, 360 + vira, 740), radius=16, fill=MAGENTA, outline=CONTORNO, width=6)
+        for k in range(7):
+            cx_, cy_ = 90 + vira + (k % 4) * 80, 820 + (k // 4) * 160 + (k % 2) * 40
+            d.arc((cx_, cy_, cx_ + 60, cy_ + 60), 30, 300, fill=(70, 52, 46), width=6)
+        d.ellipse((380 + vira, 980, 430 + vira, 1060), fill=PELE_J, outline=CONTORNO, width=6)  # orelha
+        d.ellipse((390 + vira, 1050, 430 + vira, 1110), outline=(236, 196, 80), width=6)  # argola
         # rádio no ombro
         d.rounded_rectangle((440, 1300, 530, 1460), radius=12, fill=(30, 30, 32), outline=CONTORNO, width=5)
         d.line((500, 1300, 500, 1210), fill=(30, 30, 32), width=14)
