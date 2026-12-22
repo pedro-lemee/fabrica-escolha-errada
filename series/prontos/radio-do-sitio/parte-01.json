@@ -15,27 +15,47 @@
       "bpm": 96,
       "sfx": "estatica",
       "texto": "Duas e dez. O rádio sem tomada ligou sozinho.",
-      "destaque": ["sem", "tomada"],
+      "destaque": [
+        "sem",
+        "tomada"
+      ],
       "tom": "[calm][uncertain]"
     },
     {
       "tipo": "fala",
       "voz": "locutor",
-      "plano": "radio",
+      "plano": "dial",
+      "camera": "close",
+      "foco": [
+        0.7,
+        0.44
+      ],
       "bpm": 100,
       "texto": "Duas e onze. O hóspede derruba a caneca.",
-      "destaque": ["derruba", "caneca."],
+      "destaque": [
+        "derruba",
+        "caneca."
+      ],
       "tom": "[calm][soft tone]"
     },
     {
       "tipo": "evento",
-      "plano": "cozinha",
+      "plano": "caneca",
       "caneca": true,
       "relogio": "02:11",
       "bpm": 106,
       "sfx": "susto",
-      "texto": "Duas e onze em ponto. A caneca caiu da minha mão.",
-      "destaque": ["em", "ponto."],
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.56
+      ],
+      "texto": "Duas e onze. A caneca caiu da minha mão.",
+      "destaque": [
+        "caiu",
+        "minha",
+        "mão."
+      ],
       "tom": "[scared][break]"
     },
     {
@@ -43,26 +63,46 @@
       "plano": "radio",
       "tomada": true,
       "bpm": 108,
-      "texto": "Eu peguei o fio. O plugue tava solto, na minha mão.",
-      "destaque": ["solto,"],
+      "camera": "detalhe",
+      "foco": [
+        0.6,
+        0.62
+      ],
+      "texto": "O plugue tava solto. Na minha mão.",
+      "destaque": [
+        "solto."
+      ],
       "tom": "[uncertain][whispering]"
     },
     {
       "tipo": "narra",
-      "plano": "cozinha",
+      "plano": "terreiro",
       "bpm": 110,
-      "texto": "Aluguei esse sítio sozinho, pra descansar. Vizinho? Seis quilômetros.",
-      "destaque": ["sozinho,", "quilômetros."],
+      "camera": "geral",
+      "cortavel": true,
+      "texto": "Sítio alugado, sozinho. Vizinho? Seis quilômetros.",
+      "destaque": [
+        "sozinho.",
+        "quilômetros."
+      ],
       "tom": "[nervous]"
     },
     {
       "tipo": "fala",
       "voz": "locutor",
-      "plano": "radio",
+      "plano": "relogio",
       "relogio": "02:12",
       "bpm": 112,
+      "camera": "close",
+      "foco": [
+        0.4,
+        0.33
+      ],
       "texto": "Duas e doze. A luz da varanda apaga. Ele sai.",
-      "destaque": ["apaga.", "sai."],
+      "destaque": [
+        "apaga.",
+        "sai."
+      ],
       "tom": "[calm][soft tone]"
     },
     {
@@ -72,55 +112,82 @@
       "bob_hz": 1.2,
       "bpm": 116,
       "sfx": "clique",
-      "texto": "A luz da varanda apagou. E eu saí... sem querer.",
-      "destaque": ["apagou.", "querer."],
+      "texto": "A luz apagou. E eu saí... sem querer.",
+      "destaque": [
+        "apagou.",
+        "querer."
+      ],
       "tom": "[scared][whispering]"
     },
     {
       "tipo": "evento",
-      "plano": "varanda",
+      "plano": "curral",
       "chocalho": 1,
       "bpm": 118,
       "sfx": "ding",
-      "texto": "Veio um chocalho pela estrada. Mas o gado tava preso.",
-      "destaque": ["chocalho", "preso."],
+      "texto": "Chocalho na estrada. Mas o gado tava preso.",
+      "destaque": [
+        "chocalho",
+        "preso."
+      ],
       "tom": "[nervous][whispering]"
     },
     {
       "tipo": "fala",
       "voz": "locutor",
-      "plano": "varanda",
+      "plano": "dial",
       "relogio": "02:13",
       "bpm": 120,
-      "texto": "Duas e treze. O coração dele tá em cento e vinte.",
-      "destaque": ["cento", "vinte."],
+      "cortavel": true,
+      "texto": "Duas e treze. O coração dele: cento e vinte.",
+      "destaque": [
+        "cento",
+        "vinte."
+      ],
       "tom": "[calm][soft tone]"
     },
     {
       "tipo": "narra",
-      "plano": "radio",
+      "plano": "estrada",
       "bpm": 124,
-      "texto": "O dono me contou: o caseiro sumiu em 87. Na estrada.",
-      "destaque": ["sumiu", "87.", "estrada."],
+      "camera": "sobe",
+      "texto": "O caseiro sumiu em 87. Nessa estrada.",
+      "destaque": [
+        "sumiu",
+        "87.",
+        "estrada."
+      ],
       "tom": "[nervous][whispering]"
     },
     {
       "tipo": "fala",
       "voz": "locutor",
-      "plano": "cozinha",
+      "plano": "radio",
       "relogio": "02:14",
       "bpm": 128,
       "texto": "Duas e dezessete. O hóspede abre a porteira. E segue a luz.",
-      "destaque": ["abre", "porteira.", "luz."],
+      "destaque": [
+        "abre",
+        "porteira.",
+        "luz."
+      ],
       "tom": "[calm][whispering]"
     },
     {
       "tipo": "narra",
-      "plano": "varanda",
+      "plano": "esteio",
       "relogio": "02:15",
       "bpm": 132,
-      "texto": "A porteira fica a duzentos metros. Agarrei o esteio. Não saio.",
-      "destaque": ["duzentos", "esteio.", "saio."],
+      "camera": "detalhe",
+      "foco": [
+        0.52,
+        0.54
+      ],
+      "texto": "Porteira a duzentos metros. Agarrei o esteio.",
+      "destaque": [
+        "duzentos",
+        "esteio."
+      ],
       "tom": "[anxious][whispering]"
     },
     {
@@ -130,17 +197,33 @@
       "relogio": "02:16",
       "bpm": 138,
       "sfx": "ding",
+      "camera": "detalhe",
+      "foco": [
+        0.52,
+        0.5
+      ],
       "texto": "Aí o chocalho parou. Na porteira.",
-      "destaque": ["parou.", "porteira."],
+      "destaque": [
+        "parou.",
+        "porteira."
+      ],
       "tom": "[scared][whispering]"
     },
     {
       "tipo": "fala",
       "voz": "locutor",
-      "plano": "radio",
+      "plano": "relogio",
       "bpm": 144,
-      "texto": "Duas e dezessete. A mão dele já tá na corrente.",
-      "destaque": ["mão", "corrente."],
+      "camera": "detalhe",
+      "foco": [
+        0.37,
+        0.31
+      ],
+      "texto": "Duas e dezessete. A mão dele tá na corrente.",
+      "destaque": [
+        "mão",
+        "corrente."
+      ],
       "tom": "[calm][soft tone]"
     },
     {
@@ -150,8 +233,17 @@
       "relogio": "02:17",
       "bpm": 154,
       "sfx": "susto",
-      "texto": "Eu olhei pra baixo. Minha mão tava na corrente.",
-      "destaque": ["Minha", "mão", "corrente."],
+      "camera": "close",
+      "foco": [
+        0.55,
+        0.55
+      ],
+      "texto": "Olhei pra baixo. Minha mão tava na corrente.",
+      "destaque": [
+        "Minha",
+        "mão",
+        "corrente."
+      ],
       "tom": "[scared][gasping]"
     }
   ],
@@ -172,17 +264,35 @@
     "titulo_youtube": "2h10: um rádio SEM TOMADA narra o que eu vou fazer daqui a 1 minuto. E acerta 📻 | Parte 1",
     "comentario_fixado": "Escreve sua escolha: TRANCAR ou CORRER. Amanhã: o que a maioria escolheu.",
     "publicar": true,
-    "redes": ["tiktok", "youtube"],
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
     "data": "AAAA-MM-DD",
     "horario": "HH:MM",
-    "tags_youtube": ["sitio", "radio", "roca"],
-    "capa_texto": ["2h10. Rádio sem tomada", "DIZ O QUE EU VOU FAZER", "...e acerta"],
+    "tags_youtube": [
+      "sitio",
+      "radio",
+      "roca"
+    ],
+    "capa_texto": [
+      "2h10. Rádio sem tomada",
+      "DIZ O QUE EU VOU FAZER",
+      "...e acerta"
+    ],
     "capa_segundo": 58,
-    "hashtags_historia": ["sitio", "radioam"]
+    "hashtags_historia": [
+      "sitio",
+      "radioam"
+    ]
   },
   "personagens": {
     "locutor": {
-      "cor_legenda": [246, 178, 74],
+      "cor_legenda": [
+        246,
+        178,
+        74
+      ],
       "etiqueta": "RÁDIO AM · 1540",
       "efeito": "radio"
     }
