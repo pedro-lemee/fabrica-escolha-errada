@@ -175,7 +175,7 @@ def _sprite_rot(spr, ang, piv):
 class Cenario:
     Y_LEGENDA = {"porta": 1190, "fresta": 560, "macaneta": 1650, "quarto": 1740, "celular": 300,
                  # planos novos (Partes 3 a 5)
-                 "corredor": 1560, "espiar": 1730, "banheiro": 700, "duto": 1390, "cozinha": 1720,
+                 "corredor": 1560, "espiar": 1730, "banheiro": 700, "duto": 1560, "cozinha": 1720,
                  "sala": 1680, "olho_magico": 1580, "tela_apagada": 300}
     BALANCO = 0.45  # câmera na mão, sem o balanço do ônibus
     PLANO_FINAL = "porta"
@@ -1422,12 +1422,16 @@ class Cenario:
             d.line((x, y0 + 2, x, y1 - 2), fill=_mix((20, 22, 34), (150, 176, 230), c), width=2)
         fx0, fy0, fx1, fy1 = self.cor_fresta_ban
         d.rectangle((fx0, fy0, fx1, fy1), fill=_mix((20, 22, 34), (200, 222, 255), c))
-        if beat.get("sombra"):  # alguém de pé lá dentro (a Mãe): dois pés cortando a luz
+        _colar(img, self.halo_frio, ((x0 + x1) // 2 - 120, (y0 + y1) // 2 - 120), c * 0.8)
+        _colar(img, self.halo_frio, ((fx0 + fx1) // 2 - 120, fy1 - 120), c * 0.7)
+        if beat.get("sombra"):  # alguém de pé lá dentro (a Mãe): dois pés cortando a luz (depois do halo, para ler no celular)
+            d = ImageDraw.Draw(img)
             for k in (-1, 1):
                 cx = (fx0 + fx1) / 2 + k * 22
                 d.rectangle((cx - 12, fy0, cx + 12, fy1), fill=(18, 16, 26))
-        _colar(img, self.halo_frio, ((x0 + x1) // 2 - 120, (y0 + y1) // 2 - 120), c * 0.8)
-        _colar(img, self.halo_frio, ((fx0 + fx1) // 2 - 120, fy1 - 120), c * 0.7)
+                # sombra dos pés esticada no chão do corredor, abrindo em direção a quem olha
+                d.polygon([(cx - 12, fy1), (cx + 12, fy1), (cx + 12 + k * 26, fy1 + 90), (cx - 12 + k * 14, fy1 + 90)],
+                          fill=(22, 18, 30))
         # fio, bocal e lâmpada
         d.line((ax, ay - 10, bx, by), fill=CONTORNO, width=5)
         d.rectangle((bx - 9, by - 22, bx + 9, by), fill=(60, 50, 60), outline=CONTORNO, width=2)
