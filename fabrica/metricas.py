@@ -12,6 +12,7 @@ import datetime as dt
 import glob
 import json
 import os
+import re
 import sys
 import unicodedata
 import urllib.error
@@ -62,15 +63,18 @@ def episodios():
     return eps
 
 
+class ColetaIncompleta(Exception):
+    pass
+
+
 def posts_da_fabrica(chave, eps):
     """Posts que a fábrica criou no Zernio (externalId = episódio): id do Zernio e id na rede -> episódio."""
     mapa, posts = {}, []
-    st, r = get("/posts", chave, limit=100)
-    if st != 200:
-        return mapa, posts
-    lista = r.get("posts", r.get("data", []))
-    if len(lista) >= 100:
-        print("aviso: /posts trouxe 100 itens; posts mais antigos podem ter ficado de fora", file=sys.stderr)
+    lista = []
+    for st, r in paginas("/posts", chave, limit=100):
+        if st != 200:
+            raise ColetaIncompleta(f"/posts respondeu {st}")
+        lista += r.get("posts", r.get("data", []))
     for p in lista:
         ext = p.get("externalId")
         if ext not in eps:
@@ -79,7 +83,7 @@ def posts_da_fabrica(chave, eps):
         posts.append((ext, pid, p))
         if pid:
             mapa[str(pid)] = ext
-        for pl in p.get("platforms", []):
+        for pl in p.get("platforms") or []:
             if pl.get("platformPostId"):
                 mapa[str(pl["platformPostId"])] = ext
     return mapa, posts
@@ -104,11 +108,27 @@ def achar_episodio(row, eps, mapa=None):
     return None
 
 
+NAO_VOTO = {"corredor", "corredores", "corrente", "correto", "correta", "corrida", "seguro", "segura-se",
+            "seguranca", "ligacao", "ligado", "ligada", "apagao", "virgem", "virus", "abraco", "abracos", "ligeiro",
+            "tampao", "saia", "atendente", "atendimento"}
+
+
+def radical(w):
+    return w[:-2] if len(w) > 4 and w[-2:] in ("ar", "er", "ir") else w
+
+
 def casa_opcao(palavra, alvo):
-    """A palavra do comentário vale como voto se for a opção, o imperativo dela ("segura", "corre", "apaga")
-    ou outra forma do mesmo verbo ("segurei", "correria")."""
+    """A palavra do comentário vale como voto se for a opção, o imperativo ("segura", "corre", "sai") ou outra
+    forma do mesmo verbo ("segurei", "corri", "corra", "correria"). Palavras parecidas que não são o verbo
+    ("corredor", "seguro") ficam de fora."""
+    if palavra in NAO_VOTO:
+        return None
     for w, o in alvo.items():
-        if palavra == w or palavra == w[:-1] or (len(w) >= 7 and palavra.startswith(w[:5])):
+        if palavra in (w, w[:-1]):
+            return o
+        r = radical(w)
+        folga = 3 if len(r) >= 4 else 1  # radical curto ("lig", "vir") pega muita palavra parecida
+        if len(r) >= 3 and r != w and palavra.startswith(r) and len(palavra) <= len(w) + folga:
             return o
     return None
 
@@ -127,7 +147,7 @@ def contar_votos(chave, conta, post_id, ep):
             autor = (c.get("from") or {}).get("id") or c.get("id")
             if autor in quem:
                 continue
-            palavras = sem_acento(c.get("message", "")).replace("!", " ").replace(".", " ").split()
+            palavras = re.findall(r"[a-z]+", sem_acento(c.get("message", "")))
             for p in palavras:
                 o = casa_opcao(p, alvo)
                 if o:
@@ -167,14 +187,13 @@ def coletar(chave):
                          fromDate=(hoje - dt.timedelta(days=45)).isoformat(),
                          toDate=(hoje + dt.timedelta(days=1)).isoformat(), limit=100):
         if st != 200:
-            saida["avisos"].append(f"métricas indisponíveis ({st}): {((r or {}).get('error') or {}).get('code', '')}")
-            break
+            raise ColetaIncompleta(f"/metrics/posts respondeu {st}")
         linhas += r.get("data", [])
     # post da fábrica publicado que a lista por conta não trouxe: pede as métricas pelo id do post
-    vistos = {(achar_episodio(x, eps, mapa), x.get("platform")) for x in linhas}
+    vistos = {(str(x.get("postId")), x.get("platform")) for x in linhas}
     for ext, pid, p in posts:
-        faltam = [pl.get("platform") for pl in p.get("platforms", [])
-                  if pl.get("status") == "published" and (ext, pl.get("platform")) not in vistos]
+        faltam = [pl.get("platform") for pl in p.get("platforms") or []
+                  if pl.get("status") == "published" and (str(pid), pl.get("platform")) not in vistos]
         if not faltam:
             continue
         st, r = get("/metrics/posts", chave, postId=pid)
@@ -210,22 +229,37 @@ def coletar(chave):
         alvo = row.get("platformPostId") or row.get("postId")
         item.update(contar_votos(chave, row.get("accountId"), alvo, eps[ep_id]))
         saida["episodios"].setdefault(ep_id, {})[rede] = item
-    # agenda: o que a fábrica mandou ao Zernio e em que estado está (agendado, segurado, publicado, com erro)
+    # agenda: o que a fábrica mandou ao Zernio e em que estado está (agendado, segurado, substituído, publicado)
     agora = dt.datetime.now(dt.timezone.utc)
+
+    def data(txt):
+        try:
+            d = dt.datetime.fromisoformat((txt or "").replace("Z", "+00:00"))
+            return d if d.tzinfo else d.replace(tzinfo=dt.timezone(dt.timedelta(hours=-3)))
+        except (ValueError, TypeError):
+            return None
+
     for ext, pid, p in posts:
         quando = p.get("scheduledFor")
         item = {"post": pid, "quando": quando, "status": p.get("status"),
-                "redes": {pl.get("platform"): pl.get("status") for pl in p.get("platforms", [])}}
-        try:
-            futuro = quando and dt.datetime.fromisoformat(quando.replace("Z", "+00:00")) > agora
-        except ValueError:
-            futuro = False
-        if futuro and dt.datetime.fromisoformat(quando.replace("Z", "+00:00")) > agora + dt.timedelta(days=2):
-            item["segurado"] = True  # adiado de propósito (adiar-post): não escrever a parte seguinte
+                "redes": {pl.get("platform"): pl.get("status") for pl in p.get("platforms") or []}}
+        q = data(quando)
+        planejado = eps[ext]["post"].get("data")
+        if q and q > agora and planejado and q.date() > dt.date.fromisoformat(planejado) + dt.timedelta(days=1):
+            item["segurado"] = True  # adiado de propósito (adiar-post) para depois do dia planejado
+            if q < agora + dt.timedelta(days=10):
+                saida["avisos"].append(f"{ext}: post segurado {pid} vai sair sozinho em {quando}; "
+                                       "adie de novo (adiar-post) se ainda não for para sair")
         saida["agenda"].setdefault(ext, []).append(item)
         for rede, st in item["redes"].items():
             if st in ("failed", "error"):
                 saida["avisos"].append(f"{ext} {rede}: post com falha no Zernio ({pid})")
+    for ext, itens in saida["agenda"].items():
+        # se a parte tem outra versão não segurada, a segurada foi substituída e não trava a série
+        if any(not i.get("segurado") for i in itens):
+            for i in itens:
+                if i.pop("segurado", False):
+                    i["substituido"] = True
     # placar somando as redes (o placar oficial é o que o Zernio mostra; decisão do Pedro, 22/dez)
     for ep_id, redes in saida["episodios"].items():
         placar = {}
@@ -234,9 +268,13 @@ def coletar(chave):
                 placar[k] = placar.get(k, 0) + v
         redes["placar"] = placar
         for rede, item in list(redes.items()):
-            if isinstance(item, dict) and (item.get("comentarios") or 0) > (item.get("comentarios_lidos") or 0):
-                saida["avisos"].append(f"{ep_id} {rede}: {item['comentarios']} comentários na rede, "
-                                       f"{item.get('comentarios_lidos') or 0} lidos pela API (votos podem faltar)")
+            if not isinstance(item, dict) or rede == "placar":
+                continue
+            if "erro" in item:
+                saida["avisos"].append(f"{ep_id} {rede}: comentários não lidos (erro {item['erro']})")
+            elif (item.get("comentarios") or 0) > 0 and not item.get("comentarios_lidos"):
+                saida["avisos"].append(f"{ep_id} {rede}: {item['comentarios']} comentários na rede, nenhum lido pela API")
+        redes["completo"] = True
         redes["views_total"] = sum((i.get("views") or 0) for k, i in redes.items() if isinstance(i, dict) and "views" in i)
     return saida
 
@@ -245,7 +283,10 @@ if __name__ == "__main__":
     chave = os.environ.get("ZERNIO_API_KEY")
     if not chave:
         sys.exit("Defina ZERNIO_API_KEY.")
-    dados = coletar(chave)
+    try:
+        dados = coletar(chave)
+    except ColetaIncompleta as e:
+        sys.exit(f"Coleta incompleta, metricas.json não foi alterado: {e}")
     with open("metricas.json", "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=2)
     print(json.dumps({"episodios": len(dados["episodios"]), "avisos": dados["avisos"]}, ensure_ascii=False))

@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 import uuid
 
@@ -102,8 +103,51 @@ def montar_corpo(ep, url, contas, capa=None):
         **quando,
         "timezone": "America/Sao_Paulo",
         "externalId": f"{ep['serie']}-parte-{ep['parte']:02d}",  # metricas.py liga o post ao episódio por aqui
-        "tags": [ep["serie"]],
+        "tags": [ep["serie"], f"v{versao(ep)}"],
     }
+
+
+def versao(ep):
+    return int(ep["post"].get("versao", 1))
+
+
+def versao_sufixo(ep):
+    return "" if versao(ep) == 1 else f"-v{versao(ep)}"  # v1 mantém a chave antiga (posts já feitos)
+
+
+def ja_postado(ep, chave):
+    """Post desta parte e versão que já está no Zernio (agendado para breve ou publicado), ou None.
+
+    Evita post duplicado quando a fábrica roda de novo (reenvio, ajuste no JSON, push repetido).
+    Post segurado (adiado para mais de 2 dias depois do horário do episódio) ou com falha não conta.
+    """
+    ext = f"{ep['serie']}-parte-{ep['parte']:02d}"
+    req = urllib.request.Request(f"{API}?limit=100", headers={"Authorization": f"Bearer {chave}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            dados = json.loads(r.read().decode() or "{}")
+    except Exception as e:  # sem como conferir: segue (a Idempotency-Key ainda protege)
+        print("aviso: não deu para conferir posts existentes:", e)
+        return None
+    limite = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=3)
+    for p in dados.get("posts", dados.get("data", [])):
+        if p.get("externalId") != ext or p.get("status") in ("failed", "error", "draft"):
+            continue
+        tags = [str(t) for t in p.get("tags") or []]
+        v = next((int(t[1:]) for t in tags if t[:1] == "v" and t[1:].isdigit()), 1)
+        if v != versao(ep):
+            continue
+        quando = p.get("scheduledFor") or p.get("publishedAt") or ""
+        try:
+            q = dt.datetime.fromisoformat(quando.replace("Z", "+00:00"))
+            if q.tzinfo is None:
+                q = q.replace(tzinfo=FUSO)
+        except ValueError:
+            q = None
+        if q and q > limite:
+            continue  # segurado de propósito
+        return p.get("_id") or p.get("id")
+    return None
 
 
 def postar(caminho_ep, video):
@@ -112,6 +156,10 @@ def postar(caminho_ep, video):
     with open("contas.json", encoding="utf-8") as f:
         contas = json.load(f)
     chave = os.environ["ZERNIO_API_KEY"]
+    existente = ja_postado(ep, chave)
+    if existente and os.environ.get("FORCAR") != "1":
+        print(f"já existe post desta parte (versão {versao(ep)}) no Zernio: {existente}. Nada a fazer.")
+        return
     url = subir_video(video, chave) if os.path.isfile(video) else video
     # capa: marca/capas/<serie>-parte-NN.jpg (ou "post.capa"), enviada ao Zernio e usada no YouTube
     arq_capa = ep["post"].get("capa") or f"marca/capas/{ep['serie']}-parte-{ep['parte']:02d}.jpg"
@@ -121,10 +169,9 @@ def postar(caminho_ep, video):
     capa = subir_video(arq_capa, chave, "image/jpeg") if arq_capa and os.path.isfile(arq_capa) else None
     corpo = montar_corpo(ep, url, contas, capa)
     # uma publicação por parte de série: rodar de novo não duplica o post
-    # (a chave inclui o conteúdo do episódio: uma parte reescrita depois de apagada vira post novo)
+    # (repostar de propósito uma parte já agendada/publicada = "post.versao" + 1; ver ja_postado)
     redes = "-".join(sorted(p["platform"] for p in corpo["platforms"]))
-    conteudo = hashlib.sha1(json.dumps(ep, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
-    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}-{redes}-{conteudo}".encode()).hexdigest()
+    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}-{redes}{versao_sufixo(ep)}".encode()).hexdigest()
     status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem})
     print(status, json.dumps(resp, ensure_ascii=False)[:500])
 

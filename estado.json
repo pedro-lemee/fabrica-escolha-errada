@@ -31,7 +31,7 @@
     },
     {
       "serie": "alerta-extremo",
-      "status": "ativa",
+      "status": "parada",
       "partes": [
         {
           "parte": 1,
@@ -53,11 +53,11 @@
           "votos": {}
         }
       ],
-      "nota": "Parte 2 segurada no Zernio e reagendada por outra sessão para 28/dez 12:00; não escrever Parte 3 antes dela sair."
+      "nota": "Parte 2 adiada pelo Pedro no Zernio para 28/dez 12h (deixar sair). Volta à grade só se crescer sozinha; não escrever Parte 3 antes disso."
     },
     {
       "serie": "o-1204",
-      "status": "ativa",
+      "status": "parada",
       "partes": [
         {
           "parte": 1,
@@ -79,7 +79,7 @@
           "votos": {}
         }
       ],
-      "nota": "Parte 2 segurada no Zernio e reagendada por outra sessão para 28/dez 12:00; não escrever Parte 3 antes dela sair."
+      "nota": "Parte 2 adiada pelo Pedro no Zernio para 28/dez 12h (deixar sair). Volta à grade só se crescer sozinha; não escrever Parte 3 antes disso."
     },
     {
       "serie": "ultimo-onibus",
@@ -95,33 +95,57 @@
           "votos": {}
         }
       ]
-    }
-  ],
-  "fila_premissas": [
-    {
-      "serie": "wifi-do-302",
-      "titulo": "Wi-Fi do 302",
-      "premissa": "1h04. Aparece uma rede Wi-Fi nova no seu celular: \"EU TE VEJO DO 302\". Você mora no 301 e o 302 tá vazio. A cada minuto o nome da rede muda e chega mais perto.",
-      "tela_da_serie": "lista de redes Wi-Fi",
-      "potencial": 5,
-      "por_que": "todo mundo vê redes de vizinho; o nome da rede vira mensagem"
     },
     {
       "serie": "grupo-da-familia",
-      "titulo": "Grupo da Família",
-      "premissa": "3h, chega no grupo da família uma mensagem do SEU número: \"não deixa ele entrar\". Seu celular tá na sua mão. Ninguém do grupo responde, mas todos visualizam.",
-      "tela_da_serie": "conversa do grupo da família",
-      "potencial": 5,
-      "por_que": "contradição impossível em 3 s; grupo da família é universal"
+      "status": "ativa",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-22T19:30:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
     },
     {
       "serie": "camera-da-sala",
-      "titulo": "Câmera da Sala",
-      "premissa": "23h50. O app da câmera de segurança avisa: \"pessoa detectada: SALA\". Você tá sozinho no sofá. Na imagem, tem alguém sentado do seu lado.",
-      "tela_da_serie": "app da câmera de segurança",
-      "potencial": 5,
-      "por_que": "a tela mostra o que você não vê; gancho visual forte"
+      "status": "ativa",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-22T20:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
     },
+    {
+      "serie": "wifi-do-302",
+      "status": "ativa",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-22T20:30:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
+    }
+  ],
+  "fila_premissas": [
     {
       "serie": "regras-do-apartamento",
       "titulo": "Regras do Apartamento",
@@ -260,10 +284,10 @@
     }
   ],
   "falhas_seguidas": 0,
-  "teste_de_pilotos": "21/dez: 4 Partes 1 no ar (YouTube e TikTok). As 3 com melhor desempenho ganham Parte 2 às 19:00, 19:30 e 20:00; a 4ª fica parada.",
   "horarios_noite": [
     "19:00",
     "19:30",
     "20:00"
-  ]
+  ],
+  "pilotos_prontos": []
 }
