@@ -4,27 +4,28 @@ da enfermagem acende o quarto 14, interditado desde a reforma de 2016, a cada 10
 Planos (12, em 6 espaços):
 - posto (posto de enfermagem): posto (geral: balcão, prontuários, monitor, o painel na parede, relógio, corredor
   saindo à esquerda), painel (close do painel de chamadas: grade 01–16 + POSTO, visor com a chamada; a tela da
-  série), neide (close da enfermeira Neide, com expressão).
+  série), dalva (close da enfermeira Dalva, com expressão).
 - corredor (corredor da ala B): corredor (perspectiva com as portas e as lâmpadas de chamada; no fundo, o tapume e
   a lâmpada do 14), porta14 (a porta do 14 de frente: fita zebrada em X, lacre, placa de interdição, lâmpada de
-  chamada), ficha (POV: as mãos segurando a ficha do leito 14 com a alta assinada), janela (a janela do fim do
+  chamada), ficha (POV: as mãos segurando a ficha do leito 14 internado desde 2016 e sem alta), janela (a janela do fim do
   corredor dando para o estacionamento, a ala velha em ângulo e o vigia com a lanterna).
 - quarto 14: quarto14 (pela fresta da fita: cama embrulhada em plástico, entulho da reforma, campainha balançando),
-  pera (close da campainha da cama acesa em cima do colchão).
+  pera (close da campainha de uma cama, acesa; "mao": true = a mão do POV; "ari": true = a mão do paciente do 13
+  apertando a campainha).
 - medicacao (sala de medicação): bancada, gaveteiro, geladeira de vacina, o copinho "LEITO 14 · 03:40".
-- copa (copa dos funcionários): Neide na bancada mexendo o café, micro-ondas com a hora, mural com a foto de 2016.
+- copa (copa dos funcionários): Dalva na bancada mexendo o café, micro-ondas com a hora, mural com a foto de 2016.
 - escada (escada de serviço): lance subindo para o 4º andar, "SAÍDA" verde, porta corta-fogo fechando sozinha.
 
 Paleta própria: salmão desbotado das paredes de hospital antigo (#BE806C), piso vinílico cinza-ardósia (#60687A),
-marfim da fluorescente (#ECE4CE), magenta da lâmpada de chamada (#FF3C9A) e o vinho do pijama cirúrgico da Neide
+marfim da fluorescente (#ECE4CE), magenta da lâmpada de chamada (#FF3C9A) e o vinho do pijama cirúrgico da Dalva
 (#70283A). Diferente do roxo/laranja do Não Abre, do azul-gelo do Alerta Extremo, do verde de CCTV e sódio do
 O 1204, do azul-marinho do Último Ônibus, dos bordôs de Grupo, Câmera e Wi-Fi, do musgo do Regras do Apartamento,
 do café/ciano da Chamada de Vídeo, do barro/ferrugem da Balsa e do anil/mel do Rádio do Sítio.
 
 Campos de beat: "chamada": N (quarto aceso no painel e no corredor; 0 apaga), "descendo": true (as chamadas
-descem 13, 12, 11... até o POSTO durante o beat), "expressao": "calma" | "seria" | "medo" (Neide),
-"vulto": true (alguém na janela do 14, visto da janela do corredor), "mao": true (a mão do POV entra no plano pera).
-Neide "fala" (boca mexendo) em todo beat com "voz": "neide". Tudo o que é estático é pintado e iluminado uma vez
+descem 13, 12, 11... até o POSTO durante o beat), "expressao": "calma" | "seria" | "medo" (Dalva),
+"vulto": true (alguém na janela do 14, visto da janela do corredor), "mao": true (a mão do POV entra no plano pera), "ari": true (a mão do seu Ari, do 13, aperta a campainha no plano pera).
+Dalva "fala" (boca mexendo) em todo beat com "voz": "dalva". Tudo o que é estático é pintado e iluminado uma vez
 no __init__; desenhar() só cola as camadas e anima o resto.
 """
 import math
@@ -50,7 +51,7 @@ FITA = (240, 196, 40)
 VERDE_SAIDA = (70, 230, 130)
 INOX = (168, 176, 186)
 PELE = (172, 118, 88)
-PELE_NEIDE = (150, 100, 78)
+PELE_DALVA = (150, 100, 78)
 MANGA = (60, 110, 120)  # pijama cirúrgico do técnico (POV)
 BEGE = (206, 196, 172)
 LED_FRIO = (220, 236, 255)
@@ -183,8 +184,8 @@ def _relogio_parede(d, cx, cy, r, relogio, t, f_num):
     d.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), fill=(220, 40, 60))
 
 
-def _rosto_neide(img, cx, cy, s, t, falando, expressao, olhar=(0.0, 0.0), sombra=0.0, brilho_oculos=0.0):
-    """Neide, enfermeira veterana: cabelo grisalho preso em coque, óculos de armação fina com cordão,
+def _rosto_dalva(img, cx, cy, s, t, falando, expressao, olhar=(0.0, 0.0), sombra=0.0, brilho_oculos=0.0):
+    """Dalva, enfermeira veterana: cabelo grisalho preso em coque, óculos de armação fina com cordão,
     pijama cirúrgico vinho, estetoscópio e crachá. 'calma' = pálpebras pesadas; 'seria' = boca reta;
     'medo' = pupilas pequenas e sobrancelhas altas."""
     d = ImageDraw.Draw(img)
@@ -192,24 +193,24 @@ def _rosto_neide(img, cx, cy, s, t, falando, expressao, olhar=(0.0, 0.0), sombra
     lw = max(3, int(8 * s))
     d.ellipse((cx - 70 * s, cy - 215 * s, cx + 70 * s, cy - 100 * s), fill=cab, outline=CONTORNO, width=lw)  # coque
     expr = {"medo": "medo", "seria": "raiva"}.get(expressao, "neutro")
-    personagem(img, cx, cy, s, t, pele=PELE_NEIDE, cabelo=cab, roupa=VINHO, falando=falando, olhar=olhar,
+    personagem(img, cx, cy, s, t, pele=PELE_DALVA, cabelo=cab, roupa=VINHO, falando=falando, olhar=olhar,
                expressao=expr, sombra_rosto=sombra)
     d = ImageDraw.Draw(img)
     pisca = (t % 3.7) < 0.12
     if expressao == "calma" and not pisca:  # pálpebras pesadas: sabe e não diz
         for lado in (-1, 1):
             ex, ey = cx + lado * 52 * s, cy + 5 * s
-            d.chord((ex - 33 * s, ey - 31 * s, ex + 33 * s, ey + 31 * s), 180, 360, fill=_tom(PELE_NEIDE, 0.86),
+            d.chord((ex - 33 * s, ey - 31 * s, ex + 33 * s, ey + 31 * s), 180, 360, fill=_tom(PELE_DALVA, 0.86),
                     outline=CONTORNO, width=lw)
     if expressao == "seria":
-        d.rectangle((cx - 40 * s, cy + 92 * s, cx + 40 * s, cy + 128 * s), fill=PELE_NEIDE)
+        d.rectangle((cx - 40 * s, cy + 92 * s, cx + 40 * s, cy + 128 * s), fill=PELE_DALVA)
         if not falando:
             d.line((cx - 34 * s, cy + 108 * s, cx + 34 * s, cy + 108 * s), fill=CONTORNO, width=lw)
     # rugas e olheira
     for lado in (-1, 1):
         ex = cx + lado * 52 * s
-        d.arc((ex - 30 * s, cy + 22 * s, ex + 30 * s, cy + 52 * s), 20, 160, fill=_tom(PELE_NEIDE, 0.7), width=max(2, int(4 * s)))
-        d.line((cx + lado * 88 * s, cy + 10 * s, cx + lado * 104 * s, cy + 2 * s), fill=_tom(PELE_NEIDE, 0.7), width=max(2, int(3 * s)))
+        d.arc((ex - 30 * s, cy + 22 * s, ex + 30 * s, cy + 52 * s), 20, 160, fill=_tom(PELE_DALVA, 0.7), width=max(2, int(4 * s)))
+        d.line((cx + lado * 88 * s, cy + 10 * s, cx + lado * 104 * s, cy + 2 * s), fill=_tom(PELE_DALVA, 0.7), width=max(2, int(3 * s)))
     # óculos
     for lado in (-1, 1):
         ex, ey = cx + lado * 52 * s, cy + 5 * s
@@ -233,7 +234,7 @@ def _rosto_neide(img, cx, cy, s, t, falando, expressao, olhar=(0.0, 0.0), sombra
     d.rectangle((x0 + 20 * s, y0 + 20 * s, x0 + 110 * s, y0 + 90 * s), fill=(150, 150, 160))
     if s >= 0.9:
         f = fonte("black", max(12, int(26 * s)))
-        d.text((x0 + 14 * s, y0 + 100 * s), "NEIDE", font=f, fill=(30, 30, 40))
+        d.text((x0 + 14 * s, y0 + 100 * s), "DALVA", font=f, fill=(30, 30, 40))
         d.text((x0 + 14 * s, y0 + 130 * s), "ENF.", font=fonte("xb", max(10, int(20 * s))), fill=VINHO)
 
 
@@ -250,17 +251,17 @@ def _mao_segura(d, cx, cy, s, lado, t, tensao=0.0):
 
 
 class Cenario:
-    Y_LEGENDA = {"posto": 1640, "painel": 1600, "neide": 1700, "corredor": 1500, "porta14": 1680, "ficha": 470,
+    Y_LEGENDA = {"posto": 1640, "painel": 1600, "dalva": 1700, "corredor": 1500, "porta14": 1680, "ficha": 470,
                  "janela": 1660, "quarto14": 1600, "pera": 1500, "medicacao": 1660, "copa": 1720, "escada": 1680}
     PLANOS_DE_TEXTO = ("painel", "ficha")
-    LUGAR = {"posto": "posto", "painel": "posto", "neide": "posto", "corredor": "corredor", "porta14": "corredor",
+    LUGAR = {"posto": "posto", "painel": "posto", "dalva": "posto", "corredor": "corredor", "porta14": "corredor",
              "ficha": "corredor", "janela": "corredor", "quarto14": "quarto14", "pera": "quarto14",
              "medicacao": "medicacao", "copa": "copa", "escada": "escada"}
     PLANO_FINAL = "corredor"
     MAOS = {"corredor": "baixas", "porta14": "baixas", "escada": "baixas"}
     MAOS_CORES = {"pele": PELE, "manga": MANGA, "y_base": 1880}
     ESTADO_INICIAL = {"relogio": "03:20", "bpm": 90, "chamada": 14, "descendo": False, "vulto": False}
-    COR_FALA = {"neide": (255, 182, 39)}
+    COR_FALA = {"dalva": (255, 182, 39)}
     POEIRA = 22
     COR_POEIRA = (240, 230, 255)
     GRAO = 7.0
@@ -289,7 +290,7 @@ class Cenario:
         self.f_ficha_g = fonte("black", 44)
         self._prep_posto()
         self._prep_painel()
-        self._prep_neide()
+        self._prep_dalva()
         self._prep_corredor()
         self._prep_porta14()
         self._prep_ficha()
@@ -399,13 +400,13 @@ class Cenario:
         self.monitor = (610, 900, 960, 1150)
         d.rectangle((760, 1150, 810, 1186), fill=(50, 50, 56), outline=CONTORNO, width=3)
         d.rectangle(self.monitor, fill=(36, 38, 46), outline=CONTORNO, width=8)
-        # cadeira com o casaco da Neide
+        # cadeira com o casaco da Dalva
         d.rounded_rectangle((480, 960, 600, 1180), radius=20, fill=(40, 40, 48), outline=CONTORNO, width=5)
         d.polygon([(470, 980), (610, 980), (590, 1140), (490, 1150)], fill=(170, 140, 110), outline=CONTORNO)
         d.line((500, 1010, 580, 1010), fill=(130, 100, 80), width=4)
         # caneca e papéis no tampo
         d.rounded_rectangle((520, 1120, 580, 1190), radius=8, fill=(240, 240, 236), outline=CONTORNO, width=4)
-        d.text((528, 1140), "N", font=fonte("black", 30), fill=VINHO)
+        d.text((528, 1140), "D", font=fonte("black", 30), fill=VINHO)
         d.polygon([(90, 1230), (380, 1210), (400, 1250), (110, 1262)], fill=(246, 244, 236), outline=(120, 120, 120))
         _tex(img, (0, 300, W, 1040), 0.05, 11, 6, 6)
         _tex(img, (0, 1260, W, H), 0.06, 12, 3, 10)
@@ -557,8 +558,8 @@ class Cenario:
         _escurecer(img, (1 - self._fluor(t, 1.3)) * 140)
         return img
 
-    # ================================================ NEIDE (close)
-    def _prep_neide(self):
+    # ================================================ DALVA (close)
+    def _prep_dalva(self):
         img = Image.new("RGB", (W, H), SALMAO)
         d = ImageDraw.Draw(img)
         d.rectangle((0, 0, W, 260), fill=(206, 200, 186))
@@ -575,23 +576,23 @@ class Cenario:
         img = img.filter(ImageFilter.GaussianBlur(9))
         _tex(img, (0, 0, W, H), 0.04, 31, 6, 6)
         luz = _luz([(540, 60, 900, 1000, (1.0, 0.96, 0.86), 0.6, 1.2)], (0.28, 0.26, 0.32))
-        self.base_neide = _iluminar(img, luz)
-        self.mini_neide = {i: (730 + (i % 8) * 38, 420 + (i // 8) * 60) for i in range(16)}
+        self.base_dalva = _iluminar(img, luz)
+        self.mini_dalva = {i: (730 + (i % 8) * 38, 420 + (i // 8) * 60) for i in range(16)}
 
-    def plano_neide(self, t, lt, beat, estado):
-        img = self.base_neide.copy()
+    def plano_dalva(self, t, lt, beat, estado):
+        img = self.base_dalva.copy()
         d = ImageDraw.Draw(img)
         acesos, posto = self._acesos(estado, lt)
         pis = self._pisca(t, rapido=estado.get("descendo"))
         for q in acesos:
-            cx, cy = self.mini_neide[q - 1]
+            cx, cy = self.mini_dalva[q - 1]
             _brilhar(img, self.g_lamp, MAGENTA, cx, cy, 0.9 * pis)
         g = pis if (acesos or posto) else 0.0
         _brilhar(img, self.g_lamp_gr, MAGENTA, 980, 520, 0.4 * g)
-        falando = beat.get("voz") == "neide"
+        falando = beat.get("voz") == "dalva"
         expr = beat.get("expressao", "calma")
         olhar = (-0.6, -0.1) if expr == "calma" else (0.0, 0.2)
-        _rosto_neide(img, 520, 880, 1.55, t, falando, expr, olhar=olhar, brilho_oculos=0.6 * g)
+        _rosto_dalva(img, 520, 880, 1.55, t, falando, expr, olhar=olhar, brilho_oculos=0.6 * g)
         # luz magenta pulsando no lado direito do rosto
         cam = Image.new("L", (W, H), 0)
         ImageDraw.Draw(cam).ellipse((560, 560, 1000, 1300), fill=int(70 * g))
@@ -819,7 +820,7 @@ class Cenario:
         d.rounded_rectangle((690, 770, 860, 840), radius=10, fill=(30, 30, 40))
         d.text((716, 772), "14", font=fonte("black", 58), fill=(250, 250, 250))
         linhas = [("PACIENTE:", ""), ("INTERNAÇÃO:", "14/03/2016  03:20"), ("PRESCRIÇÃO:", "03:30 · 03:40 · 03:50"),
-                  ("ALTA:", "14/03/2016")]
+                  ("ALTA:", "")]
         y = 880
         for rot, val in linhas:
             d.text((220, y), rot, font=f, fill=(60, 60, 76))
@@ -828,29 +829,27 @@ class Cenario:
                 d.text((460, y), val, font=f, fill=(40, 40, 120))
             y += 90
         d.text((460, 880), "?", font=fonte("black", 40), fill=(170, 40, 40))
+        self.alta_y = y - 90
         d.text((220, y + 10), "ASSINATURA DA ENFERMAGEM:", font=f, fill=(60, 60, 76))
         self.assin_y = y + 80
         d.line((240, y + 200, 840, y + 200), fill=(150, 150, 160), width=2)
         # carimbo
-        _texto_girado(img, (700, 1560), " TRANSFERIDO ", fonte("black", 40), (170, 40, 40), 12)
+        _texto_girado(img, (700, 1560), " INTERNADO ", fonte("black", 40), (170, 40, 40), 12)
         luz = _luz([(560, 600, 800, 900, (1.0, 0.95, 0.88), 0.55, 1.1)], (0.36, 0.34, 0.4))
         self.base_ficha = _iluminar(img, luz)
-        # assinatura (rabisco com o nome legível)
-        a = Image.new("RGBA", (560, 150), (0, 0, 0, 0))
-        da = ImageDraw.Draw(a)
-        da.text((20, 10), "Neide R.", font=fonte("black", 92), fill=(30, 40, 120, 255))
-        da.line((10, 120, 540, 104), fill=(30, 40, 120, 255), width=5)
-        self.assinatura = a.rotate(5, expand=True, resample=Image.BICUBIC)
 
     def plano_ficha(self, t, lt, beat, estado):
         img = self.base_ficha.copy()
         tens = max(0.0, (estado["bpm"] - 100) / 50)
-        img.paste(self.assinatura, (260, self.assin_y), self.assinatura)
         d = ImageDraw.Draw(img)
-        # círculo de caneta que aparece em volta da assinatura (o olho do POV)
+        # o olho do POV corre a ficha: um traço de caneta circula o campo ALTA, que está em branco
         if lt > 0.6:
             p = _ease((lt - 0.6) / 0.8)
-            d.arc((230, self.assin_y - 20, 860, self.assin_y + 190), -90, -90 + 360 * p, fill=MAGENTA, width=6)
+            ay = self.alta_y
+            d.arc((200, ay - 30, 880, ay + 80), -90, -90 + 360 * p, fill=MAGENTA, width=6)
+        if lt > 1.5:  # o cursor do campo vazio piscando, como quem espera alguém escrever
+            if int(t * 2.4) % 2 == 0:
+                d.rectangle((462, self.alta_y + 4, 470, self.alta_y + 40), fill=(170, 40, 40))
         # luz magenta da lâmpada de cima pulsando
         pis = self._pisca(t)
         _brilhar(img, self.g_lamp_gr, MAGENTA, 540, 300, 0.35 * pis)
@@ -1076,8 +1075,22 @@ class Cenario:
             x = 100 + k * 160 + math.sin(t * 1.2 + k) * 12
             d.arc((x, 500, x + 260, 900), 200, 330, fill=(236, 244, 255), width=6)
         acesos, _ = self._acesos(estado, lt)
-        ang = math.sin(t * 2.6) * 0.35
-        self._pera(d, img, 520, 380, ang, 380, t, (14 in acesos and self._pisca(t) > 0.5) or not acesos, esc=3.0)
+        ang = math.sin(t * 2.6) * 0.35 if not beat.get("ari") else math.sin(t * 9.0) * 0.02
+        self._pera(d, img, 520, 380, ang, 380, t, (bool(acesos) and self._pisca(t) > 0.5) or not acesos, esc=3.0)
+        if beat.get("ari"):  # a mão do seu Ari (13), manga da camisola, apertando a campainha
+            aperta = 0.5 + 0.5 * math.sin(t * 9.0)
+            hx, hy = 520 + math.sin(ang) * 380, 930 + 10 * aperta
+            d.rounded_rectangle((hx - 80, hy + 80, hx + 80, H + 40), radius=60, fill=(176, 204, 222), outline=CONTORNO, width=8)
+            for k in range(5):
+                d.ellipse((hx - 60 + k * 26, hy + 200 + k * 70, hx - 44 + k * 26, hy + 216 + k * 70), fill=(120, 150, 180))
+            d.rounded_rectangle((hx - 86, hy - 40, hx + 86, hy + 130), radius=56, fill=(206, 168, 140), outline=CONTORNO, width=8)
+            for k in range(4):  # dedos fechados em volta da pera
+                d.rounded_rectangle((hx - 78 + k * 40, hy - 70 - 8 * aperta, hx - 44 + k * 40, hy + 20), radius=16,
+                                    fill=(196, 158, 130), outline=CONTORNO, width=6)
+            d.line((hx - 70, hy + 60, hx + 70, hy + 50), fill=(160, 120, 100), width=4)
+            # pulseira de internação do 13
+            d.rounded_rectangle((hx - 84, hy + 150, hx + 84, hy + 206), radius=12, fill=(246, 246, 240), outline=CONTORNO, width=5)
+            d.text((hx - 60, hy + 156), "LEITO 13", font=fonte("black", 34), fill=(36, 70, 110))
         if beat.get("mao"):
             p = _ease(lt / 1.6)
             hx, hy = 980 - 260 * p, 1900 - 500 * p
@@ -1182,7 +1195,7 @@ class Cenario:
         d.text((632, 310), "NOTURNA · DEZ", font=fonte("xb", 18), fill=(36, 70, 110))
         for k in range(8):
             d.line((632, 350 + k * 20, 800 - (k * 23) % 60, 350 + k * 20), fill=(90, 90, 100), width=3)
-        d.rectangle((640, 460, 800, 476), fill=(255, 230, 90))  # NEIDE marcada todas as noites
+        d.rectangle((640, 460, 800, 476), fill=(255, 230, 90))  # DALVA marcada todas as noites
         # foto da equipe
         d.rectangle((850, 300, 1020, 450), fill=(240, 236, 220), outline=(90, 90, 90), width=3)
         d.rectangle((862, 312, 1008, 412), fill=(150, 160, 150))
@@ -1217,18 +1230,18 @@ class Cenario:
         # relógio do micro-ondas: dois pontos piscando
         hh = estado["relogio"].replace(":", ":" if (t % 1) < 0.5 else " ")
         d.text(self.relogio_micro, hh, font=fonte("black", 30), fill=(120, 240, 160))
-        # Neide de perfil-três-quartos, mexendo o café, olhando o relógio
-        falando = beat.get("voz") == "neide"
+        # Dalva de perfil-três-quartos, mexendo o café, olhando o relógio
+        falando = beat.get("voz") == "dalva"
         expr = beat.get("expressao", "seria")
-        _rosto_neide(img, 800, 880, 1.0, t, falando, expr, olhar=(-0.4, -0.4))
+        _rosto_dalva(img, 800, 880, 1.0, t, falando, expr, olhar=(-0.4, -0.4))
         # caneca na mão com colher mexendo
         cx, cy = 690, 1180
         d.rounded_rectangle((cx - 50, cy - 80, cx + 50, cy + 20), radius=12, fill=(240, 240, 236), outline=CONTORNO, width=5)
-        d.text((cx - 16, cy - 66), "N", font=fonte("black", 40), fill=VINHO)
+        d.text((cx - 16, cy - 66), "D", font=fonte("black", 40), fill=VINHO)
         ang = t * 4.0
         sx, sy = cx + math.cos(ang) * 20, cy - 80 + math.sin(ang) * 6
         d.line((sx, sy, sx + 30, sy - 110), fill=INOX, width=8)
-        d.rounded_rectangle((cx + 20, cy - 60, cx + 120, cy + 10), radius=30, fill=PELE_NEIDE, outline=CONTORNO, width=6)
+        d.rounded_rectangle((cx + 20, cy - 60, cx + 120, cy + 10), radius=30, fill=PELE_DALVA, outline=CONTORNO, width=6)
         # vapor subindo
         for k in range(4):
             fase = (t * 0.6 + k * 0.25) % 1

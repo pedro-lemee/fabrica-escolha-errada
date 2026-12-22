@@ -1,83 +1,88 @@
 # Bíblia: Plantão do Quarto 14
 
-**Gancho testado: chamado de lugar vazio (o painel chama de um quarto onde não pode ter ninguém, no horário certinho)**
+**Gancho testado: chamado de lugar vazio (a campainha de um quarto onde não pode ter ninguém toca no horário certinho)**
 
 Etiquetas: gancho=`chamado-de-lugar-vazio`; ameaça=`paciente-que-nao-existe`; tela=`painel-de-chamadas`; cenário=`hospital`; relação=`colegas`; estrutura=`chamado-impossivel`.
 
-**Premissa (cotidiano + regra que quebra + relógio):** plantão noturno num hospital geral, ala B, 3h20. Você é técnico de enfermagem. O painel de chamadas acende o quarto 14 a cada 10 minutos certinhos, e o quarto 14 está interditado, lacrado e sem paciente desde a reforma de 2016. A enfermeira veterana do plantão manda cancelar e diz "daqui a dez minutos ele chama de novo", como quem já sabe. O relógio é o próprio intervalo: 3h20, 3h30, 3h40… e a cada chamada sem atendimento a luz chega um quarto mais perto do posto.
+**Premissa (cotidiano + regra que quebra + relógio):** plantão noturno num hospital geral, ala B, 3h20. Você é técnico de enfermagem. O painel de chamadas acende o quarto 14 de 10 em 10 minutos, e o 14 está lacrado e vazio desde a reforma de 2016. A enfermeira veterana manda cancelar e avisa a hora da próxima chamada, como quem já sabe. O relógio é o próprio intervalo (3h20, 3h30, 3h40…): a cada chamada que ninguém atende, ele passa a chamar pela campainha de um paciente vivo da ala, que aperta dormindo.
 
 ## Elenco (máx. 3)
 
 - **Você** (POV, técnico de enfermagem, uns 28 anos, pijama cirúrgico azul-petróleo, primeira semana no noturno da ala B). Só aparecem as mãos, a prancheta e o crachá.
-- **Neide** (enfermeira, uns 60 anos, 30 de casa; coque grisalho, óculos com cordão, pijama vinho, estetoscópio, caneca com "N"). É a voz-guia: calma, prática, sabe mais do que diz. Nunca olha para o painel, só para o relógio.
-- **Seu Valdir** (vigia noturno, só pelo rádio HT, do estacionamento). Vê a ala velha de fora: é quem enxerga o que você não vê lá de dentro.
-- (não é personagem) **O paciente do 14**: não fala e nunca aparece de frente. Existe só no painel, na ficha, no colchão afundado e num vulto parado na janela visto de longe.
+- **Dalva** (enfermeira, uns 60 anos, 30 de casa; coque grisalho, óculos com cordão, pijama vinho, estetoscópio, caneca com "D"). Colega e voz-guia: calma, prática, sabe mais do que diz. Nunca olha para o painel, só para o relógio. Esconde que em 2016 foi ela que desligou o painel.
+- **Seu Cícero** (vigia noturno, só pelo rádio HT, do estacionamento). Vê a ala velha de fora: é quem enxerga o que você não vê lá de dentro.
+- (não falam) **O paciente do 14**: nunca aparece de frente; existe no painel, na ficha, na prescrição impressa e num vulto parado na janela visto de longe. **Seu Ari** (paciente idoso do 13, internado por pneumonia, dormindo): só a mão apertando a campainha.
 
 ## Tela da série
 
-O **painel de chamadas da enfermagem** da ala B (grade 01–16 + POSTO, visor "CHAMADA: QUARTO 14", botões ATENDER/CANCELAR, a fita velha "INTERDITADO" colada em cima do 14 e a etiqueta "REVISADO MAR/2016"), repetido em miniatura no posto e nas lâmpadas de chamada em cima de cada porta do corredor. Toda virada passa por ele: o 14 que acende, o intervalo de 10 minutos, a luz que pula de quarto, o botão POSTO que acende sozinho.
+O **painel de chamadas da enfermagem** da ala B (grade 01–16 + POSTO, visor "CHAMADA: QUARTO 14", botões ATENDER/CANCELAR, a fita velha "INTERDITADO" colada em cima do 14 e a etiqueta "REVISADO MAR/2016"), repetido em miniatura no posto e nas lâmpadas de chamada em cima de cada porta do corredor. Toda virada passa por ele: o 14 que acende na hora certa, o 14 que apaga e acende outro quarto, o botão POSTO.
 
 **Medidor:** nenhum. O relógio verde-água é o medidor (as chamadas são às 3h20, 3h30, 3h40, 3h50…).
 
 ## O mistério e a resposta (decidida; não revelar antes da Parte 5)
 
-**O paciente do 14 nunca recebeu alta.** Na madrugada de 14/03/2016, véspera da interdição da ala para a reforma, a direção mandou esvaziar a ala até as 6h. Havia um paciente sem nome no leito 14 (entrou às 3h20, sem documento, sem família). Para fechar a lista, a Neide, então jovem, carimbou "TRANSFERIDO" e assinou a alta dele no papel, e ninguém o levou a lugar nenhum. A ala foi lacrada com o leito ainda "ocupado" no sistema do painel.
+**O paciente do 14 nunca recebeu alta e nunca foi atendido.** Na madrugada de 14/03/2016, a ala B foi esvaziada às pressas para a reforma. Um homem sem documento, internado às 3h20 no leito 14, apertou a campainha a noite inteira. A Dalva, então com 20 anos de casa e sozinha no plantão, achou que era defeito e **desligou o painel** às 3h40. De manhã, o leito estava vazio e a ficha ficou "INTERNADO", sem alta e sem nome. A ala foi lacrada assim.
 
-Ele não é um fantasma de quem morreu num acidente: é **um paciente que o hospital apagou e que continua internado no sistema**. Ele só existe onde o hospital o registrou (painel, ficha, prescrição das 3h30/3h40/3h50) e pede a única coisa que um paciente pede: atendimento. Regra decidida: a cada chamada não atendida, ele "sai do leito" e a chamada passa para o quarto mais perto do posto (13, 12, 11…). Quando chega ao POSTO, ele está no posto, e quem estiver de plantão passa a ser o paciente da ficha, sem nome, sem que ninguém lembre que trabalhava ali.
+Ele não quer vingança nem quer você: **quer ser atendido**. Regra decidida: ele chama de 10 em 10 minutos a partir das 3h20; se ninguém atende, ele usa a campainha do paciente vivo mais perto (13, depois 12…), que aperta dormindo; o paciente "emprestado" acorda às 4h pedindo o remédio das 3h40 e chamando a enfermeira pelo nome de 2016. Ele só existe onde há registro dele (painel, ficha, prescrição que o sistema imprime). O que ele quer de volta é a Dalva: ela manda o técnico novo porque, se ela entrar no 14, ele a reconhece.
 
-Há 10 anos a Neide segura isso sozinha: toda madrugada leva o copinho das 3h40 até o 14 e fica 10 minutos sentada ao lado da cama embrulhada. Está cansada e quer passar a tarefa ao técnico novo; por isso "Hoje quem leva é você". O jeito de acabar (fim da temporada): dar a alta de verdade, com nome. Alguém tem de descobrir quem ele era (o prontuário original sumido no arquivo do subsolo) e assinar a alta com o nome dele; o preço é que quem assina passa a responder por ele no papel, e o painel passa a chamar pelo nome de quem assinou.
+O jeito de acabar (fim da temporada): atender de verdade, ou seja, levar o remédio das 3h40, sentar 10 minutos ao lado da cama e escrever a alta com o nome dele, que está num prontuário de papel no arquivo do subsolo. O preço: quem assina a alta precisa ficar até ele "ir embora", e a Dalva tem de dizer em voz alta o que fez.
 
-**Regras que o público vai descobrindo (faladas, nunca escritas em lista):** ele chama de 10 em 10 minutos, começando às 3h20; chamada cancelada desce um quarto; ele não suporta a luz do quarto acesa; ele só "existe" onde há registro dele (ficha, painel, etiqueta do copinho); a Neide nunca diz o próprio nome perto do 14.
+**Regras que o público vai descobrindo (faladas, nunca escritas em lista):** ele chama de 10 em 10 minutos, começando às 3h20; chamada cancelada passa para a campainha de alguém vivo; ele não suporta a luz do quarto acesa; ele só existe onde há registro dele; desligar o painel foi o erro de 2016.
 
 ## Escada de ganchos (finais das 5 primeiras partes)
 
-1. **Parte 1:** o 14 chama às 3h20 e 3h30; pela fresta da fita, a campainha da cama balança; a alta de 2016 foi assinada pela Neide; o vigia vê alguém na janela do 14; a Neide separou o copinho "LEITO 14 · 03:40" e diz que hoje quem leva é você; às 3h40 o 14 apaga e as chamadas descem 13, 12, 11 até o posto. Neide: "Ou você leva o remédio… ou ele vem buscar." Escolha: **LEVAR** (o remédio, sozinho, até o catorze) ou **DESLIGAR** (o painel, e ele chega calado).
+1. **Parte 1:** o 14 chama às 3h20 e às 3h30, na hora certinha; pela fresta da fita, a campainha da cama balança; na ficha, ele foi internado em 2016 e nunca teve alta; o vigia vê alguém na janela do 14; o sistema imprime um remédio para o leito 14, 3h40; a Dalva proíbe atender; às 3h40 o 14 apaga e chama o 13, e seu Ari aperta a campainha dormindo. Dalva: "Desliga o painel. Foi o que eu fiz... da outra vez." Escolha: **ATENDER** (o catorze, sozinho, no escuro) ou **DESLIGAR** (o painel, como ela em 2016).
 2. **Parte 2:**
-   - LEVAR: você corta a fita e entra no 14 com o copinho; o plástico da cama está afundado no formato de alguém; a campainha está apertada… e a lâmpada acima da porta se apaga com você lá dentro. O painel do posto passa a mostrar a chamada vindo do quarto 14 com **você** dentro.
-   - DESLIGAR: você puxa o painel da tomada; o corredor fica em silêncio total; as lâmpadas das portas se acendem sozinhas, uma por uma, sem energia, vindo para o posto; a cadeira de rodas do corredor anda dois metros.
-   - Nos dois: a Neide some do posto; o vigia diz pelo rádio que a luz do 14 apagou e que agora tem alguém parado na escada de serviço. Escolha: **SUBIR** (pela escada de serviço atrás da Neide) ou **TRANCAR** (o posto com você dentro).
-3. **Parte 3:** na escada (ou pelo vidro do posto) você acha a Neide sentada no degrau do 4º andar, segurando um prontuário amarelado. Ela confessa só metade: "Eu dei a alta. Ele nunca saiu." O painel chama 3h50: agora o botão POSTO pisca. Escolha: **ATENDER** (o chamado do posto) ou **CANCELAR** (e ele desce mais um).
-4. **Parte 4:** a ficha do leito 14 agora tem um nome no campo PACIENTE, escrito com a sua letra: o seu. A Neide diz que a única saída é achar o nome verdadeiro dele no arquivo do subsolo antes das 4h. Escolha: **DESCER** (ao arquivo, sem a Neide) ou **RISCAR** (o seu nome da ficha, a caneta).
-5. **Parte 5:** no arquivo, o prontuário de 14/03/2016 tem nome e foto: o paciente nunca foi identificado porque a ficha de entrada foi preenchida… pela Neide, com a letra dela, e a foto está rasgada. Às 4h o painel acende os 16 quartos ao mesmo tempo. Escolha final da temporada (ex.: **ASSINAR** a alta com o nome dele ou **DEVOLVER** o copinho e ficar no lugar da Neide).
+   - ATENDER: você corta a fita e entra no 14 com o copinho; o plástico da cama está afundado no formato de alguém; a campainha para de tocar quando você chega perto, e a luz do corredor se apaga atrás de você.
+   - DESLIGAR: você puxa o painel da tomada; silêncio total; seu Ari acorda e pergunta por "a moça do plantão de 2016" chamando a Dalva pelo nome; as lâmpadas de chamada das portas acendem sem energia.
+   - Nos dois: a Dalva some do posto; o vigia diz que a luz do 14 apagou e que tem alguém parado na escada de serviço. Escolha: **SUBIR** (pela escada atrás da Dalva) ou **FICAR** (no posto, com o painel).
+3. **Parte 3:** na escada você acha a Dalva sentada no degrau do 4º andar com um prontuário amarelado. Ela confessa só metade: "Eu achei que era defeito." O painel chama 3h50: agora o 12, e o paciente do 12 é jovem e está acordado, olhando para você. Escolha: **CONTAR** (pro médico de plantão, e perder a Dalva) ou **CALAR** (e ele chama o próximo).
+4. **Parte 4:** o médico de plantão não está em nenhum lugar; o sistema mostra o 14 com a prescrição de hoje, assinada com o login da Dalva, que está com você. A única saída é achar o nome dele no arquivo do subsolo antes das 4h. Escolha: **DESCER** (ao arquivo, sem a Dalva) ou **LEVAR** (a Dalva até o 14).
+5. **Parte 5:** no arquivo, o prontuário de 14/03/2016 tem a foto e o nome dele; no campo "atendido por", a letra da Dalva e a hora 03:40, riscada. Às 4h o painel acende os 16 quartos de uma vez. Escolha final da temporada (ex.: **ASSINAR** a alta com o nome dele ou **ENTREGAR** a Dalva no 14).
 
-Os dois caminhos de cada voto levam a uma parte boa. O gerente escreve a Parte N+1 nas duas versões antes de publicar a Parte N e grava só a mais votada. Cada parte nova acrescenta pelo menos 2 planos ao `hospital.py` (Parte 2: interior do 14 com a luz apagada e o posto vazio; Parte 3: patamar do 4º andar e o vidro do posto; Partes 4 e 5: arquivo do subsolo e a rampa de serviço).
+Os dois caminhos de cada voto levam a uma parte boa. O gerente escreve a Parte N+1 nas duas versões antes de publicar a Parte N e grava só a que ganhar. Cada parte nova acrescenta pelo menos 2 planos ao `hospital.py` (Parte 2: interior do 14 com a luz apagada e o quarto 13 com seu Ari na cama; Parte 3: patamar do 4º andar e o leito 12; Partes 4 e 5: sala do médico, arquivo do subsolo e rampa de serviço).
 
 ## Planos do cenário (`fabrica/cenas/hospital.py`, 12 planos em 6 espaços)
 
-- **posto:** `posto` (geral, balcão, monitor, relógio, painel na parede, corredor à esquerda, soro pingando), `painel` (tela da série, close), `neide` (close da Neide; `"expressao": "calma" | "seria" | "medo"`).
-- **corredor:** `corredor` (perspectiva, lâmpadas de chamada, tapume com fita no fundo, lâmpada do 14), `porta14` (fita em X, lacre "LACRADO 03/2016", placa de interdição, lâmpada-domo), `ficha` (POV com a prancheta e a assinatura "Neide R."), `janela` (ala velha em ângulo, janela do 14, estacionamento, vigia; `"vulto": true`).
-- **quarto 14:** `quarto14` (pela fresta: cama em plástico, calendário de março de 2016, entulho, campainha balançando), `pera` (close da campainha; `"mao": true`).
+- **posto:** `posto` (geral, balcão, monitor, relógio, painel na parede, corredor à esquerda, soro pingando), `painel` (tela da série, close), `dalva` (close da Dalva; `"expressao": "calma" | "seria" | "medo"`).
+- **corredor:** `corredor` (perspectiva, lâmpadas de chamada, tapume com fita no fundo, lâmpada do 14), `porta14` (fita em X, lacre "LACRADO 03/2016", placa de interdição, lâmpada-domo), `ficha` (POV com a prancheta: internação 14/03/2016 03:20, campo ALTA em branco com o cursor piscando, carimbo "INTERNADO"), `janela` (ala velha em ângulo, janela do 14, estacionamento, vigia; `"vulto": true`).
+- **quarto 14:** `quarto14` (pela fresta: cama em plástico, calendário de março de 2016, entulho, campainha balançando), `pera` (close de uma campainha de cama; `"mao": true` = a mão do POV; `"ari": true` = a mão do seu Ari, com a pulseira "LEITO 13", apertando).
 - **medicacao:** `medicacao` (gaveteiro, geladeira de vacina, descarte, o copinho "LEITO 14 · 03:40").
-- **copa:** `copa` (Neide mexendo o café, micro-ondas com a hora, mural com "EQUIPE 2016").
+- **copa:** `copa` (Dalva mexendo o café, micro-ondas com a hora, mural com "EQUIPE 2016").
 - **escada:** `escada` (4º andar "ALA B · INTERDITADA", SAÍDA verde, porta corta-fogo fechando sozinha).
 
-Campos de beat: `"chamada": N` (quarto aceso; 0 apaga), `"descendo": true` (13 → 12 → 11 → POSTO durante o beat).
+Campos de beat: `"chamada": N` (quarto aceso; 0 apaga), `"descendo": true` (13 → 12 → 11 → POSTO durante o beat; reservado para o fim da temporada), `"ari": true` (plano pera).
 
 **Placas próprias:** "INTERDITADO · REFORMA 2016 · ACESSO PROIBIDO", "LACRADO 03/2016", "POSTO DE ENFERMAGEM · ALA B", "SILÊNCIO · PACIENTES DORMINDO", "SALA DE MEDICAÇÃO · ACESSO RESTRITO", "COPA · FUNCIONÁRIOS", "PORTA CORTA-FOGO · MANTENHA FECHADA".
 
 ## Paleta
 
-Salmão desbotado de parede de hospital antigo (#BE806C), piso vinílico cinza-ardósia (#60687A), marfim da fluorescente (#ECE4CE), magenta da lâmpada de chamada (#FF3C9A) e vinho do pijama da Neide (#70283A). Fluorescente que engasga em todos os planos.
+Salmão desbotado de parede de hospital antigo (#BE806C), piso vinílico cinza-ardósia (#60687A), marfim da fluorescente (#ECE4CE), magenta da lâmpada de chamada (#FF3C9A) e vinho do pijama da Dalva (#70283A). Fluorescente que engasga em todos os planos.
 
 ## Vozes
 
 - Narrador (você): `m-fish`, sem etiqueta, legenda branca.
-- Neide: `f-fish-madura`, legenda âmbar (é a voz-guia), etiqueta "NEIDE · ENFERMEIRA". Sempre calma (`[calm][soft tone]`, `[sighing]`); só perde a calma quando a chamada chega ao posto (`[whispering][anxious]`). A partir da Parte 3 ela passa a mentir por omissão.
-- Seu Valdir: `m-fish-radio` com `"efeito": "radio"`, legenda azul-clara, etiqueta "VIGIA · RÁDIO".
-- O paciente do 14 não fala. Nunca.
+- Dalva: `f-fish-madura`, legenda âmbar (é a voz-guia), etiqueta "DALVA · ENFERMEIRA". Sempre calma (`[calm][soft tone]`, `[sighing]`); só perde a calma quando o 14 passa a chamar por um paciente vivo (`[whispering][anxious]`). Desde a Parte 1 ela mente por omissão (não conta que desligou o painel em 2016).
+- Seu Cícero (vigia): `m-fish-radio` com `"efeito": "radio"`, legenda azul-clara, etiqueta "VIGIA · RÁDIO".
+- O paciente do 14 não fala. Nunca. Seu Ari também não fala na Parte 1.
 
 ## Por que é diferente
 
-- **Não Abre** (mãe na porta + impostor de voz, quarto): aqui ninguém está do lado de fora querendo entrar e ninguém imita voz; é você que tem de ir até o lugar vazio. Nenhum familiar.
+- **Não Abre** (mãe na porta + impostor de voz, quarto): ninguém está do lado de fora querendo entrar e ninguém imita voz; é um chamado que pede atendimento, num lugar de trabalho. Nenhum familiar.
 - **Grupo da Família** (mensagem do seu número, porta de casa): sem celular, sem mensagem, sem casa; a tela é um painel de parede de hospital.
-- **Alerta Extremo** (alerta oficial, "não olhe pela janela"): não há ordem oficial nem regra de "não olhar"; a ameaça é um chamado que exige resposta, e a janela aqui serve para outra pessoa ver.
-- **O 1204** (porteiro, caderno de regras, morto no interfone): sem caderno nem regras escritas, sem voz de morto no aparelho; o painel só acende, nunca fala. As regras vêm da boca da Neide e do que o público percebe.
-- **Último Ônibus** (último ônibus, motorista e passageira): não é transporte nem fuga; é um lugar de trabalho, entre colegas, com o relógio de 10 em 10 minutos.
-- **Câmera da Sala** (câmera mostra alguém no sofá): sem câmera de segurança; o "alguém" só existe no registro (painel, ficha, etiqueta).
-- **Wi-Fi do 302** (rede Wi-Fi vira mensagem da avó morta): sem tecnologia de casa, sem parente morto; o paciente é um desconhecido que o hospital apagou.
-- **Balsa da Madrugada** (contagem errada de passageiros): não há contagem nem alguém a mais; há um leito ocupado que deveria estar vazio, e o perigo é você virar o paciente.
-- **Rádio do Sítio** (rádio prevê o que você vai fazer): o painel não prevê nada; ele cobra um atendimento atrasado há 10 anos.
-- **Entre os pilotos de 23/dez** (Supermercado Fechando, Rodoviária, Sessão das 23h, Barbearia): único em hospital, único com colega como guia que esconde a culpa, único em que a ameaça "anda" pelo painel em direção a você.
+- **Alerta Extremo** (alerta oficial, "não olhe pela janela"): não há ordem oficial nem regra de "não olhar"; a janela serve para outra pessoa (o vigia) ver de fora.
+- **O 1204** (porteiro, caderno de regras, morto no interfone): sem caderno nem regras escritas, sem voz no aparelho; o painel só acende, nunca fala. As regras vêm da boca da Dalva e do que o público percebe.
+- **Último Ônibus** (último ônibus, motorista e passageira): não é transporte nem fuga; é plantão entre colegas, com o relógio de 10 em 10 minutos.
+- **Câmera da Sala** (câmera mostra alguém no sofá): sem câmera; o "alguém" só existe no registro (painel, ficha, prescrição impressa).
+- **Wi-Fi do 302** (rede Wi-Fi vira mensagem da avó morta): sem tecnologia de casa, sem parente morto, nada se aproximando de você; o paciente é um desconhecido que o hospital esqueceu.
+- **Balsa da Madrugada** (contagem errada de passageiros): não há contagem nem alguém a mais; há um leito vazio que continua internado.
+- **Rádio do Sítio** (rádio prevê o que você vai fazer): o painel não prevê nada; ele cobra um atendimento que ninguém fez em 2016.
+- **Entre os pilotos de 23/dez:**
+  - **Supermercado Fechando** (alto-falante chama você ao caixa 3, cupom com seu nome, "o cliente fica"): aqui ninguém chama você nem sabe seu nome; quem chama é um paciente pedindo socorro, e o perigo cai sobre outros pacientes, não sobre você ficar preso. A colega se chama Dalva, sem repetir a "dona Neide" do supermercado.
+  - **Rodoviária** (passagem e mala com seu nome, a moça do guichê te passa a maldição): nenhum objeto com seu nome, nenhuma transferência de maldição; a culpa da Dalva é um erro de trabalho de 2016 (desligou o painel), e ela não quer que você fique no lugar dela.
+  - **Sessão das 23h** (a tela fala com você, poltronas abaixando fileira por fileira): o painel nunca fala nem se aproxima de você; a chamada pula para a campainha de um paciente vivo.
+  - **Barbearia** (reflexo que age, navalha na nuca, não pode se mexer): sem espelho, sem arma, sem "não pode se mexer"; aqui o medo é de atender ou não atender.
+  - Único em hospital, único em que a ameaça é um pedido de ajuda, único em que a escolha errada já foi feita antes por quem te guia.
 
 ## Fica fora
 
