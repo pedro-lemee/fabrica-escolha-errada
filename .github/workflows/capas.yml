@@ -1,0 +1,116 @@
+name: capas
+# Põe a miniatura padrão do canal (fabrica/capa.py) em posts que já estão no Zernio.
+# modo "diagnostico": mostra o que a API do Zernio aceita para capa (documentação + um post), sem mudar nada.
+# modo "aplicar": para cada post da fábrica (ou só os ids informados):
+#   - agendado: troca o vídeo pelo vídeo com a miniatura no fim (capa do TikTok) e a capa do YouTube;
+#   - publicado: tenta trocar a capa do YouTube (o TikTok não permite trocar a capa de vídeo publicado pela API).
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "diagnostico ou aplicar"
+        required: true
+        default: diagnostico
+      ids:
+        description: "ids dos posts no Zernio (vazio = todos os posts da fábrica)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  capas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dependências
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy pillow
+      - name: Diagnóstico da API
+        if: inputs.modo == 'diagnostico'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: |
+          for u in https://docs.zernio.com/llms.txt https://docs.zernio.com/llms-full.txt https://api.zernio.com/v2/openapi.json https://docs.zernio.com/openapi.json; do
+            echo "== $u"; curl -sL --max-time 30 "$u" -o /tmp/doc.txt -w "%{http_code} %{size_download}\n" || true
+            grep -oiE '.{0,160}(thumbnail|cover|videoCover)[^\n]{0,200}' /tmp/doc.txt | head -40 || true
+            grep -oiE '.{0,80}(PATCH|PUT) /v2/posts[^\n]{0,200}' /tmp/doc.txt | head -10 || true
+          done
+          python3 - <<'PY'
+          import json, os, urllib.request
+          H = {"Authorization": "Bearer " + os.environ["ZERNIO_API_KEY"]}
+          r = json.load(urllib.request.urlopen(urllib.request.Request("https://api.zernio.com/v2/posts?limit=5", headers=H)))
+          for p in r.get("posts", r.get("data", []))[:3]:
+              print("POST", p.get("externalId"), p.get("status"), sorted(p.keys()))
+              for pl in p.get("platforms", []):
+                  print("   ", pl.get("platform"), pl.get("status"), sorted(pl.keys()), json.dumps(pl.get("platformOptions", {}))[:300])
+          PY
+      - name: Aplicar
+        if: inputs.modo == 'aplicar'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request, urllib.error
+          from fabrica import capa, postar
+          from fabrica.metricas import paginas
+          chave = os.environ["ZERNIO_API_KEY"]
+          H = {"Authorization": "Bearer " + chave, "Content-Type": "application/json"}
+          def api(metodo, caminho, corpo=None):
+              r = urllib.request.Request("https://api.zernio.com/v2" + caminho, method=metodo, headers=H,
+                                         data=json.dumps(corpo).encode() if corpo is not None else None)
+              try:
+                  with urllib.request.urlopen(r, timeout=120) as x:
+                      return x.status, json.loads(x.read().decode() or "{}")
+              except urllib.error.HTTPError as e:
+                  return e.code, {"erro": e.read().decode()[:400]}
+          posts = []
+          for st, r in paginas("/posts", chave, limit=100):
+              posts += r.get("posts", r.get("data", []))
+          ids = os.environ.get("IDS", "").split()
+          os.makedirs("saida", exist_ok=True)
+          for p in posts:
+              pid = p.get("_id") or p.get("id")
+              if ids and pid not in ids:
+                  continue
+              m = re.fullmatch(r"(.+)-parte-(\d+)", p.get("externalId") or "")
+              arq = f"episodios/{m.group(1)}/parte-{int(m.group(2)):02d}.json" if m else ""
+              if not os.path.isfile(arq):
+                  print(pid, p.get("externalId"), "sem episódio no repositório; pulado"); continue
+              ep = json.load(open(arq, encoding="utf-8"))
+              nome = f"{ep['serie']}-parte-{ep['parte']:02d}"
+              jpg = capa.gerar(ep, None, f"saida/{nome}.jpg")
+              url_capa = postar.subir_video(jpg, chave, "image/jpeg")
+              redes = {pl.get("platform"): pl for pl in p.get("platforms", [])}
+              if p.get("status") == "scheduled":
+                  mp4 = f"saida/{nome}.mp4"
+                  subprocess.run(["gh", "release", "download", nome, "-p", "*.mp4", "-O", mp4, "--clobber"], check=True)
+                  mp4b, ms = capa.anexar_capa(mp4, jpg, f"saida/{nome}-com-capa.mp4")
+                  url_video = postar.subir_video(mp4b, chave)
+                  plats = []
+                  for rede, pl in redes.items():
+                      o = dict(pl.get("platformOptions") or {})
+                      if rede == "tiktok":
+                          o["videoCoverTimestampMs"] = ms
+                      if rede == "youtube":
+                          o["thumbnailUrl"] = url_capa
+                      plats.append({"platform": rede, "accountId": pl.get("accountId") or (pl.get("account") or {}).get("_id"),
+                                    "platformOptions": o, **({"customContent": pl["customContent"]} if pl.get("customContent") else {})})
+                  st, r = api("PATCH", f"/posts/{pid}", {"mediaItems": [{"type": "video", "url": url_video, "mimeType": "video/mp4"}],
+                                                         "platforms": plats})
+                  q = r.get("post", r)
+                  print(pid, nome, "agendado →", st, json.dumps({x.get("platform"): {k: (x.get("platformOptions") or {}).get(k) for k in ("thumbnailUrl", "videoCoverTimestampMs")} for x in q.get("platforms", [])})[:400], r.get("erro", ""))
+              elif p.get("status") == "published" and "youtube" in redes:
+                  pl = redes["youtube"]
+                  o = dict(pl.get("platformOptions") or {}); o["thumbnailUrl"] = url_capa
+                  st, r = api("PATCH", f"/posts/{pid}", {"platforms": [{"platform": "youtube", "accountId": pl.get("accountId") or (pl.get("account") or {}).get("_id"), "platformOptions": o}]})
+                  print(pid, nome, "publicado/youtube →", st, json.dumps(r)[:400])
+                  if "tiktok" in redes:
+                      print(pid, nome, "publicado/tiktok → a API do TikTok não permite trocar a capa de vídeo publicado")
+              else:
+                  print(pid, nome, "status", p.get("status"), sorted(redes), "→ nada a fazer")
+          PY

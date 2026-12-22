@@ -84,7 +84,7 @@ def proximo_horario(texto="19:30", data=None):
     return alvo.isoformat()
 
 
-def montar_corpo(ep, url, contas, capa=None):
+def montar_corpo(ep, url, contas, capa=None, capa_ms=None):
     post = ep["post"]
     redes = os.environ.get("REDES", "").split() or post.get("redes", ["tiktok", "youtube"])
     plataformas = []
@@ -94,8 +94,10 @@ def montar_corpo(ep, url, contas, capa=None):
             "commercialContentType": "none", "expressConsentGiven": True,
             # sem rótulo de IA (decisão do Pedro, 21/dez): animação 2D claramente fictícia; se a rede detectar, ela marca
             "videoMadeWithAi": False,
-            # capa do TikTok: um quadro do próprio vídeo (thumbnailUrl entraria como 1º quadro em conta pessoal)
-            **({"videoCoverTimestampMs": int(post["capa_segundo"] * 1000)} if post.get("capa_segundo") is not None else {})}})
+            # capa do TikTok: a API só aceita um quadro do próprio vídeo; a miniatura padrão vai no fim do vídeo
+            # (capa.anexar_capa) e a capa aponta para ela
+            **({"videoCoverTimestampMs": capa_ms} if capa_ms is not None else
+               {"videoCoverTimestampMs": int(post["capa_segundo"] * 1000)} if post.get("capa_segundo") is not None else {})}})
     if "youtube" in redes:
         plataformas.append({"platform": "youtube", "accountId": contas["youtube"], "platformOptions": {
             "title": hashtags.titulo_youtube(ep), "visibility": "public", "madeForKids": False,
@@ -180,14 +182,23 @@ def postar(caminho_ep, video):
     if existente and os.environ.get("FORCAR") != "1":
         print(f"já existe post desta parte (versão {versao(ep)}) no Zernio: {existente}. Nada a fazer.")
         return
+    # miniatura padrão do canal (logo + título curto + PARTE N), igual em todo vídeo (Pedro, 22/dez)
+    from fabrica import capa as gerador
+    arq_capa, capa_ms = ep["post"].get("capa"), None
+    if not arq_capa and os.path.isfile(video):
+        try:
+            arq_capa = gerador.gerar(ep, video, os.path.join(os.path.dirname(video) or ".", "capa.jpg"))
+        except Exception as e:
+            print("aviso: sem miniatura:", e)
+            arq_capa = None
+    if arq_capa and os.path.isfile(video):
+        try:  # TikTok: a miniatura entra como os últimos 0,3 s do vídeo e vira a capa
+            video, capa_ms = gerador.anexar_capa(video, arq_capa, video.replace(".mp4", "-com-capa.mp4"))
+        except Exception as e:
+            print("aviso: não deu para pôr a miniatura no fim do vídeo:", e)
     url = subir_video(video, chave) if os.path.isfile(video) else video
-    # capa: marca/capas/<serie>-parte-NN.jpg (ou "post.capa"), enviada ao Zernio e usada no YouTube
-    arq_capa = ep["post"].get("capa") or f"marca/capas/{ep['serie']}-parte-{ep['parte']:02d}.jpg"
-    if not os.path.isfile(arq_capa) and os.path.isfile(video):  # parte nova: a capa sai do próprio vídeo
-        from fabrica import capa as gerador
-        arq_capa = gerador.gerar(ep, video, os.path.join(os.path.dirname(video) or ".", "capa.jpg")) or ""
     capa = subir_video(arq_capa, chave, "image/jpeg") if arq_capa and os.path.isfile(arq_capa) else None
-    corpo = montar_corpo(ep, url, contas, capa)
+    corpo = montar_corpo(ep, url, contas, capa, capa_ms)
     # uma publicação por parte de série: rodar de novo não duplica o post
     # duas travas contra post duplicado: o ja_postado (acima) e esta chave, estável para a mesma parte, redes,
     # versão e horário (as URLs de mídia mudam a cada execução e ficam de fora).
