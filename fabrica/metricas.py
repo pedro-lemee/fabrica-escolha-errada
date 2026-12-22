@@ -62,10 +62,33 @@ def episodios():
     return eps
 
 
-def achar_episodio(row, eps):
+def posts_da_fabrica(chave, eps):
+    """Posts que a fábrica criou no Zernio (externalId = episódio): id do Zernio e id na rede -> episódio."""
+    mapa, posts = {}, []
+    st, r = get("/posts", chave, limit=100)
+    if st != 200:
+        return mapa, posts
+    for p in r.get("posts", r.get("data", [])):
+        ext = p.get("externalId")
+        if ext not in eps:
+            continue
+        pid = p.get("_id") or p.get("id")
+        posts.append((ext, pid, p))
+        if pid:
+            mapa[str(pid)] = ext
+        for pl in p.get("platforms", []):
+            if pl.get("platformPostId"):
+                mapa[str(pl["platformPostId"])] = ext
+    return mapa, posts
+
+
+def achar_episodio(row, eps, mapa=None):
     ext = (row.get("post") or {}).get("externalId") or row.get("externalId")
     if ext in eps:
         return ext
+    for k in ("postId", "platformPostId", "externalPostId"):
+        if mapa and str(row.get(k)) in mapa:
+            return mapa[str(row.get(k))]
     conteudo = sem_acento((row.get("post") or {}).get("content", ""))[:60]
     if conteudo:
         for chave, ep in eps.items():
@@ -125,31 +148,48 @@ def coletar(chave):
     eps = episodios()
     hoje = dt.date.today()
     saida = {"atualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "episodios": {}, "avisos": []}
+    mapa, posts = posts_da_fabrica(chave, eps)
+    linhas = []
     for st, r in paginas("/metrics/posts", chave, accountId=",".join(contas.values()), include="post",
-                         fromDate=(hoje - dt.timedelta(days=45)).isoformat(), toDate=hoje.isoformat(), limit=100):
+                         fromDate=(hoje - dt.timedelta(days=45)).isoformat(),
+                         toDate=(hoje + dt.timedelta(days=1)).isoformat(), limit=100):
         if st != 200:
             saida["avisos"].append(f"métricas indisponíveis ({st}): {((r or {}).get('error') or {}).get('code', '')}")
             break
-        for row in r.get("data", []):
-            ep_id = achar_episodio(row, eps)
-            if not ep_id:
-                continue
-            rede = row.get("platform")
-            m = row.get("metrics") or {}
-            item = {
-                "publicado": row.get("publishedAt"),
-                "url": row.get("platformPostUrl"),
-                "views": m.get("views"), "likes": m.get("likes"), "comentarios": m.get("comments"),
-                "compartilhamentos": m.get("shares"), "tempo_medio_s": m.get("averageWatchTime"),
-                "conclusao": m.get("completionRate"),
-            }
-            if rede == "tiktok" and row.get("postId"):
-                st2, r2 = get("/metrics/posts", chave, postId=row["postId"], include="retentionCurve")
-                if st2 == 200 and r2.get("data"):
-                    item["retencao"] = retencao(r2["data"][0].get("retentionCurve"))
-            alvo = row.get("platformPostId") or row.get("postId")
-            item.update(contar_votos(chave, row.get("accountId"), alvo, eps[ep_id]))
-            saida["episodios"].setdefault(ep_id, {})[rede] = item
+        linhas += r.get("data", [])
+    # post da fábrica publicado que a lista por conta não trouxe: pede as métricas pelo id do post
+    vistos = {(achar_episodio(x, eps, mapa), x.get("platform")) for x in linhas}
+    for ext, pid, p in posts:
+        faltam = [pl.get("platform") for pl in p.get("platforms", [])
+                  if pl.get("status") == "published" and (ext, pl.get("platform")) not in vistos]
+        if not faltam:
+            continue
+        st, r = get("/metrics/posts", chave, postId=pid)
+        novas = [x for x in (r.get("data") or []) if x.get("platform") in faltam] if st == 200 else []
+        linhas += novas
+        for rede in set(faltam) - {x.get("platform") for x in novas}:
+            saida["avisos"].append(f"{ext} {rede}: publicado, mas o Zernio ainda não tem métricas")
+    for row in linhas:
+        ep_id = achar_episodio(row, eps, mapa)
+        if not ep_id:
+            continue
+        rede = row.get("platform")
+        m = row.get("metrics") or {}
+        item = {
+            "publicado": row.get("publishedAt"),
+            "url": row.get("platformPostUrl"),
+            "views": m.get("views"), "likes": m.get("likes"), "comentarios": m.get("comments"),
+            "compartilhamentos": m.get("shares"), "tempo_medio_s": m.get("averageWatchTime"),
+            "conclusao": m.get("completionRate"),
+        }
+        if rede == "tiktok" and row.get("postId"):
+            st2, r2 = get("/metrics/posts", chave, postId=row["postId"], include="retentionCurve")
+            dados = [x for x in (r2.get("data") or []) if x.get("platform") in (None, "tiktok")] if st2 == 200 else []
+            if dados:
+                item["retencao"] = retencao(dados[0].get("retentionCurve"))
+        alvo = row.get("platformPostId") or row.get("postId")
+        item.update(contar_votos(chave, row.get("accountId"), alvo, eps[ep_id]))
+        saida["episodios"].setdefault(ep_id, {})[rede] = item
     # placar somando as redes
     for ep_id, redes in saida["episodios"].items():
         placar = {}
