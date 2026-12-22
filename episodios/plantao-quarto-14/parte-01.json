@@ -1,0 +1,300 @@
+{
+  "serie": "plantao-quarto-14",
+  "titulo_serie": "Plantão do Quarto 14",
+  "parte": 1,
+  "cenario": "hospital",
+  "vozes": {
+    "narrador": "m-fish",
+    "dalva": "f-fish-madura",
+    "vigia": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "chamada": 14,
+      "relogio": "03:20",
+      "bpm": 96,
+      "sfx": "interfone",
+      "texto": "Três e vinte. O quarto catorze chamou. Tá vazio desde 2016.",
+      "destaque": [
+        "catorze",
+        "2016."
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta14",
+      "camera": "sobe",
+      "bpm": 100,
+      "texto": "Porta lacrada. Lá dentro, só entulho.",
+      "destaque": [
+        "lacrada.",
+        "entulho."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "dalva",
+      "plano": "dalva",
+      "camera": "close",
+      "foco": [
+        0.48,
+        0.46
+      ],
+      "expressao": "calma",
+      "bpm": 102,
+      "texto": "Cancela. Às três e meia ele chama de novo.",
+      "destaque": [
+        "ele"
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "camera": "leve",
+      "foco": [
+        0.5,
+        0.47
+      ],
+      "relogio": "03:30",
+      "bpm": 108,
+      "sfx": "interfone",
+      "texto": "Três e meia. Catorze de novo. Certinho.",
+      "destaque": [
+        "Catorze",
+        "Certinho."
+      ],
+      "tom": "[nervous][surprised]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "corredor",
+      "cortavel": true,
+      "bob_hz": 1.2,
+      "bpm": 110,
+      "texto": "Fim da ala. Só a luz do catorze acesa.",
+      "destaque": [
+        "catorze"
+      ],
+      "tom": "[whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto14",
+      "camera": "detalhe",
+      "foco": [
+        0.53,
+        0.6
+      ],
+      "bpm": 116,
+      "texto": "Pela fresta: cama coberta de plástico. E a campainha balançando.",
+      "destaque": [
+        "balançando."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "ficha",
+      "camera": "leve",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "bpm": 120,
+      "sfx": "clique",
+      "texto": "Na ficha: internado em 2016. Nunca teve alta.",
+      "destaque": [
+        "Nunca",
+        "alta."
+      ],
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "vigia",
+      "plano": "janela",
+      "camera": "close",
+      "foco": [
+        0.38,
+        0.42
+      ],
+      "vulto": true,
+      "bpm": 126,
+      "sfx": "estatica",
+      "texto": "Posto? Tem alguém na janela do catorze.",
+      "destaque": [
+        "alguém"
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "medicacao",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.68
+      ],
+      "relogio": "03:36",
+      "bpm": 130,
+      "texto": "O sistema imprimiu um remédio: leito catorze, três e quarenta.",
+      "destaque": [
+        "catorze,",
+        "quarenta."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "dalva",
+      "plano": "copa",
+      "camera": "close",
+      "foco": [
+        0.7,
+        0.5
+      ],
+      "expressao": "seria",
+      "relogio": "03:38",
+      "bpm": 132,
+      "texto": "Não leva nada. Ninguém atende o catorze.",
+      "destaque": [
+        "Ninguém"
+      ],
+      "tom": "[calm][sighing]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "posto",
+      "camera": "pan-dir",
+      "cortavel": true,
+      "bpm": 134,
+      "texto": "Ela falou sem olhar o painel. Só o relógio.",
+      "destaque": [
+        "relógio."
+      ],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.47
+      ],
+      "chamada": 13,
+      "relogio": "03:40",
+      "bpm": 142,
+      "sfx": "susto",
+      "texto": "Três e quarenta. O catorze apagou. E chamou o treze.",
+      "destaque": [
+        "treze."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "pera",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "ari": true,
+      "bpm": 148,
+      "texto": "No treze, seu Ari dormindo. Apertando a campainha.",
+      "destaque": [
+        "dormindo.",
+        "Apertando"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "dalva",
+      "plano": "dalva",
+      "camera": "detalhe",
+      "foco": [
+        0.48,
+        0.45
+      ],
+      "expressao": "medo",
+      "bpm": 152,
+      "texto": "Desliga o painel. Foi o que eu fiz... da outra vez.",
+      "destaque": [
+        "outra",
+        "vez."
+      ],
+      "tom": "[whispering][anxious]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ATENDER",
+      "risco": "o catorze, sozinho, no escuro"
+    },
+    "b": {
+      "palavra": "DESLIGAR",
+      "risco": "o painel, como ela em 2016"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "3h20, plantão noturno. A campainha do quarto 14 toca de 10 em 10 minutos.\nO 14 tá vazio desde 2016. Na ficha, o paciente nunca teve alta.\n\nVocê decide a Parte 2: comenta ATENDER ou DESLIGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Plantão, 3h20: o quarto 14 chama. Ninguém dorme lá desde 2016 🏥 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: ATENDER ou DESLIGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-23",
+    "horario": "15:00",
+    "tags_youtube": [
+      "hospital",
+      "plantao",
+      "enfermagem"
+    ],
+    "capa_texto": [
+      "3h20. Plantão da madrugada.",
+      "O QUARTO VAZIO CHAMOU",
+      "e o paciente nunca teve alta"
+    ],
+    "capa_segundo": 30,
+    "hashtags_historia": [
+      "hospital",
+      "plantao"
+    ]
+  },
+  "personagens": {
+    "dalva": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "DALVA · ENFERMEIRA"
+    },
+    "vigia": {
+      "cor_legenda": [
+        140,
+        200,
+        255
+      ],
+      "etiqueta": "VIGIA · RÁDIO",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05
+}
