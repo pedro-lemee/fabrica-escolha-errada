@@ -20,9 +20,10 @@
         "de": "app",
         "texto": "Pessoa detectada: SALA"
       },
-      "texto": "Onze e cinquenta. A câmera da sala detectou uma pessoa.",
+      "texto": "Onze e cinquenta. A câmera viu alguém comigo.",
       "destaque": [
-        "pessoa."
+        "alguém",
+        "comigo."
       ],
       "tom": "[calm][uncertain]"
     },
@@ -202,7 +203,7 @@
         "de": "app",
         "texto": "Mãe: offline desde 23:40"
       },
-      "texto": "Só que, no app, minha mãe tava offline faz vinte minutos.",
+      "texto": "Só que minha mãe tava offline fazia vinte minutos.",
       "destaque": [
         "offline"
       ],
@@ -245,11 +246,11 @@
       "sofa"
     ],
     "capa_texto": [
-      "Sozinho no sofá, 23h50",
-      "a câmera viu alguém do meu lado",
-      "...e a cabeça virou"
+      "23h50, eu tava sozinho",
+      "a câmera viu alguém",
+      "sentada do meu lado"
     ],
-    "capa_segundo": 36,
+    "capa_segundo": 7,
     "hashtags_historia": [
       "cameradeseguranca",
       "sala"
