@@ -43,7 +43,7 @@ https://claude.ai/artifact/8X4swQhzvSVUaKJHXhHTMW
 
 - Fórmula de premissa: cotidiano brasileiro + uma regra que quebra + um relógio correndo. Nunca elevador nem corrida de app (são de um concorrente).
 - Bíblia antes do piloto: mistério com resposta decidida, finais das 5 primeiras partes, os dois caminhos de cada voto, uma "tela da série" (app, rádio, mensagem) que entrega as viradas. Máx. 3 personagens.
-- Roteiro: 0–2 s ameaça + hora + um ponto de foco; virada 1 antes de 40 s; virada 2 pessoal; virada 3 sem resolver; últimos 8–10 s escolha com risco de cada opção e barra de tempo. Informação nova a cada 8–12 s; nada parado por mais de 3 s; legenda em toda fala.
+- Roteiro: 0–2 s ameaça + hora + um ponto de foco; virada 1 antes de 40 s; virada 2 pessoal; virada 3 sem resolver; últimos 8–10 s escolha com risco de cada opção e barra de tempo. Informação nova a cada 4–6 s; nada parado por mais de 3 s; legenda em toda fala.
 - Metas: retenção TikTok >60% aos 3 s e >50% aos 5 s; queda no início = refazer a abertura; queda no meio = ritmo.
 - Corte: Parte 2 com ~60% das views da Parte 1 é normal. Parar se uma parte ficar abaixo de 30% da Parte 1, ou abaixo da média do canal em 2 partes seguidas.
 - Variedade: cada série muda cenário, paleta, personagens e tipo de ameaça (o YouTube não monetiza conteúdo repetitivo ou de molde). Fixos só a identidade: selo âmbar "PARTE N", relógio verde-água, medidor de batimentos.

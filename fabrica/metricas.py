@@ -134,6 +134,8 @@ def casa_opcao(palavra, alvo):
 
 
 def contar_votos(chave, conta, post_id, ep):
+    if ep.get("final") or not ep.get("escolha"):
+        return {}  # última parte da série: não pede voto
     opcoes = [ep["escolha"]["a"]["palavra"], ep["escolha"]["b"]["palavra"]]
     alvo = {sem_acento(o): o for o in opcoes}
     votos = {o: 0 for o in opcoes}
@@ -180,7 +182,7 @@ def coletar(chave):
         contas = json.load(f)
     eps = episodios()
     hoje = dt.date.today()
-    saida = {"atualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "episodios": {}, "agenda": {}, "avisos": []}
+    saida = {"atualizado": dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).isoformat(timespec="minutes"), "episodios": {}, "agenda": {}, "avisos": []}
     mapa, posts = posts_da_fabrica(chave, eps)
     linhas = []
     for st, r in paginas("/metrics/posts", chave, accountId=",".join(contas.values()), include="post",
@@ -206,9 +208,16 @@ def coletar(chave):
         if not ep_id:
             continue
         rede = row.get("platform")
+        # a mesma parte postada de novo (a antiga foi apagada): vale a versão que está no ar e, entre elas, a mais
+        # recente (sem data de publicação = acabou de sair = mais recente)
+        removido = (row.get("syncError") or {}).get("code") == "post_not_found"
         antigo = saida["episodios"].get(ep_id, {}).get(rede)
-        if antigo and (antigo.get("publicado") or "") > (row.get("publishedAt") or ""):
-            continue  # a mesma parte postada de novo (a antiga foi apagada): vale a mais recente
+        if antigo:
+            if removido and not antigo.get("removido"):
+                continue
+            if not (antigo.get("removido") and not removido) and \
+                    (antigo.get("publicado") or "9999") > (row.get("publishedAt") or "9999"):
+                continue
         m = row.get("metrics") or {}
         item = {
             "publicado": row.get("publishedAt"),
@@ -220,6 +229,7 @@ def coletar(chave):
             "conclusao": m.get("completionRate"),
             "sincronizado": row.get("lastSyncedAt"),
             **({"erro_sync": row.get("syncError")} if row.get("syncError") else {}),
+            **({"removido": True} if removido else {}),
         }
         if rede == "tiktok" and row.get("postId"):
             st2, r2 = get("/metrics/posts", chave, postId=row["postId"], include="retentionCurve")

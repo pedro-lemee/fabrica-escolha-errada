@@ -4,8 +4,8 @@ Canal de suspense em POV, animado em 2D, em que o público escolhe a continuaç�
 
 ## Como roda
 
-1. **Gerente (Claude, tarefa agendada diária):** lê votos e métricas pelo conector do Zernio, decide o próximo episódio, escreve o JSON em `episodios/<serie>/parte-NN.json` e registra a decisão em `decisoes.md`.
-2. **Fábrica (GitHub Actions, grátis em repositório público):** ao receber o JSON, gera as falas (`fabrica/voz.py`, Chatterbox Multilingual), monta o vídeo 1080x1920 (`fabrica/render.py`), publica o MP4 como release e agenda o post no TikTok e no YouTube para 19h30 (`fabrica/postar.py`, API do Zernio).
+1. **Gerente (Claude, tarefa agendada diária):** lê votos e métricas em `metricas.json` (gravado pelo workflow `metricas`), segue `gerente.md`, decide os episódios da noite, escreve o JSON em `episodios/<serie>/parte-NN.json` e registra a decisão em `decisoes.md`.
+2. **Fábrica (GitHub Actions, grátis em repositório público):** ao receber o JSON, gera as falas (`fabrica/voz.py`, Fish Audio), monta o vídeo 1080x1920 (`fabrica/render.py`), publica o MP4 como release e agenda o post no TikTok e no YouTube no horário de `post.horario` (19h, 19h30, 20h) (`fabrica/postar.py`, API do Zernio).
 3. **Você:** relatório de segunda-feira, 10 minutos.
 
 ## Segredos do repositório (Settings → Secrets and variables → Actions)

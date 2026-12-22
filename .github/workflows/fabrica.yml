@@ -70,8 +70,12 @@ jobs:
         run: |
           set -e
           mkdir -p saida
+          exec > >(tee -a saida/log.txt) 2>&1  # o motivo da falha vai para alertas.md
           for ep in ${{ steps.eps.outputs.lista }}; do
-            [ -f "$ep" ] || continue
+            [ -f "$ep" ] || { echo "::error::episódio não está na main: $ep"; exit 1; }
+            publicar=$(python -c "import json;print(json.load(open('$ep'))['post'].get('publicar', False))")
+            # parte que já tem post no Zernio: não gasta voz nem render (reenvio, push repetido)
+            if [ "$publicar" = "True" ] && python -m fabrica.postar --ja "$ep"; then continue; fi
             python -m fabrica.voz "$ep"
             python -m fabrica.render "$ep" saida > saida/resumo.json
             cat saida/resumo.json
@@ -83,7 +87,6 @@ jobs:
               || gh release upload "$tag" "$mp4" --clobber
             url="https://github.com/${{ github.repository }}/releases/download/$tag/$(basename "$mp4")"
             echo "Vídeo: $url"
-            publicar=$(python -c "import json;print(json.load(open('$ep'))['post'].get('publicar', False))")
             if [ "$publicar" = "True" ]; then
               python -m fabrica.postar "$ep" "$mp4"
             else
@@ -97,7 +100,8 @@ jobs:
           git config user.name "fabrica-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull -q --rebase origin main || true
-          echo "- $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M'): FALHOU ${{ steps.eps.outputs.lista }} (https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})" >> alertas.md
+          motivo=$(grep -hoE 'alerta de voz.{0,160}|ERRO (POST|PUT|GET).{0,140}|ATRASADO.{0,80}|Barrado.{0,100}|episódio não está na main.{0,80}|Traceback.{0,20}|[A-Za-z]+Error: .{0,120}' saida/log.txt 2>/dev/null | tail -1 | tr -d '\n' || true)
+          echo "- $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M'): FALHOU ${{ steps.eps.outputs.lista }} (https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) — ${motivo:-ver log}" >> alertas.md
           git add alertas.md
           git commit -m "alerta: fábrica falhou [skip ci]"
           for i in 1 2 3 4 5; do

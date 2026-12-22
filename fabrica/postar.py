@@ -25,7 +25,7 @@ API = BASE + "/posts"
 FUSO = dt.timezone(dt.timedelta(hours=-3))
 
 
-def chamar(metodo, url, corpo=None, chave=None, extra=None):
+def chamar(metodo, url, corpo=None, chave=None, extra=None, tolerar=()):
     cab = {"Authorization": f"Bearer {chave}", "Content-Type": "application/json", **(extra or {})}
     if metodo == "POST":  # o Zernio exige Idempotency-Key nos POST
         cab.setdefault("Idempotency-Key", str(uuid.uuid4()))
@@ -36,7 +36,13 @@ def chamar(metodo, url, corpo=None, chave=None, extra=None):
             texto = r.read().decode()
             return r.status, (json.loads(texto) if texto else {})
     except urllib.error.HTTPError as e:
-        print("ERRO", metodo, url, e.code, e.read().decode()[:800])
+        texto = e.read().decode()
+        print("ERRO", metodo, url, e.code, texto[:800])
+        if e.code in tolerar:
+            try:
+                return e.code, json.loads(texto)
+            except ValueError:
+                return e.code, {}
         sys.exit(1)
 
 
@@ -62,7 +68,13 @@ def proximo_horario(texto="19:30", data=None):
     if data:
         alvo = dt.datetime.fromisoformat(data).replace(hour=h, minute=m, tzinfo=FUSO)
         if alvo <= agora + dt.timedelta(minutes=20):
-            sys.exit(f"Data de publicação já passou: {alvo.isoformat()}")
+            # reenvio que terminou em cima da hora: no mesmo dia, até 22h, sai no próximo horário de meia em meia hora
+            if alvo.date() == agora.date() and agora.hour < 22:
+                novo = (agora + dt.timedelta(minutes=25)).replace(second=0, microsecond=0)
+                novo = novo.replace(minute=30) if novo.minute <= 30 else (novo + dt.timedelta(hours=1)).replace(minute=0)
+                print(f"aviso: horário {alvo:%H:%M} passou; post movido para {novo:%H:%M}", flush=True)
+                return novo.isoformat()
+            sys.exit(f"ATRASADO: {alvo.isoformat()} já passou; mude post.data/horario")
         return alvo.isoformat()
     alvo = agora.replace(hour=h, minute=m, second=0, microsecond=0)
     if alvo <= agora + dt.timedelta(minutes=20):
@@ -121,16 +133,22 @@ def ja_postado(ep, chave):
     Evita post duplicado quando a fábrica roda de novo (reenvio, ajuste no JSON, push repetido).
     Post segurado (adiado para mais de 2 dias depois do horário do episódio) ou com falha não conta.
     """
+    from fabrica.metricas import paginas
     ext = f"{ep['serie']}-parte-{ep['parte']:02d}"
-    req = urllib.request.Request(f"{API}?limit=100", headers={"Authorization": f"Bearer {chave}"})
+    lista = []
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            dados = json.loads(r.read().decode() or "{}")
+        for st, r in paginas("/posts", chave, limit=100):
+            if st != 200:
+                if not lista:
+                    print("aviso: não deu para conferir posts existentes:", st)
+                    return None
+                break
+            lista += r.get("posts", r.get("data", []))
     except Exception as e:  # sem como conferir: segue (a Idempotency-Key ainda protege)
         print("aviso: não deu para conferir posts existentes:", e)
         return None
     limite = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=3)
-    for p in dados.get("posts", dados.get("data", [])):
+    for p in lista:
         if p.get("externalId") != ext or p.get("status") in ("failed", "error", "draft"):
             continue
         tags = [str(t) for t in p.get("tags") or []]
@@ -169,12 +187,23 @@ def postar(caminho_ep, video):
     capa = subir_video(arq_capa, chave, "image/jpeg") if arq_capa and os.path.isfile(arq_capa) else None
     corpo = montar_corpo(ep, url, contas, capa)
     # uma publicação por parte de série: rodar de novo não duplica o post
-    # (repostar de propósito uma parte já agendada/publicada = "post.versao" + 1; ver ja_postado)
-    redes = "-".join(sorted(p["platform"] for p in corpo["platforms"]))
-    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}-{redes}{versao_sufixo(ep)}".encode()).hexdigest()
-    status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem})
+    # a proteção contra post duplicado é o ja_postado (acima); a Idempotency-Key só cobre o mesmo POST repetido
+    # (repostar de propósito uma parte já agendada/publicada = "post.versao" + 1)
+    idem = hashlib.sha1(json.dumps(corpo, sort_keys=True).encode()).hexdigest()
+    status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem}, tolerar=(422,))
+    if status == 422:
+        if ((resp.get("error") or {}).get("code") == "idempotency_key_reused") and ja_postado(ep, chave):
+            print("já existe post desta parte no Zernio (o POST anterior chegou). Nada a fazer.")
+            return
+        sys.exit(1)
     print(status, json.dumps(resp, ensure_ascii=False)[:500])
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--ja":  # a fábrica pergunta antes de gerar voz e vídeo: 0 = esta parte já tem post
+        with open(sys.argv[2], encoding="utf-8") as f:
+            ep_ja = json.load(f)
+        pid = ja_postado(ep_ja, os.environ["ZERNIO_API_KEY"])
+        print(f"já existe post desta parte: {pid}" if pid else "parte ainda sem post")
+        sys.exit(0 if pid else 1)
     postar(sys.argv[1], sys.argv[2])

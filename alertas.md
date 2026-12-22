@@ -1,1 +1,0 @@
-- 2026-12-22 17:33: FALHOU episodios/wifi-do-302/parte-01.json  (https://github.com/pedro-lemee/fabrica-escolha-errada/actions/runs/51160185640) — RESOLVIDO: 2ª execução repetida no ramo; o post 6b2add79 já estava agendado para 20h30 (o Zernio recusou o duplicado). Não reenviar.

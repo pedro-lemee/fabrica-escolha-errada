@@ -31,15 +31,16 @@ jobs:
         run: |
           ramo="${GITHUB_REF#refs/heads/}"
           # o mesmo ramo enviado duas vezes: a 1ª execução já juntou e apagou o ramo; a 2ª não tem o que fazer
-          if ! git fetch origin "$ramo"; then
+          if ! git ls-remote --exit-code --heads origin "$ramo" > /dev/null; then
             echo "Ramo $ramo já integrado (apagado por uma execução anterior). Nada a fazer."
             echo "pular=1" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          git fetch origin "$ramo"
           echo "sha=$(git rev-parse "origin/$ramo")" >> "$GITHUB_OUTPUT"
           base=$(git merge-base origin/main "origin/$ramo")
           git diff --name-only "$base" "origin/$ramo" > /tmp/mudou.txt
           cat /tmp/mudou.txt
-          proibido=$(grep -vE '^(episodios/|series/|fabrica/cenas/|estado\.json$|decisoes\.md$)' /tmp/mudou.txt || true)
+          proibido=$(grep -vE '^(episodios/|series/|fabrica/cenas/|estado\.json$|decisoes\.md$|alertas\.md$)' /tmp/mudou.txt || true)
           if [ -n "$proibido" ]; then
             echo "Recusado: o gerente mexeu fora das pastas permitidas:"; echo "$proibido"; exit 1
           fi

@@ -62,6 +62,8 @@ def abertura(ep):
 
 
 def calcular_tempos(ep):
+    if ep.get("final") and not ep.get("escolha"):
+        ep["escolha"] = {"segundos": 8}  # Parte final: sem voto, só a cartela FIM
     tempos, t = [], abertura(ep)
     pasta = pasta_vozes(ep)
     fator = ep.get("velocidade", VELOCIDADE_FALA)
@@ -407,7 +409,10 @@ def renderizar(caminho_ep, pasta_saida):
                 fundo_voto = acab.aplicar(_camera(cen.desenhar(plano, t, 5.0, b, estado), 1.035, 0, 0), t)
             img = _camera(fundo_voto, 1.0 + 0.03 * min(1.0, lt / 10), math.sin(t * 1.7) * 4, math.sin(t * 1.3) * 4)
             visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], t, medidor_hud())
-            visual.cartao_voto(img, ep["escolha"], lt, ep["parte"] + 1, t=t, bpm=estado["bpm"])
+            if ep.get("final"):
+                visual.cartela_fim(img, lt, t=t)
+            else:
+                visual.cartao_voto(img, ep["escolha"], lt, ep["parte"] + 1, t=t, bpm=estado["bpm"])
         proc.stdin.write(img.convert("RGB").tobytes())
     proc.stdin.close()
     proc.wait()

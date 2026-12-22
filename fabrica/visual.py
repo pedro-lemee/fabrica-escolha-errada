@@ -333,6 +333,26 @@ def personagem(img, cx, cy, esc, t, pele=(214, 160, 120), cabelo=(40, 28, 24), r
     img.paste(camada, (0, 0), camada)
 
 
+def cartela_fim(img, lt, t=0.0):
+    """Tela final da última parte de uma série (sem voto): FIM e a chamada para a próxima história."""
+    sombra = Image.new("RGBA", img.size, (8, 9, 14, 215))
+    img.paste(sombra, (0, 0), sombra)
+    g = brilho(420, AMBAR, 0.25).resize((1000, 600))
+    img.paste(g, (40, 560), g)
+    d = ImageDraw.Draw(img)
+    entra = min(1.0, lt / 0.5)
+    f_fim = fonte("anton", 260)
+    wf = d.textlength("FIM", font=f_fim)
+    d.text(((W - wf) / 2, 640 - (1 - entra) * 60), "FIM", font=f_fim, fill=BRANCO)
+    f_l = fonte("black", 54)
+    for k, (txt, cor) in enumerate((("NOVA HISTÓRIA AMANHÃ, 19H", AMBAR), ("Você decide como ela começa.", BRANCO))):
+        a = max(0.0, min(1.0, (lt - 0.4 - 0.3 * k) / 0.4))
+        if a <= 0:
+            continue
+        w = d.textlength(txt, font=f_l)
+        d.text(((W - w) / 2, 1000 + k * 90), txt, font=f_l, fill=cor)
+
+
 def cartao_voto(img, escolha, lt, parte_seguinte, t=0.0, bpm=120):
     """Tela final: pergunta, duas opções de uma palavra com o risco embaixo, barra e contagem regressiva.
     As caixas pulsam no ritmo do coração e ganham brilho."""

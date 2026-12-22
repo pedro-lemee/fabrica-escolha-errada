@@ -147,14 +147,6 @@
   ],
   "fila_premissas": [
     {
-      "serie": "regras-do-apartamento",
-      "titulo": "Regras do Apartamento",
-      "premissa": "Primeira noite no apartamento novo. Embaixo da porta, um bilhete do antigo morador com 5 regras. A regra 3: \"se chamarem seu nome às 2h, não responda\". São 1h58.",
-      "tela_da_serie": "bilhete de regras",
-      "potencial": 5,
-      "por_que": "regras numeradas prendem até o fim; relógio claro"
-    },
-    {
       "serie": "fone-bluetooth",
       "titulo": "Fone Bluetooth",
       "premissa": "Seu fone conecta sozinho num aparelho chamado \"QUARTO DOS FUNDOS\". Sua casa não tem quarto dos fundos. No fone, alguém respira e sussurra o que você tá fazendo.",
@@ -259,14 +251,6 @@
       "por_que": "clássico que funciona; regra quebrada em 1 minuto"
     },
     {
-      "serie": "chamada-de-video",
-      "titulo": "Chamada de Vídeo",
-      "premissa": "4h10, sua avó liga por vídeo. A câmera dela mostra o seu quarto, por trás de você.",
-      "tela_da_serie": "tela da chamada de vídeo",
-      "potencial": 4,
-      "por_que": "a câmera mostra o seu próprio quarto: contradição instantânea"
-    },
-    {
       "serie": "balsa-da-madrugada",
       "titulo": "Balsa da Madrugada",
       "premissa": "Última travessia da balsa. O marinheiro conta os passageiros: 12. Você conta de novo: 13. O rádio da balsa diz que embarcaram 12.",
@@ -289,5 +273,8 @@
     "19:30",
     "20:00"
   ],
-  "pilotos_prontos": []
+  "pilotos_prontos": [
+    "chamada-de-video",
+    "regras-do-apartamento"
+  ]
 }

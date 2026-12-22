@@ -59,7 +59,10 @@ def previa(caminho_ep, destino, momento=0.6, w=270):
         quadros.insert(0, rimg)
     img = acab.aplicar(render._camera(cen.desenhar(getattr(cen, "PLANO_FINAL", "onibus"), fim + 2, 5.0, ep["beats"][-1], estado), 1.035, 0, 0), fim + 2)
     visual.hud(img, ep["titulo_serie"], ep["parte"], estado["relogio"], estado["bpm"], fim + 2)
-    visual.cartao_voto(img, ep["escolha"], 2.0, ep["parte"] + 1, t=fim + 2, bpm=estado["bpm"])
+    if ep.get("final"):
+        visual.cartela_fim(img, 2.0, t=fim + 2)
+    else:
+        visual.cartao_voto(img, ep["escolha"], 2.0, ep["parte"] + 1, t=fim + 2, bpm=estado["bpm"])
     quadros.append(img)
     col = 6 if w <= 270 else 4
     lin = math.ceil(len(quadros) / col)
