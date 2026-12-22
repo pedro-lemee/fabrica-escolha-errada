@@ -1853,8 +1853,14 @@ class Cenario:
         d.ellipse((814, 1382, 826, 1394), fill=_mix((90, 20, 30), IR, p))
         if beat.get("sombra"):  # dois pés passando do outro lado (cortam a luz)
             sx = 260 + (lt * 90) % 560
-            for k in (0, 1):
-                d.rectangle((sx + k * 110, 1780, sx + k * 110 + 70, 1792), fill=(6, 2, 4))
+            sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ds = ImageDraw.Draw(sombra)
+            for k in (0, 1):  # cada pé corta a luz e joga uma sombra comprida no piso de cá
+                x0 = sx + k * 110
+                ds.rectangle((x0, 1776, x0 + 70, 1794), fill=(6, 2, 4, 255))
+                ds.polygon([(x0, 1794), (x0 + 70, 1794), (x0 + 130, H), (x0 - 60, H)], fill=(6, 2, 4, 190))
+            img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(5)))
+            d = ImageDraw.Draw(img)
         # mão na maçaneta: gira quando "abrindo"
         dur = max(1.0, estado.get("dur_beat", 3.0))
         tre = max(0.0, (estado.get("bpm", 90) - 100) / 40)
@@ -2219,19 +2225,21 @@ class Cenario:
         yy = gy + (fase ** 2) * 120
         if fase < 0.9:
             d.ellipse((gx - 6, yy - 8, gx + 6, yy + 8), fill=(200, 210, 240), outline=CONTORNO, width=2)
-        # mão puxando o disjuntor
+        # mão puxando o disjuntor geral (o primeiro; o da fita vermelha fica), vindo da esquerda: não tapa a fita
         if beat.get("disjuntor"):
             alc = _ease(lt / 0.6)
-            dx, dy = self.disj[4]
+            dx, dy = self.disj[0]
             alavanca = 14 if lt < 0.7 else 50
-            hx, hy = dx + 13, dy + alavanca + 40 + (1 - alc) * 900
-            d.polygon([(hx - 90, H + 40), (hx + 120, H + 40), (hx + 60, hy + 80), (hx - 50, hy + 80)], fill=MANGA,
+            hx, hy = dx + 13 - (1 - alc) * 520, dy + alavanca + 10
+            pele = _tom(PELE, 0.86)
+            d.polygon([(-60, hy + 70), (-60, hy + 250), (hx - 50, hy + 90), (hx - 60, hy - 10)], fill=MANGA,
                       outline=CONTORNO)
-            d.line((hx - 90, H + 40, hx - 50, hy + 80), fill=CONTORNO, width=8)
-            d.line((hx + 120, H + 40, hx + 60, hy + 80), fill=CONTORNO, width=8)
-            d.ellipse((hx - 60, hy - 10, hx + 70, hy + 120), fill=_tom(PELE, 0.86), outline=CONTORNO, width=7)
-            d.rounded_rectangle((hx - 14, hy - 40, hx + 16, hy + 30), radius=14, fill=_tom(PELE, 0.86), outline=CONTORNO, width=6)
-            d.rectangle((dx + 4, dy + alavanca, dx + 22, dy + alavanca + 20), fill=CONTORNO)
+            d.line((-60, hy + 70, hx - 60, hy - 10), fill=CONTORNO, width=8)
+            d.line((-60, hy + 250, hx - 50, hy + 90), fill=CONTORNO, width=8)
+            d.ellipse((hx - 110, hy - 30, hx + 10, hy + 100), fill=pele, outline=CONTORNO, width=7)  # punho
+            d.rectangle((dx + 4, dy + alavanca, dx + 22, dy + alavanca + 20), fill=CONTORNO)  # alavanca
+            d.rounded_rectangle((hx - 40, hy - 20, hx + 26, hy + 12), radius=14, fill=pele, outline=CONTORNO, width=6)
+            d.rounded_rectangle((hx - 46, hy + 14, hx + 18, hy + 44), radius=14, fill=pele, outline=CONTORNO, width=6)
         # escurece tudo quando a luz cai (cobogó e caixinha da internet continuam)
         if k > 0:
             img = Image.blend(img, Image.new("RGBA", (W, H), (6, 3, 6, 255)), 0.72 * k)
@@ -2306,6 +2314,13 @@ class Cenario:
             cx0, cy0 = 190 + 580 * e, 730
             meio = (cx0 + 900) / 2
             d.line((cx0, cy0, meio, cy0 + 40 + math.sin(t * 2) * 4, 900, cy0), fill=(190, 186, 200), width=8)
+        # luz do hall entrando por baixo da porta (a minuteria do prédio falha) e o olho mágico brilhando
+        fl = 0.55 + 0.45 * math.sin(t * 1.7) * math.sin(t * 5.3 + 1.0)
+        d.line((196, 1797, 190 + w - 6, 1797), fill=_mix((60, 50, 70), (210, 206, 240), fl), width=6)
+        _colar(img, self.brilho_hall.resize((700, 140)), (int(190 + w / 2 - 350), 1730), 0.25 + 0.35 * fl)
+        d = ImageDraw.Draw(img)
+        ox, oy = 190 + 298 * e, 110 + 346
+        d.ellipse((ox - 7, oy - 7, ox + 7, oy + 7), fill=_mix((40, 36, 50), (220, 216, 250), fl))
         # tela da fechadura: o que ela reconheceu
         x0, y0, x1, y1 = self.tela_fech
         x0, x1 = 190 + x0 * e, 190 + x1 * e
@@ -2317,7 +2332,7 @@ class Cenario:
             f = fonte("black", max(12, int(22 * e)))
             for i, ln in enumerate({"aberta": ("ABERTA",), "desconhecida": ("ROSTO", "???")}.get(msg, ("TRAN-", "CADA"))):
                 _texto_c(d, (x0 + x1) / 2, y0 + 14 + i * 30, ln, f, BRANCO)
-        _colar(img, self.brilho_fech[cor], (int((x0 + x1) / 2 - 90), int((y0 + y1) / 2 - 90)), 0.7)
+        _colar(img, self.brilho_fech[cor], (int((x0 + x1) / 2 - 90), int((y0 + y1) / 2 - 90)), 0.55 + 0.25 * math.sin(t * 2.2))
         return img
 
     # ------------------------------------------------------------------
