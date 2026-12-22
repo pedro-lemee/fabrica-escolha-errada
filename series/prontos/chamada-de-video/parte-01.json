@@ -1,0 +1,191 @@
+{
+  "serie": "chamada-de-video",
+  "titulo_serie": "Chamada de Vídeo",
+  "parte": 1,
+  "cenario": "chamada",
+  "vozes": {
+    "narrador": "m-fish",
+    "vo": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "chamada",
+      "relogio": "04:10",
+      "bpm": 96,
+      "bateria": 9,
+      "sfx": "vibra",
+      "texto": "Quatro e dez. Minha vó sedada ligou... filmando as minhas costas.",
+      "destaque": ["sedada", "costas."],
+      "tom": "[uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "criado",
+      "bpm": 102,
+      "texto": "Ela tá na UTI desde domingo. Não fala com ninguém.",
+      "destaque": ["UTI", "ninguém."],
+      "tom": "[nervous][uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "selfie",
+      "bpm": 106,
+      "texto": "O celular dela carregava ali atrás. Agora, só o fio.",
+      "destaque": ["atrás.", "fio."],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "vo",
+      "plano": "chamada",
+      "bpm": 112,
+      "texto": "Filho... não vira. Fica olhando pra tela, tá bom?",
+      "destaque": ["vira."],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "chamada",
+      "relogio": "04:11",
+      "bpm": 116,
+      "bateria": 8,
+      "respira": true,
+      "sfx": "estatica",
+      "texto": "A voz era dela. Mas, colado no microfone, alguém respirava.",
+      "destaque": ["microfone,", "respirava."],
+      "tom": "[whispering][nervous]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto",
+      "bpm": 120,
+      "luz_atras": true,
+      "texto": "Na parede, na minha frente, a luz de outra tela.",
+      "destaque": ["outra", "tela."],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "chamada",
+      "bpm": 124,
+      "zoom": true,
+      "texto": "Na tela da vó, a imagem veio chegando. Na minha nuca.",
+      "destaque": ["chegando.", "nuca."],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "vo",
+      "plano": "quarto",
+      "relogio": "04:12",
+      "bpm": 128,
+      "bateria": 7,
+      "sombra": true,
+      "texto": "Fica comigo até quatro e quarenta e quatro, filho.",
+      "destaque": ["quatro", "quarenta", "quatro,"],
+      "tom": "[calm][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "selfie",
+      "bpm": 134,
+      "atras": true,
+      "sfx": "susto",
+      "texto": "Mexi a cabeça. Atrás de mim, dedos cinza seguravam o celular dela.",
+      "destaque": ["dedos", "cinza", "celular"],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "criado",
+      "relogio": "04:13",
+      "bpm": 138,
+      "le_bilhete": true,
+      "texto": "Bilhete da vó, oitenta e sete: não atende... nem se for eu.",
+      "destaque": ["oitenta", "sete:", "eu."],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "chamada",
+      "bpm": 142,
+      "bateria": 6,
+      "sfx": "vibra",
+      "tela": {
+        "msg": {
+          "de": "Tia Rose",
+          "texto": "sua vó acordou gritando agora. disse pra você NÃO OLHAR A TELA",
+          "hora": "agora"
+        }
+      },
+      "texto": "Aí chegou mensagem da minha tia. Do hospital.",
+      "destaque": ["tia.", "hospital."],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "vo",
+      "plano": "ombro",
+      "relogio": "04:14",
+      "bpm": 146,
+      "frio": true,
+      "texto": "Não lê isso, filho. Pronto. Agora pode virar.",
+      "destaque": ["virar."],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "chamada",
+      "bpm": 150,
+      "bateria": 5,
+      "mao": true,
+      "texto": "Na tela, uma mão cinza apareceu no meu ombro.",
+      "destaque": ["mão", "ombro."],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "ombro",
+      "bpm": 156,
+      "mao": true,
+      "sfx": "susto",
+      "texto": "E no meu ombro de verdade... eu senti os dedos.",
+      "destaque": ["verdade...", "dedos."],
+      "tom": "[scared][gasping][break]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ENCARAR",
+      "risco": "de frente, quem segura seu ombro"
+    },
+    "b": {
+      "palavra": "ESCAPAR",
+      "risco": "correndo, com ele no seu ombro"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "4h10. Sua vó, sedada na UTI, te liga por vídeo.\nA câmera dela mostra o seu quarto. Por trás de você.\n\nVocê decide a Parte 2: comenta ENCARAR ou ESCAPAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "4h10: minha vó internada me ligou por vídeo... filmando as minhas costas 📹 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: ENCARAR ou ESCAPAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": ["tiktok", "youtube"],
+    "data": "AAAA-MM-DD",
+    "horario": "HH:MM",
+    "tags_youtube": ["chamada de video", "avo", "celular"],
+    "capa_texto": ["4h10. Vó internada", "LIGOU POR VÍDEO", "...filmando as minhas costas"],
+    "capa_segundo": 52,
+    "hashtags_historia": ["chamadadevideo", "avo"]
+  },
+  "personagens": {
+    "vo": {
+      "cor_legenda": [125, 227, 238],
+      "etiqueta": "CHAMADA · VÓ",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05
+}
