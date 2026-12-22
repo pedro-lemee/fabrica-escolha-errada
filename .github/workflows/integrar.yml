@@ -29,7 +29,11 @@ jobs:
         id: dif
         run: |
           ramo="${GITHUB_REF#refs/heads/}"
-          git fetch origin "$ramo"
+          # o mesmo ramo enviado duas vezes: a 1ª execução já juntou e apagou o ramo; a 2ª não tem o que fazer
+          if ! git fetch origin "$ramo"; then
+            echo "Ramo $ramo já integrado (apagado por uma execução anterior). Nada a fazer."
+            echo "pular=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           base=$(git merge-base origin/main "origin/$ramo")
           git diff --name-only "$base" "origin/$ramo" > /tmp/mudou.txt
           cat /tmp/mudou.txt
@@ -41,14 +45,22 @@ jobs:
           echo "ramo=$ramo" >> "$GITHUB_OUTPUT"
 
       - name: Juntar na main
+        if: steps.dif.outputs.pular != '1'
         run: |
           git config user.name "fabrica-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git merge --no-edit "origin/${{ steps.dif.outputs.ramo }}"
-          git push origin main
-          git push origin --delete "${{ steps.dif.outputs.ramo }}"
+          # outra execução (métricas, fábrica, outro ramo) pode ter mexido na main: junta de novo e tenta outra vez
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && break
+            [ "$i" = 5 ] && exit 1
+            sleep $((i * 10))
+            git pull -q --no-rebase --no-edit origin main
+          done
+          git push origin --delete "${{ steps.dif.outputs.ramo }}" || true
 
       - name: Disparar a fábrica
+        if: steps.dif.outputs.pular != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
