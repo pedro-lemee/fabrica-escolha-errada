@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-22T19:41+00:00",
+  "atualizado": "2026-12-22T20:07+00:00",
   "episodios": {
     "ultimo-onibus-parte-01": {
       "tiktok": {
@@ -18,11 +18,26 @@
         },
         "comentarios_lidos": 0
       },
+      "youtube": {
+        "publicado": "2026-12-21T15:00:07.000Z",
+        "url": "https://www.youtube.com/watch?v=KXTSDZMx89Y",
+        "views": 30,
+        "likes": 1,
+        "comentarios": 0,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "votos": {
+          "PUXAR": 0,
+          "FICAR": 0
+        },
+        "comentarios_lidos": 0
+      },
       "placar": {
         "PUXAR": 0,
         "FICAR": 0
       },
-      "views_total": 195
+      "views_total": 225
     },
     "o-1204-parte-01": {
       "tiktok": {
@@ -41,11 +56,26 @@
         },
         "comentarios_lidos": 1
       },
+      "youtube": {
+        "publicado": "2026-12-21T14:30:19.000Z",
+        "url": "https://www.youtube.com/watch?v=dfAnalxhjVk",
+        "views": 242,
+        "likes": 4,
+        "comentarios": 0,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "votos": {
+          "TRAVAR": 0,
+          "ATENDER": 0
+        },
+        "comentarios_lidos": 0
+      },
       "placar": {
         "TRAVAR": 1,
         "ATENDER": 0
       },
-      "views_total": 118
+      "views_total": 360
     },
     "alerta-extremo-parte-01": {
       "tiktok": {
@@ -64,11 +94,26 @@
         },
         "comentarios_lidos": 1
       },
+      "youtube": {
+        "publicado": "2026-12-21T14:00:04.000Z",
+        "url": "https://www.youtube.com/watch?v=TFQNbHq4DZE",
+        "views": 90,
+        "likes": 4,
+        "comentarios": 0,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "votos": {
+          "COBRIR": 0,
+          "JOGAR": 0
+        },
+        "comentarios_lidos": 0
+      },
       "placar": {
         "COBRIR": 1,
         "JOGAR": 0
       },
-      "views_total": 135
+      "views_total": 225
     },
     "nao-abre-parte-01": {
       "tiktok": {
@@ -87,11 +132,60 @@
         },
         "comentarios_lidos": 0
       },
+      "youtube": {
+        "publicado": "2026-12-21T13:10:27.000Z",
+        "url": "https://www.youtube.com/watch?v=CqMBcdjLk34",
+        "views": 1186,
+        "likes": 22,
+        "comentarios": 3,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "votos": {
+          "SEGURAR": 2,
+          "CORRER": 0
+        },
+        "comentarios_lidos": 3
+      },
       "placar": {
-        "SEGURAR": 0,
+        "SEGURAR": 2,
         "CORRER": 0
       },
-      "views_total": 202
+      "views_total": 1388
+    },
+    "nao-abre-parte-02": {
+      "youtube": {
+        "publicado": "2026-12-21T22:00:00.000Z",
+        "url": "https://www.youtube.com/watch?v=xTZxBAuAF1g",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "erro": 404
+      },
+      "tiktok": {
+        "publicado": "2026-12-21T22:02:49.778Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7721881140839075078",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "retencao": null,
+        "votos": {
+          "APAGAR": 0,
+          "LIGAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "placar": {
+        "APAGAR": 0,
+        "LIGAR": 0
+      },
+      "views_total": 0
     }
   },
   "avisos": []
