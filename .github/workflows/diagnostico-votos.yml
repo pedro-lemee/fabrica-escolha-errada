@@ -1,5 +1,5 @@
 name: diagnostico-votos
-# Mostra, sem texto de comentário (repositório público), o que o Zernio devolve de métricas e votos por rede.
+# Conta, sem texto de comentário (repositório público), o que cada comentário da Não Abre Parte 1 parece votar.
 on:
   workflow_dispatch:
 jobs:
@@ -11,36 +11,38 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, datetime as dt
+          import json, os, hashlib, datetime as dt
           from fabrica import metricas as m
           k = os.environ["ZERNIO_API_KEY"]; contas = json.load(open("contas.json"))
-          eps = m.episodios(); hoje = dt.date.today()
-          def resumo(r): return {x: r.get(x) for x in ("pagination",) if x in r} | {"n": len(r.get("data", []))}
-          for rede, conta in contas.items():
-              st, r = m.get("/metrics/posts", k, accountId=conta, include="post",
-                            fromDate=(hoje - dt.timedelta(days=5)).isoformat(), toDate=hoje.isoformat(), limit=100)
-              print("METRICS", rede, st, resumo(r) if st == 200 else r)
-              for row in (r.get("data") or [])[:3]:
-                  print("   row keys", sorted(row.keys()), row.get("platform"), row.get("postId"), row.get("platformPostId"),
-                        (row.get("post") or {}).get("externalId"), row.get("metrics"))
-          # posts publicados pela fábrica (lista de posts do Zernio)
-          st, r = m.get("/posts", k, limit=50)
-          print("POSTS", st, len(r.get("posts", r.get("data", []))))
-          for p in r.get("posts", r.get("data", [])):
-              ext = p.get("externalId")
-              if not ext or ext not in eps: continue
-              ep = eps[ext]
-              for pl in p.get("platforms", []):
-                  rede = pl.get("platform"); conta = contas.get(rede)
-                  ppid = pl.get("platformPostId")
-                  for alvo_nome, alvo in (("zernioId", p.get("_id") or p.get("id")), ("platformPostId", ppid)):
-                      if not alvo: continue
-                      v = m.contar_votos(k, conta, alvo, ep)
-                      print("VOTOS", ext, rede, pl.get("status"), alvo_nome, v)
-          # caixa de comentários por conta (como o Zernio expõe)
-          for rede, conta in contas.items():
-              st, r = m.get("/comments", k, accountId=conta, limit=5)
-              print("COMMENTS-LIST", rede, st, resumo(r) if st == 200 else r)
-              for c in (r.get("data") or [])[:5]:
-                  print("   keys", sorted(c.keys()), "postId:", c.get("postId"), c.get("platformPostId"), "commentCount:", c.get("commentCount"))
+          eps = m.episodios(); mapa, posts = m.posts_da_fabrica(k, eps)
+          hoje = dt.date.today()
+          alvos = set()
+          for st, r in m.paginas("/metrics/posts", k, accountId=",".join(contas.values()), include="post",
+                                 fromDate=(hoje - dt.timedelta(days=10)).isoformat(), toDate=(hoje + dt.timedelta(days=1)).isoformat(), limit=100):
+              for row in r.get("data", []):
+                  ep = m.achar_episodio(row, eps, mapa)
+                  if ep in ("nao-abre-parte-01", "nao-abre-parte-02"):
+                      alvos.add((ep, row.get("platform"), row.get("accountId"), row.get("platformPostId"), row.get("postId"), (row.get("metrics") or {}).get("comments")))
+          for ext, pid, p in posts:
+              if ext in ("nao-abre-parte-01", "nao-abre-parte-02"):
+                  for pl in p.get("platforms", []):
+                      alvos.add((ext, pl.get("platform"), contas.get(pl.get("platform")), pl.get("platformPostId"), pid, None))
+          for ep, rede, conta, ppid, pid, ncom in sorted(alvos, key=str):
+              for nome, alvo in (("platformPostId", ppid), ("zernioId", pid)):
+                  if not alvo: continue
+                  n = 0
+                  for st, r in m.paginas("/comments", k, accountId=conta, postId=alvo, limit=100):
+                      if st != 200:
+                          print("ERRO", ep, rede, nome, st); break
+                      for c in r.get("data", []):
+                          n += 1
+                          t = m.sem_acento(c.get("message", ""))
+                          autor = hashlib.sha1(str((c.get("from") or {}).get("id") or c.get("id")).encode()).hexdigest()[:6]
+                          flags = [w for w in ("segur", "corr", "apag", "lig") if w in t]
+                          print("C", ep, rede, nome, "autor", autor, "palavras", len(t.split()), "contem", flags,
+                                "respostas", len(c.get("replies") or []), "keys", sorted(c.keys())[:12])
+                          for rep in c.get("replies") or []:
+                              t2 = m.sem_acento(rep.get("message", ""))
+                              print("   R", [w for w in ("segur", "corr", "apag", "lig") if w in t2])
+                  print("TOTAL", ep, rede, nome, "lidos", n, "comments(metrica)", ncom)
           PY
