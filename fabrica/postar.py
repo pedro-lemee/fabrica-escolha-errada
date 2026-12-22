@@ -121,8 +121,10 @@ def postar(caminho_ep, video):
     capa = subir_video(arq_capa, chave, "image/jpeg") if arq_capa and os.path.isfile(arq_capa) else None
     corpo = montar_corpo(ep, url, contas, capa)
     # uma publicação por parte de série: rodar de novo não duplica o post
+    # (a chave inclui o conteúdo do episódio: uma parte reescrita depois de apagada vira post novo)
     redes = "-".join(sorted(p["platform"] for p in corpo["platforms"]))
-    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}-{redes}".encode()).hexdigest()
+    conteudo = hashlib.sha1(json.dumps(ep, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    idem = hashlib.sha1(f"{ep['serie']}-{ep['parte']}-{redes}-{conteudo}".encode()).hexdigest()
     status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem})
     print(status, json.dumps(resp, ensure_ascii=False)[:500])
 

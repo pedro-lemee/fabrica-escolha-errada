@@ -3,6 +3,7 @@ name: fabrica
 # Roda sozinho quando o gerente (Claude) envia um episódio novo em episodios/.
 on:
   push:
+    branches: [main]  # ramos claude/ passam pelo integrar, que dispara a fábrica na main (evita rodar duas vezes)
     paths: ["episodios/**.json"]
   workflow_dispatch:
     inputs:
@@ -50,7 +51,8 @@ jobs:
           if [ -n "${{ github.event.inputs.episodio }}" ]; then
             lista="${{ github.event.inputs.episodio }}"
           else
-            lista=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} -- 'episodios/**/*.json' | tr '\n' ' ')
+            lista=$(git diff --name-only --diff-filter=AMR ${{ github.event.before }} ${{ github.sha }} -- 'episodios/**/*.json' \
+              | grep -E '^episodios/[^/]+/parte-[0-9]+\.json$' | tr '\n' ' ' || true)
           fi
           echo "lista=$lista" >> "$GITHUB_OUTPUT"
           echo "Episódios: $lista"

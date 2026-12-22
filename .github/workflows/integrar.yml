@@ -37,7 +37,7 @@ jobs:
           if [ -n "$proibido" ]; then
             echo "Recusado: o gerente mexeu fora das pastas permitidas:"; echo "$proibido"; exit 1
           fi
-          echo "eps=$(grep -E '^episodios/.+\.json$' /tmp/mudou.txt | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          echo "eps=$(grep -E '^episodios/[^/]+/parte-[0-9]+\.json$' /tmp/mudou.txt | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           echo "ramo=$ramo" >> "$GITHUB_OUTPUT"
 
       - name: Juntar na main

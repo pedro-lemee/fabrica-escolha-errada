@@ -68,7 +68,10 @@ def posts_da_fabrica(chave, eps):
     st, r = get("/posts", chave, limit=100)
     if st != 200:
         return mapa, posts
-    for p in r.get("posts", r.get("data", [])):
+    lista = r.get("posts", r.get("data", []))
+    if len(lista) >= 100:
+        print("aviso: /posts trouxe 100 itens; posts mais antigos podem ter ficado de fora", file=sys.stderr)
+    for p in lista:
         ext = p.get("externalId")
         if ext not in eps:
             continue
@@ -157,7 +160,7 @@ def coletar(chave):
         contas = json.load(f)
     eps = episodios()
     hoje = dt.date.today()
-    saida = {"atualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "episodios": {}, "avisos": []}
+    saida = {"atualizado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "episodios": {}, "agenda": {}, "avisos": []}
     mapa, posts = posts_da_fabrica(chave, eps)
     linhas = []
     for st, r in paginas("/metrics/posts", chave, accountId=",".join(contas.values()), include="post",
@@ -184,13 +187,20 @@ def coletar(chave):
         if not ep_id:
             continue
         rede = row.get("platform")
+        antigo = saida["episodios"].get(ep_id, {}).get(rede)
+        if antigo and (antigo.get("publicado") or "") > (row.get("publishedAt") or ""):
+            continue  # a mesma parte postada de novo (a antiga foi apagada): vale a mais recente
         m = row.get("metrics") or {}
         item = {
             "publicado": row.get("publishedAt"),
             "url": row.get("platformPostUrl"),
             "views": m.get("views"), "likes": m.get("likes"), "comentarios": m.get("comments"),
-            "compartilhamentos": m.get("shares"), "tempo_medio_s": m.get("averageWatchTime"),
+            "compartilhamentos": m.get("shares"),
+            # o Zernio devolve averageWatchTime em milissegundos (totalWatchTime / views confirma)
+            "tempo_medio_s": round(m["averageWatchTime"] / 1000, 1) if m.get("averageWatchTime") else None,
             "conclusao": m.get("completionRate"),
+            "sincronizado": row.get("lastSyncedAt"),
+            **({"erro_sync": row.get("syncError")} if row.get("syncError") else {}),
         }
         if rede == "tiktok" and row.get("postId"):
             st2, r2 = get("/metrics/posts", chave, postId=row["postId"], include="retentionCurve")
@@ -200,13 +210,33 @@ def coletar(chave):
         alvo = row.get("platformPostId") or row.get("postId")
         item.update(contar_votos(chave, row.get("accountId"), alvo, eps[ep_id]))
         saida["episodios"].setdefault(ep_id, {})[rede] = item
-    # placar somando as redes
+    # agenda: o que a fábrica mandou ao Zernio e em que estado está (agendado, segurado, publicado, com erro)
+    agora = dt.datetime.now(dt.timezone.utc)
+    for ext, pid, p in posts:
+        quando = p.get("scheduledFor")
+        item = {"post": pid, "quando": quando, "status": p.get("status"),
+                "redes": {pl.get("platform"): pl.get("status") for pl in p.get("platforms", [])}}
+        try:
+            futuro = quando and dt.datetime.fromisoformat(quando.replace("Z", "+00:00")) > agora
+        except ValueError:
+            futuro = False
+        if futuro and dt.datetime.fromisoformat(quando.replace("Z", "+00:00")) > agora + dt.timedelta(days=2):
+            item["segurado"] = True  # adiado de propósito (adiar-post): não escrever a parte seguinte
+        saida["agenda"].setdefault(ext, []).append(item)
+        for rede, st in item["redes"].items():
+            if st in ("failed", "error"):
+                saida["avisos"].append(f"{ext} {rede}: post com falha no Zernio ({pid})")
+    # placar somando as redes (o placar oficial é o que o Zernio mostra; decisão do Pedro, 22/dez)
     for ep_id, redes in saida["episodios"].items():
         placar = {}
         for item in redes.values():
             for k, v in (item.get("votos") or {}).items():
                 placar[k] = placar.get(k, 0) + v
         redes["placar"] = placar
+        for rede, item in list(redes.items()):
+            if isinstance(item, dict) and (item.get("comentarios") or 0) > (item.get("comentarios_lidos") or 0):
+                saida["avisos"].append(f"{ep_id} {rede}: {item['comentarios']} comentários na rede, "
+                                       f"{item.get('comentarios_lidos') or 0} lidos pela API (votos podem faltar)")
         redes["views_total"] = sum((i.get("views") or 0) for k, i in redes.items() if isinstance(i, dict) and "views" in i)
     return saida
 
