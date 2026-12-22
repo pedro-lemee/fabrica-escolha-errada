@@ -101,6 +101,15 @@ def achar_episodio(row, eps, mapa=None):
     return None
 
 
+def casa_opcao(palavra, alvo):
+    """A palavra do comentário vale como voto se for a opção, o imperativo dela ("segura", "corre", "apaga")
+    ou outra forma do mesmo verbo ("segurei", "correria")."""
+    for w, o in alvo.items():
+        if palavra == w or palavra == w[:-1] or (len(w) >= 7 and palavra.startswith(w[:5])):
+            return o
+    return None
+
+
 def contar_votos(chave, conta, post_id, ep):
     opcoes = [ep["escolha"]["a"]["palavra"], ep["escolha"]["b"]["palavra"]]
     alvo = {sem_acento(o): o for o in opcoes}
@@ -117,8 +126,9 @@ def contar_votos(chave, conta, post_id, ep):
                 continue
             palavras = sem_acento(c.get("message", "")).replace("!", " ").replace(".", " ").split()
             for p in palavras:
-                if p in alvo:
-                    votos[alvo[p]] += 1
+                o = casa_opcao(p, alvo)
+                if o:
+                    votos[o] += 1
                     quem.add(autor)
                     break
     return {"votos": votos, "comentarios_lidos": total}
