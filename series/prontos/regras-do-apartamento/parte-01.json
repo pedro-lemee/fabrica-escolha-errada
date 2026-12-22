@@ -1,0 +1,281 @@
+{
+  "serie": "regras-do-apartamento",
+  "titulo_serie": "Regras do Apartamento",
+  "parte": 1,
+  "cenario": "apartamento",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura",
+    "eco": "m-fish"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "bilhete",
+      "relogio": "01:58",
+      "bpm": 96,
+      "bilhete": {
+        "destaque": "nome"
+      },
+      "texto": "Uma e cinquenta e oito. Primeira noite aqui. O bilhete tinha meu nome.",
+      "destaque": [
+        "meu",
+        "nome."
+      ],
+      "tom": "[calm][uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "bpm": 102,
+      "texto": "Antigo morador. 2019. E eu assinei o contrato ontem.",
+      "destaque": [
+        "2019.",
+        "ontem."
+      ],
+      "tom": "[uncertain][nervous]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "bilhete",
+      "bpm": 108,
+      "bilhete": {
+        "destaque": 3
+      },
+      "texto": "Regra três: se chamarem seu nome às duas, não responda.",
+      "destaque": [
+        "não",
+        "responda."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "armario",
+      "relogio": "01:59",
+      "bpm": 112,
+      "fresta": 0.12,
+      "texto": "Regra dois: nunca abra o armário. O meu tava aberto.",
+      "destaque": [
+        "armário.",
+        "aberto."
+      ],
+      "tom": "[anxious][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "bilhete",
+      "bpm": 114,
+      "bilhete": {
+        "destaque": 5
+      },
+      "texto": "A regra cinco? Rasgada. Só sobrou: sua própria voz.",
+      "destaque": [
+        "rasgada.",
+        "própria",
+        "voz."
+      ],
+      "tom": "[worried][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "sala",
+      "relogio": "02:00",
+      "bpm": 118,
+      "sfx": "clique",
+      "apagada": true,
+      "lanterna": true,
+      "texto": "Duas em ponto. A luz apagou. Acendi a lanterna.",
+      "destaque": [
+        "Duas",
+        "apagou.",
+        "lanterna."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "armario",
+      "bpm": 122,
+      "texto": "Rafa? Filho, é a mãe. Abre aqui, tá escuro.",
+      "destaque": [
+        "mãe."
+      ],
+      "tom": "[soft tone][sad]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "bpm": 124,
+      "texto": "Minha mãe mora em outro estado. Era a voz dela.",
+      "destaque": [
+        "outro",
+        "estado."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "bilhete",
+      "bpm": 128,
+      "bilhete": {
+        "destaque": 4
+      },
+      "texto": "Regra quatro: se a luz apagar, não acenda nada.",
+      "destaque": [
+        "não",
+        "acenda",
+        "nada."
+      ],
+      "tom": "[scared][whispering][break]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "armario",
+      "relogio": "02:01",
+      "bpm": 132,
+      "sfx": "clique",
+      "fresta": 0.32,
+      "texto": "O armário abriu mais. Na direção da luz.",
+      "destaque": [
+        "abriu",
+        "luz."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 134,
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "filho, vc me ligou agora chorando?? disse que tá preso num armário"
+      },
+      "texto": "Minha mãe mandou isso. Eu não liguei pra ninguém.",
+      "destaque": [
+        "não",
+        "liguei"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "eco",
+      "plano": "armario",
+      "bpm": 142,
+      "sfx": "porta",
+      "texto": "Mãe? Sou eu, o Rafa. Tô preso aqui dentro.",
+      "destaque": [
+        "Sou",
+        "eu,"
+      ],
+      "tom": "[sad][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "celular",
+      "relogio": "02:02",
+      "bpm": 146,
+      "sfx": "vibra",
+      "tela": {
+        "chamada": "Mãe"
+      },
+      "texto": "Ela ligou. Se eu atendesse, ela ia dizer meu nome.",
+      "destaque": [
+        "dizer",
+        "meu",
+        "nome."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta",
+      "bpm": 150,
+      "destranca": true,
+      "texto": "A porta da frente destrancou sozinha. Pra eu sair.",
+      "destaque": [
+        "destrancou",
+        "sair."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "armario",
+      "bpm": 154,
+      "sfx": "susto",
+      "fresta": 0.5,
+      "dedos": true,
+      "texto": "Quatro dedos seguraram a porta do armário. Por dentro.",
+      "destaque": [
+        "quatro",
+        "dedos",
+        "dentro."
+      ],
+      "tom": "[scared][gasping][break]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ATENDER",
+      "risco": "e responder o próprio nome"
+    },
+    "b": {
+      "palavra": "SAIR",
+      "risco": "do apê, quebrando a regra um"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Primeira noite no apartamento novo. Embaixo da porta, um bilhete do antigo morador, de 2019... com o seu nome.\nRegra 3: se chamarem seu nome às 2h, não responda. São 1h58.\n\nVocê decide a Parte 2: comenta ATENDER ou SAIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "1h58: o bilhete do antigo morador tinha o MEU nome... e era de 2019 📝 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: ATENDER ou SAIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "AAAA-MM-DD",
+    "horario": "HH:MM",
+    "tags_youtube": [
+      "apartamento novo",
+      "bilhete",
+      "armario"
+    ],
+    "capa_texto": [
+      "1h58. Apartamento novo.",
+      "UM BILHETE COM MEU NOME",
+      "\"às 2h, não responda\""
+    ],
+    "capa_segundo": 58,
+    "hashtags_historia": [
+      "regras",
+      "apartamento"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        140,
+        180
+      ],
+      "etiqueta": "DE DENTRO DO ARMÁRIO",
+      "efeito": "sussurro"
+    },
+    "eco": {
+      "cor_legenda": [
+        150,
+        230,
+        190
+      ],
+      "etiqueta": "DO ARMÁRIO · A SUA VOZ",
+      "efeito": "sussurro"
+    }
+  },
+  "velocidade": 1.05
+}
