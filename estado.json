@@ -17,25 +17,17 @@
         },
         {
           "parte": 2,
-          "publicada": "2026-12-21T19:00:00-03:00",
-          "redes": [
-            "tiktok",
-            "youtube"
-          ],
-          "views": {},
-          "votos": {}
-        },
-        {
-          "parte": 3,
           "publicada": "2026-12-22T19:00:00-03:00",
           "redes": [
             "tiktok",
             "youtube"
           ],
           "views": {},
-          "votos": {}
+          "votos": {},
+          "nota": "caminho SEGURAR (Zernio: SEGURAR 2×0)"
         }
-      ]
+      ],
+      "nota": "Parte 2 do caminho CORRER saiu em 21/dez 19h por erro de contagem (cópia em series/arquivo/); a Parte 3 desse caminho foi segurada no Zernio até 30/06/2027. A série segue pelo caminho SEGURAR."
     },
     {
       "serie": "alerta-extremo",
