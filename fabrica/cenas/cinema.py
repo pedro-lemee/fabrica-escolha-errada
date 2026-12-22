@@ -3,8 +3,9 @@ só você na fileira G, assento 12. No meio do filme ("Maré de Vidro", 1983, in
 
 Espaços e planos (12):
 - saguão: saguao (geral: letreiro neon CINE AURORA, pipoqueira estourando, balcão, cartazes de filmes inventados,
-  cordão de veludo, bilheteria fechada, relógio), quadro (detalhe do quadro de homenagem ao Seu Dirceu,
-  lanterninha de 1961 a 1998, com a lanterna dele na prateleira) e painel (painel de LED da programação:
+  cordão de veludo, bilheteria fechada, relógio), quadro (detalhe da foto de cena emoldurada de "Maré de
+  Vidro", 1983, filmado na própria sala 7: o lanterninha do filme, em preto e branco, com a lanterna de cena
+  exposta na prateleira) e painel (painel de LED da programação:
   SALA 7 · 23:00 · MARÉ DE VIDRO (1983) · SESSÃO ÚNICA, com o letreiro correndo embaixo).
 - corredor: corredor (corredor das salas em perspectiva, carpete com losangos, arandelas, porta da SALA 7 no
   fundo com as escotilhas piscando a luz do filme e a placa SILÊNCIO · SESSÃO EM ANDAMENTO).
@@ -182,7 +183,7 @@ def _encosto(d, cx, topo, s, cor=MOSTARDA, numero=None, f_num=None, luz=1.0, aba
 
 
 class Cenario:
-    Y_LEGENDA = {"saguao": 1700, "quadro": 1650, "painel": 1560, "ingresso": 1560, "corredor": 1700,
+    Y_LEGENDA = {"saguao": 1700, "quadro": 1770, "painel": 1560, "ingresso": 1560, "corredor": 1700,
                  "sala": 1700, "tela": 1660, "fileira": 1340, "poltrona": 1660, "lanterninha": 1700,
                  "cabine": 1700, "saida": 1700}
     PLANOS_DE_TEXTO = ("painel", "ingresso", "quadro")  # LED, ingresso e plaqueta: close leve no automático
@@ -404,11 +405,11 @@ class Cenario:
         self.cartazes = [(600, 640, 790, 960), (840, 640, 1030, 960)]
         self._cartaz(img, self.cartazes[0], TITULO_FILME, "1983", "pb")
         self._cartaz(img, self.cartazes[1], "O VERÃO", "DE TÂNIA", "cor")
-        # quadro do lanterninha (pequeno, na parede entre os cartazes e o corredor)
+        # foto de cena do filme (pequena, na parede entre os cartazes e o corredor), em preto e branco
         d.rectangle((690, 1000, 800, 1130), fill=LATAO, outline=CONTORNO, width=4)
-        d.rectangle((702, 1012, 788, 1100), fill=(150, 120, 90))
-        d.ellipse((728, 1026, 762, 1060), fill=(90, 70, 54))
-        d.rectangle((722, 1060, 768, 1100), fill=(40, 46, 50))
+        d.rectangle((702, 1012, 788, 1100), fill=(150, 156, 168))
+        d.ellipse((728, 1026, 762, 1060), fill=(196, 200, 210))
+        d.rectangle((722, 1060, 768, 1100), fill=(46, 50, 60))
         d.rectangle((712, 1104, 778, 1122), fill=(90, 70, 40))
         # bilheteria fechada (grade) à direita, no fundo
         d.rectangle((880, 1000, 1060, 1210), fill=(20, 26, 30), outline=CONTORNO, width=6)
@@ -518,7 +519,7 @@ class Cenario:
         _brilhar(img, self.g_peq, (180, 196, 230), 540, 1150, 0.35 * _pisca(t, 5))
         return img
 
-    # ================================================ QUADRO DO LANTERNINHA
+    # ================================================ FOTO DE CENA DO FILME (o lanterninha é do filme)
     def _prep_quadro(self):
         img = Image.new("RGB", (W, H), PETROLEO)
         d = ImageDraw.Draw(img)
@@ -531,45 +532,45 @@ class Cenario:
         x0, y0, x1, y1 = 190, 380, 890, 1180
         d.rectangle((x0 - 40, y0 - 40, x1 + 40, y1 + 40), fill=LATAO, outline=CONTORNO, width=8)
         d.rectangle((x0 - 22, y0 - 22, x1 + 22, y1 + 22), outline=_tom(LATAO, 0.65), width=8)
-        foto = Image.new("RGB", (x1 - x0, y1 - y0), (160, 130, 96))
+        foto = Image.new("RGB", (x1 - x0, y1 - y0), (130, 136, 148))
         df = ImageDraw.Draw(foto)
         fw, fh = foto.size
         for yy in range(fh):
-            df.line((0, yy, fw, yy), fill=_mix((120, 94, 66), (186, 156, 116), yy / fh))
-        for k in range(4):  # poltronas antigas atrás dele
+            df.line((0, yy, fw, yy), fill=_mix((70, 76, 88), (170, 176, 188), yy / fh))
+        # o telão da sala 7 atrás dele, com o facho do projetor (a cena foi filmada aqui)
+        df.rectangle((60, 40, fw - 60, 200), fill=(206, 210, 220), outline=(30, 32, 40), width=4)
+        for k in range(4):  # as mesmas poltronas da sala 7, em preto e branco
             for j in range(6):
                 df.rounded_rectangle((j * 120 - 20, 520 + k * 70, j * 120 + 80, 600 + k * 70), radius=20,
-                                     fill=(96, 72, 50), outline=(60, 44, 30), width=3)
-        sepia = dict(pele=(196, 160, 124), cabelo=(70, 50, 36), roupa=(64, 52, 42))
-        personagem(foto, fw / 2, 300, 1.15, 0.5, falando=False, olhar=(0.0, 0.0), expressao="sorriso", piscar=False, **sepia)
+                                     fill=(88, 92, 104), outline=(40, 42, 50), width=3)
+        pb = dict(pele=(200, 204, 212), cabelo=(150, 152, 158), roupa=(44, 48, 58))
+        personagem(foto, fw / 2, 300, 1.15, 0.5, falando=False, olhar=(0.0, 0.0), expressao="sorriso", piscar=False, **pb)
         df = ImageDraw.Draw(foto)
         cx = fw / 2
-        df.rectangle((cx - 150, 120, cx + 150, 168), fill=(60, 46, 34), outline=(30, 22, 16), width=4)  # quepe
-        df.chord((cx - 126, 80, cx + 126, 200), 180, 360, fill=(70, 54, 40), outline=(30, 22, 16), width=4)
-        df.ellipse((cx - 18, 110, cx + 18, 146), fill=(200, 170, 110))
+        df.rectangle((cx - 150, 120, cx + 150, 168), fill=(36, 40, 48), outline=(20, 22, 28), width=4)  # quepe
+        df.chord((cx - 126, 80, cx + 126, 200), 180, 360, fill=(46, 50, 60), outline=(20, 22, 28), width=4)
+        df.ellipse((cx - 18, 110, cx + 18, 146), fill=(200, 204, 212))
         for k in range(3):  # botões do uniforme
-            df.ellipse((cx - 10, 520 + k * 60, cx + 10, 540 + k * 60), fill=(210, 180, 120))
+            df.ellipse((cx - 10, 520 + k * 60, cx + 10, 540 + k * 60), fill=(210, 214, 222))
         # a lanterna na mão dele
-        df.rounded_rectangle((cx + 120, 560, cx + 240, 610), radius=12, fill=(150, 140, 120), outline=(30, 22, 16), width=4)
-        df.ellipse((cx + 224, 552, cx + 262, 618), fill=(240, 226, 190), outline=(30, 22, 16), width=4)
+        df.rounded_rectangle((cx + 120, 560, cx + 240, 610), radius=12, fill=(140, 144, 152), outline=(20, 22, 28), width=4)
+        df.ellipse((cx + 224, 552, cx + 262, 618), fill=(240, 242, 248), outline=(20, 22, 28), width=4)
         foto = foto.filter(ImageFilter.GaussianBlur(1.2))
         _tex(foto, (0, 0, fw, fh), 0.09, 42, 2, 2)
         img.paste(foto, (x0, y0))
         # plaqueta de latão (placa da série)
         d.rounded_rectangle((250, 1250, 830, 1430), radius=14, fill=LATAO, outline=CONTORNO, width=6)
-        _texto_centro(d, 540, 1266, "SEU DIRCEU", fonte("black", 54), (50, 34, 10))
-        _texto_centro(d, 540, 1332, "LANTERNINHA DO CINE AURORA", fonte("xb", 30), (60, 42, 14))
-        _texto_centro(d, 540, 1372, "1961 – 1998", fonte("black", 40), (60, 42, 14))
-        # prateleira com a lanterna dele de verdade e flores de plástico
+        _texto_centro(d, 540, 1268, "MARÉ DE VIDRO · 1983", fonte("black", 46), (50, 34, 10))
+        _texto_centro(d, 540, 1330, "FOTO DE CENA · FILMADO NA SALA 7", fonte("xb", 28), (60, 42, 14))
+        _texto_centro(d, 540, 1370, "“O LANTERNINHA”", fonte("black", 38), (60, 42, 14))
+        # prateleira com a lanterna de cena (objeto do filme, exposto) e a etiqueta do acervo
         d.rectangle((640, 1470, 1040, 1500), fill=(60, 40, 30), outline=CONTORNO, width=4)
         d.rounded_rectangle((700, 1400, 860, 1462), radius=14, fill=(110, 112, 118), outline=CONTORNO, width=5)
         d.ellipse((840, 1388, 900, 1474), fill=(70, 70, 76), outline=CONTORNO, width=5)
         self.lente_lanterna = (870, 1431)
-        d.rounded_rectangle((940, 1380, 990, 1470), radius=10, fill=(180, 190, 200), outline=CONTORNO, width=4)  # vaso
-        for k in range(3):
-            fx, fy = 950 + k * 16, 1300 + k * 18
-            d.line((965, 1390, fx, fy), fill=(40, 90, 50), width=4)
-            d.ellipse((fx - 18, fy - 18, fx + 18, fy + 18), fill=(220, 70, 110), outline=CONTORNO, width=3)
+        d.rounded_rectangle((920, 1420, 1030, 1466), radius=6, fill=CREME, outline=CONTORNO, width=3)  # etiqueta
+        _texto_centro(d, 975, 1428, "OBJETO", fonte("black", 16), (60, 42, 14))
+        _texto_centro(d, 975, 1446, "DE CENA", fonte("black", 16), (60, 42, 14))
         luz = _luz([(540, 300, 700, 700, (1.0, 0.85, 0.7), 0.85, 1.4),
                     (540, 1340, 500, 200, (1.0, 0.8, 0.5), 0.3, 1.2)], (0.32, 0.34, 0.42))
         self.base_quadro = _iluminar(img, luz)
@@ -1149,20 +1150,21 @@ class Cenario:
         self.base_lanterninha = _iluminar(img, luz)
 
     def _lanterninha(self, img, cx, cy, esc, t, falando, sorriso=True):
-        personagem(img, cx, cy, esc, t, pele=(176, 150, 140), cabelo=(150, 150, 150), roupa=(16, 40, 52),
-                   falando=falando, olhar=(0.25, 0.1), expressao="sorriso" if sorriso and not falando else "medo")
+        # saiu do filme: tudo nele é preto e branco (cinza-prata), sem nenhuma cor
+        personagem(img, cx, cy, esc, t, pele=(184, 188, 198), cabelo=(150, 152, 158), roupa=(40, 44, 54),
+                   falando=falando, olhar=(0.25, 0.1), expressao="sorriso" if sorriso else "medo")
         d = ImageDraw.Draw(img)
         s = esc
-        d.rectangle((cx - 140 * s, cy - 150 * s, cx + 140 * s, cy - 104 * s), fill=(14, 34, 44), outline=CONTORNO, width=max(3, int(6 * s)))
-        d.chord((cx - 120 * s, cy - 220 * s, cx + 120 * s, cy - 90 * s), 180, 360, fill=(18, 44, 58), outline=CONTORNO, width=max(3, int(6 * s)))
-        d.ellipse((cx - 18 * s, cy - 186 * s, cx + 18 * s, cy - 150 * s), fill=LATAO)
+        d.rectangle((cx - 140 * s, cy - 150 * s, cx + 140 * s, cy - 104 * s), fill=(34, 38, 46), outline=CONTORNO, width=max(3, int(6 * s)))
+        d.chord((cx - 120 * s, cy - 220 * s, cx + 120 * s, cy - 90 * s), 180, 360, fill=(46, 50, 60), outline=CONTORNO, width=max(3, int(6 * s)))
+        d.ellipse((cx - 18 * s, cy - 186 * s, cx + 18 * s, cy - 150 * s), fill=FILME)
         for k in range(3):
-            d.ellipse((cx - 10 * s, cy + 270 * s + k * 70 * s, cx + 10 * s, cy + 290 * s + k * 70 * s), fill=LATAO)
+            d.ellipse((cx - 10 * s, cy + 270 * s + k * 70 * s, cx + 10 * s, cy + 290 * s + k * 70 * s), fill=FILME)
         d.rounded_rectangle((cx + 120 * s, cy + 210 * s, cx + 240 * s, cy + 250 * s), radius=int(10 * s), fill=(70, 70, 80))
-        d.rounded_rectangle((cx + 150 * s, cy + 220 * s, cx + 270 * s, cy + 280 * s), radius=int(14 * s), fill=PELE, outline=CONTORNO, width=max(2, int(5 * s)))
-        d.rounded_rectangle((cx + 120 * s, cy + 400 * s, cx + 260 * s, cy + 590 * s), radius=int(20 * s), fill=(76, 50, 40), outline=CONTORNO, width=max(2, int(4 * s)))
-        _texto_centro(d, cx + 190 * s, cy + 420 * s, "CINE", fonte("black", max(10, int(26 * s))), LATAO)
-        _texto_centro(d, cx + 190 * s, cy + 452 * s, "AURORA", fonte("black", max(10, int(26 * s))), LATAO)
+        d.rounded_rectangle((cx + 150 * s, cy + 220 * s, cx + 270 * s, cy + 280 * s), radius=int(14 * s), fill=(184, 188, 198), outline=CONTORNO, width=max(2, int(5 * s)))
+        d.rounded_rectangle((cx + 120 * s, cy + 400 * s, cx + 260 * s, cy + 590 * s), radius=int(20 * s), fill=(70, 74, 84), outline=CONTORNO, width=max(2, int(4 * s)))
+        _texto_centro(d, cx + 190 * s, cy + 420 * s, "CINE", fonte("black", max(10, int(26 * s))), FILME)
+        _texto_centro(d, cx + 190 * s, cy + 452 * s, "AURORA", fonte("black", max(10, int(26 * s))), FILME)
         return (cx + 270 * s, cy + 250 * s)
 
     def plano_lanterninha(self, t, lt, beat, estado):
@@ -1210,7 +1212,7 @@ class Cenario:
         d.text((44, 252), "G", font=fonte("black", 70), fill=(30, 20, 10, 255))
         d.text((250, 226), "ASSENTO", font=fonte("xb", 28), fill=(90, 70, 20, 255))
         d.text((250, 252), "12", font=fonte("black", 70), fill=(30, 20, 10, 255))
-        d.text((30, 350), "22/12  ·  INTEIRA  ·  Nº 000001", font=fonte("xb", 28), fill=(90, 70, 80, 255))
+        d.text((30, 350), "23/12  ·  INTEIRA  ·  Nº 000001", font=fonte("xb", 28), fill=(90, 70, 80, 255))
         d.text((30, 390), "NÃO É PERMITIDO TROCAR DE LUGAR", font=fonte("black", 26), fill=MAGENTA_ESC + (255,))
         r = random.Random(12)
         x = 680
@@ -1272,7 +1274,7 @@ class Cenario:
         _texto_centro(d, 290, 190, "PROIBIDO ENTRAR", fonte("black", 46), CREME)
         d.rectangle((600, 160, 800, 420), fill=(236, 230, 210), outline=CONTORNO, width=4)  # folha da programação
         f = fonte("xb", 22)
-        for k, s in enumerate(("SALA 7", "23:00", TITULO_FILME, "ROLO 1/3 ✓", "ROLO 2/3 ✓", "ROLO 3/3", "— Dirceu")):
+        for k, s in enumerate(("SALA 7", "23:00", TITULO_FILME, "ROLO 1/3 ✓", "ROLO 2/3 ✓", "ROLO 3/3", "ESTREIA: 1983")):
             d.text((614, 174 + k * 34), s, font=f, fill=(40, 30, 30) if k < 6 else (30, 40, 120))
         # projetor 35 mm (corpo, lâmpada, lente apontando pra janelinha)
         d.rectangle((220, 1060, 520, 1500), fill=(50, 70, 76), outline=CONTORNO, width=8)  # pedestal

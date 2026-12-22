@@ -21,10 +21,11 @@
         0.5,
         0.33
       ],
-      "texto": "Onze e quarenta. A atriz do filme parou... e olhou pra mim.",
+      "texto": "Onze e quarenta. A atriz parou o filme... e falou comigo.",
       "destaque": [
-        "parou...",
-        "mim."
+        "parou",
+        "falou",
+        "comigo."
       ],
       "tom": "[nervous][whispering]"
     },
@@ -181,13 +182,14 @@
       "camera": "detalhe",
       "foco": [
         0.5,
-        0.68
+        0.47
       ],
-      "texto": "Ele tá num quadro do saguão. Lanterninha... até noventa e oito.",
+      "texto": "Na foto do filme, de oitenta e três... era ele.",
       "destaque": [
-        "quadro",
-        "noventa",
-        "oito."
+        "foto",
+        "oitenta",
+        "três...",
+        "ele."
       ],
       "tom": "[scared][whispering]"
     },
@@ -293,7 +295,7 @@
       "A ATRIZ OLHOU PRA MIM",
       "e disse a minha poltrona"
     ],
-    "capa_segundo": 25,
+    "capa_segundo": 24,
     "hashtags_historia": [
       "cinema",
       "sessao"
