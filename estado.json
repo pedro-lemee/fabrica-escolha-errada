@@ -98,7 +98,7 @@
     },
     {
       "serie": "grupo-da-familia",
-      "status": "ativa",
+      "status": "parada",
       "partes": [
         {
           "parte": 1,
@@ -110,7 +110,8 @@
           "views": {},
           "votos": {}
         }
-      ]
+      ],
+      "nota": "Parte 1 segurada no Zernio até 30/06/2027 (clone da Não Abre, reprovado pelo Pedro). Não foi ao ar."
     },
     {
       "serie": "camera-da-sala",
@@ -135,6 +136,22 @@
         {
           "parte": 1,
           "publicada": "2026-12-22T20:30:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
+    },
+    {
+      "serie": "balsa-da-madrugada",
+      "status": "ativa",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-22T19:30:00-03:00",
           "redes": [
             "tiktok",
             "youtube"
@@ -447,7 +464,17 @@
     "19:30",
     "20:00"
   ],
-  "pilotos_prontos": [],
+  "pilotos_prontos": [
+    {
+      "serie": "radio-do-sitio",
+      "gancho": "previsao-do-futuro-imediato",
+      "ameaca": "destino-anunciado",
+      "tela": "radio-am",
+      "cenario": "sitio",
+      "relacao": "sozinho",
+      "estrutura": "previsao"
+    }
+  ],
   "catalogo": {
     "nao-abre": {
       "piloto": "2026-12-21 10:30",
@@ -512,6 +539,15 @@
       "cenario": "apartamento",
       "relacao": "familia",
       "estrutura": "algo-se-aproxima"
+    },
+    "balsa-da-madrugada": {
+      "piloto": "2026-12-22 19:30",
+      "gancho": "contagem-errada",
+      "ameaca": "rio-cobra-passagem",
+      "tela": "contador-de-passageiros",
+      "cenario": "balsa-rio",
+      "relacao": "desconhecido",
+      "estrutura": "contagem-errada"
     }
   },
   "pilotos_descartados_parecidos": {
