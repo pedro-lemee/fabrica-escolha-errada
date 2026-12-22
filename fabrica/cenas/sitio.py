@@ -1537,9 +1537,11 @@ class Cenario:
         d.polygon([(860, 1200), (910, 1210), (930, 1420), (800, 1400)], fill=(200, 160, 80), outline=CONTORNO)
         for k in range(7):
             d.line((866 + k * 7, 1220, 810 + k * 18, 1398), fill=(150, 110, 50), width=3)
-        d.ellipse((230, 1450, 330, 1640), fill=(60, 90, 140), outline=CONTORNO, width=5)
-        d.line((262, 1500, 280, 1460), fill=(220, 220, 210), width=6)
-        d.line((298, 1500, 280, 1460), fill=(220, 220, 210), width=6)
+        # (chinelo fora das mãos do POV e acima da legenda, para ser lido como chinelo)
+        d.ellipse((186, 1140, 276, 1310), fill=(60, 90, 140), outline=CONTORNO, width=5)
+        d.ellipse((200, 1156, 262, 1294), outline=(84, 118, 170), width=4)
+        d.line((214, 1196, 231, 1160), fill=(220, 220, 210), width=7)
+        d.line((248, 1196, 231, 1160), fill=(220, 220, 210), width=7)
         # na mesa: a marca molhada da caneca, o prato com broa de milho e a lamparina
         d.ellipse((470, 330, 610, 400), outline=(150, 96, 76), width=6)
         d.ellipse((170, 230, 430, 380), fill=(226, 226, 220), outline=CONTORNO, width=5)
