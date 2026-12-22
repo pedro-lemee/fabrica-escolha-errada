@@ -33,10 +33,10 @@ jobs:
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: |
-          for u in https://docs.zernio.com/llms.txt https://docs.zernio.com/llms-full.txt https://api.zernio.com/v2/openapi.json https://docs.zernio.com/openapi.json; do
-            echo "== $u"; curl -sL --max-time 30 "$u" -o /tmp/doc.txt -w "%{http_code} %{size_download}\n" || true
-            grep -oiE '.{0,160}(thumbnail|cover|videoCover)[^\n]{0,200}' /tmp/doc.txt | head -40 || true
-            grep -oiE '.{0,80}(PATCH|PUT) /v2/posts[^\n]{0,200}' /tmp/doc.txt | head -10 || true
+          curl -sL --max-time 60 https://docs.zernio.com/llms-full.txt -o /tmp/doc.txt
+          for termo in thumbnail videoCoverTimestampMs coverImage "custom cover" "edit a published" "published post" "updatePost" "customMedia"; do
+            echo "======== $termo"
+            grep -n -i -B2 -A6 "$termo" /tmp/doc.txt | grep -i -E "youtube|tiktok|thumbnail|cover|publish|edit|patch|update|customMedia|only|not|cannot|supported" | cut -c1-260 | head -40
           done
           python3 - <<'PY'
           import json, os, urllib.request
