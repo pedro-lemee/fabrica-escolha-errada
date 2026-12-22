@@ -15,16 +15,16 @@
       "bpm": 96,
       "bateria": 9,
       "sfx": "vibra",
-      "texto": "Quatro e dez. Minha vó ligou por vídeo... filmando as minhas costas.",
-      "destaque": ["vó", "costas."],
+      "texto": "Quatro e dez. Minha vó sedada ligou... filmando as minhas costas.",
+      "destaque": ["sedada", "costas."],
       "tom": "[uncertain]"
     },
     {
       "tipo": "narra",
       "plano": "criado",
       "bpm": 102,
-      "texto": "Ela tá internada desde domingo. Sedada. Não fala com ninguém.",
-      "destaque": ["internada", "Sedada."],
+      "texto": "Ela tá na UTI desde domingo. Não fala com ninguém.",
+      "destaque": ["UTI", "ninguém."],
       "tom": "[nervous][uncertain]"
     },
     {
@@ -92,8 +92,8 @@
       "bpm": 134,
       "atras": true,
       "sfx": "susto",
-      "texto": "Mexi a cabeça. Ele tava escondido bem atrás de mim.",
-      "destaque": ["escondido", "atrás"],
+      "texto": "Mexi a cabeça. Atrás de mim, dedos cinza seguravam o celular dela.",
+      "destaque": ["dedos", "cinza", "celular"],
       "tom": "[scared][gasping]"
     },
     {
@@ -102,7 +102,7 @@
       "relogio": "04:13",
       "bpm": 138,
       "le_bilhete": true,
-      "texto": "Bilhete da vó, de oitenta e sete: não atende nem se for eu.",
+      "texto": "Bilhete da vó, oitenta e sete: não atende... nem se for eu.",
       "destaque": ["oitenta", "sete:", "eu."],
       "tom": "[anxious][whispering]"
     },
@@ -158,19 +158,19 @@
   "escolha": {
     "pergunta": "E AGORA?",
     "a": {
-      "palavra": "OLHAR",
-      "risco": "pra trás, pra quem segura"
+      "palavra": "ENCARAR",
+      "risco": "de frente, quem segura seu ombro"
     },
     "b": {
-      "palavra": "FUGIR",
-      "risco": "de costas pra ele"
+      "palavra": "ESCAPAR",
+      "risco": "correndo, com ele no seu ombro"
     },
     "segundos": 10
   },
   "post": {
-    "legenda": "4h10. Sua vó, internada e sedada, te liga por vídeo.\nA câmera dela mostra o seu quarto. Por trás de você.\n\nVocê decide a Parte 2: comenta OLHAR ou FUGIR.\nAmanhã: o que a maioria escolheu.",
+    "legenda": "4h10. Sua vó, sedada na UTI, te liga por vídeo.\nA câmera dela mostra o seu quarto. Por trás de você.\n\nVocê decide a Parte 2: comenta ENCARAR ou ESCAPAR.\nAmanhã: o que a maioria escolheu.",
     "titulo_youtube": "4h10: minha vó internada me ligou por vídeo... filmando as minhas costas 📹 | Parte 1",
-    "comentario_fixado": "Escreve sua escolha: OLHAR ou FUGIR. Amanhã: o que a maioria escolheu.",
+    "comentario_fixado": "Escreve sua escolha: ENCARAR ou ESCAPAR. Amanhã: o que a maioria escolheu.",
     "publicar": true,
     "redes": ["tiktok", "youtube"],
     "data": "AAAA-MM-DD",

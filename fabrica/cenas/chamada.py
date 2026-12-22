@@ -337,7 +337,7 @@ class Cenario:
         # aproximação: na batida "zoom" a imagem anda até a nuca; depois fica perto
         dur = max(1.0, estado.get("dur_beat", 4.0))
         if beat.get("zoom"):
-            z = 1.04 + 0.36 * _ease(lt / dur)
+            z = 1.04 + 0.36 * _ease(lt / (dur * 0.7))  # chega na nuca antes do fim da fala
         elif estado.get("perto"):
             z = 1.40 + 0.02 * math.sin(t * 0.8)
         else:
@@ -943,6 +943,31 @@ class Cenario:
         d.line([(ix, iy)] + pts, fill=(236, 232, 220), width=9, joint="curve")
         ex, ey = pts[-1]
         d.rounded_rectangle((ex - 10, ey, ex + 10, ey + 34), radius=5, fill=(200, 196, 186), outline=CONTORNO, width=3)
+        # a chamada continua acesa no seu celular, lá embaixo: a câmera da Vó mostrando as suas costas
+        tela = self._feed(t, lt, {"mao": bool(beat.get("mao"))}, estado).resize((300, 540))
+        mt = Image.new("L", tela.size, 0)
+        ImageDraw.Draw(mt).rounded_rectangle((0, 0, 299, 539), radius=28, fill=255)
+        img.paste(tela, (-30, 1530 + b // 2), mt)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((-60, 1500 + b // 2, 300, 2100), radius=40, outline=(70, 72, 86), width=8)
+        d.ellipse((200, 2000 + b // 2, 260, 2060 + b // 2), fill=ENCERRA, outline=CONTORNO, width=4)
+        # sombra de dedos compridos subindo pela colcha, vinda de trás
+        if beat.get("frio") and not beat.get("mao"):
+            k = _ease((lt - 0.2) / 2.2)
+            som = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            dsm = ImageDraw.Draw(som)
+            for j in range(4):
+                bx = 620 - j * 75
+                ex2 = bx - 120 - j * 20 - 120 * k + math.sin(t * 1.6 + j) * 10
+                ey2 = 860 + j * 50 + 280 * k
+                dsm.line((bx, 700 + j * 12, (bx + ex2) / 2, (700 + ey2) / 2 - 30, ex2, ey2), fill=(8, 6, 6, 170), width=46, joint="curve")
+                dsm.ellipse((ex2 - 24, ey2 - 22, ex2 + 24, ey2 + 22), fill=(8, 6, 6, 170))
+            som = som.filter(ImageFilter.GaussianBlur(10))
+            img.paste(som, (0, 0), som)
+            img.paste(self.ombro_spr, (0, b), self.ombro_spr)  # a sombra passa por trás do ombro
+            d = ImageDraw.Draw(img)
+            d.line([(ix, iy)] + pts, fill=(236, 232, 220), width=9, joint="curve")
+            d.rounded_rectangle((ex - 10, ey, ex + 10, ey + 34), radius=5, fill=(200, 196, 186), outline=CONTORNO, width=3)
         # ar gelado: a respiração de alguém atrás de você
         if beat.get("frio") or beat.get("mao") or estado.get("mao"):
             camada = Image.new("RGBA", (W, H), (0, 0, 0, 0))
