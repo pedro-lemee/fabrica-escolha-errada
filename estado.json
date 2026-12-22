@@ -152,7 +152,12 @@
       "premissa": "Seu fone conecta sozinho num aparelho chamado \"QUARTO DOS FUNDOS\". Sua casa não tem quarto dos fundos. No fone, alguém respira e sussurra o que você tá fazendo.",
       "tela_da_serie": "tela de pareamento Bluetooth",
       "potencial": 4,
-      "por_que": "áudio íntimo no ouvido; objeto que todo mundo usa"
+      "por_que": "áudio íntimo no ouvido; objeto que todo mundo usa",
+      "gancho": "voz-no-ouvido-narra-voce",
+      "ameaca": "vigia-escondido",
+      "tela": "pareamento-bluetooth",
+      "cenario": "casa",
+      "relacao": "sozinho"
     },
     {
       "serie": "entrega-errada",
@@ -160,7 +165,12 @@
       "premissa": "2h30, o interfone toca: entrega pro seu apartamento. Você não pediu nada. O pedido diz: \"pro morador que tá dentro do seu armário\".",
       "tela_da_serie": "app de entrega",
       "potencial": 4,
-      "por_que": "pedido absurdo e específico; o perigo já está dentro de casa"
+      "por_que": "pedido absurdo e específico; o perigo já está dentro de casa",
+      "gancho": "pedido-absurdo-e-especifico",
+      "ameaca": "alguem-escondido-dentro-de-casa",
+      "tela": "app-de-entrega",
+      "cenario": "casa",
+      "relacao": "desconhecido"
     },
     {
       "serie": "apagao",
@@ -168,7 +178,12 @@
       "premissa": "Apagão no bairro inteiro, menos na sua casa. O celular vibra com mensagens de todos os vizinhos ao mesmo tempo: \"apaga a luz agora\".",
       "tela_da_serie": "alertas e mensagens dos vizinhos",
       "potencial": 4,
-      "por_que": "todo mundo contra você; luz vira perigo"
+      "por_que": "todo mundo contra você; luz vira perigo",
+      "gancho": "todos-contra-voce",
+      "ameaca": "luz-atrai-a-coisa",
+      "tela": "mensagens-dos-vizinhos",
+      "cenario": "bairro",
+      "relacao": "vizinhos"
     },
     {
       "serie": "telefone-fixo",
@@ -176,7 +191,12 @@
       "premissa": "Você tá na rua quando o seu celular toca: é o telefone fixo da sua casa. Do outro lado, a sua própria voz pede pra você não voltar pra casa hoje.",
       "tela_da_serie": "histórico de chamadas",
       "potencial": 4,
-      "por_que": "voz própria é arrepio imediato"
+      "por_que": "voz própria é arrepio imediato",
+      "gancho": "sua-propria-voz-avisa",
+      "ameaca": "duplo-de-voce",
+      "tela": "historico-de-chamadas",
+      "cenario": "rua",
+      "relacao": "voce-mesmo"
     },
     {
       "serie": "gps-da-garagem",
@@ -184,7 +204,12 @@
       "premissa": "4h, o GPS do seu carro liga sozinho na garagem e anuncia: \"destino: seu quarto, chegada em 3 minutos\". O carro tá desligado.",
       "tela_da_serie": "tela do GPS",
       "potencial": 4,
-      "por_que": "contagem regressiva embutida no GPS"
+      "por_que": "contagem regressiva embutida no GPS",
+      "gancho": "contagem-regressiva-do-gps",
+      "ameaca": "algo-vem-ate-voce",
+      "tela": "tela-do-gps",
+      "cenario": "garagem-carro",
+      "relacao": "sozinho"
     },
     {
       "serie": "pedagio-km77",
@@ -192,7 +217,12 @@
       "premissa": "Estrada vazia à 1h. A atendente do pedágio devolve o comprovante com algo escrito à mão: \"volte. não passe do km 77\". Você tá no km 70.",
       "tela_da_serie": "comprovante e placas de km",
       "potencial": 4,
-      "por_que": "medidor natural (km); estrada à noite é universal"
+      "por_que": "medidor natural (km); estrada à noite é universal",
+      "gancho": "aviso-escrito-por-estranho",
+      "ameaca": "perigo-adiante-na-estrada",
+      "tela": "comprovante-e-placas-de-km",
+      "cenario": "estrada",
+      "relacao": "desconhecido"
     },
     {
       "serie": "plantao-quarto-14",
@@ -200,7 +230,12 @@
       "premissa": "Plantão noturno no hospital. A campainha do quarto 14 toca a cada 10 minutos. O quarto 14 tá interditado desde a reforma.",
       "tela_da_serie": "painel de chamadas da enfermagem",
       "potencial": 4,
-      "por_que": "profissão real do brasileiro; regra quebrada clara"
+      "por_que": "profissão real do brasileiro; regra quebrada clara",
+      "gancho": "chamado-de-lugar-vazio",
+      "ameaca": "paciente-que-nao-existe",
+      "tela": "painel-de-chamadas",
+      "cenario": "hospital",
+      "relacao": "colegas"
     },
     {
       "serie": "caixa-eletronico",
@@ -208,7 +243,12 @@
       "premissa": "2h, você para pra sacar dinheiro. A tela do caixa muda: \"NÃO OLHE PARA TRÁS. SAQUE CANCELADO.\" O reflexo na tela mostra uma pessoa atrás de você.",
       "tela_da_serie": "tela do caixa eletrônico",
       "potencial": 4,
-      "por_que": "cotidiano + reflexo na tela = susto visual"
+      "por_que": "cotidiano + reflexo na tela = susto visual",
+      "gancho": "reflexo-mostra-alguem",
+      "ameaca": "perseguidor-atras-de-voce",
+      "tela": "tela-do-caixa",
+      "cenario": "rua-comercio",
+      "relacao": "desconhecido"
     },
     {
       "serie": "orelhao",
@@ -216,7 +256,12 @@
       "premissa": "Rua deserta, 3h. Um orelhão que ninguém usa há anos toca quando você passa. Você atende. Uma voz diz o seu nome e onde você mora.",
       "tela_da_serie": "orelhão e celular",
       "potencial": 3,
-      "por_que": "nostalgia brasileira + ameaça pessoal"
+      "por_que": "nostalgia brasileira + ameaça pessoal",
+      "gancho": "telefone-publico-sabe-seu-nome",
+      "ameaca": "voz-desconhecida-que-te-conhece",
+      "tela": "orelhao",
+      "cenario": "rua",
+      "relacao": "desconhecido"
     },
     {
       "serie": "estacionamento-subsolo",
@@ -224,7 +269,12 @@
       "premissa": "Estacionamento do shopping fechado, subsolo G3. As luzes apagam uma fileira por minuto. O ticket diz: \"saída fechada desde 23h\".",
       "tela_da_serie": "ticket e painel de luzes",
       "potencial": 3,
-      "por_que": "relógio visual com as luzes apagando"
+      "por_que": "relógio visual com as luzes apagando",
+      "gancho": "luzes-apagando-em-sequencia",
+      "ameaca": "coisa-no-escuro-avanca",
+      "tela": "ticket-e-painel-de-luzes",
+      "cenario": "estacionamento",
+      "relacao": "sozinho"
     },
     {
       "serie": "faculdade-noturna",
@@ -232,15 +282,12 @@
       "premissa": "Última aula da noite. Os colegas saem um por um, mas o professor continua escrevendo seu nome no quadro. Os corredores apagam.",
       "tela_da_serie": "quadro e grupo da turma",
       "potencial": 3,
-      "por_que": "público universitário grande no Brasil"
-    },
-    {
-      "serie": "sitio-radio-am",
-      "titulo": "Rádio do Sítio",
-      "premissa": "Fim de semana no sítio da família. O rádio AM, desligado da tomada, começa a dar notícias da sua família, de amanhã.",
-      "tela_da_serie": "rádio AM",
-      "potencial": 3,
-      "por_que": "previsão do futuro cria suspense de várias partes"
+      "por_que": "público universitário grande no Brasil",
+      "gancho": "seu-nome-no-quadro",
+      "ameaca": "professor-que-nao-deixa-sair",
+      "tela": "quadro-e-grupo-da-turma",
+      "cenario": "faculdade",
+      "relacao": "colegas"
     },
     {
       "serie": "hotel-quarto-7",
@@ -248,15 +295,12 @@
       "premissa": "Hotel de beira de estrada. O recepcionista entrega a chave do quarto 7 com um papel: \"tranque a porta. ninguém bate aqui depois da meia-noite\". 0h01: batem.",
       "tela_da_serie": "papel de regras do hotel",
       "potencial": 3,
-      "por_que": "clássico que funciona; regra quebrada em 1 minuto"
-    },
-    {
-      "serie": "balsa-da-madrugada",
-      "titulo": "Balsa da Madrugada",
-      "premissa": "Última travessia da balsa. O marinheiro conta os passageiros: 12. Você conta de novo: 13. O rádio da balsa diz que embarcaram 12.",
-      "tela_da_serie": "rádio da balsa e contagem",
-      "potencial": 3,
-      "por_que": "contagem errada é simples e viral"
+      "por_que": "clássico que funciona; regra quebrada em 1 minuto",
+      "gancho": "regras-escritas-do-antecessor",
+      "ameaca": "batida-proibida",
+      "tela": "papel-do-hotel",
+      "cenario": "hotel",
+      "relacao": "desconhecido"
     },
     {
       "serie": "vigia-da-obra",
@@ -264,7 +308,12 @@
       "premissa": "Sua primeira noite como vigia de um prédio em obra. O rádio do mestre de obras avisa: \"ninguém sobe depois das 2h\". 2h05: luz acesa no último andar.",
       "tela_da_serie": "rádio do canteiro",
       "potencial": 3,
-      "por_que": "profissão comum; luz no andar vazio"
+      "por_que": "profissão comum; luz no andar vazio",
+      "gancho": "luz-no-andar-proibido",
+      "ameaca": "alguem-no-predio-vazio",
+      "tela": "radio-do-canteiro",
+      "cenario": "obra",
+      "relacao": "colegas"
     }
   ],
   "falhas_seguidas": 0,
@@ -273,8 +322,67 @@
     "19:30",
     "20:00"
   ],
-  "pilotos_prontos": [
-    "chamada-de-video",
-    "regras-do-apartamento"
-  ]
+  "pilotos_prontos": [],
+  "catalogo": {
+    "nao-abre": {
+      "piloto": "2026-12-21 10:30",
+      "gancho": "alguem-de-confianca-e-impostor",
+      "ameaca": "imitador-de-voz",
+      "tela": "conversa-no-celular",
+      "cenario": "casa",
+      "relacao": "familia"
+    },
+    "alerta-extremo": {
+      "piloto": "2026-12-21 11:00",
+      "gancho": "alerta-oficial-com-ordem",
+      "ameaca": "coisa-la-fora-que-nao-se-pode-olhar",
+      "tela": "alerta-de-emergencia",
+      "cenario": "casa-janela",
+      "relacao": "sozinho"
+    },
+    "o-1204": {
+      "piloto": "2026-12-21 11:30",
+      "gancho": "regras-escritas-do-antecessor",
+      "ameaca": "morto-que-quer-entrar",
+      "tela": "cameras-e-caderno",
+      "cenario": "trabalho-noturno",
+      "relacao": "desconhecido"
+    },
+    "ultimo-onibus": {
+      "piloto": "2026-12-21 12:00",
+      "gancho": "transporte-que-nao-para",
+      "ameaca": "passageiro-estranho",
+      "tela": "letreiro-do-onibus",
+      "cenario": "transporte",
+      "relacao": "desconhecido"
+    },
+    "grupo-da-familia": {
+      "piloto": "2026-12-22 19:30",
+      "gancho": "mensagem-do-seu-proprio-numero",
+      "ameaca": "imitador-de-voz",
+      "tela": "conversa-no-celular",
+      "cenario": "casa",
+      "relacao": "familia"
+    },
+    "camera-da-sala": {
+      "piloto": "2026-12-22 20:00",
+      "gancho": "tela-mostra-o-que-voce-nao-ve",
+      "ameaca": "presenca-invisivel",
+      "tela": "app-de-camera",
+      "cenario": "casa",
+      "relacao": "familia"
+    },
+    "wifi-do-302": {
+      "piloto": "2026-12-22 20:30",
+      "gancho": "tecnologia-vira-mensagem",
+      "ameaca": "morto-que-se-aproxima",
+      "tela": "lista-de-wifi",
+      "cenario": "apartamento",
+      "relacao": "familia"
+    }
+  },
+  "pilotos_descartados_parecidos": {
+    "chamada-de-video": "avó + câmera: repete família (Não Abre, Wi-Fi) e câmera (Câmera da Sala)",
+    "regras-do-apartamento": "regras escritas numeradas: repete O 1204"
+  }
 }
