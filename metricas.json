@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-22T01:11+00:00",
+  "atualizado": "2026-12-22T19:41+00:00",
   "episodios": {
     "ultimo-onibus-parte-01": {
       "tiktok": {
         "publicado": "2026-12-21T15:03:02.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721773075020139783?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 112,
-        "likes": 2,
+        "views": 195,
+        "likes": 7,
         "comentarios": 0,
         "compartilhamentos": 1,
-        "tempo_medio_s": 6690,
-        "conclusao": 0.0156,
+        "tempo_medio_s": 5490,
+        "conclusao": 0.0083,
         "retencao": null,
         "votos": {
           "PUXAR": 0,
@@ -22,18 +22,18 @@
         "PUXAR": 0,
         "FICAR": 0
       },
-      "views_total": 112
+      "views_total": 195
     },
     "o-1204-parte-01": {
       "tiktok": {
         "publicado": "2026-12-21T14:30:45.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721764726140636422?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 93,
+        "views": 118,
         "likes": 2,
         "comentarios": 1,
         "compartilhamentos": 0,
-        "tempo_medio_s": 5100,
-        "conclusao": 0,
+        "tempo_medio_s": 5990,
+        "conclusao": 0.0161,
         "retencao": null,
         "votos": {
           "TRAVAR": 1,
@@ -45,18 +45,18 @@
         "TRAVAR": 1,
         "ATENDER": 0
       },
-      "views_total": 93
+      "views_total": 118
     },
     "alerta-extremo-parte-01": {
       "tiktok": {
         "publicado": "2026-12-21T14:03:06.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721757612391370004?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 104,
+        "views": 135,
         "likes": 2,
         "comentarios": 1,
         "compartilhamentos": 0,
-        "tempo_medio_s": 5560,
-        "conclusao": 0.0323,
+        "tempo_medio_s": 5540,
+        "conclusao": 0.0255,
         "retencao": null,
         "votos": {
           "COBRIR": 1,
@@ -68,18 +68,18 @@
         "COBRIR": 1,
         "JOGAR": 0
       },
-      "views_total": 104
+      "views_total": 135
     },
     "nao-abre-parte-01": {
       "tiktok": {
         "publicado": "2026-12-21T13:12:38.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721744586946727188?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 186,
+        "views": 202,
         "likes": 16,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 7400,
-        "conclusao": 0.0128,
+        "tempo_medio_s": 6990,
+        "conclusao": 0.012,
         "retencao": null,
         "votos": {
           "SEGURAR": 0,
@@ -91,7 +91,7 @@
         "SEGURAR": 0,
         "CORRER": 0
       },
-      "views_total": 186
+      "views_total": 202
     }
   },
   "avisos": []
