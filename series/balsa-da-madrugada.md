@@ -1,39 +1,44 @@
 # Bíblia: Balsa da Madrugada
 
-**Gancho testado: contagem errada (tem alguém a mais e ninguém sabe quem)**
+**Gancho testado: contagem errada (tem alguém a mais e ninguém sabe quem; a suspeita cai em você)**
 
-**Premissa (cotidiano + regra que quebra + relógio):** última travessia da balsa, 0h40, rio largo e neblina. O marinheiro conta os passageiros: 12. Você conta de novo: 13. O rádio do porto confirma que a catraca registrou 12, e o 13º está sentado no seu banco, encharcado. O relógio é a distância até a outra margem (medidor MARGEM, em metros): a balsa "só chega com quem saiu".
+**Premissa (cotidiano + regra que quebra + relógio):** primeira balsa do dia, 4h50, rio largo, neblina de madrugada. O marinheiro conta os passageiros: 12. Você conta de novo: 13. O painel da catraca e o aviso automático confirmam 12, e o 13º está sentado no seu banco, encharcado. O relógio é a neblina fechando (medidor VISÃO, em metros): quanto menos se enxerga, mais ele se mexe. E o aviso de bordo avisa que a balsa "só desembarca passageiro contado".
 
-**Por que é diferente das outras séries:** cenário externo (água, neblina, luz de proa), nenhum familiar, nenhuma casa, nenhuma mensagem no celular, nenhum impostor que imita voz. A ameaça não imita ninguém: ela sobra na conta. A dúvida que gera comentário é "quem é o 13º?" (pode ser você).
+**Por que é diferente das outras séries (revisão de 22/dez):**
+- Não é "o último transporte da noite" (Último Ônibus): é a primeira travessia do dia, de quem vai trabalhar.
+- A voz-guia não é central de rádio nem mensagem no celular: é a gravação automática da catraca, que lê a contagem em voz alta. A máquina é a voz-guia.
+- O relógio não é distância até um ponto (a PONTE do Último Ônibus): é a visibilidade caindo.
+- A resposta não é fantasma de acidente antigo (Último Ônibus, O 1204) nem parente morto (Wi-Fi do 302): é uma regra de travessia, "o rio cobra passagem".
+- Nenhum familiar, nenhuma casa, nenhum impostor que imita voz ou número, nenhum caderno ou bilhete de regras numeradas, nenhuma câmera. A ameaça não imita ninguém: ela sobra na conta, e quem fica sob suspeita é você.
 
 **Elenco (máx. 3):**
-- Você (POV, adulto, uns 30 anos, voltando do trabalho na última balsa). Só aparecem as mãos, o bilhete e a jaqueta de lona verde-oliva.
-- Seu Ivo, o marinheiro (uns 55 anos, boné azul, colete laranja, lanterna). Conta os passageiros apontando o dedo. Trabalha na Balsa 3 desde 1997.
-- Dona Cida, do rádio do porto (só voz, pelo rádio VHF no canal 16). Voz-guia: confiável no começo, a partir da Parte 3 passa a ler coisas que o porto não tinha como saber.
-- O 13º (a ameaça, não fala): homem encharcado, cabelo colado no rosto, colete salva-vidas laranja desbotado com o estêncil "BALSA 3 · 1997". Nunca se vê o rosto.
+- Você (POV, adulto, uns 30 anos, indo pro trabalho na primeira balsa). Só aparecem as mãos, o bilhete e a jaqueta de lona verde-oliva.
+- Seu Ivo, o marinheiro (uns 55 anos, boné azul, colete laranja, lanterna). Conta os passageiros apontando o dedo. Balseiro há 30 anos, conhece o que os balseiros antigos dizem do rio.
+- O 13º (a ameaça, não fala): homem encharcado, cabelo colado no rosto, colete salva-vidas podre com o estêncil "BALSA 3 · 1958". Nunca se vê o rosto.
+- (não é personagem) O aviso de bordo: voz feminina gravada que sai da caixa da catraca e lê a contagem.
 
-**Tela da série:** o painel vermelho "PASSAGEIROS A BORDO" da catraca (12/13), a placa "LOTAÇÃO MÁXIMA 40 PASSAGEIROS", o rádio da balsa (visor "CH 16 / PORTO / RX") e a prancheta do Seu Ivo com os 12 risquinhos. Toda virada passa por ali.
+**Tela da série:** o painel vermelho "PASSAGEIROS A BORDO" da catraca (12/13), a caixa do aviso automático (visor "AVISO / FALANDO"), a placa "LOTAÇÃO MÁXIMA 40 PASSAGEIROS", a placa "TODO PASSAGEIRO PASSA PELA CATRACA" e a prancheta do Seu Ivo com os 12 risquinhos. Toda virada passa por ali.
 
-**Medidor:** `"medidor": {"rotulo": "MARGEM", "unidade": "m", "inicio": 820, "perigo": 200}`. Cai a cada beat; para (`"medidor_parado": true`) quando o motor desliga.
+**Medidor:** `"medidor": {"rotulo": "VISÃO", "unidade": "m", "inicio": 120, "perigo": 25}`. Cai a cada beat (a neblina fica mais grossa em todos os planos e a luz da outra margem some); para (`"medidor_parado": true`) quando o motor desliga e a neblina "assenta".
 
 **O mistério e a resposta (decidida, não revelar antes da Parte 5):**
-Em 1997, numa noite de neblina, a Balsa 3 fez a última travessia com 13 pessoas. Um rapaz, o Toninho (24 anos, ajudante de feira), pulou a catraca sem bilhete. Seu Ivo, novato, contou 12 e passou 12 pelo rádio. No meio do rio o Toninho caiu na água; como a lista dizia 12 e chegaram 12, ninguém deu falta e ele nunca foi procurado. Desde então, em noite de neblina, ele embarca de novo para terminar a travessia. A regra: a balsa só chega com o número que saiu no rádio. Se tem um a mais, um fica no rio. O Toninho tenta ser contado; quem não for contado no lugar dele fica. Seu Ivo sabe e nunca contou ao porto. O fim: alguém diz "treze" no rádio antes da rampa e conta o Toninho; aí todos chegam e ele finalmente desce.
+O rio cobra passagem. Desde a primeira travessia da Balsa 3, em 1958, em toda madrugada de neblina fechada sobe a bordo um passageiro a mais, saído da água: o Passageiro do Rio. Ele não é alguém que morreu; é o rio querendo um lugar. Na rampa, a balsa só desembarca quem está contado; quem o painel deixar de contar fica na neblina, e ninguém em terra lembra que essa pessoa existiu. A catraca imprime para alguém o bilhete do 13º, e quem segura esse número passa a ser "o que sobra". Por isso o Seu Ivo não te conta. O jeito antigo dos balseiros: o rio se contenta com uma passagem paga. Se o 13º receber o bilhete nº 13 da mão de quem o segura, ele desce de volta na água antes da rampa e todos chegam. O preço: quem entregou desembarca sem bilhete, e o painel passa a mostrar "12" com uma pessoa a menos em terra para lembrar dele. O fim da temporada: você entrega o bilhete e descobre, na margem, que alguém da sua vida não lembra mais de você.
 
-**Regras que o público vai descobrindo:** o painel e o marinheiro nunca contam ele e você ao mesmo tempo; ele só se mexe quando a neblina fica mais forte; molhado é ele, seco é quem embarcou de verdade; o rádio do porto escuta tudo que se fala perto do microfone.
+**Regras que o público vai descobrindo:** o painel nunca conta ele e você ao mesmo tempo; ele só se mexe quando a neblina fecha; molhado é ele, seco é quem embarcou de verdade; o aviso de bordo repete o que se fala perto da catraca.
 
 **Escada de ganchos (finais das 5 primeiras partes):**
-1. O painel pula para 13, o seu banco fica vazio, pegadas molhadas vêm pelo corredor e o Seu Ivo aponta a lanterna pra você: "Você não passou na catraca. Quem é você?" Escolha: PULAR (no rio escuro, a 150 metros) ou MOSTRAR (o bilhete que diz treze).
-2. PULAR: a água é rasa e gelada; você ouve a balsa parar e, na neblina, um colete laranja boia do seu lado, com alguém dentro, segurando seu braço de volta pra borda. MOSTRAR: Seu Ivo lê "13", fica branco e desliga o motor no meio do rio ("de novo não"). Nos dois: a balsa parada na neblina, o rádio do porto cai. Escolha: SEGUIR (as pegadas até a popa) ou CHAMAR (no canal 16, sem o porto responder).
-3. No canal 16 responde a Dona Cida, mas lendo a lista de 1997: doze nomes... e o seu nome em 13º. Escolha: RESPONDER (dizer que é você) ou DESLIGAR (o rádio e ficar sem porto).
-4. Seu Ivo confessa pela metade: "Em 97 eu contei doze." O painel começa a contar para trás: 13, 12... e uma pessoa some do banco da frente. Escolha: CONTAR (todo mundo em voz alta) ou ESCONDER (o bilhete no colete velho).
-5. A rampa da outra margem aparece a 20 metros. Não tem ninguém no porto; só um colete laranja pendurado na catraca, com o seu bilhete preso nele. Escolha final da temporada.
+1. O painel pula para 13, o seu banco fica vazio, pegadas molhadas vêm pelo corredor e o Seu Ivo aponta a lanterna pra você: "Você não passou na catraca. Quem é você?" Escolha: PULAR (no rio, sem enxergar a margem) ou MOSTRAR (o bilhete que diz treze).
+2. PULAR: a água é gelada e rasa; uma mão de colete podre te puxa de volta pela borda e, no convés, o painel volta a 12, mas o banco da frente agora está vazio. MOSTRAR: Seu Ivo lê "13", fica branco e desliga o motor no meio do rio ("em neblina assim, não"). Nos dois: a balsa parada, a neblina assenta, e o aviso de bordo começa a chamar os passageiros pelo número do banco. Escolha: SEGUIR (as pegadas até a popa) ou DESLIGAR (o aviso, e a contagem para).
+3. O aviso de bordo diz: "Passageiro treze, apresente o bilhete na rampa." Os doze se viram ao mesmo tempo pra você. Escolha: ENTREGAR (o bilhete ao marinheiro) ou RASGAR (o bilhete).
+4. Seu Ivo, baixinho: "O rio cobra passagem. Desde cinquenta e oito." O painel desce, 13, 12, e a mulher do banco da frente some na neblina; ninguém lembra dela. Escolha: GRITAR (o nome dela) ou CALAR (e deixar o painel bater).
+5. A rampa aparece a poucos metros. Não tem ninguém no porto; só um colete podre pendurado na catraca e um bilhete nº 13 em branco, esperando a próxima travessia. Escolha final da temporada.
 
 **Os dois caminhos de cada voto levam a uma parte boa.** O gerente escreve a Parte N+1 nas duas versões antes de publicar a Parte N e grava só a mais votada.
 
-**Planos do cenário (`fabrica/cenas/balsa.py`):** conves (corredor do convés, 12 pessoas de costas, rampa, holofote, cabine com o mini contador; `"marinheiro": "longe"|"meio"|"perto"`, `"lanterna": true`, `"pegadas": true`), cabine (painel, placas, rádio, prancheta; `"contador": 12|13`), banco (o 13º no seu banco; `"close": true` no estêncil; `"vazio": true` depois que ele levanta), rio (olhando pela borda, outra margem chegando, colete vazio boiando), bilhete (mãos com o bilhete "PASSAGEIRO Nº 13").
+**Planos do cenário (`fabrica/cenas/balsa.py`):** conves (corredor do convés, 12 pessoas de costas, rampa, holofote, cabine com o mini contador; `"marinheiro": "longe"|"meio"|"perto"`, `"lanterna": true`, `"pegadas": true`), cabine (painel, placas, caixa do aviso automático, prancheta; `"contador": 12|13`), banco (o 13º no seu banco; `"close": true` no estêncil; `"vazio": true` depois que ele levanta), rio (olhando pela borda, luz da outra margem sumindo, colete boiando), bilhete (mãos com o bilhete "PASSAGEIRO Nº 13"). A grossura da neblina e a força das luzes da margem seguem o medidor VISÃO de cada beat.
 
 **Paleta:** barro-noite do rio (#1E1912), creme da neblina (#BDB6A2), ferrugem do casco (#8E3A22), laranja de colete (#FF7A1A), vermelho do contador (#FF3A20).
 
-**Vozes:** narrador = `m-fish`; Dona Cida (rádio do porto) = `f-fish-madura` com `"efeito": "radio"`, legenda âmbar, etiqueta "RÁDIO · PORTO"; Seu Ivo = `m-fish-radio` sem efeito (fala ao vivo), legenda laranja, etiqueta "MARINHEIRO". O 13º não fala.
+**Vozes:** narrador = `m-fish`; aviso de bordo = `f-fish` com `"efeito": "radio"`, legenda âmbar, etiqueta "AVISO DE BORDO", sempre `[calm][soft tone]` (é gravação: a calma é o que assusta); Seu Ivo = `m-fish-radio` sem efeito (fala ao vivo), legenda laranja, etiqueta "MARINHEIRO". O 13º não fala.
 
 **Fica fora:** nome real de rio, cidade, empresa de travessia ou porto; afogamento mostrado; corpo; criança a bordo em perigo; violência gráfica.

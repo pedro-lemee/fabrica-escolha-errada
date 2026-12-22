@@ -1,11 +1,11 @@
-"""Cenário da série Balsa da Madrugada: última travessia de balsa num rio largo, 0h40, neblina.
+"""Cenário da série Balsa da Madrugada: primeira travessia de balsa num rio largo, 4h50, neblina fechando.
 
 Planos: conves (o convés de passageiros visto do corredor do meio: doze pessoas de costas nos bancos,
 a rampa da proa, o mastro com o holofote, a cabine com o contador vermelho e o marinheiro contando com a
-lanterna), cabine (a tela da série: o painel "PASSAGEIROS A BORDO", a placa de lotação e o rádio da balsa no
-canal 16 com a lista do marinheiro), banco (o seu banco, com o 13º sentado nele, encharcado; "close": true
+lanterna), cabine (a tela da série: o painel "PASSAGEIROS A BORDO", a placa de lotação, a caixa do aviso
+automático da catraca, que lê a contagem em voz alta, e a prancheta do marinheiro), banco (o seu banco, com o 13º sentado nele, encharcado; "close": true
 aproxima no colete velho; "vazio" deixa só a poça), rio (olhando pela borda: a água barrenta correndo, a
-outra margem chegando) e bilhete (mãos do POV segurando o bilhete da catraca: PASSAGEIRO Nº 13).
+luz da outra margem sumindo na neblina) e bilhete (mãos do POV segurando o bilhete da catraca: PASSAGEIRO Nº 13).
 
 Paleta própria: barro-noite do rio e do céu (#1E1912), creme-acinzentado da neblina (#BDB6A2), ferrugem do
 casco pintado (#8E3A22), laranja de colete salva-vidas (#FF7A1A) e o vermelho dos dígitos do contador
@@ -16,6 +16,8 @@ Tudo que é estático (convés com as fileiras em camadas, parede da cabine, ban
 iluminado uma vez no __init__; desenhar() só cola as camadas e anima neblina, água, gotas, lanterna, LEDs.
 Chaves de beat: "contador" (12/13), "marinheiro" ("longe" | "meio" | "perto"), "lanterna" (true = luz na
 câmera), "vazio" (o 13º sumiu do banco), "pegadas" (pegadas molhadas vindo pelo corredor), "close" (banco).
+O medidor da série é VISÃO (metros de visibilidade): quanto menor, mais grossa a neblina em todos os planos
+e mais fracas as luzes da outra margem.
 """
 import math
 import random
@@ -219,10 +221,10 @@ class Cenario:
     BALANCO = 0.55  # a balsa balança
     BOB_HZ = 0.35
     PLANO_FINAL = "conves"
-    ESTADO_INICIAL = {"relogio": "00:40", "bpm": 92, "contador": 12, "vazio": False}
+    ESTADO_INICIAL = {"relogio": "04:50", "bpm": 92, "contador": 12, "vazio": False}
     MAOS = {"rio": "baixas"}
     MAOS_CORES = {"pele": PELE, "manga": MANGA, "y_base": 1880}
-    COR_FALA = {"porto": (255, 182, 39), "marinheiro": (255, 150, 90)}
+    COR_FALA = {"aviso": (255, 182, 39), "marinheiro": (255, 150, 90)}
     POEIRA = 46  # gotículas de neblina
     COR_POEIRA = (214, 208, 188)
     GRAO = 8.0
@@ -270,17 +272,24 @@ class Cenario:
         if beat.get("vazio"):
             estado["vazio"] = True
 
-    def _prog_margem(self, beat):
-        """0 = longe da outra margem, 1 = chegando (pelo medidor do beat)."""
+    VISAO_INICIO = 120.0  # medidor VISÃO (m) do episódio
+
+    def _grossa(self, beat):
+        """0 = neblina rala (visão cheia), 1 = neblina fechada (pelo medidor VISÃO do beat)."""
         med = beat.get("medidor")
         if med is None:
-            return 0.15
-        return max(0.0, min(1.0, 1 - med / 900))
+            return 0.2
+        return max(0.0, min(1.0, 1 - med / self.VISAO_INICIO))
+
+    def _prog_margem(self, beat):
+        """Força das luzes da outra margem: somem quando a neblina fecha."""
+        return max(0.0, 1.0 - self._grossa(beat) * 1.15)
 
     # ------------------------------------------------ neblina e água (comuns)
     def _neblina(self, img, t, y0, forca, vel, camada=None):
         m = camada or self.neb_a
         off = int(t * vel) % W
+        forca *= 1.0 + 0.9 * getattr(self, "grossa", 0.2)  # neblina fechando com o medidor VISÃO
         mask = _ganho(m.crop((off, 0, off + W, m.height)), forca)
         img.paste(NEBLINA, (0, y0, W, y0 + m.height), mask)
 
@@ -490,12 +499,12 @@ class Cenario:
         img = self.conves_fundo.copy()
         d = ImageDraw.Draw(img)
         prog = self._prog_margem(beat)
-        # luzes da outra margem: crescem quando a balsa chega perto
+        # luzes da outra margem: somem quando a neblina fecha
         rr = random.Random(2)
         for k in range(14):
             x = rr.uniform(20, W - 20)
-            y = VPY - 10 - rr.uniform(0, 8) + prog * 6
-            a = 0.35 + 0.65 * prog
+            y = VPY - 10 - rr.uniform(0, 8)
+            a = 0.08 + 0.72 * prog
             if (t * 0.6 + k) % 5 < 4.6:
                 g = _ganho(self.glow_margem.split()[3], a)
                 img.paste((255, 214, 140), (int(x - 14), int(y - 14)), g)
@@ -661,7 +670,7 @@ class Cenario:
         for i in range(6):  # botões
             bx = rx0 + 46 + i * 50
             d.rounded_rectangle((bx, ry0 + 200, bx + 38, ry0 + 232), radius=6, fill=(84, 86, 80), outline=CONTORNO, width=3)
-        d.text((rx0 + 40, ry0 + 250), "CANAL 16 · RÁDIO DA BALSA", font=fonte("xb", 22), fill=(170, 170, 156))
+        d.text((rx0 + 40, ry0 + 250), "AVISO AUTOMÁTICO · CATRACA", font=fonte("xb", 22), fill=(170, 170, 156))
         for i, kx in enumerate((rx0 + 120, rx0 + 250)):  # botões giratórios
             d.ellipse((kx - 34, ry0 + 268, kx + 34, ry0 + 300), fill=(26, 26, 24))
         gx0, gy0 = rx0 + 370, ry0 + 36  # alto-falante
@@ -679,7 +688,7 @@ class Cenario:
         d.rectangle((cx0 + 18, cy0 + 40, cx1 - 18, cy1 - 18), fill=(238, 232, 212))
         d.rounded_rectangle((cx0 + 90, cy0 - 10, cx1 - 90, cy0 + 40), radius=6, fill=(170, 170, 166), outline=CONTORNO, width=3)
         d.text((cx0 + 34, cy0 + 60), "TRAVESSIA", font=fonte("black", 30), fill=(40, 40, 70))
-        d.text((cx0 + 34, cy0 + 98), "00:40", font=fonte("anton", 56), fill=(40, 40, 70))
+        d.text((cx0 + 34, cy0 + 98), "04:50", font=fonte("anton", 56), fill=(40, 40, 70))
         caneta = (34, 44, 120)
         bx, by = cx0 + 40, cy0 + 200
         for g in range(3):  # 12 risquinhos: 5 + 5 + 2
@@ -723,18 +732,18 @@ class Cenario:
             _seg7(d, xs + i * (dw + 80), y0 + 150, dw, dh, c, (255, 236, 220) if pisca else LED, LED_OFF, 34)
         # ponto de "contando" piscando
         d.ellipse((x1 - 70, y1 - 70, x1 - 46, y1 - 46), fill=LED if int(t * 2) % 2 else LED_OFF)
-        # rádio: visor, LEDs e alto-falante
+        # caixa do aviso automático: visor, LEDs e alto-falante
         rx0, ry0, rx1, ry1 = self.radio
-        falando = beat.get("voz") == "porto" or beat.get("sfx") == "estatica"
+        falando = beat.get("voz") == "aviso" or beat.get("sfx") == "estatica"
         d.rounded_rectangle((rx0 + 44, ry0 + 44, rx0 + 328, ry0 + 168), radius=6, fill=LCD if not dim else _tom(LCD, 0.8))
-        d.text((rx0 + 58, ry0 + 46), "CH 16", font=fonte("anton", 76), fill=(30, 34, 24))
-        d.text((rx0 + 60, ry0 + 134), "PORTO" if falando else "BALSA 3", font=fonte("black", 26), fill=(30, 34, 24))
+        d.text((rx0 + 58, ry0 + 46), "AVISO", font=fonte("anton", 76), fill=(30, 34, 24))
+        d.text((rx0 + 60, ry0 + 134), "FALANDO" if falando else "BALSA 3", font=fonte("black", 26), fill=(30, 34, 24))
         nb = int(3 + 2 * math.sin(t * 17)) if falando else 1
         for k in range(5):
             bx = rx0 + 232 + k * 18
             hgt = 14 + k * 12
             d.rectangle((bx, ry0 + 160 - hgt, bx + 12, ry0 + 160), fill=(30, 34, 24) if k < nb else (190, 188, 150))
-        d.text((rx0 + 232, ry0 + 52), "RX" if falando else "", font=fonte("black", 30), fill=(30, 34, 24))
+        d.text((rx0 + 232, ry0 + 52), "ON" if falando else "", font=fonte("black", 30), fill=(30, 34, 24))
         d.ellipse((rx0 + 340, ry0 + 50, rx0 + 358, ry0 + 68), fill=(80, 255, 110) if falando and int(t * 10) % 2 else (40, 70, 40))
         if falando:
             cxg, cyg = (rx0 + 370 + rx1 - 30) / 2, (ry0 + 36 + ry1 - 40) / 2
@@ -871,7 +880,7 @@ class Cenario:
         sten = Image.new("L", (200, 230), 0)
         ds = ImageDraw.Draw(sten)
         _texto_centro(ds, 100, 0, "BALSA 3", fonte("anton", 50), 230)
-        _texto_centro(ds, 100, 96, "1997", fonte("anton", 84), 230)
+        _texto_centro(ds, 100, 96, "1958", fonte("anton", 84), 230)
         rng = np.random.default_rng(7)
         falhas = Image.fromarray(((rng.random((46, 40)) > 0.08) * 255).astype(np.uint8), "L").resize((200, 230), Image.NEAREST)
         sten = Image.fromarray(np.minimum(np.asarray(sten), np.asarray(falhas)).astype(np.uint8), "L")
@@ -977,14 +986,14 @@ class Cenario:
         img = self.rio.copy()
         d = ImageDraw.Draw(img)
         prog = self._prog_margem(beat)
-        # luzes da outra margem, maiores a cada beat
+        # luzes da outra margem, mais fracas conforme a neblina fecha
         rr = random.Random(6)
         for k in range(16):
             x = rr.uniform(30, W - 30)
             y = 452 - rr.uniform(0, 14)
-            s = 0.6 + prog * 1.6
+            s = 0.9 + prog * 0.8
             g = self.glow_margem.resize((int(28 * s) + 2, int(28 * s) + 2))
-            img.paste((255, 214, 140), (int(x - 14 * s), int(y - 14 * s)), _ganho(g.split()[3], 0.4 + 0.6 * prog))
+            img.paste((255, 214, 140), (int(x - 14 * s), int(y - 14 * s)), _ganho(g.split()[3], 0.1 + 0.8 * prog))
             # reflexo comprido na água
             for j in range(6):
                 yy = 480 + j * 26 + 6 * math.sin(t * 2 + k + j)
@@ -1029,7 +1038,7 @@ class Cenario:
         tinta = (40, 40, 44, 255)
         apagada = (90, 90, 94, 255)
         _texto_centro(d, tw / 2, 70, "BALSA 3", fonte("anton", 86), tinta)
-        _texto_centro(d, tw / 2, 180, "TRAVESSIA 00:40", fonte("black", 44), tinta)
+        _texto_centro(d, tw / 2, 180, "TRAVESSIA 04:50", fonte("black", 44), tinta)
         _texto_centro(d, tw / 2, 236, "PEDESTRE · 22/12", fonte("xb", 34), apagada)
         d.line((40, 300, tw - 40, 300), fill=apagada, width=3)
         _texto_centro(d, tw / 2, 320, "PASSAGEIRO Nº", fonte("black", 50), tinta)
@@ -1096,6 +1105,7 @@ class Cenario:
 
     # ------------------------------------------------
     def desenhar(self, plano, t, lt, beat, estado):
+        self.grossa = self._grossa(beat)
         img = getattr(self, f"plano_{plano}")(t, lt, beat, estado)
         img.paste(self.vinheta, (0, 0), self.vinheta)
         return img
