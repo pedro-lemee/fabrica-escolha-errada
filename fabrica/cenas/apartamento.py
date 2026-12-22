@@ -137,7 +137,7 @@ class Cenario:
         dist = np.sqrt(((x - W / 2) / (W * 0.62)) ** 2 + ((y - H / 2) / (H * 0.6)) ** 2)
         self.vinheta = _rgba((np.clip(dist - 0.55, 0, 1) * 1.6).clip(0, 0.85) * 255, (0, 0, 0))
         del y, x, dist
-        self.breu_lanterna = _mascara_breu(380, 400, 214)  # lâmpada apagada, lanterna acesa
+        self.breu_lanterna = _mascara_breu(280, 190, 236)  # lâmpada apagada, lanterna acesa
         self.breu_total = Image.new("L", (W, H), 200)  # lâmpada apagada, sem lanterna
         xs = np.arange(80, dtype=np.float32)
         self.sombra_fio = _rgba(np.tile(np.exp(-((xs - 40) / 14) ** 2)[None, :] * 80, (H, 1)), (8, 10, 8))
@@ -514,23 +514,39 @@ class Cenario:
         d.line(pts + [pts[0]], fill=CONTORNO, width=8 if close else 5)
         # maçanetinha da porta direita
         d.ellipse((xl + 18, (y0 + y1) / 2 - 14, xl + 46, (y0 + y1) / 2 + 14), fill=(120, 110, 90), outline=CONTORNO, width=3)
-        # quatro dedos segurando a borda, por dentro
+        # quatro dedos compridos saindo do breu e dobrando por cima da borda da porta, por dentro
         if dedos and abre > 0.08:
             e = 1.0 if close else 0.38
-            cy = (y0 + y1) / 2 - 150 * e
-            pele_d, unha = (150, 154, 136), (196, 198, 180)
+            cy = (y0 + y1) / 2 - 140 * e
+            pele_d, unha = (132, 140, 124), (92, 88, 62)
             for k in range(4):
-                fy = cy + k * 66 * e + math.sin(t * 5 + k) * 2 * e
-                comp = (150, 176, 166, 128)[k] * e
-                esp = 54 * e
-                d.ellipse((xl - 40 * e, fy + 8 * e, xl + comp, fy + esp + 12 * e), fill=(20, 22, 18))  # sombra na porta
-                d.rounded_rectangle((xl - 60 * e, fy, xl + comp, fy + esp), radius=int(esp / 2),
-                                    fill=pele_d, outline=CONTORNO, width=max(2, int(6 * e)))
-                d.rounded_rectangle((xl + comp - 44 * e, fy + 9 * e, xl + comp - 8 * e, fy + esp - 9 * e), radius=int(12 * e),
-                                    fill=unha, outline=_tom(pele_d, 0.7), width=max(1, int(3 * e)))
-                for f in (0.25, 0.6):  # dobras dos nós
-                    xk = xl + comp * f
-                    d.arc((xk - 10 * e, fy + 10 * e, xk + 10 * e, fy + esp - 10 * e), 120, 240, fill=_tom(pele_d, 0.68), width=max(1, int(4 * e)))
+                fy = cy + k * 62 * e + math.sin(t * 5 + k) * 2 * e
+                esp = (44, 48, 46, 38)[k] * e
+                dentro = min((190, 230, 215, 160)[k] * e, xl - xm - 6)  # o resto do dedo some lá dentro
+                ponta = (78, 92, 86, 66)[k] * e  # só a ponta dobra por cima da porta
+                curva = 10 * e  # a ponta desce um pouco: dedo dobrado na quina
+                # sombra da ponta na veneziana
+                d.rounded_rectangle((xl + 4 * e, fy + curva + 10 * e, xl + ponta + 12 * e, fy + curva + esp + 14 * e),
+                                    radius=int(esp / 2), fill=(14, 15, 12))
+                # parte de dentro: o dedo some no escuro aos poucos (fatias de 3 px, sem degrau)
+                for i in range(0, int(dentro), 3):
+                    xa = xl - dentro + i
+                    f = (i / dentro) ** 1.6
+                    d.line((xa, fy + 3 * e, xa, fy + esp - 3 * e), fill=_mix((8, 9, 8), _tom(pele_d, 0.85), f), width=3)
+                    d.point((xa, fy + 2 * e), fill=_mix((8, 9, 8), CONTORNO, f))
+                xn = xl - dentro * 0.45  # nó do meio, quase no escuro
+                d.arc((xn - 7 * e, fy + 8 * e, xn + 7 * e, fy + esp - 8 * e), 120, 240, fill=_mix((8, 9, 8), _tom(pele_d, 0.5), 0.45),
+                      width=max(1, int(3 * e)))
+                # ponta dobrada por cima da quina
+                d.rounded_rectangle((xl - 14 * e, fy + curva, xl + ponta, fy + curva + esp), radius=int(esp / 2),
+                                    fill=pele_d, outline=CONTORNO, width=max(2, int(5 * e)))
+                d.line((xl - 4 * e, fy + 4 * e, xl - 4 * e, fy + esp + curva - 2 * e), fill=_tom(pele_d, 0.55),
+                       width=max(1, int(4 * e)))  # nó dobrado na quina
+                d.rounded_rectangle((xl + ponta - 30 * e, fy + curva + 8 * e, xl + ponta - 4 * e, fy + curva + esp - 8 * e),
+                                    radius=int(8 * e), fill=unha, outline=_tom(pele_d, 0.5), width=max(1, int(3 * e)))
+                xk = xl + ponta * 0.35
+                d.arc((xk - 8 * e, fy + curva + 9 * e, xk + 8 * e, fy + curva + esp - 9 * e), 120, 240,
+                      fill=_tom(pele_d, 0.6), width=max(1, int(3 * e)))
         return xl
 
     def _folha(self, d, caixa, cor, esc, close, t):

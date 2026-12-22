@@ -17,8 +17,9 @@
       "bilhete": {
         "destaque": "nome"
       },
-      "texto": "Uma e cinquenta e oito. Primeira noite aqui. O bilhete tinha meu nome.",
+      "texto": "Uma e cinquenta e oito. Bilhete de 2019... com o meu nome.",
       "destaque": [
+        "2019...",
         "meu",
         "nome."
       ],
@@ -28,10 +29,10 @@
       "tipo": "narra",
       "plano": "sala",
       "bpm": 102,
-      "texto": "Antigo morador. 2019. E eu assinei o contrato ontem.",
+      "texto": "Assinei o contrato ontem. Nem minha mãe sabe o endereço.",
       "destaque": [
-        "2019.",
-        "ontem."
+        "ontem.",
+        "mãe"
       ],
       "tom": "[uncertain][nervous]"
     },
@@ -247,11 +248,11 @@
       "armario"
     ],
     "capa_texto": [
-      "1h58. Apartamento novo.",
-      "UM BILHETE COM MEU NOME",
+      "1h58. Bilhete na porta:",
+      "DE 2019. COM MEU NOME",
       "\"às 2h, não responda\""
     ],
-    "capa_segundo": 58,
+    "capa_segundo": 4,
     "hashtags_historia": [
       "regras",
       "apartamento"
