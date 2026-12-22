@@ -1,0 +1,270 @@
+{
+  "serie": "camera-da-sala",
+  "titulo_serie": "Câmera da Sala",
+  "parte": 1,
+  "cenario": "sala",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "relogio": "23:50",
+      "bpm": 96,
+      "sfx": "vibra",
+      "figura": "frente",
+      "rotulo": "pessoa",
+      "tela": {
+        "de": "app",
+        "texto": "Pessoa detectada: SALA"
+      },
+      "texto": "Onze e cinquenta. A câmera da sala detectou uma pessoa.",
+      "destaque": [
+        "pessoa."
+      ],
+      "tom": "[calm][uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "tela_cheia",
+      "bpm": 102,
+      "texto": "Eu tava sozinho no sofá. Ela tava sentada do meu lado.",
+      "destaque": [
+        "sozinho",
+        "lado."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sofa",
+      "afunda": true,
+      "bpm": 108,
+      "texto": "Olhei pro lado. Vazio. Mas a almofada afundou.",
+      "destaque": [
+        "Vazio.",
+        "afundou."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "camera",
+      "relogio": "23:51",
+      "bpm": 110,
+      "texto": "Aí a câmera que minha mãe pôs em março... falou.",
+      "destaque": [
+        "março...",
+        "falou."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "camera",
+      "bpm": 114,
+      "texto": "Filho, tô vendo do plantão. Quem tá do seu lado?",
+      "destaque": [
+        "plantão.",
+        "lado?"
+      ],
+      "tom": "[worried][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "tela_cheia",
+      "figura": "virando",
+      "relogio": "23:52",
+      "bpm": 118,
+      "texto": "Na imagem, a cabeça dela virou pra mim.",
+      "destaque": [
+        "virou"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "camera",
+      "bpm": 122,
+      "texto": "Não deixa a imagem travar. Ela anda quando trava.",
+      "destaque": [
+        "travar.",
+        "anda"
+      ],
+      "tom": "[anxious][in a hurry tone]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "carregando": true,
+      "relogio": "23:54",
+      "bpm": 126,
+      "tela": {
+        "de": "app",
+        "texto": "Conexão fraca. Reconectando..."
+      },
+      "texto": "Aí o Wi-Fi caiu. A imagem travou.",
+      "destaque": [
+        "travou."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "tela_cheia",
+      "figura": "ombro",
+      "sfx": "susto",
+      "bpm": 132,
+      "texto": "Voltou. Ela tava com a cabeça no meu ombro.",
+      "destaque": [
+        "ombro."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sofa",
+      "frio": true,
+      "bpm": 134,
+      "texto": "E eu senti. Um peso gelado no ombro.",
+      "destaque": [
+        "gelado"
+      ],
+      "tom": "[scared][whispering][break]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "rotulo": "voce",
+      "relogio": "23:56",
+      "bpm": 138,
+      "sfx": "vibra",
+      "tela": {
+        "de": "app",
+        "texto": "Rosto reconhecido: VOCÊ"
+      },
+      "texto": "Aí o app reconheceu o rosto dela. Com meu nome.",
+      "destaque": [
+        "rosto",
+        "nome."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "app",
+      "rotulo": "ambos",
+      "bpm": 142,
+      "texto": "E em mim, ele escreveu: desconhecido.",
+      "destaque": [
+        "desconhecido."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "mae",
+      "plano": "camera",
+      "relogio": "23:58",
+      "bpm": 146,
+      "texto": "À meia-noite o app salva os rostos. Sai daí!",
+      "destaque": [
+        "meia-noite",
+        "Sai"
+      ],
+      "tom": "[scared][shouting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "girando": true,
+      "sfx": "clique",
+      "bpm": 150,
+      "texto": "A câmera girou sozinha. E apontou pra mim.",
+      "destaque": [
+        "girou",
+        "mim."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "offline": true,
+      "relogio": "23:59",
+      "bpm": 154,
+      "sfx": "vibra",
+      "tela": {
+        "de": "app",
+        "texto": "Mãe: offline desde 23:40"
+      },
+      "texto": "Só que, no app, minha mãe tava offline faz vinte minutos.",
+      "destaque": [
+        "offline"
+      ],
+      "tom": "[scared][gasping][break]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "LEVANTAR",
+      "risco": "fazer o que a voz mandou"
+    },
+    "b": {
+      "palavra": "DESLIGAR",
+      "risco": "a câmera e não ver ela"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "23h50. O app da câmera avisa: pessoa detectada na sala. Você tá sozinho no sofá.\nNa imagem, tem alguém sentado do seu lado. E a sua mãe tá vendo tudo do plantão.\n\nVocê decide a Parte 2: comenta LEVANTAR ou DESLIGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "23h50: a câmera mostrou alguém sentado do meu lado. Eu tava sozinho 📹 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: LEVANTAR ou DESLIGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "20:00",
+    "data": "2026-12-22",
+    "tags_youtube": [
+      "suspense",
+      "terror",
+      "pov",
+      "historia de terror",
+      "escolha errada",
+      "voce decide",
+      "shorts",
+      "camera de seguranca",
+      "sala",
+      "sofa"
+    ],
+    "capa_texto": [
+      "Sozinho no sofá, 23h50",
+      "a câmera viu alguém do meu lado",
+      "...e a cabeça virou"
+    ],
+    "capa_segundo": 36,
+    "hashtags_historia": [
+      "cameradeseguranca",
+      "sala"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        196,
+        170,
+        255
+      ],
+      "etiqueta": "CÂMERA · MÃE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05
+}
