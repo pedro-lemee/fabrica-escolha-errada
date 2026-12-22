@@ -10,6 +10,13 @@ jobs:
       - env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: |
+          python3 -m fabrica.metricas
+          python3 - <<'PY'
+          import json
+          d = json.load(open("metricas.json")); print("AVISOS", d["avisos"])
+          for k, v in sorted(d["episodios"].items()):
+              print("EP", k, v["views_total"], {r: (i.get("views"), i.get("comentarios"), i.get("retencao"), i.get("votos")) for r, i in v.items() if isinstance(i, dict) and "views" in i}, v["placar"])
+          PY
           python3 - <<'PY'
           import json, os, datetime as dt
           from fabrica import metricas as m
