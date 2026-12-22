@@ -94,10 +94,10 @@
         0.6,
         0.36
       ],
-      "texto": "O reflexo não piscava. Sorria torto.",
+      "texto": "O reflexo não piscava. E a navalha tava na mão errada.",
       "destaque": [
         "piscava.",
-        "torto."
+        "errada."
       ],
       "tom": "[scared][whispering]"
     },
@@ -147,30 +147,18 @@
       "tipo": "evento",
       "plano": "quadro",
       "relogio": "20:02",
-      "bpm": 126,
-      "camera": "geral",
-      "texto": "Na parede, o último cliente de cada ano. Desde 79.",
-      "destaque": [
-        "último",
-        "79."
-      ],
-      "tom": "[nervous][whispering]"
-    },
-    {
-      "tipo": "narra",
-      "plano": "quadro",
-      "bpm": 130,
+      "bpm": 128,
       "sfx": "clique",
-      "camera": "detalhe",
+      "camera": "desce",
       "foco": [
-        0.19,
-        0.73
+        0.3,
+        0.6
       ],
-      "texto": "O de 2026 tava vazio. A lápis: oito da noite.",
+      "texto": "Fotos do último cliente, desde 79. O de 2026: oito da noite.",
       "destaque": [
-        "2026",
-        "oito",
-        "noite."
+        "79.",
+        "2026:",
+        "oito"
       ],
       "tom": "[scared][whispering]"
     },
@@ -231,12 +219,30 @@
     {
       "tipo": "evento",
       "plano": "cadeira",
-      "bpm": 154,
+      "bpm": 150,
+      "sfx": "clique",
+      "dito": "voltando",
+      "camera": "geral",
+      "texto": "Seu Dito desligou. Voltou pra trás da cadeira.",
+      "destaque": [
+        "desligou.",
+        "trás"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "espelho",
+      "bpm": 158,
       "sfx": "susto",
       "dito": "atras",
       "dois": true,
-      "camera": "geral",
-      "texto": "Seu Dito voltou. No espelho, agora... eram dois.",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "No espelho, agora... eram dois.",
       "destaque": [
         "eram",
         "dois."
@@ -251,15 +257,15 @@
       "risco": "pro Dito, que não vê nada"
     },
     "b": {
-      "palavra": "LEVANTAR",
-      "risco": "com a navalha ainda na nuca"
+      "palavra": "VIRAR",
+      "risco": "o pescoço, contra a lâmina"
     },
     "segundos": 10
   },
   "post": {
-    "legenda": "20h, último cliente da barbearia. O barbeiro vai atender o telefone nos fundos. No espelho, o reflexo dele fica: atrás de você, com a navalha na sua nuca.\nSe você se mexe, ela aperta. E no quadro de fotos dos clientes, o espaço de 2026 já tem a hora: 20h.\n\nVocê decide a Parte 2: comenta CONTAR ou LEVANTAR.\nAmanhã: o que a maioria escolheu.",
+    "legenda": "20h, último cliente da barbearia. O barbeiro vai atender o telefone nos fundos. No espelho, o reflexo dele fica: atrás de você, com a navalha na sua nuca.\nSe você se mexe, ela aperta. E no quadro de fotos dos clientes, o espaço de 2026 já tem a hora: 20h.\n\nVocê decide a Parte 2: comenta CONTAR ou VIRAR.\nAmanhã: o que a maioria escolheu.",
     "titulo_youtube": "O barbeiro saiu pra atender o telefone. O reflexo dele ficou atrás de mim 💈 | Parte 1",
-    "comentario_fixado": "Escreve sua escolha: CONTAR ou LEVANTAR. Amanhã: o que a maioria escolheu.",
+    "comentario_fixado": "Escreve sua escolha: CONTAR ou VIRAR. Amanhã: o que a maioria escolheu.",
     "publicar": true,
     "redes": [
       "tiktok",
