@@ -16,32 +16,32 @@
       "bpm": 96,
       "sfx": "vibra",
       "tela": {"rede": "EU TE VEJO DO 302"},
-      "texto": "Uma e quatro. Apareceu essa rede: eu te vejo do 302.",
-      "destaque": ["302."],
+      "texto": "Uma e quatro. O Wi-Fi da vó voltou. Ela morreu em março.",
+      "destaque": ["vó", "morreu"],
       "tom": "[calm][uncertain]"
     },
     {
       "tipo": "narra",
       "plano": "sala",
       "bpm": 100,
-      "texto": "Eu moro no 301. O 302 tá vazio.",
-      "destaque": ["vazio."],
+      "texto": "Moro no 301. O 302 era dela... e tá sem luz.",
+      "destaque": ["dela...", "luz."],
       "tom": "[uncertain]"
     },
     {
       "tipo": "narra",
       "plano": "celular",
       "bpm": 104,
-      "texto": "Sem luz, sem ninguém. E o sinal tava cheio.",
-      "destaque": ["sinal", "cheio."],
+      "texto": "O nome da rede: eu te vejo do 302.",
+      "destaque": ["vejo", "302."],
       "tom": "[nervous]"
     },
     {
       "tipo": "narra",
       "plano": "roteador",
       "bpm": 106,
-      "texto": "Era da minha vó. A chave de lá fica comigo.",
-      "destaque": ["vó.", "chave"],
+      "texto": "Esse roteador era dela. O bilhete diz: não desliga nunca.",
+      "destaque": ["desliga", "nunca."],
       "tom": "[sad][uncertain]"
     },
     {
@@ -61,7 +61,7 @@
       "bpm": 114,
       "sfx": "clique",
       "acende_luz": true,
-      "texto": "Olhei no olho mágico. A luz de sensor acendeu sozinha.",
+      "texto": "No olho mágico, a luz de sensor acendeu sozinha.",
       "destaque": ["acendeu", "sozinha."],
       "tom": "[scared][whispering]"
     },
@@ -72,7 +72,7 @@
       "bpm": 120,
       "sfx": "vibra",
       "tela": {"rede": "OI, BIBO"},
-      "texto": "Mudou de novo. Bibo... só a minha vó me chamava assim.",
+      "texto": "Mudou de novo. Bibo... só a vó me chamava assim.",
       "destaque": ["Bibo...", "vó"],
       "tom": "[scared][whispering][break]"
     },
@@ -102,7 +102,7 @@
       "bpm": 134,
       "apaga_roteador": true,
       "roteador": false,
-      "texto": "Na estante, o roteador piscou inteiro... e apagou.",
+      "texto": "O roteador piscou inteiro... e apagou.",
       "destaque": ["apagou."],
       "tom": "[scared][whispering]"
     },
@@ -155,16 +155,16 @@
     "segundos": 10
   },
   "post": {
-    "legenda": "1h04. Aparece um Wi-Fi novo no seu celular: EU TE VEJO DO 302.\nVocê mora no 301. O 302 tá vazio desde que a sua vó morreu.\n\nVocê decide a Parte 2: comenta OLHAR ou FUGIR.\nAmanhã: o que a maioria escolheu.",
-    "titulo_youtube": "1h04: apareceu o Wi-Fi \"EU TE VEJO DO 302\"... e o 302 tá vazio 📶 | Parte 1",
+    "legenda": "1h04. O Wi-Fi da sua vó aparece de novo no celular: EU TE VEJO DO 302.\nEla morreu em março. Você mora no 301, do lado.\n\nVocê decide a Parte 2: comenta OLHAR ou FUGIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "1h04: o Wi-Fi da minha vó voltou: \"EU TE VEJO\"... e ela morreu em março 😨 | Parte 1",
     "comentario_fixado": "Escreve sua escolha: OLHAR ou FUGIR. Amanhã: o que a maioria escolheu.",
     "publicar": true,
     "redes": ["tiktok", "youtube"],
     "horario": "20:30",
     "data": "2026-12-22",
     "tags_youtube": ["suspense", "terror", "pov", "historia de terror", "escolha errada", "voce decide", "shorts", "wifi", "vizinho", "apartamento"],
-    "capa_texto": ["Wi-Fi novo à 1h04:", "EU TE VEJO DO 302", "...e o 302 tá vazio"],
-    "capa_segundo": 11,
+    "capa_texto": ["Wi-Fi da vó, 1h04:", "EU TE VEJO DO 302", "...ela morreu em março"],
+    "capa_segundo": 60,
     "hashtags_historia": ["wifi", "vizinho"]
   },
   "personagens": {

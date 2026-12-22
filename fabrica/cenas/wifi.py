@@ -146,7 +146,7 @@ def _rosto_vo(d, cx, cy, esc=1.0, sorriso=True, fundo=(200, 170, 140)):
 
 # ------------------------------------------------------------------ cenário
 class Cenario:
-    Y_LEGENDA = {"celular": 300, "reflexo": 300, "sala": 1770, "olho": 1730, "roteador": 1730}
+    Y_LEGENDA = {"celular": 300, "reflexo": 300, "sala": 1770, "olho": 290, "roteador": 1730}
     BALANCO = 0.45
     PLANO_FINAL = "reflexo"
     MAOS = {"olho": "baixas"}
@@ -815,7 +815,10 @@ class Cenario:
                             y + 60 + math.sin(a) * 22), fill=_mix((80, 40, 50), BRANCO, ((k - lt * 10) % 8) / 8), width=5)
                 d.text((x0 + 140, y + 68), "conectando…", font=fonte("xb", 26), fill=LIMAO)
         else:
-            self._linha_rede(d, x0, x1, y + 6, "301_CASA", 0, True, cor_nome=(150, 150, 165), sub=("Sem sinal", CINZA))
+            if estado.get("roteador", True):  # o 301 ainda vive: só foi trocado à força pela rede do 302
+                self._linha_rede(d, x0, x1, y + 6, "301_CASA", 3, True, cor_nome=(150, 150, 165), sub=("Salva · desconectada", CINZA))
+            else:
+                self._linha_rede(d, x0, x1, y + 6, "301_CASA", 0, True, cor_nome=(150, 150, 165), sub=("Sem sinal", CINZA))
         # vizinhos: sinais que oscilam
         for i, (nome, n, cad) in enumerate(VIZINHOS):
             yy = y + 6 + 104 * (i + 1)
