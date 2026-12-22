@@ -23,7 +23,7 @@
       "voz": "locutor",
       "plano": "radio",
       "bpm": 100,
-      "texto": "Duas e onze. O caseiro derruba a caneca.",
+      "texto": "Duas e onze. O hóspede derruba a caneca.",
       "destaque": ["derruba", "caneca."],
       "tom": "[calm][soft tone]"
     },
@@ -51,8 +51,8 @@
       "tipo": "narra",
       "plano": "cozinha",
       "bpm": 110,
-      "texto": "Tô sozinho no sítio do Seu Tonho. Vizinho? Seis quilômetros.",
-      "destaque": ["sozinho", "quilômetros."],
+      "texto": "Aluguei esse sítio sozinho, pra descansar. Vizinho? Seis quilômetros.",
+      "destaque": ["sozinho,", "quilômetros."],
       "tom": "[nervous]"
     },
     {
@@ -100,8 +100,8 @@
       "tipo": "narra",
       "plano": "radio",
       "bpm": 124,
-      "texto": "Esse rádio era do caseiro antigo. Ele sumiu em 87.",
-      "destaque": ["sumiu", "87."],
+      "texto": "O dono me contou: o caseiro sumiu em 87. Na estrada.",
+      "destaque": ["sumiu", "87.", "estrada."],
       "tom": "[nervous][whispering]"
     },
     {
@@ -110,8 +110,8 @@
       "plano": "cozinha",
       "relogio": "02:14",
       "bpm": 128,
-      "texto": "Duas e dezessete. O caseiro abre a porteira. De novo.",
-      "destaque": ["abre", "porteira.", "novo."],
+      "texto": "Duas e dezessete. O hóspede abre a porteira. E segue a luz.",
+      "destaque": ["abre", "porteira.", "luz."],
       "tom": "[calm][whispering]"
     },
     {
@@ -119,8 +119,8 @@
       "plano": "varanda",
       "relogio": "02:15",
       "bpm": 132,
-      "texto": "A porteira fica a duzentos metros. Eu não saio daqui.",
-      "destaque": ["duzentos", "metros."],
+      "texto": "A porteira fica a duzentos metros. Agarrei o esteio. Não saio.",
+      "destaque": ["duzentos", "esteio.", "saio."],
       "tom": "[anxious][whispering]"
     },
     {
@@ -159,16 +159,16 @@
     "pergunta": "E AGORA?",
     "a": {
       "palavra": "TRANCAR",
-      "risco": "o cadeado, a um palmo dele"
+      "risco": "o cadeado, a um palmo da luz"
     },
     "b": {
       "palavra": "CORRER",
-      "risco": "pro rádio, de costas pra ele"
+      "risco": "pro rádio, de costas pra luz"
     },
     "segundos": 10
   },
   "post": {
-    "legenda": "2h10. Um rádio velho, sem tomada, liga sozinho e narra o que você vai fazer daqui a 1 minuto. E acerta.\nA próxima notícia: às 2h17, você abre a porteira.\n\nVocê decide a Parte 2: comenta TRANCAR ou CORRER.\nAmanhã: o que a maioria escolheu.",
+    "legenda": "2h10. Um rádio velho, sem tomada, liga sozinho e narra o que você vai fazer daqui a 1 minuto. E acerta.\nA próxima notícia: às 2h17, você abre a porteira e segue a luz da estrada.\n\nVocê decide a Parte 2: comenta TRANCAR ou CORRER.\nAmanhã: o que a maioria escolheu.",
     "titulo_youtube": "2h10: um rádio SEM TOMADA narra o que eu vou fazer daqui a 1 minuto. E acerta 📻 | Parte 1",
     "comentario_fixado": "Escreve sua escolha: TRANCAR ou CORRER. Amanhã: o que a maioria escolheu.",
     "publicar": true,
