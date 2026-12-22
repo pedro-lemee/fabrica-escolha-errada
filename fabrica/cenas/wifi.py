@@ -150,9 +150,10 @@ def _rosto_vo(d, cx, cy, esc=1.0, sorriso=True, fundo=(200, 170, 140)):
 # ------------------------------------------------------------------ cenário
 class Cenario:
     Y_LEGENDA = {"celular": 300, "reflexo": 300, "sala": 1770, "olho": 290, "roteador": 1730,
-                 "corredor": 300, "porta302": 1450, "quadro": 1690, "escada": 300, "apto302": 300, "cozinha302": 300,
+                 "corredor": 300, "porta302": 1450, "quadro": 1690, "escada": 300, "apto302": 250, "cozinha302": 300,
                  "carta": 1600, "portaria": 1690, "telhado": 1700}
     PLANOS_DE_TEXTO = ("porta302", "carta")  # aviso da porta e a carta: close leve para o texto não cortar
+    # apto302: legenda em 250 (não 300) para uma fala de 3 linhas não tapar o retrato da vó e o relógio
     LUGAR = {"celular": "301", "sala": "301", "roteador": "301", "reflexo": "301", "olho": "corredor",
              "corredor": "corredor", "porta302": "corredor", "quadro": "corredor", "escada": "escada",
              "apto302": "302", "cozinha302": "302", "carta": "302", "portaria": "portaria", "telhado": "telhado"}
