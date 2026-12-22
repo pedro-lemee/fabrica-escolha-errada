@@ -11,52 +11,92 @@
     {
       "tipo": "evento",
       "plano": "macaneta",
-      "relogio": "03:14",
+      "relogio": "03:13",
       "sfx": "porta",
-      "bpm": 140,
-      "texto": "Abri a porta e corri. Ela não tava lá.",
+      "bpm": 138,
+      "texto": "Segurei a maçaneta com as duas mãos. Ela parou de girar.",
       "destaque": [
-        "corri."
+        "Segurei",
+        "parou"
       ],
       "tom": "[panting][scared]"
     },
     {
-      "tipo": "narra",
-      "plano": "quarto",
-      "bpm": 130,
-      "texto": "O corredor tava vazio. A luz acesa. A porta do banheiro, aberta.",
+      "tipo": "fala",
+      "plano": "porta",
+      "voz": "mae",
+      "sombra": false,
+      "bpm": 134,
+      "texto": "Por que tá segurando, filho? Tá com medo de mim?",
       "destaque": [
-        "vazio.",
-        "aberta."
+        "segurando,",
+        "medo"
       ],
-      "tom": "[anxious][whispering]"
+      "tom": "[calm][soft tone]"
     },
     {
-      "tipo": "evento",
-      "plano": "celular",
-      "sfx": "vibra",
-      "tela": {
-        "de": "mae",
-        "texto": "digitando..."
-      },
-      "bpm": 126,
-      "texto": "E no chão, o celular da minha mãe. Ainda digitando.",
+      "tipo": "narra",
+      "plano": "fresta",
+      "sombra": false,
+      "bpm": 132,
+      "texto": "E embaixo da porta... nenhuma sombra de pé.",
       "destaque": [
-        "Ainda",
-        "digitando."
+        "nenhuma",
+        "sombra"
       ],
       "tom": "[scared][whispering]"
     },
     {
-      "tipo": "narra",
-      "plano": "quarto",
-      "bpm": 122,
-      "texto": "Então quem me mandava mensagem?",
+      "tipo": "tela",
+      "plano": "celular",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "Não solta. Ela não abre sozinha. Só se VOCÊ abrir."
+      },
+      "bpm": 128,
+      "texto": "Minha mãe mandou outra mensagem.",
       "destaque": [
-        "quem",
-        "mensagem"
+        "outra",
+        "mensagem."
       ],
-      "tom": "[uncertain][whispering]"
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "macaneta",
+      "relogio": "03:14",
+      "bpm": 120,
+      "texto": "Então era só não soltar. Até o sol nascer.",
+      "destaque": [
+        "não",
+        "soltar."
+      ],
+      "tom": "[sighing][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "macaneta",
+      "sfx": "susto",
+      "bpm": 136,
+      "texto": "Aí a maçaneta afrouxou na minha mão. Ela soltou.",
+      "destaque": [
+        "afrouxou",
+        "soltou."
+      ],
+      "tom": "[surprised][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta",
+      "sombra": false,
+      "bpm": 132,
+      "texto": "Passos no corredor. Indo embora. Pro lado do banheiro.",
+      "destaque": [
+        "Passos",
+        "banheiro."
+      ],
+      "tom": "[anxious][whispering]"
     },
     {
       "tipo": "tela",
@@ -65,111 +105,55 @@
       "sfx": "vibra",
       "tela": {
         "de": "mae",
-        "texto": "NÃO PEGA. Ela tá vendo a tela."
+        "texto": "agora ela tá na porta do banheiro"
       },
-      "bpm": 120,
-      "texto": "O meu celular vibrou na mão.",
+      "bpm": 138,
+      "texto": "E a próxima mensagem gelou meu sangue.",
       "destaque": [
-        "vibrou"
-      ],
-      "tom": "[nervous][whispering]"
-    },
-    {
-      "tipo": "narra",
-      "plano": "quarto",
-      "bpm": 124,
-      "texto": "Eu enfiei a mão no bolso. Meu celular tava aceso, e ela via tudo.",
-      "destaque": [
-        "aceso,",
-        "via",
-        "tudo."
-      ],
-      "tom": "[nervous][whispering]"
-    },
-    {
-      "tipo": "narra",
-      "plano": "quarto",
-      "bpm": 128,
-      "texto": "Senti um ar frio nas costas. Do meu quarto.",
-      "destaque": [
-        "frio",
-        "quarto."
+        "gelou"
       ],
       "tom": "[scared][whispering]"
     },
     {
-      "tipo": "evento",
-      "plano": "porta",
-      "sfx": "porta",
-      "sombra": false,
-      "bpm": 134,
-      "texto": "Lá atrás, a porta do meu quarto fechou sozinha.",
-      "destaque": [
-        "fechou",
-        "sozinha."
-      ],
-      "tom": "[scared][gasping]"
-    },
-    {
       "tipo": "narra",
       "plano": "porta",
-      "sombra": false,
-      "bpm": 130,
-      "texto": "Eu tinha aberto a porta pra ela. Sem perceber.",
-      "destaque": [
-        "aberta",
-        "ela."
-      ],
-      "tom": "[scared][whispering]"
-    },
-    {
-      "tipo": "fala",
-      "plano": "porta",
-      "voz": "mae",
       "sombra": false,
       "sfx": "susto",
-      "bpm": 136,
-      "texto": "Valeu, filho. Era só isso que eu queria.",
+      "bpm": 146,
+      "texto": "Aí eu ouvi, lá do corredor... a minha própria voz.",
       "destaque": [
-        "só",
-        "isso"
+        "minha",
+        "própria",
+        "voz."
       ],
-      "tom": "[calm][soft tone]"
+      "tom": "[scared][whispering]"
     },
     {
       "tipo": "narra",
-      "plano": "quarto",
-      "bpm": 140,
-      "texto": "A voz dela, dentro do meu quarto. E minha mãe, onde?",
+      "plano": "fresta",
+      "sombra": false,
+      "bpm": 150,
+      "texto": "\"Mãe, abre. Sou eu. Ela já foi embora.\"",
       "destaque": [
-        "dentro",
-        "verdade,"
+        "abre.",
+        "Sou",
+        "eu."
       ],
-      "tom": "[scared][whispering]"
+      "tom": "[soft tone][whispering]"
     },
     {
       "tipo": "tela",
       "plano": "celular",
+      "relogio": "03:16",
       "sfx": "vibra",
       "tela": {
         "de": "mae",
-        "texto": "liga pra mim. Rápido."
+        "texto": "é você aí fora? responde"
       },
-      "bpm": 146,
-      "texto": "Meu celular tocou outra vez.",
+      "bpm": 152,
+      "texto": "Meu celular vibrou. Minha mãe tava acreditando.",
       "destaque": [
-        "tocou"
-      ],
-      "tom": "[scared][panting]"
-    },
-    {
-      "tipo": "narra",
-      "plano": "quarto",
-      "bpm": 150,
-      "texto": "Ligar fazia o celular do chão tocar alto.",
-      "destaque": [
-        "tocar",
-        "alto."
+        "acreditando."
       ],
       "tom": "[scared][panting]"
     },
@@ -177,10 +161,33 @@
       "tipo": "narra",
       "plano": "celular",
       "bpm": 154,
-      "texto": "Apagar me deixava no escuro, com ela.",
+      "texto": "Se eu respondesse, ela lia na tela. Ela lê tudo.",
       "destaque": [
-        "escuro,",
-        "porta."
+        "lia",
+        "tela.",
+        "tudo."
+      ],
+      "tom": "[nervous][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 156,
+      "texto": "Ligar fazia o celular dela tocar alto, com ela na porta.",
+      "destaque": [
+        "Ligar",
+        "alto,"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "celular",
+      "bpm": 158,
+      "texto": "Apagar deixava minha mãe sozinha com aquela voz.",
+      "destaque": [
+        "Apagar",
+        "sozinha"
       ],
       "tom": "[scared][gasping]"
     }
@@ -189,17 +196,17 @@
     "pergunta": "E AGORA?",
     "a": {
       "palavra": "APAGAR",
-      "risco": "a tela e ficar no escuro"
+      "risco": "e deixar sua mãe sem resposta"
     },
     "b": {
       "palavra": "LIGAR",
-      "risco": "pra mãe, e tudo toca alto"
+      "risco": "e o celular dela toca alto"
     },
     "segundos": 10
   },
   "post": {
-    "legenda": "Você correu. O corredor tava vazio e a porta do quarto ficou aberta atrás de você.\nO celular da sua mãe tá no chão, digitando. E a voz dela já tá dentro do seu quarto.\n\nVocê decide a Parte 3: comenta APAGAR ou LIGAR.\nAmanhã: o que a maioria escolheu.",
-    "titulo_youtube": "Corri pro corredor às 3h14... e a voz dela já tava no meu quarto 😱 | Parte 2",
+    "legenda": "Você segurou a maçaneta. Ela soltou e foi pra porta do banheiro, onde sua mãe tá trancada.\nE agora ela chama sua mãe com a SUA voz.\n\nVocê decide a Parte 3: comenta APAGAR ou LIGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Segurei a porta às 3h13... e ela foi atrás da minha mãe com a MINHA voz 😱 | Parte 2",
     "comentario_fixado": "Escreve sua escolha: APAGAR ou LIGAR. Amanhã: o que a maioria escolheu.",
     "publicar": true,
     "redes": [
@@ -207,18 +214,18 @@
       "youtube"
     ],
     "horario": "19:00",
-    "data": "2026-12-21",
+    "data": "2026-12-22",
     "tags_youtube": [
       "mae",
       "porta",
       "3 da manha"
     ],
     "capa_texto": [
-      "A voz dela",
-      "já tá no",
-      "seu quarto"
+      "Ela imita",
+      "A SUA VOZ",
+      "pra sua mãe abrir"
     ],
-    "capa_segundo": 44,
+    "capa_segundo": 40,
     "hashtags_historia": [
       "madrugada",
       "batidanaporta"
@@ -248,6 +255,10 @@
       },
       "segundos": 10
     },
-    "vencedora": "b"
+    "vencedora": "a",
+    "placar": {
+      "a": 2,
+      "b": 0
+    }
   }
 }
