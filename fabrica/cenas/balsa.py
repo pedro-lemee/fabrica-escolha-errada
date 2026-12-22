@@ -217,6 +217,7 @@ def _treze_costas(d, cx, cy, r):
 
 
 class Cenario:
+    PLANOS_DE_TEXTO = ("cabine",)  # painel da catraca: close leve para o texto não cortar
     Y_LEGENDA = {"conves": 1640, "cabine": 1660, "banco": 1680, "rio": 1600, "bilhete": 1690}
     BALANCO = 0.55  # a balsa balança
     BOB_HZ = 0.35

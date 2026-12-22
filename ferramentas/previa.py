@@ -16,11 +16,16 @@ from PIL import Image  # noqa: E402
 from fabrica import render, visual  # noqa: E402
 
 
+MIN_PLANOS = 7
+MAX_SEGUIDOS = 2
+
+
 def previa(caminho_ep, destino, momento=0.6, w=270):
     with open(caminho_ep, encoding="utf-8") as f:
         ep = json.load(f)
     cen = importlib.import_module(f"fabrica.cenas.{ep['cenario']}").Cenario()
     tempos, fim, total = render.calcular_tempos(ep)
+    enq = render.enquadramentos(ep, cen)
     estado = {"letreiro": "", "relogio": "00:00", "bpm": 90}
     estado.update(getattr(cen, "ESTADO_INICIAL", {}))
     y_leg = {**render.Y_LEGENDA, **getattr(cen, "Y_LEGENDA", {})}
@@ -29,7 +34,7 @@ def previa(caminho_ep, destino, momento=0.6, w=270):
                              poeira=getattr(cen, "POEIRA", 28))
     maos, maos_cores = getattr(cen, "MAOS", {}), getattr(cen, "MAOS_CORES", {})
     cor_fala = getattr(cen, "COR_FALA", {})
-    for b, tm in zip(ep["beats"], tempos):
+    for i_b, (b, tm) in enumerate(zip(ep["beats"], tempos)):
         estado["relogio"] = b.get("relogio", estado["relogio"])
         estado["bpm"] = b.get("bpm", estado["bpm"])
         if hasattr(cen, "inicio_beat"):
@@ -37,7 +42,7 @@ def previa(caminho_ep, destino, momento=0.6, w=270):
         estado["dur_beat"] = tm["dur"]
         lt = min(tm["dur"] * momento, 2.5)
         t = tm["inicio"] + lt
-        img = render._camera(cen.desenhar(b["plano"], t, lt, b, estado), 1.05, 0, 0)
+        img = render.enquadrar(cen.desenhar(b["plano"], t, lt, b, estado), enq[i_b], momento, 1.05)
         if b["plano"] in maos and not b.get("sem_maos"):
             visual.maos_pov(img, t, maos[b["plano"]], tensao=max(0.0, (estado["bpm"] - 100) / 50), **maos_cores)
         img = acab.aplicar(img, t, 0.0, getattr(cen, "COR_POEIRA", (255, 236, 200)))
@@ -72,6 +77,23 @@ def previa(caminho_ep, destino, momento=0.6, w=270):
         folha.paste(q.convert("RGB").resize((w, h)), ((i % col) * w, (i // col) * h))
     folha.save(destino)
     print(destino, f"{len(quadros)} quadros, história {fim:.1f}s, total {total:.1f}s (sem voz)")
+    # variedade de cenas (Pedro, 22/dez): muitos planos, câmera mudando, nada repetido em seguida
+    planos = [b["plano"] for b in ep["beats"]]
+    seguidos = sum(1 for i in range(1, len(planos)) if planos[i] == planos[i - 1])
+    lugares = len({getattr(cen, "LUGAR", {}).get(p, p) for p in planos})
+    print(f"cenas: {len(set(planos))} planos diferentes (mín. {MIN_PLANOS}), {seguidos} repetidos em seguida "
+          f"(máx. {MAX_SEGUIDOS}), câmeras: {', '.join(e['nome'] for e in enq)}")
+    problemas = []
+    if len(set(planos)) < MIN_PLANOS:
+        problemas.append(f"só {len(set(planos))} planos: acrescente planos novos ao cenário (fabrica/cenas/)")
+    if seguidos > MAX_SEGUIDOS:
+        problemas.append(f"{seguidos} beats seguidos no mesmo plano: troque o plano ou mude a câmera (\"camera\")")
+    if total > render.LIMITE_S - 3:
+        problemas.append(f"total estimado {total:.1f} s: a voz real pode passar de {render.LIMITE_S:.0f} s; "
+                         "corte uma fala ou marque 2 beats com \"cortavel\": true")
+    for p in problemas:
+        print("AVISO:", p)
+    return not problemas
 
 
 if __name__ == "__main__":

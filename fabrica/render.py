@@ -61,6 +61,57 @@ def abertura(ep):
     return RECAP_S + SILENCIO_S + CARTELA_S if ep.get("recap") and ep["parte"] >= 2 else 0.0
 
 
+LIMITE_S = 75.0  # duração máxima do vídeo (decisão do Pedro: 62 a 75 s)
+
+# enquadramentos de câmera: (zoom extra, foco x, foco y, deslocamento x, deslocamento y do foco durante o beat)
+ENQUADRAMENTOS = {
+    "geral": (1.0, 0.5, 0.5, 0.0, 0.0),
+    "close": (1.22, 0.5, 0.42, 0.0, 0.0),
+    "detalhe": (1.42, 0.5, 0.5, 0.0, 0.0),
+    "pan-dir": (1.2, 0.40, 0.5, 0.20, 0.0),
+    "pan-esq": (1.2, 0.60, 0.5, -0.20, 0.0),
+    "sobe": (1.2, 0.5, 0.60, 0.0, -0.20),
+    "desce": (1.2, 0.5, 0.40, 0.0, 0.20),
+    "leve": (1.08, 0.5, 0.5, 0.0, 0.0),
+}
+CICLO = ["geral", "close", "pan-dir", "detalhe", "sobe", "pan-esq", "desce"]
+CICLO_TELA = ["geral", "leve"]  # celular, painel e cartaz: texto legível, sem close forte
+PLANOS_DE_TEXTO = ("celular", "tela", "painel", "bilhete", "placa", "cartaz", "caderno", "quadro", "monitor",
+                   "radio", "ficha", "cupom", "visor", "passagem", "alerta", "letreiro", "app", "roteador",
+                   "interfone", "camera")  # o cenário pode acrescentar os seus em PLANOS_DE_TEXTO
+
+
+def enquadramentos(ep, cen=None):
+    """Um enquadramento por beat: o do JSON ("camera": nome, "foco": [x, y] de 0 a 1) ou automático.
+    O mesmo plano nunca volta com a mesma câmera em beats seguidos, e cada vez que volta ganha outro ângulo,
+    para o vídeo não parecer repetido."""
+    vezes, saida, anterior = {}, [], None
+    for b in ep["beats"]:
+        plano = b["plano"]
+        nome = b.get("camera")
+        texto = PLANOS_DE_TEXTO + tuple(getattr(cen, "PLANOS_DE_TEXTO", ()))
+        ciclo = CICLO_TELA if (b.get("tipo") == "tela" or any(k in plano for k in texto)) else CICLO
+        if nome not in ENQUADRAMENTOS:
+            n = vezes.get(plano, 0)
+            nome = ciclo[n % len(ciclo)]
+            if anterior == (plano, nome):
+                nome = ciclo[(n + 1) % len(ciclo)]
+        vezes[plano] = vezes.get(plano, 0) + 1
+        z, fx, fy, px, py = ENQUADRAMENTOS[nome]
+        if b.get("foco"):
+            fx, fy = b["foco"]
+        saida.append({"nome": nome, "zoom": z, "fx": fx, "fy": fy, "px": px, "py": py})
+        anterior = (plano, nome)
+    return saida
+
+
+def enquadrar(img, e, prog, zoom=1.035, dx=0.0, dy=0.0):
+    """Aplica o enquadramento do beat; prog (0 a 1) move a câmera nas panorâmicas."""
+    prog = max(0.0, min(1.0, prog))
+    suave = prog * prog * (3 - 2 * prog)
+    return _camera(img, zoom * e["zoom"], dx, dy, e["fx"] + e["px"] * suave, e["fy"] + e["py"] * suave)
+
+
 def calcular_tempos(ep):
     if ep.get("final") and not ep.get("escolha"):
         ep["escolha"] = {"segundos": 8}  # Parte final: sem voto, só a cartela FIM
@@ -73,13 +124,27 @@ def calcular_tempos(ep):
         if fala is not None:
             dur = len(fala) / SR + 0.28  # respiro curto entre falas: ritmo de corte rápido
         else:
-            dur = len(b["texto"].split()) * 0.36 + 0.7  # estimativa sem voz, já no ritmo acelerado
+            # estimativa sem voz, calibrada com a voz real do Fish Audio (22/dez: a voz saiu 2–14% mais longa
+            # que a estimativa antiga de 0,36 s por palavra)
+            dur = len(b["texto"].split()) * 0.40 + 0.75
         if b["tipo"] == "tela":
             dur += 1.0  # tempo para ler a tela do celular
         dur = max(1.5, dur)
         tempos.append({"inicio": t, "dur": dur, "fala": fala})
         t += dur
     fim_historia = t
+    # voz real longa demais: corta beats marcados "cortavel" (do último para o primeiro) até caber em 75 s
+    if all(tm["fala"] is not None for tm in tempos):
+        cortaveis = [i for i, b in enumerate(ep["beats"]) if b.get("cortavel")]
+        while fim_historia + max(ep["escolha"].get("segundos", 9), 62 - fim_historia) > LIMITE_S and cortaveis:
+            i = cortaveis.pop()
+            corte = tempos[i]["dur"]
+            tempos[i].update(dur=0.0, fala=None, pulado=True)
+            for tm in tempos[i + 1:]:
+                tm["inicio"] -= corte
+            fim_historia -= corte
+            print(f"aviso de duração: beat {i} cortado ({corte:.1f} s) para caber em {LIMITE_S:.0f} s", file=sys.stderr, flush=True)
+        t = fim_historia
     # o TikTok só paga vídeos com mais de 1 minuto: o cartão de voto estica até 62 s se preciso
     ep["escolha"]["segundos"] = max(ep["escolha"].get("segundos", 9), 62 - fim_historia)
     if ep["escolha"]["segundos"] > 11:
@@ -211,7 +276,7 @@ def montar_audio(ep, tempos, fim_historia, total, destino, cen=None):
             f = efeito_voz(tm["fala"], personagens.get(b.get("voz", "narrador"), {}).get("efeito"), rng)
             j = i0 + int(0.08 * SR)
             voz[j:j + len(f)] += f[: max(0, n - j)]
-        if b.get("sfx"):
+        if b.get("sfx") and not tm.get("pulado"):
             s = sfx(b["sfx"])
             efeitos[i0:i0 + len(s)] += s[: max(0, n - i0)]
     # coração quando a tensão sobe
@@ -283,6 +348,7 @@ def renderizar(caminho_ep, pasta_saida):
         ep = json.load(f)
     cen = importlib.import_module(f"fabrica.cenas.{ep['cenario']}").Cenario()
     tempos, fim_historia, total = calcular_tempos(ep)
+    enq = enquadramentos(ep, cen)
     os.makedirs(pasta_saida, exist_ok=True)
     nome = f"{ep['serie']}-parte-{ep['parte']:02d}"
     wav = os.path.join(pasta_saida, nome + ".wav")
@@ -379,7 +445,7 @@ def renderizar(caminho_ep, pasta_saida):
             a_bob = 3 + 10 * min(1.0, bob_hz / 2.2)
             dx = (math.sin(t * 2.1) * 6 + math.sin(t * 23) * 2) * amp + a_bob * 0.4 * math.sin(bob_fase / 2)
             dy = (math.sin(t * 1.7) * 8 + math.sin(t * 19) * 2) * amp + a_bob * math.sin(bob_fase)
-            img = _camera(img, zoom, dx, dy)
+            img = enquadrar(img, enq[idx], lt / max(0.5, tm["dur"]), zoom, dx, dy)
             if plano in maos and not b.get("sem_maos"):
                 visual.maos_pov(img, t, maos[plano], tensao=tensao, **{"bob": a_bob * 1.6 * math.sin(bob_fase + 0.6),
                                                                          **maos_cores})
@@ -419,17 +485,18 @@ def renderizar(caminho_ep, pasta_saida):
     os.remove(wav)
     resumo = {"arquivo": mp4, "duracao_s": round(total, 1),
               "beats": [{"i": i, "inicio": round(tm["inicio"], 2), "dur": round(tm["dur"], 2)} for i, tm in enumerate(tempos)]}
-    if not 60 < total <= 90:
-        resumo["alerta"] = "duração fora da faixa 60–90 s"
+    if not 60 < total <= LIMITE_S + 1:
+        resumo["alerta"] = (f"duração {total:.1f} s fora da faixa 60–{LIMITE_S:.0f} s: corte uma fala ou marque "
+                            "beats com \"cortavel\": true")
     print(json.dumps(resumo, ensure_ascii=False))
     return resumo
 
 
-def _camera(img, zoom, dx, dy):
+def _camera(img, zoom, dx, dy, fx=0.5, fy=0.5):
     w2, h2 = int(W * zoom), int(H * zoom)
     big = img.resize((w2, h2), Image.BILINEAR)
-    x0 = int((w2 - W) / 2 + dx)
-    y0 = int((h2 - H) / 2 + dy)
+    x0 = int(fx * w2 - W / 2 + dx)
+    y0 = int(fy * h2 - H / 2 + dy)
     x0 = max(0, min(w2 - W, x0))
     y0 = max(0, min(h2 - H, y0))
     return big.crop((x0, y0, x0 + W, y0 + H))
