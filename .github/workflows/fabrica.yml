@@ -76,6 +76,7 @@ jobs:
             publicar=$(python -c "import json;print(json.load(open('$ep'))['post'].get('publicar', False))")
             # parte que já tem post no Zernio: não gasta voz nem render (reenvio, push repetido)
             if [ "$publicar" = "True" ] && python -m fabrica.postar --ja "$ep"; then continue; fi
+            python -m fabrica.postar --checar "$ep"  # horário vencido de outro dia: falha já (ATRASADO), sem gastar voz
             python -m fabrica.voz "$ep"
             python -m fabrica.render "$ep" saida > saida/resumo.json
             cat saida/resumo.json

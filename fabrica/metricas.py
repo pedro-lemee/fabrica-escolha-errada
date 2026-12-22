@@ -290,7 +290,7 @@ def coletar(chave):
                 saida["avisos"].append(f"{ep_id} {rede}: post não encontrado na rede (provavelmente apagado)")
             elif "erro" in item:
                 saida["avisos"].append(f"{ep_id} {rede}: comentários não lidos (erro {item['erro']})")
-            elif (item.get("comentarios") or 0) > 0 and not item.get("comentarios_lidos"):
+            elif (item.get("comentarios") or 0) > 0 and not item.get("comentarios_lidos") and not eps[ep_id].get("final"):
                 saida["avisos"].append(f"{ep_id} {rede}: {item['comentarios']} comentários na rede, nenhum lido pela API")
         redes["completo"] = True
         redes["views_total"] = sum((i.get("views") or 0) for k, i in redes.items() if isinstance(i, dict) and "views" in i)

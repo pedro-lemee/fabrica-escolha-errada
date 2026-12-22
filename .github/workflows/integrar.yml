@@ -40,7 +40,7 @@ jobs:
           base=$(git merge-base origin/main "origin/$ramo")
           git diff --name-only "$base" "origin/$ramo" > /tmp/mudou.txt
           cat /tmp/mudou.txt
-          proibido=$(grep -vE '^(episodios/|series/|fabrica/cenas/|estado\.json$|decisoes\.md$|alertas\.md$)' /tmp/mudou.txt || true)
+          proibido=$(grep -vE '^(episodios/|series/|fabrica/cenas/|estado\.json$|decisoes\.md$)' /tmp/mudou.txt || true)
           if [ -n "$proibido" ]; then
             echo "Recusado: o gerente mexeu fora das pastas permitidas:"; echo "$proibido"; exit 1
           fi
@@ -80,7 +80,9 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch -q origin main && git checkout -q -B alerta origin/main
+          git merge --abort 2>/dev/null || true
+          git reset -q --hard
+          git fetch -q origin main && git checkout -q -f -B alerta origin/main
           echo "- $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M'): FALHOU integrar ${GITHUB_REF#refs/heads/} (https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})" >> alertas.md
           git add alertas.md && git commit -q -m "alerta: integrar falhou [skip ci]"
           for i in 1 2 3 4 5; do

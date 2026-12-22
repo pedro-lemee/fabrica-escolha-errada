@@ -1,0 +1,3 @@
+# arquivos só de acréscimo: ramos diferentes que acrescentam linhas não entram em conflito
+alertas.md merge=union
+decisoes.md merge=union

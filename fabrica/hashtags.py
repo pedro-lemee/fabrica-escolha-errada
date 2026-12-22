@@ -66,6 +66,8 @@ def linha(ep, rede):
 def palavra_chave(ep, rede):
     """Frase de busca antes das hashtags (o TikTok e o YouTube leem a legenda como texto de busca)."""
     n = ep.get("parte", 1)
+    if ep.get("final"):
+        return f"História de terror animada, Parte {n}, final. Escolha Errada."
     if rede == "tiktok":
         return f"História de terror em POV, Parte {n}. Escolha Errada: você decide o que acontece."
     return f"História de terror animada, Parte {n}. Escolha Errada: você decide o que acontece."

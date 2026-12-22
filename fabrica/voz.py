@@ -180,7 +180,9 @@ def gerar(caminho_ep, tentativas=3, nota_minima=0.8):
                                       depois=textos[i + 1] if i + 1 < len(textos) else "", **extra)
             except Exception as e:  # 402 (plano), 401 (chave), 429 (créditos ou limite)
                 detalhe = e.read()[:300].decode(errors="ignore") if hasattr(e, "read") else str(e)
-                sys.exit(f"alerta de voz: {srv.__name__} recusou a fala {i:02d}: {detalhe}. Sem voz reserva: episódio não gerado.")
+                codigo = getattr(e, "code", None) or "rede"
+                sys.exit(f"alerta de voz: HTTP {codigo}: {srv.__name__} recusou a fala {i:02d}: {detalhe}. "
+                         "Sem voz reserva: episódio não gerado.")
             sf.write(destino, aparar(audio, sr), sr)
             with open(marca_arq, "w") as f:
                 f.write(marca)

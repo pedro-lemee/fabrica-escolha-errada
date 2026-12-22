@@ -345,7 +345,7 @@ def cartela_fim(img, lt, t=0.0):
     wf = d.textlength("FIM", font=f_fim)
     d.text(((W - wf) / 2, 640 - (1 - entra) * 60), "FIM", font=f_fim, fill=BRANCO)
     f_l = fonte("black", 54)
-    for k, (txt, cor) in enumerate((("NOVA HISTÓRIA AMANHÃ, 19H", AMBAR), ("Você decide como ela começa.", BRANCO))):
+    for k, (txt, cor) in enumerate((("NOVA HISTÓRIA AMANHÃ", AMBAR), ("Você decide como ela continua.", BRANCO))):
         a = max(0.0, min(1.0, (lt - 0.4 - 0.3 * k) / 0.4))
         if a <= 0:
             continue

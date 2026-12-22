@@ -71,7 +71,9 @@ def proximo_horario(texto="19:30", data=None):
             # reenvio que terminou em cima da hora: no mesmo dia, até 22h, sai no próximo horário de meia em meia hora
             if alvo.date() == agora.date() and agora.hour < 22:
                 novo = (agora + dt.timedelta(minutes=25)).replace(second=0, microsecond=0)
-                novo = novo.replace(minute=30) if novo.minute <= 30 else (novo + dt.timedelta(hours=1)).replace(minute=0)
+                novo += dt.timedelta(minutes=(-novo.minute) % 5)  # múltiplo de 5 min
+                if novo.minute in (0, 30):  # fora da grade (19h, 19h30, 20h): não cai em cima de outro episódio
+                    novo += dt.timedelta(minutes=15)
                 print(f"aviso: horário {alvo:%H:%M} passou; post movido para {novo:%H:%M}", flush=True)
                 return novo.isoformat()
             sys.exit(f"ATRASADO: {alvo.isoformat()} já passou; mude post.data/horario")
@@ -144,7 +146,7 @@ def ja_postado(ep, chave):
                     return None
                 break
             lista += r.get("posts", r.get("data", []))
-    except Exception as e:  # sem como conferir: segue (a Idempotency-Key ainda protege)
+    except Exception as e:  # sem como conferir: segue (a Idempotency-Key estável ainda protege)
         print("aviso: não deu para conferir posts existentes:", e)
         return None
     limite = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=3)
@@ -187,19 +189,32 @@ def postar(caminho_ep, video):
     capa = subir_video(arq_capa, chave, "image/jpeg") if arq_capa and os.path.isfile(arq_capa) else None
     corpo = montar_corpo(ep, url, contas, capa)
     # uma publicação por parte de série: rodar de novo não duplica o post
-    # a proteção contra post duplicado é o ja_postado (acima); a Idempotency-Key só cobre o mesmo POST repetido
-    # (repostar de propósito uma parte já agendada/publicada = "post.versao" + 1)
-    idem = hashlib.sha1(json.dumps(corpo, sort_keys=True).encode()).hexdigest()
+    # duas travas contra post duplicado: o ja_postado (acima) e esta chave, estável para a mesma parte, redes,
+    # versão e horário (as URLs de mídia mudam a cada execução e ficam de fora).
+    # Repostar de propósito uma parte já agendada/publicada = "post.versao" + 1.
+    redes = "-".join(sorted(p["platform"] for p in corpo["platforms"]))
+    base = f"{ep['serie']}-{ep['parte']}-{redes}{versao_sufixo(ep)}-{corpo.get('scheduledFor', 'agora')}"
+    idem = hashlib.sha1(base.encode()).hexdigest()
     status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem}, tolerar=(422,))
-    if status == 422:
-        if ((resp.get("error") or {}).get("code") == "idempotency_key_reused") and ja_postado(ep, chave):
+    if status == 422 and (resp.get("error") or {}).get("code") == "idempotency_key_reused":
+        if ja_postado(ep, chave):
             print("já existe post desta parte no Zernio (o POST anterior chegou). Nada a fazer.")
             return
+        # o POST anterior com esta chave não virou post válido (falhou no Zernio): tenta com chave desta execução
+        idem = hashlib.sha1(f"{base}-{os.environ.get('GITHUB_RUN_ID', uuid.uuid4())}".encode()).hexdigest()
+        status, resp = chamar("POST", API, corpo, chave, {"Idempotency-Key": idem})
+    elif status == 422:
         sys.exit(1)
     print(status, json.dumps(resp, ensure_ascii=False)[:500])
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--checar":  # antes da voz: horário que já passou de outro dia falha aqui (ATRASADO)
+        with open(sys.argv[2], encoding="utf-8") as f:
+            ep_c = json.load(f)
+        if ep_c["post"].get("publicar") and os.environ.get("AGORA") != "1":
+            proximo_horario(ep_c["post"].get("horario", "19:30"), ep_c["post"].get("data"))
+        sys.exit(0)
     if sys.argv[1] == "--ja":  # a fábrica pergunta antes de gerar voz e vídeo: 0 = esta parte já tem post
         with open(sys.argv[2], encoding="utf-8") as f:
             ep_ja = json.load(f)
