@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-22T20:28+00:00",
+  "atualizado": "2026-12-22T18:05-03:00",
   "episodios": {
     "ultimo-onibus-parte-01": {
       "tiktok": {
@@ -192,6 +192,7 @@
           "code": "post_not_found",
           "message": "This post was removed from the platform, so it has no analytics."
         },
+        "removido": true,
         "retencao": null,
         "votos": {
           "APAGAR": 0,
@@ -232,6 +233,28 @@
         "segurado": true
       }
     ],
+    "wifi-do-302-parte-01": [
+      {
+        "post": "6b2add7962ec62b98abc82e6",
+        "quando": "2026-12-22T23:30:00.000Z",
+        "status": "scheduled",
+        "redes": {
+          "tiktok": "pending",
+          "youtube": "pending"
+        }
+      }
+    ],
+    "camera-da-sala-parte-01": [
+      {
+        "post": "6b2ade196e79bd358107f295",
+        "quando": "2026-12-22T23:00:00.000Z",
+        "status": "scheduled",
+        "redes": {
+          "tiktok": "pending",
+          "youtube": "pending"
+        }
+      }
+    ],
     "grupo-da-familia-parte-01": [
       {
         "post": "6b2adc3555d276933fd76460",
@@ -260,7 +283,8 @@
         "redes": {
           "tiktok": "published",
           "youtube": "published"
-        }
+        },
+        "substituido": true
       }
     ],
     "ultimo-onibus-parte-01": [
@@ -339,6 +363,6 @@
   "avisos": [
     "alerta-extremo-parte-02: post segurado 6b29844bf6e93fb3722c1947 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
     "o-1204-parte-02: post segurado 6b2983fa41789f5aa1aa5ea6 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
-    "nao-abre-parte-02 youtube: comentários não lidos (erro 404)"
+    "nao-abre-parte-02 youtube: post não encontrado na rede (provavelmente apagado)"
   ]
 }
