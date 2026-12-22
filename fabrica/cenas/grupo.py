@@ -866,7 +866,8 @@ class Cenario:
         de_eu = tela.get("de") == "eu"
         de_outro = "de" in tela and not de_eu
         T_DIG = 0.8
-        T_ENV = 0.2 + len(tela.get("texto", "")) / 26 + 0.25
+        # mensagem do meu número que eu não mandei: chega sozinha (sem eu digitar); só "sozinho" digita no meu teclado
+        T_ENV = (0.2 + len(tela.get("texto", "")) / 26 + 0.25) if sozinho else 0.12
         f, f_h, f_n = fonte("xb", 40), fonte("xb", 24), fonte("xb", 26)
         blocos = [("selo", "ONTEM")] + [(m, self._quebrar(d, m["texto"].split(), f, 540), False, 1.0) for m in HISTORICO]
         blocos.append(("selo", "HOJE"))

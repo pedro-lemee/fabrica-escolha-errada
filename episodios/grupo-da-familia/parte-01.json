@@ -20,10 +20,10 @@
         "texto": "não deixa ele entrar",
         "hora": "04:00"
       },
-      "texto": "Três da manhã. No grupo da família, chegou mensagem do meu número.",
+      "texto": "Três da manhã. Meu número mandou no grupo: não deixa ele entrar.",
       "destaque": [
-        "meu",
-        "número."
+        "número",
+        "entrar."
       ],
       "tom": "[uncertain]"
     },
@@ -102,11 +102,11 @@
       "plano": "sala",
       "relogio": "03:02",
       "bpm": 126,
-      "texto": "Meus pais moram a cinco horas. A reserva fica comigo.",
+      "texto": "Meus pais moram a cinco horas. A chave do pai fica comigo.",
       "destaque": [
         "cinco",
         "horas.",
-        "reserva"
+        "chave"
       ],
       "tom": "[anxious][whispering]"
     },
@@ -142,7 +142,7 @@
       "bpm": 140,
       "tela": {
         "de": "eu",
-        "texto": "mãe, ele leu seu áudio. ele tá indo aí",
+        "texto": "mãe, ele leu seu áudio. depois daqui ele vai aí",
         "hora": "04:00",
         "sozinho": true
       },
@@ -174,10 +174,10 @@
       "gancho_vazio": true,
       "bpm": 148,
       "sfx": "clique",
-      "texto": "Uma chave girou na fechadura. A reserva, que ficava aqui dentro.",
+      "texto": "Uma chave girou na fechadura. A do pai, que ficava aqui dentro.",
       "destaque": [
         "chave",
-        "aqui",
+        "pai,",
         "dentro."
       ],
       "tom": "[scared][panting]"
@@ -190,7 +190,7 @@
       "sfx": "vibra",
       "tela": {
         "de": "eu",
-        "texto": "não é ele na porta. ele já tá aí dentro",
+        "texto": "não é ele na porta. ele já tá aqui dentro",
         "hora": "04:00"
       },
       "texto": "E chegou outra mensagem do meu número.",
