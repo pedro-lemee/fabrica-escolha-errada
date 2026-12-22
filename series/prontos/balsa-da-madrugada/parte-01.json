@@ -1,0 +1,279 @@
+{
+  "serie": "balsa-da-madrugada",
+  "titulo_serie": "Balsa da Madrugada",
+  "parte": 1,
+  "cenario": "balsa",
+  "vozes": {
+    "narrador": "m-fish",
+    "porto": "f-fish-madura",
+    "marinheiro": "m-fish-radio"
+  },
+  "medidor": {
+    "rotulo": "MARGEM",
+    "unidade": "m",
+    "inicio": 820,
+    "perigo": 200
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "conves",
+      "marinheiro": "longe",
+      "relogio": "00:40",
+      "bpm": 96,
+      "sfx": "clique",
+      "medidor": 790,
+      "texto": "Meia-noite e quarenta. Última balsa. O marinheiro contou doze. Eu contei treze.",
+      "destaque": [
+        "doze.",
+        "treze."
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "cabine",
+      "contador": 12,
+      "bpm": 100,
+      "medidor": 760,
+      "texto": "O painel da catraca dizia doze. Eu contei de novo. Treze.",
+      "destaque": [
+        "doze.",
+        "Treze."
+      ],
+      "tom": "[uncertain]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "conves",
+      "marinheiro": "meio",
+      "bpm": 102,
+      "medidor": 720,
+      "texto": "Doze pessoas sentadas nos bancos. E eu, de pé, na grade.",
+      "destaque": [
+        "Doze",
+        "eu,"
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "porto",
+      "plano": "cabine",
+      "bpm": 104,
+      "sfx": "estatica",
+      "medidor": 680,
+      "texto": "Balsa Três, a catraca marcou doze. Doze embarcaram. Confirma?",
+      "destaque": [
+        "doze."
+      ],
+      "tom": "[calm]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "marinheiro",
+      "plano": "conves",
+      "marinheiro": "meio",
+      "expressao": "medo",
+      "bpm": 106,
+      "medidor": 640,
+      "texto": "Confirmo, porto. Doze. Contei duas vezes.",
+      "destaque": [
+        "Doze."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "banco",
+      "bpm": 112,
+      "medidor": 600,
+      "texto": "Aí eu olhei pro meu banco. Tinha alguém sentado nele.",
+      "destaque": [
+        "meu",
+        "banco."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "banco",
+      "bpm": 116,
+      "medidor": 560,
+      "texto": "Encharcado. Pingando água do rio. E ninguém embarcou molhado.",
+      "destaque": [
+        "Encharcado.",
+        "molhado."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "banco",
+      "close": true,
+      "bpm": 118,
+      "medidor": 520,
+      "texto": "No colete velho dele tava escrito: Balsa Três. Noventa e sete.",
+      "destaque": [
+        "Noventa",
+        "sete."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "conves",
+      "marinheiro": "meio",
+      "bpm": 124,
+      "medidor": 470,
+      "texto": "O marinheiro contou de novo. Passou por mim... e não me contou.",
+      "destaque": [
+        "não",
+        "me",
+        "contou."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "bilhete",
+      "bpm": 128,
+      "sfx": "clique",
+      "medidor": 420,
+      "texto": "Eu olhei meu bilhete da catraca. Passageiro número treze.",
+      "destaque": [
+        "treze."
+      ],
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "porto",
+      "plano": "cabine",
+      "bpm": 132,
+      "sfx": "estatica",
+      "medidor": 370,
+      "texto": "Balsa Três, na neblina, a balsa só chega com quem saiu.",
+      "destaque": [
+        "só",
+        "chega"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "rio",
+      "bpm": 136,
+      "medidor": 300,
+      "texto": "A luz da outra margem apareceu. Faltavam trezentos metros.",
+      "destaque": [
+        "trezentos",
+        "metros."
+      ],
+      "tom": "[anxious][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cabine",
+      "contador": 13,
+      "vazio": true,
+      "bpm": 142,
+      "sfx": "susto",
+      "medidor": 250,
+      "texto": "Aí o painel pulou pra treze. E o meu banco ficou vazio.",
+      "destaque": [
+        "treze.",
+        "vazio."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "conves",
+      "pegadas": true,
+      "bpm": 146,
+      "medidor": 200,
+      "texto": "Pegadas molhadas no corredor. Vindo até mim. Sem ninguém.",
+      "destaque": [
+        "Pegadas",
+        "mim."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "marinheiro",
+      "plano": "conves",
+      "marinheiro": "perto",
+      "lanterna": true,
+      "expressao": "raiva",
+      "bpm": 152,
+      "medidor": 160,
+      "texto": "Você aí. Você não passou na catraca. Quem é você?",
+      "destaque": [
+        "Quem",
+        "você?"
+      ],
+      "tom": "[anxious][shouting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "PULAR",
+      "risco": "no rio escuro, a 150 metros"
+    },
+    "b": {
+      "palavra": "MOSTRAR",
+      "risco": "o bilhete que diz treze"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "0h40, última balsa. O marinheiro conta 12 passageiros. Você conta 13.\nO rádio confirma: embarcaram 12. E o 13º, encharcado, tá sentado no seu banco.\n\nVocê decide a Parte 2: comenta PULAR ou MOSTRAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Última balsa, 0h40: embarcaram 12. Eu contei 13 🚢 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: PULAR ou MOSTRAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "AAAA-MM-DD",
+    "horario": "HH:MM",
+    "tags_youtube": [
+      "balsa",
+      "rio",
+      "travessia"
+    ],
+    "capa_texto": [
+      "Embarcaram 12.",
+      "EU CONTEI 13",
+      "e ele tava no meu banco"
+    ],
+    "capa_segundo": 28,
+    "hashtags_historia": [
+      "balsa",
+      "rio"
+    ]
+  },
+  "personagens": {
+    "porto": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "RÁDIO · PORTO",
+      "efeito": "radio"
+    },
+    "marinheiro": {
+      "cor_legenda": [
+        255,
+        150,
+        90
+      ],
+      "etiqueta": "MARINHEIRO"
+    }
+  },
+  "velocidade": 1.05
+}
