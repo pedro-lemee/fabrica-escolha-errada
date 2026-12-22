@@ -1,0 +1,301 @@
+{
+  "serie": "rodoviaria",
+  "titulo_serie": "Rodoviária",
+  "parte": 1,
+  "cenario": "rodoviaria",
+  "vozes": {
+    "narrador": "m-fish",
+    "nilza": "f-fish-madura",
+    "katia": "f-fish"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "guiche",
+      "impressora": true,
+      "nilza": "sorri",
+      "relogio": "02:01",
+      "bpm": 94,
+      "sfx": "clique",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.62
+      ],
+      "texto": "Duas da manhã. Não comprei passagem. Saiu uma com meu nome.",
+      "destaque": [
+        "meu",
+        "nome."
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "painel",
+      "bpm": 98,
+      "texto": "Destino: nenhum. Plataforma nove. Aqui só tem oito.",
+      "destaque": [
+        "nenhum.",
+        "nove.",
+        "oito."
+      ],
+      "tom": "[uncertain]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "nilza",
+      "plano": "guiche",
+      "nilza": "sorri",
+      "relogio": "02:02",
+      "bpm": 100,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Última do dia, meu bem. Duas e dez.",
+      "destaque": [
+        "Duas",
+        "dez."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "passagem",
+      "data": true,
+      "relogio": "02:03",
+      "bpm": 104,
+      "camera": "detalhe",
+      "foco": [
+        0.45,
+        0.47
+      ],
+      "texto": "Data da viagem: hoje. De noventa e quatro.",
+      "destaque": [
+        "noventa",
+        "quatro."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "katia",
+      "plano": "lanchonete",
+      "porta": true,
+      "bpm": 106,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.42
+      ],
+      "texto": "Moço, larga isso. Não segura isso na mão.",
+      "destaque": [
+        "larga",
+        "mão."
+      ],
+      "tom": "[worried][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "portao",
+      "motor": true,
+      "relogio": "02:04",
+      "bpm": 110,
+      "sfx": "freio",
+      "camera": "geral",
+      "texto": "Lá no fundo, um ônibus ligou o motor.",
+      "destaque": [
+        "ligou",
+        "motor."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "saguao",
+      "fechado": true,
+      "bpm": 112,
+      "cortavel": true,
+      "texto": "Voltei no guichê. Fechado. O saguão inteiro, vazio.",
+      "destaque": [
+        "Fechado."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "guardavolumes",
+      "armario": true,
+      "relogio": "02:05",
+      "bpm": 116,
+      "sfx": "clique",
+      "cortavel": true,
+      "camera": "detalhe",
+      "foco": [
+        0.33,
+        0.47
+      ],
+      "texto": "Aí o armário nove abriu. Sozinho.",
+      "destaque": [
+        "nove",
+        "Sozinho."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "guardavolumes",
+      "armario": true,
+      "etiqueta": true,
+      "bpm": 120,
+      "camera": "leve",
+      "texto": "Uma mala velha. Na etiqueta, meu nome. Na minha letra.",
+      "destaque": [
+        "minha",
+        "letra."
+      ],
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "banheiro",
+      "fila": true,
+      "relogio": "02:07",
+      "bpm": 126,
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.3
+      ],
+      "texto": "No espelho, atrás de mim... uma fila. Todos de mala.",
+      "destaque": [
+        "fila.",
+        "mala."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "plataformas",
+      "nove": true,
+      "relogio": "02:08",
+      "bpm": 132,
+      "bob_hz": 1.2,
+      "camera": "desce",
+      "foco": [
+        0.52,
+        0.42
+      ],
+      "texto": "Depois da plataforma oito... agora tinha uma nove.",
+      "destaque": [
+        "nove."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "plataforma9",
+      "bpm": 138,
+      "camera": "pan-dir",
+      "texto": "Luz de antigamente. Um ônibus parado, de porta aberta.",
+      "destaque": [
+        "porta",
+        "aberta."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "passagem",
+      "verso": true,
+      "relogio": "02:09",
+      "bpm": 144,
+      "sfx": "clique",
+      "camera": "leve",
+      "texto": "No verso: transferida. Dona anterior: Nilza. A do guichê.",
+      "destaque": [
+        "transferida.",
+        "Nilza."
+      ],
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "nilza",
+      "plano": "ombro",
+      "nilza": true,
+      "bpm": 150,
+      "camera": "close",
+      "foco": [
+        0.7,
+        0.45
+      ],
+      "texto": "Embarca, meu bem. Senão quem fica aqui é você.",
+      "destaque": [
+        "fica",
+        "você."
+      ],
+      "tom": "[whispering][calm]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "EMBARCAR",
+      "risco": "pra um destino que não existe"
+    },
+    "b": {
+      "palavra": "RASGAR",
+      "risco": "e ficar no lugar dela"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "2h, rodoviária vazia. Você não comprou passagem nenhuma, mas a do guichê sai com o seu nome.\nDestino: NENHUM. Plataforma 9. A rodoviária só tem 8.\n\nVocê decide a Parte 2: comenta EMBARCAR ou RASGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "2h na rodoviária: a passagem saiu com meu nome. Destino: NENHUM 🎫 | Parte 1",
+    "comentario_fixado": "Escreve sua escolha: EMBARCAR ou RASGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-23",
+    "horario": "12:30",
+    "tags_youtube": [
+      "rodoviaria",
+      "passagem",
+      "plataforma"
+    ],
+    "capa_texto": [
+      "Não comprei passagem.",
+      "SAIU COM MEU NOME",
+      "destino: nenhum"
+    ],
+    "capa_segundo": 0,
+    "hashtags_historia": [
+      "rodoviaria",
+      "passagem"
+    ]
+  },
+  "personagens": {
+    "nilza": {
+      "cor_legenda": [
+        255,
+        150,
+        200
+      ],
+      "etiqueta": "DONA NILZA · GUICHÊ 7"
+    },
+    "katia": {
+      "cor_legenda": [
+        255,
+        196,
+        120
+      ],
+      "etiqueta": "MOÇA DA LANCHONETE"
+    }
+  },
+  "velocidade": 1.05
+}
