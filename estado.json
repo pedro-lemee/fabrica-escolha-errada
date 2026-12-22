@@ -24,6 +24,16 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 3,
+          "publicada": "2026-12-22T19:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ]
     },
@@ -50,7 +60,8 @@
           "views": {},
           "votos": {}
         }
-      ]
+      ],
+      "nota": "Parte 2 segurada no Zernio e reagendada por outra sessão para 28/dez 12:00; não escrever Parte 3 antes dela sair."
     },
     {
       "serie": "o-1204",
@@ -75,7 +86,8 @@
           "views": {},
           "votos": {}
         }
-      ]
+      ],
+      "nota": "Parte 2 segurada no Zernio e reagendada por outra sessão para 28/dez 12:00; não escrever Parte 3 antes dela sair."
     },
     {
       "serie": "ultimo-onibus",

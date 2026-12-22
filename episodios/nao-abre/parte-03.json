@@ -1,0 +1,236 @@
+{
+  "serie": "nao-abre",
+  "titulo_serie": "Não Abre",
+  "cenario": "quarto",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "parte": 3,
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "celular",
+      "relogio": "03:16",
+      "sfx": "vibra",
+      "bpm": 140,
+      "texto": "Apertei o botão. A tela apagou, e o quarto afundou no escuro.",
+      "destaque": [
+        "apagou,",
+        "escuro."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "quarto",
+      "voz": "mae",
+      "sombra": false,
+      "sfx": "susto",
+      "bpm": 128,
+      "texto": "Por que apagou a luz, filho? Eu só quero conversar.",
+      "destaque": [
+        "apagou",
+        "conversar."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 134,
+      "texto": "Vinha do canto do quarto. Perto demais da minha cama.",
+      "destaque": [
+        "canto",
+        "cama."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "Ela só vê o que tem tela acesa. Fica no escuro."
+      },
+      "bpm": 130,
+      "texto": "Meu celular vibrou no bolso. Eu não tirei.",
+      "destaque": [
+        "vibrou",
+        "bolso."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 120,
+      "texto": "Então era isso. No escuro, ela não me via.",
+      "destaque": [
+        "escuro,",
+        "não",
+        "via."
+      ],
+      "tom": "[sighing][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "quarto",
+      "voz": "mae",
+      "sombra": false,
+      "bpm": 126,
+      "texto": "Acende, filho... Tô com medo. Eu juro que sou eu.",
+      "destaque": [
+        "Acende,",
+        "medo.",
+        "sou",
+        "eu."
+      ],
+      "tom": "[sad][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "fresta",
+      "bpm": 136,
+      "texto": "A voz parou de vir do canto. Eu ouvi o colchão ranger.",
+      "destaque": [
+        "parou",
+        "ranger."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "sfx": "susto",
+      "bpm": 142,
+      "texto": "Alguém sentou na ponta da minha cama. Eu não mexi um dedo.",
+      "destaque": [
+        "sentou",
+        "cama.",
+        "dedo."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "celular",
+      "relogio": "03:19",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "NÃO ACENDE. Aquela voz não é"
+      },
+      "bpm": 148,
+      "texto": "O meu celular acendeu sozinho. Na minha mão, sem eu tocar.",
+      "destaque": [
+        "acendeu",
+        "sozinho."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "bpm": 152,
+      "texto": "A luz da tela mostrou o teto. Uma grade aberta, em cima da cama.",
+      "destaque": [
+        "grade",
+        "aberta,",
+        "cama."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto",
+      "sfx": "susto",
+      "bpm": 156,
+      "texto": "E de dentro dela, uma respiração. Lenta. Igual à da minha mãe.",
+      "destaque": [
+        "respiração.",
+        "minha",
+        "mãe."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "celular",
+      "bpm": 158,
+      "texto": "Tampar a grade era chegar perto dela. Sair, abrir a porta de novo.",
+      "destaque": [
+        "Tampar",
+        "Sair,",
+        "porta"
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "TAMPAR",
+      "risco": "a grade, com ela do outro lado"
+    },
+    "b": {
+      "palavra": "SAIR",
+      "risco": "do quarto, deixando a porta aberta"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você apagou a tela. No escuro, ela não te vê, mas alguém sentou na ponta da sua cama.\nE tem uma grade aberta no teto, respirando igual à sua mãe.\n\nVocê decide a Parte 4: comenta TAMPAR ou SAIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Apaguei a luz às 3h16... e alguém sentou na minha cama 😨 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: TAMPAR ou SAIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "19:00",
+    "data": "2026-12-22",
+    "tags_youtube": [
+      "mae",
+      "porta",
+      "3 da manha"
+    ],
+    "capa_texto": [
+      "Alguém sentou",
+      "na sua cama",
+      "no escuro"
+    ],
+    "capa_segundo": 40,
+    "hashtags_historia": [
+      "madrugada",
+      "batidanaporta"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "ATRÁS DA PORTA"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "APAGAR",
+        "risco": "a tela e ficar no escuro"
+      },
+      "b": {
+        "palavra": "LIGAR",
+        "risco": "pra mãe, e tudo toca alto"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a"
+  }
+}
