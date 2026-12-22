@@ -356,7 +356,7 @@
       "ameaca": "funcionario-que-nao-existe",
       "tela": "cupom-fiscal-e-alto-falante",
       "cenario": "supermercado",
-      "relacao": "desconhecido",
+      "relacao": "funcionario-do-lugar",
       "estrutura": "preso-num-lugar-fechando"
     },
     {
@@ -412,7 +412,7 @@
       "ameaca": "viagem-sem-volta",
       "tela": "painel-de-partidas",
       "cenario": "rodoviaria",
-      "relacao": "desconhecido",
+      "relacao": "estranhos-em-publico",
       "estrutura": "embarcar-ou-nao"
     },
     {
