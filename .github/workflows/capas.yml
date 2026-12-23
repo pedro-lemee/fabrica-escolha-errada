@@ -35,10 +35,17 @@ jobs:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: |
           curl -sL --max-time 60 https://docs.zernio.com/llms-full.txt -o /tmp/doc.txt
-          for termo in thumbnail videoCoverTimestampMs coverImage "custom cover" "edit a published" "published post" "updatePost" "customMedia"; do
-            echo "======== $termo"
-            grep -n -i -B2 -A6 "$termo" /tmp/doc.txt | grep -i -E "youtube|tiktok|thumbnail|cover|publish|edit|patch|update|customMedia|only|not|cannot|supported" | cut -c1-260 | head -40
-          done
+          python3 - <<'PY'
+          import re
+          t = open("/tmp/doc.txt", encoding="utf-8", errors="ignore").read()
+          def trecho(pad, antes=200, depois=2600, n=3):
+              for m in list(re.finditer(pad, t))[:n]:
+                  print("-------", pad, m.start()); print(t[max(0, m.start() - antes): m.start() + depois]); print()
+          trecho(r"(?m)^#+ Video cover", 50, 3000, 2)
+          trecho(r"(?m)^# Update post metadata", 50, 5000, 1)
+          trecho(r"update-metadata", 300, 1200, 6)
+          trecho(r"(?m)^#+ (Custom )?[Tt]humbnail", 50, 1800, 6)
+          PY
           python3 - <<'PY'
           import json, os, urllib.request
           H = {"Authorization": "Bearer " + os.environ["ZERNIO_API_KEY"]}
