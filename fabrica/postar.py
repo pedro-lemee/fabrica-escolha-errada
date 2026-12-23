@@ -104,8 +104,7 @@ def montar_corpo(ep, url, contas, capa=None, capa_ms=None):
             "containsSyntheticMedia": False,  # animação fictícia, sem pessoa real (decisão do Pedro, 21/dez)
             "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR",
             "categoryId": "24",  # Entretenimento
-            "tags": hashtags.tags_youtube(ep),
-            **({"thumbnailUrl": capa} if capa else {})}})
+            "tags": hashtags.tags_youtube(ep)}})
     # legenda própria por rede, com as hashtags da estratégia (fabrica/hashtags.py); sem crédito de voz
     for p in plataformas:
         p["customContent"] = hashtags.legenda(ep, p["platform"])
@@ -114,7 +113,8 @@ def montar_corpo(ep, url, contas, capa=None, capa_ms=None):
         "scheduledFor": proximo_horario(post.get("horario", "19:30"), post.get("data"))}
     return {
         "content": legenda,
-        "mediaItems": [{"type": "video", "url": url, "mimeType": "video/mp4"}],
+        # capa do YouTube: "thumbnail" no item de vídeo (o YouTube só aplica em canal verificado por telefone)
+        "mediaItems": [{"type": "video", "url": url, "mimeType": "video/mp4", **({"thumbnail": capa} if capa else {})}],
         "platforms": plataformas,
         **quando,
         "timezone": "America/Sao_Paulo",

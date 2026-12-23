@@ -62,23 +62,39 @@ jobs:
           IDS: ${{ inputs.ids }}
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, urllib.request, urllib.error
+          import json, os, re, subprocess, time, uuid, urllib.request, urllib.error
+          import datetime as dt
           from fabrica import capa, postar
           from fabrica.metricas import paginas
           chave = os.environ["ZERNIO_API_KEY"]
-          H = {"Authorization": "Bearer " + chave, "Content-Type": "application/json"}
-          def api(metodo, caminho, corpo=None):
-              r = urllib.request.Request("https://api.zernio.com/v2" + caminho, method=metodo, headers=H,
+          contas = json.load(open("contas.json"))
+          def api(metodo, caminho, corpo=None, idem=False):
+              cab = {"Authorization": "Bearer " + chave, "Content-Type": "application/json"}
+              if idem:
+                  cab["Idempotency-Key"] = str(uuid.uuid4())
+              r = urllib.request.Request("https://api.zernio.com/v2" + caminho, method=metodo, headers=cab,
                                          data=json.dumps(corpo).encode() if corpo is not None else None)
               try:
-                  with urllib.request.urlopen(r, timeout=120) as x:
+                  with urllib.request.urlopen(r, timeout=180) as x:
                       return x.status, json.loads(x.read().decode() or "{}")
               except urllib.error.HTTPError as e:
-                  return e.code, {"erro": e.read().decode()[:400]}
+                  return e.code, {"erro": e.read().decode()[:500]}
+          def esperar_job(r):
+              job = (r.get("job") or {}).get("id") or r.get("jobId") or (r.get("id") if r.get("status") in ("queued", "running", "pending") else None)
+              for _ in range(40):
+                  if not job:
+                      return r
+                  st, j = api("GET", f"/jobs/{job}")
+                  j = j.get("job", j)
+                  if j.get("status") in ("succeeded", "failed", "completed", "error"):
+                      return j
+                  time.sleep(6)
+              return {"status": "sem resposta", "job": job}
           posts = []
           for st, r in paginas("/posts", chave, limit=100):
               posts += r.get("posts", r.get("data", []))
           ids = os.environ.get("IDS", "").split()
+          agora = dt.datetime.now(dt.timezone.utc)
           os.makedirs("saida", exist_ok=True)
           for p in posts:
               pid = p.get("_id") or p.get("id")
@@ -87,37 +103,35 @@ jobs:
               m = re.fullmatch(r"(.+)-parte-(\d+)", p.get("externalId") or "")
               arq = f"episodios/{m.group(1)}/parte-{int(m.group(2)):02d}.json" if m else ""
               if not os.path.isfile(arq):
-                  print(pid, p.get("externalId"), "sem episódio no repositório; pulado"); continue
+                  print(pid, p.get("externalId"), "→ sem episódio no repositório (arquivado); pulado"); continue
               ep = json.load(open(arq, encoding="utf-8"))
               nome = f"{ep['serie']}-parte-{ep['parte']:02d}"
+              redes = sorted(pl.get("platform") for pl in p.get("platforms", []))
+              quando = dt.datetime.fromisoformat((p.get("scheduledFor") or "1970-01-01T00:00:00Z").replace("Z", "+00:00"))
+              if p.get("status") == "scheduled" and quando > agora + dt.timedelta(days=60):
+                  print(pid, nome, "→ segurado (sai só em", p.get("scheduledFor"), "); pulado"); continue
               jpg = capa.gerar(ep, None, f"saida/{nome}.jpg")
               url_capa = postar.subir_video(jpg, chave, "image/jpeg")
-              redes = {pl.get("platform"): pl for pl in p.get("platforms", [])}
               if p.get("status") == "scheduled":
+                  if quando < agora + dt.timedelta(minutes=25):
+                      print(pid, nome, "→ sai em menos de 25 min; pulado"); continue
                   mp4 = f"saida/{nome}.mp4"
                   subprocess.run(["gh", "release", "download", nome, "-p", "*.mp4", "-O", mp4, "--clobber"], check=True)
                   mp4b, ms = capa.anexar_capa(mp4, jpg, f"saida/{nome}-com-capa.mp4")
                   url_video = postar.subir_video(mp4b, chave)
-                  plats = []
-                  for rede, pl in redes.items():
-                      o = dict(pl.get("platformOptions") or {})
-                      if rede == "tiktok":
-                          o["videoCoverTimestampMs"] = ms
-                      if rede == "youtube":
-                          o["thumbnailUrl"] = url_capa
-                      plats.append({"platform": rede, "accountId": pl.get("accountId") or (pl.get("account") or {}).get("_id"),
-                                    "platformOptions": o, **({"customContent": pl["customContent"]} if pl.get("customContent") else {})})
-                  st, r = api("PATCH", f"/posts/{pid}", {"mediaItems": [{"type": "video", "url": url_video, "mimeType": "video/mp4"}],
-                                                         "platforms": plats})
-                  q = r.get("post", r)
-                  print(pid, nome, "agendado →", st, json.dumps({x.get("platform"): {k: (x.get("platformOptions") or {}).get(k) for k in ("thumbnailUrl", "videoCoverTimestampMs")} for x in q.get("platforms", [])})[:400], r.get("erro", ""))
-              elif p.get("status") == "published" and "youtube" in redes:
-                  pl = redes["youtube"]
-                  o = dict(pl.get("platformOptions") or {}); o["thumbnailUrl"] = url_capa
-                  st, r = api("PATCH", f"/posts/{pid}", {"platforms": [{"platform": "youtube", "accountId": pl.get("accountId") or (pl.get("account") or {}).get("_id"), "platformOptions": o}]})
-                  print(pid, nome, "publicado/youtube →", st, json.dumps(r)[:400])
+                  ep["post"]["redes"] = redes
+                  ep["post"].pop("data", None)  # o horário fica o que já está agendado (não vai no PATCH)
+                  corpo = postar.montar_corpo(ep, url_video, contas, url_capa, ms)
+                  st, r = api("PATCH", f"/posts/{pid}", {"mediaItems": corpo["mediaItems"], "platforms": corpo["platforms"]})
+                  r2 = esperar_job(r) if st in (200, 202) else r
+                  print(pid, nome, "agendado →", st, json.dumps(r2, ensure_ascii=False)[:500])
+              elif p.get("status") in ("published", "partial"):
+                  if "youtube" in redes:
+                      st, r = api("POST", f"/posts/{pid}/edits", {"platform": "youtube", "thumbnailUrl": url_capa}, idem=True)
+                      r2 = esperar_job(r) if st in (200, 202) else r
+                      print(pid, nome, "publicado/youtube →", st, json.dumps(r2, ensure_ascii=False)[:500])
                   if "tiktok" in redes:
-                      print(pid, nome, "publicado/tiktok → a API do TikTok não permite trocar a capa de vídeo publicado")
+                      print(pid, nome, "publicado/tiktok → o TikTok não deixa trocar a capa de vídeo publicado (Zernio: edição só de texto)")
               else:
-                  print(pid, nome, "status", p.get("status"), sorted(redes), "→ nada a fazer")
+                  print(pid, nome, "status", p.get("status"), "→ nada a fazer")
           PY
