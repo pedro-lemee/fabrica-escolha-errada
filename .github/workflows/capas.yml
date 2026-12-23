@@ -41,10 +41,9 @@ jobs:
           def trecho(pad, antes=200, depois=2600, n=3):
               for m in list(re.finditer(pad, t))[:n]:
                   print("-------", pad, m.start()); print(t[max(0, m.start() - antes): m.start() + depois]); print()
-          trecho(r"(?m)^#+ Video cover", 50, 3000, 2)
-          trecho(r"(?m)^# Update post metadata", 50, 5000, 1)
-          trecho(r"update-metadata", 300, 1200, 6)
-          trecho(r"(?m)^#+ (Custom )?[Tt]humbnail", 50, 1800, 6)
+          trecho(r"Update post metadata", 100, 3500, 3)
+          trecho(r"youtube-videos/\{videoId\}/edits", 600, 1500, 4)
+          trecho(r"(?i)thumbnailUrl", 400, 500, 12)
           PY
           python3 - <<'PY'
           import json, os, urllib.request
