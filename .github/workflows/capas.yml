@@ -127,7 +127,7 @@ jobs:
                   print(pid, nome, "agendado →", st, json.dumps(r2, ensure_ascii=False)[:500])
               elif p.get("status") in ("published", "partial"):
                   if "youtube" in redes:
-                      st, r = api("POST", f"/posts/{pid}/edits", {"platform": "youtube", "thumbnailUrl": url_capa}, idem=True)
+                      st, r = api("POST", f"/posts/{pid}/edits", {"platform": "youtube", "platformOptions": {"thumbnailUrl": url_capa}}, idem=True)
                       r2 = esperar_job(r) if st in (200, 202) else r
                       print(pid, nome, "publicado/youtube →", st, json.dumps(r2, ensure_ascii=False)[:500])
                   if "tiktok" in redes:
