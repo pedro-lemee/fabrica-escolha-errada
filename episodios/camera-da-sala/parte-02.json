@@ -1,0 +1,222 @@
+{
+  "serie": "camera-da-sala",
+  "titulo_serie": "Câmera da Sala",
+  "parte": 2,
+  "cenario": "sala",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "camera",
+      "relogio": "23:59",
+      "sfx": "susto",
+      "bpm": 138,
+      "texto": "Puxei o fio. A luz vermelha da câmera apagou.",
+      "destaque": [
+        "Puxei",
+        "apagou."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sofa",
+      "afunda": true,
+      "frio": true,
+      "bpm": 134,
+      "texto": "Mas a almofada continuou afundando. Sem lente, só o peso.",
+      "destaque": [
+        "continuou",
+        "peso."
+      ],
+      "tom": "[scared][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "narra",
+      "plano": "area_servico",
+      "disjuntor": true,
+      "bpm": 140,
+      "texto": "Puxei o disjuntor da casa. Breu. Só a internet seguiu piscando.",
+      "destaque": [
+        "disjuntor",
+        "Breu."
+      ],
+      "tom": "[panting][anxious]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "sfx": "vibra",
+      "tela": {
+        "de": "app",
+        "texto": "Nova câmera: CAM 02 · QUARTO DA MÃE"
+      },
+      "bpm": 140,
+      "texto": "E o app abriu sozinho no meu celular.",
+      "destaque": [
+        "abriu",
+        "sozinho"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cam_quarto",
+      "pose": "deitada",
+      "bpm": 142,
+      "texto": "Alguém deitada na cama da minha mãe. De camisola.",
+      "destaque": [
+        "deitada",
+        "camisola."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta_quarto",
+      "bpm": 144,
+      "texto": "Corri pro quarto dela. A porta tava trancada. Por dentro.",
+      "destaque": [
+        "trancada.",
+        "dentro."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cam_quarto",
+      "pose": "sentada",
+      "sfx": "susto",
+      "bpm": 148,
+      "texto": "Aí ela sentou na cama. E olhou direto pra câmera.",
+      "destaque": [
+        "sentou",
+        "olhou"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "sfx": "vibra",
+      "tela": {
+        "de": "app",
+        "texto": "Chamada: Mãe"
+      },
+      "bpm": 150,
+      "texto": "Meu celular tocou. Era a minha mãe. Chamando.",
+      "destaque": [
+        "tocou.",
+        "Chamando."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "cam_cozinha",
+      "hora_cam": "03:12",
+      "data_cam": "14/03",
+      "gravacao": true,
+      "bpm": 152,
+      "texto": "No app, uma aba nova. Gravações. Desde março.",
+      "destaque": [
+        "Gravações.",
+        "março."
+      ],
+      "tom": "[nervous][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "narra",
+      "plano": "app",
+      "bpm": 156,
+      "texto": "Atender era ouvir uma voz que eu não sabia de quem era.",
+      "destaque": [
+        "Atender",
+        "voz"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "app",
+      "bpm": 158,
+      "texto": "Olhar as gravações era ficar sem a minha mãe na linha.",
+      "destaque": [
+        "Olhar",
+        "gravações"
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ATENDER",
+      "risco": "sem saber quem tá na linha"
+    },
+    "b": {
+      "palavra": "OLHAR",
+      "risco": "as gravações, e a mãe toca sem resposta"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você desligou a câmera. O sofá continuou afundando, e o app abriu uma câmera nova: alguém deitada na cama da sua mãe.\nAgora a Mãe tá ligando. Ou parece que é a Mãe.\n\nVocê decide a Parte 3: comenta ATENDER ou OLHAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Desliguei a câmera... e o app abriu outra: alguém deitada na cama da minha mãe 📹 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: ATENDER ou OLHAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "19:30",
+    "data": "2026-12-23",
+    "tags_youtube": [
+      "camera de seguranca",
+      "sofa",
+      "mae"
+    ],
+    "titulo_capa": "Deitada na cama dela",
+    "capa_segundo": 28,
+    "hashtags_historia": [
+      "cameradeseguranca",
+      "sala"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        196,
+        170,
+        255
+      ],
+      "etiqueta": "CÂMERA · MÃE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "LEVANTAR",
+        "risco": "fazer o que a voz mandou"
+      },
+      "b": {
+        "palavra": "DESLIGAR",
+        "risco": "a câmera e não ver ela"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

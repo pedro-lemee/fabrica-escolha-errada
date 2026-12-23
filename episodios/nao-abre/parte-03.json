@@ -1,0 +1,204 @@
+{
+  "serie": "nao-abre",
+  "titulo_serie": "Não Abre",
+  "cenario": "quarto",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "parte": 3,
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "celular",
+      "relogio": "03:17",
+      "sfx": "vibra",
+      "bpm": 138,
+      "texto": "Liguei pra minha mãe. E no corredor, um celular tocou. Alto.",
+      "destaque": [
+        "Liguei",
+        "tocou."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "corredor",
+      "bpm": 134,
+      "texto": "No corredor, a minha voz parou de falar.",
+      "destaque": [
+        "minha",
+        "parou"
+      ],
+      "tom": "[scared][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "banheiro",
+      "voz": "mae",
+      "relogio": "03:18",
+      "bpm": 136,
+      "texto": "Filho... não fala alto. Ela tá colada na porta do banheiro.",
+      "destaque": [
+        "colada",
+        "banheiro."
+      ],
+      "tom": "[whispering][scared]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "A tela do seu celular tá acesa. Ela tá te vendo daí."
+      },
+      "bpm": 142,
+      "texto": "Aí minha mãe me mandou uma mensagem. Em plena ligação.",
+      "destaque": [
+        "mensagem."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto",
+      "sfx": "susto",
+      "bpm": 150,
+      "texto": "Ouvi o colchão ranger. Alguém sentou na ponta da cama.",
+      "destaque": [
+        "colchão",
+        "sentou"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "porta",
+      "voz": "mae",
+      "sombra": false,
+      "bpm": 148,
+      "texto": "Filho... por que você ligou pra ela? Sou eu aqui.",
+      "destaque": [
+        "ligou",
+        "Sou",
+        "eu"
+      ],
+      "tom": "[soft tone][calm]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "tela_apagada",
+      "sfx": "susto",
+      "bpm": 152,
+      "texto": "O meu celular apagou sozinho. E acendeu de novo, virado pro teto.",
+      "destaque": [
+        "apagou",
+        "teto."
+      ],
+      "tom": "[surprised][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "duto",
+      "bpm": 154,
+      "texto": "E na luz da tela, eu vi. A grade do duto, aberta, em cima da cama.",
+      "destaque": [
+        "grade",
+        "aberta,"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "duto",
+      "sfx": "susto",
+      "bpm": 156,
+      "texto": "Lá de dentro, uma respiração lenta. Igual à da minha mãe.",
+      "destaque": [
+        "respiração",
+        "minha",
+        "mãe."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "celular",
+      "bpm": 158,
+      "texto": "Tampar a grade era chegar perto dela. Sair, abrir a porta.",
+      "destaque": [
+        "Tampar",
+        "Sair,"
+      ],
+      "tom": "[scared][gasping]",
+      "cortavel": true
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "TAMPAR",
+      "risco": "a grade, chegando perto dela"
+    },
+    "b": {
+      "palavra": "SAIR",
+      "risco": "do quarto, abrindo a porta"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você ligou pra sua mãe. O celular dela tocou no corredor, e a voz que imitava você calou.\nMas agora tem alguém sentado na ponta da sua cama, e uma grade aberta no teto respirando igual à sua mãe.\n\nVocê decide a Parte 4: comenta TAMPAR ou SAIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Liguei pra minha mãe às 3h17... e o celular dela tocou DENTRO da minha casa 😨 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: TAMPAR ou SAIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "19:00",
+    "data": "2026-12-23",
+    "tags_youtube": [
+      "mae",
+      "porta",
+      "3 da manha"
+    ],
+    "titulo_capa": "Alguém sentou na cama",
+    "capa_segundo": 50,
+    "hashtags_historia": [
+      "madrugada",
+      "batidanaporta"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "ATRÁS DA PORTA"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "APAGAR",
+        "risco": "e deixar sua mãe sem resposta"
+      },
+      "b": {
+        "palavra": "LIGAR",
+        "risco": "e o celular dela toca alto"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 1
+    }
+  }
+}

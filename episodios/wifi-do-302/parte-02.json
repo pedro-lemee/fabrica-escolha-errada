@@ -1,0 +1,236 @@
+{
+  "serie": "wifi-do-302",
+  "titulo_serie": "Wi-Fi do 302",
+  "parte": 2,
+  "cenario": "wifi",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura",
+    "avo": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "01:09",
+      "sfx": "vibra",
+      "tela": {
+        "rede": "NÃO FOGE, BIBO"
+      },
+      "bpm": 138,
+      "texto": "Corri pro corredor. E a rede mudou atrás de mim.",
+      "destaque": [
+        "Corri",
+        "mudou"
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "corredor",
+      "apaga_luz": true,
+      "bpm": 140,
+      "texto": "A luz de sensor apagou. Uma por uma. Vindo atrás de mim.",
+      "destaque": [
+        "apagou.",
+        "atrás"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta302",
+      "porta_302": "aberta",
+      "bpm": 136,
+      "texto": "A porta do 302 tava aberta. E lá não tem energia desde março.",
+      "destaque": [
+        "aberta.",
+        "março."
+      ],
+      "tom": "[scared][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "porta302",
+      "voz": "avo",
+      "relogio": "01:10",
+      "bpm": 134,
+      "texto": "Entra, Bibo. Tá frio aí fora.",
+      "destaque": [
+        "Entra,",
+        "frio"
+      ],
+      "tom": "[soft tone][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "apto302",
+      "lanterna": [
+        0.5,
+        0.55
+      ],
+      "bpm": 136,
+      "texto": "Lá dentro, uma luzinha azul piscando. No escuro total.",
+      "destaque": [
+        "luzinha",
+        "azul"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "celular",
+      "voz": "mae",
+      "bpm": 142,
+      "texto": "Não entra no 302! Sua vó nunca me deixou abrir aquela porta!",
+      "destaque": [
+        "Não",
+        "entra",
+        "nunca"
+      ],
+      "tom": "[shouting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cozinha302",
+      "bpm": 146,
+      "sfx": "susto",
+      "texto": "Lá no fundo do 302, a gaveta da cozinha abriu sozinha.",
+      "destaque": [
+        "gaveta",
+        "sozinha."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "relogio": "01:12",
+      "sfx": "vibra",
+      "tela": {
+        "rede": "TÔ NA SUA FRENTE"
+      },
+      "bpm": 146,
+      "texto": "A rede mudou de novo. Mais perto.",
+      "destaque": [
+        "mudou",
+        "perto."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "escada",
+      "bpm": 152,
+      "texto": "Eu recuei. Mas a escada de incêndio tava escura também.",
+      "destaque": [
+        "recuei.",
+        "escura"
+      ],
+      "tom": "[panting][scared]",
+      "cortavel": true
+    },
+    {
+      "tipo": "narra",
+      "plano": "quadro",
+      "bpm": 156,
+      "texto": "O quadro de luz do andar. Desligar era ficar no escuro com ela.",
+      "destaque": [
+        "Desligar",
+        "escuro"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "celular",
+      "tela": {
+        "rede": "TÔ NA SUA FRENTE",
+        "conectado": true
+      },
+      "bpm": 158,
+      "texto": "Responder era falar com ela, já conectado na rede.",
+      "destaque": [
+        "Responder",
+        "conectado"
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "DESLIGAR",
+      "risco": "a força e ficar no escuro com ela"
+    },
+    "b": {
+      "palavra": "RESPONDER",
+      "risco": "pela rede, já conectado"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você fugiu pro corredor. A porta do 302, sem luz desde março, tava aberta, e a sua avó te chamou lá de dentro.\nSua mãe grita pra você não entrar.\n\nVocê decide a Parte 3: comenta DESLIGAR ou RESPONDER.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Fugi do Wi-Fi da minha vó... e a porta do 302, sem luz, tava aberta 😨 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: DESLIGAR ou RESPONDER. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "20:00",
+    "data": "2026-12-23",
+    "tags_youtube": [
+      "wifi",
+      "vizinho",
+      "apartamento"
+    ],
+    "titulo_capa": "A porta do 302",
+    "capa_segundo": 18,
+    "hashtags_historia": [
+      "wifi",
+      "vizinho"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "ÁUDIO DA MÃE",
+      "efeito": "radio"
+    },
+    "avo": {
+      "cor_legenda": [
+        140,
+        200,
+        255
+      ],
+      "etiqueta": "DE DENTRO DA PAREDE",
+      "efeito": "sussurro"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "OLHAR",
+        "risco": "pra trás, pra quem tá sentada"
+      },
+      "b": {
+        "palavra": "FUGIR",
+        "risco": "pro 302, de onde vem tudo"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 1
+    }
+  }
+}
