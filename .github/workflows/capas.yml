@@ -27,6 +27,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Dependências
+        if: inputs.modo == 'aplicar'
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy pillow
       - name: Diagnóstico da API
         if: inputs.modo == 'diagnostico'
