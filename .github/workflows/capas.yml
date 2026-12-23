@@ -33,6 +33,7 @@ jobs:
         if: inputs.modo == 'diagnostico'
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          IDS: ${{ inputs.ids }}
         run: |
           curl -sL --max-time 60 https://docs.zernio.com/llms-full.txt -o /tmp/doc.txt
           python3 - <<'PY'
@@ -48,6 +49,12 @@ jobs:
           python3 - <<'PY'
           import json, os, urllib.request
           H = {"Authorization": "Bearer " + os.environ["ZERNIO_API_KEY"]}
+          for pid in os.environ.get("IDS", "").split():
+              p = json.load(urllib.request.urlopen(urllib.request.Request("https://api.zernio.com/v2/posts/" + pid, headers=H)))
+              p = p.get("post", p)
+              print("UM", pid, p.get("status"), p.get("scheduledFor"), json.dumps(p.get("mediaItems"))[:400])
+              for pl in p.get("platforms", []):
+                  print("   ", pl.get("platform"), json.dumps(pl.get("platformOptions") or pl.get("platformSpecificData") or {}, ensure_ascii=False)[:600])
           r = json.load(urllib.request.urlopen(urllib.request.Request("https://api.zernio.com/v2/posts?limit=5", headers=H)))
           for p in r.get("posts", r.get("data", []))[:3]:
               print("POST", p.get("externalId"), p.get("status"), sorted(p.keys()))
