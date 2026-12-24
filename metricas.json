@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-24T16:41-03:00",
+  "atualizado": "2026-12-24T20:06-03:00",
   "episodios": {
     "barbearia-parte-01": {
       "tiktok": {
@@ -30,13 +30,13 @@
         "conclusao": null,
         "sincronizado": "2026-12-24T19:16:01Z",
         "votos": {
-          "CONTAR": 0,
+          "CONTAR": 1,
           "VIRAR": 0
         },
-        "comentarios_lidos": 0
+        "comentarios_lidos": 1
       },
       "placar": {
-        "CONTAR": 0,
+        "CONTAR": 1,
         "VIRAR": 0
       },
       "completo": true,
@@ -656,6 +656,117 @@
       },
       "completo": true,
       "views_total": 1440
+    },
+    "supermercado-fechando-parte-02": {
+      "youtube": {
+        "publicado": "2026-12-24T23:00:00.000Z",
+        "url": "https://www.youtube.com/watch?v=HkdxQVjygZw",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "votos": {
+          "RASGAR": 0,
+          "GUARDAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "tiktok": {
+        "publicado": "2026-12-24T23:03:22.044Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7723009998187400469",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "retencao": null,
+        "votos": {
+          "RASGAR": 0,
+          "GUARDAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "placar": {
+        "RASGAR": 0,
+        "GUARDAR": 0
+      },
+      "completo": true,
+      "views_total": 0
+    },
+    "sessao-das-23h-parte-02": {
+      "youtube": {
+        "publicado": "2026-12-24T22:30:00.000Z",
+        "url": "https://www.youtube.com/watch?v=cK-Hxp25mzo",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "votos": {
+          "SUBIR": 0,
+          "RASGAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "tiktok": {
+        "publicado": "2026-12-24T22:35:26.190Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7723001740492131590",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "retencao": null,
+        "votos": {
+          "SUBIR": 0,
+          "RASGAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "placar": {
+        "SUBIR": 0,
+        "RASGAR": 0
+      },
+      "completo": true,
+      "views_total": 0
+    },
+    "barbearia-parte-02": {
+      "youtube": {
+        "publicado": "2026-12-24T22:00:00.000Z",
+        "url": "https://www.youtube.com/watch?v=OmOnDc7krBI",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "erro": 429
+      },
+      "tiktok": {
+        "publicado": "2026-12-24T22:02:56.762Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7722994428545076532",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "erro": 429
+      },
+      "placar": {},
+      "completo": true,
+      "views_total": 0
     }
   },
   "agenda": {
@@ -714,6 +825,39 @@
           "youtube": "pending"
         },
         "segurado": true
+      }
+    ],
+    "supermercado-fechando-parte-02": [
+      {
+        "post": "6b2d7a08a6487eca23427b47",
+        "quando": "2026-12-24T23:00:00.000Z",
+        "status": "published",
+        "redes": {
+          "tiktok": "published",
+          "youtube": "published"
+        }
+      }
+    ],
+    "sessao-das-23h-parte-02": [
+      {
+        "post": "6b2d7a582a495a24c3bf5e26",
+        "quando": "2026-12-24T22:30:00.000Z",
+        "status": "published",
+        "redes": {
+          "tiktok": "published",
+          "youtube": "published"
+        }
+      }
+    ],
+    "barbearia-parte-02": [
+      {
+        "post": "6b2d7a8643e29207808b4154",
+        "quando": "2026-12-24T22:00:00.000Z",
+        "status": "published",
+        "redes": {
+          "tiktok": "published",
+          "youtube": "published"
+        }
       }
     ],
     "barbearia-parte-01": [
@@ -922,6 +1066,8 @@
   },
   "avisos": [
     "alerta-extremo-parte-02: post segurado 6b29844bf6e93fb3722c1947 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
-    "o-1204-parte-02: post segurado 6b2983fa41789f5aa1aa5ea6 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair"
+    "o-1204-parte-02: post segurado 6b2983fa41789f5aa1aa5ea6 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
+    "barbearia-parte-02 youtube: comentários não lidos (erro 429)",
+    "barbearia-parte-02 tiktok: comentários não lidos (erro 429)"
   ]
 }
