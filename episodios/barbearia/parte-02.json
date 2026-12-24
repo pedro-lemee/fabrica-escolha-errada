@@ -1,0 +1,275 @@
+{
+  "serie": "barbearia",
+  "titulo_serie": "Barbearia",
+  "parte": 2,
+  "cenario": "barbearia",
+  "vozes": {
+    "narrador": "m-fish",
+    "dito": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "nuca",
+      "bpm": 126,
+      "relogio": "20:05",
+      "sfx": "susto",
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.7,
+        0.6
+      ],
+      "texto": "Virei o pescoço. A lâmina veio junto, fria, colada.",
+      "destaque": [
+        "lâmina",
+        "colada."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "ombro",
+      "bpm": 128,
+      "dito": "atras",
+      "texto": "Atrás de mim, só o Seu Dito. De mãos vazias.",
+      "destaque": [
+        "só",
+        "vazias."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "lamina",
+      "bpm": 132,
+      "sfx": "susto",
+      "camera": "close",
+      "texto": "Na lâmina, bem pequeno: o reflexo dele. Sorrindo.",
+      "destaque": [
+        "lâmina,",
+        "Sorrindo."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "espelho",
+      "bpm": 134,
+      "dito": "atras",
+      "dois": true,
+      "camera": "geral",
+      "texto": "Voltei pro espelho. Devagar. Sem respirar.",
+      "destaque": [
+        "Devagar."
+      ],
+      "tom": "[nervous][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "evento",
+      "plano": "seu_reflexo",
+      "bpm": 142,
+      "relogio": "20:06",
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.42
+      ],
+      "texto": "O meu reflexo não virou. Olhava pra frente. Sorrindo torto.",
+      "destaque": [
+        "não",
+        "virou.",
+        "torto."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "maos",
+      "bpm": 142,
+      "cortavel": true,
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.42
+      ],
+      "texto": "Mexi a mão. Ele ficou parado.",
+      "destaque": [
+        "parado."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "espelho",
+      "bpm": 138,
+      "voz": "dito",
+      "dito": "atras",
+      "dois": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Pode olhar, chefe. Não tem nada no espelho.",
+      "destaque": [
+        "nada",
+        "espelho."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "fundos",
+      "bpm": 150,
+      "relogio": "20:07",
+      "sfx": "estatica",
+      "camera": "pan-dir",
+      "texto": "Oito e sete. O telefone dos fundos tocou de novo.",
+      "destaque": [
+        "Oito",
+        "telefone"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "cadeira",
+      "bpm": 148,
+      "voz": "dito",
+      "dito": "atras",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.4
+      ],
+      "texto": "Engano, chefe. Toda noite de vinte e três toca.",
+      "destaque": [
+        "Toda",
+        "noite"
+      ],
+      "tom": "[calm][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "reflexo",
+      "bpm": 152,
+      "camera": "close",
+      "foco": [
+        0.6,
+        0.36
+      ],
+      "sfx": "clique",
+      "texto": "O reflexo dele inclinou a cabeça. Pro telefone. Ouvindo.",
+      "destaque": [
+        "inclinou",
+        "Ouvindo."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "bancada",
+      "bpm": 154,
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.64
+      ],
+      "texto": "A capa tava na cadeira do lado. Dava pra cobrir o espelho.",
+      "destaque": [
+        "capa",
+        "cobrir"
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "espelho",
+      "bpm": 162,
+      "dito": "atras",
+      "dois": true,
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "O meu reflexo levantou a mão. Eu não.",
+      "destaque": [
+        "reflexo",
+        "levantou",
+        "não."
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ATENDER",
+      "risco": "o telefone que só chia tesoura"
+    },
+    "b": {
+      "palavra": "COBRIR",
+      "risco": "o espelho, mexendo o braço"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você virou o pescoço. A lâmina veio junto. Atrás, só o barbeiro de verdade, de mãos vazias. Mas o SEU reflexo não virou: continua olhando pra frente, sorrindo torto.\nO telefone dos fundos tocou de novo: 20h07.\n\nVocê decide a Parte 3: comenta ATENDER ou COBRIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Virei o pescoço. O meu reflexo não virou 💈 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: ATENDER ou COBRIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-24",
+    "horario": "19:00",
+    "tags_youtube": [
+      "barbearia",
+      "espelho",
+      "barbeiro"
+    ],
+    "titulo_capa": "Reflexo não virou",
+    "capa_beat": 4,
+    "hashtags_historia": [
+      "barbearia",
+      "espelho"
+    ]
+  },
+  "personagens": {
+    "dito": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "SEU DITO"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "CONTAR",
+        "risco": "pro Dito, que não vê nada"
+      },
+      "b": {
+        "palavra": "VIRAR",
+        "risco": "o pescoço, contra a lâmina"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

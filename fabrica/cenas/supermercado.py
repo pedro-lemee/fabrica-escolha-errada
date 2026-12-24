@@ -228,11 +228,12 @@ def _maos_papel(img, t, caixa, tensao, bob=0.0):
 class Cenario:
     Y_LEGENDA = {"corredor": 1700, "altofalante": 1690, "carrinho": 700, "entrada": 1720, "estacionamento": 1700,
                  "caixas": 1700, "caixa6": 1720, "cupom": 1730, "fiscal": 1730, "ombro": 1730, "freezer": 1700,
-                 "acougue": 1720, "estoque": 1700}
+                 "acougue": 1720, "estoque": 1700, "emergencia": 1720, "balanca": 1720}
     PLANOS_DE_TEXTO = ("cupom", "altofalante")
     LUGAR = {"corredor": "corredor", "altofalante": "corredor", "carrinho": "corredor", "entrada": "frente",
              "estacionamento": "frente", "caixas": "caixas", "caixa6": "caixas", "cupom": "caixas", "fiscal": "caixas",
-             "ombro": "caixas", "freezer": "congelados", "acougue": "acougue", "estoque": "estoque"}
+             "ombro": "caixas", "freezer": "congelados", "acougue": "acougue", "estoque": "estoque",
+             "emergencia": "estoque", "balanca": "acougue"}
     BALANCO = 0.4
     BOB_HZ = 0.3
     PLANO_FINAL = "caixa6"
@@ -270,6 +271,8 @@ class Cenario:
         self._prep_freezer()
         self._prep_acougue()
         self._prep_estoque()
+        self._prep_emergencia()
+        self._prep_balanca()
 
     # ------------------------------------------------ som: zumbido de fluorescente, compressor dos freezers
     def ambiente(self, n, tt, rng):
@@ -965,7 +968,7 @@ class Cenario:
         y = 34
         self.cupom_marcas = {}
         for al, s, fn in linhas:
-            if s in ("23/12/2026      22:00", "PENDENTE"):
+            if s in ("23/12/2026      22:00", "PENDENTE", "OPERADOR: 06 RUBENS"):
                 self.cupom_marcas[s] = y
             if al == "c":
                 _texto_c(dp, (x1 - x0) / 2, y, s, fn, (30, 30, 34))
@@ -1003,6 +1006,15 @@ class Cenario:
                 yy = y0 + dy + self.cupom_marcas[txt]
                 if k == 0 or lt > 1.6:
                     d.rectangle((x0 + dx + 24, yy - 4, x0 + dx + 24 + larg, yy + alt), outline=MAGENTA, width=5)
+        if beat.get("operador") and lt > 0.6:
+            # a linha do operador se apaga e se reescreve com o nome de quem está lendo o cupom
+            yy = int(y0 + dy + self.cupom_marcas["OPERADOR: 06 RUBENS"])
+            xx = int(x0 + dx + 34)
+            d.rectangle((xx - 6, yy - 4, xx + 560, yy + 50), fill=PAPEL)
+            n = int(len("OPERADOR: 06 LUCAS") * _ease((lt - 0.6) / 0.8))
+            d.text((xx, yy), "OPERADOR: 06 LUCAS"[:n], font=fonte("black", 32), fill=(30, 30, 34))
+            if n >= 18 and int(t * 4) % 2 == 0:
+                d.rectangle((xx - 8, yy - 6, xx + 560, yy + 52), outline=MAGENTA, width=5)
         _maos_papel(img, t, (x0 + dx, y0 + dy, x1 + dx, y1 + dy), tens + 0.3)
         return img
 
@@ -1316,6 +1328,122 @@ class Cenario:
             ImageDraw.Draw(sombra).ellipse((0, 0, 360 * s, 70 * s), fill=150)
             img.paste((0, 0, 0), (int(cx - 180 * s), int(cy + 330 * s)), sombra.filter(ImageFilter.GaussianBlur(10)))
             _colete(img, cx, cy, s, t)
+        return img
+
+
+    # ================================================ EMERGÊNCIA (Parte 2: a porta soldada desde 2009)
+    def _prep_emergencia(self):
+        img = Image.new("RGB", (W, H), (34, 38, 36))
+        d = ImageDraw.Draw(img)
+        _tex(img, (0, 0, W, H), 0.10, 61, 5, 5)
+        d.rectangle((0, 0, W, 360), fill=(48, 52, 50))
+        # caixa de luz da saída de emergência acima da porta (apagada, cheia de pó)
+        d.rectangle((300, 150, 780, 290), fill=(20, 60, 36), outline=CONTORNO, width=8)
+        _texto_c(d, 540, 170, "SAÍDA DE EMERGÊNCIA", fonte("black", 46), (60, 110, 78))
+        # porta de aço pintada de verde-escuro, com barra antipânico
+        d.rectangle((250, 330, 830, 1560), fill=(44, 84, 60), outline=CONTORNO, width=10)
+        d.rectangle((290, 370, 790, 1520), outline=(30, 60, 42), width=6)
+        d.rectangle((250, 880, 830, 940), fill=(150, 156, 158), outline=CONTORNO, width=6)  # barra antipânico
+        d.rectangle((280, 892, 800, 928), fill=(196, 202, 204))
+        # cordões de solda por toda a fresta, grossos, enferrujados
+        for yy in (340, 1550):
+            for k in range(40):
+                d.ellipse((250 + k * 15 - 4, yy - 10 + (k % 3) * 3, 250 + k * 15 + 18, yy + 14), fill=(176, 120, 70), outline=(70, 40, 20))
+        for xx in (246, 826):
+            for k in range(78):
+                d.ellipse((xx - 12, 330 + k * 16, xx + 12, 352 + k * 16), fill=(176, 120, 70), outline=(70, 40, 20))
+        # corrente com cadeado de fábrica na barra (não é de loja) e placa de aviso
+        _placa(img, 540, 1190, ["PORTA INTERDITADA", "SOLDADA EM 23/12/2009"], 40, (250, 220, 40), (20, 20, 20), ang=-0.03)
+        # marca de queimado subindo pela parede e extintor vazio
+        d.polygon([(0, 1700), (240, 1700), (200, 900), (110, 540), (0, 380)], fill=(20, 16, 14))
+        d.rounded_rectangle((900, 1000, 990, 1360), radius=34, fill=(176, 28, 30), outline=CONTORNO, width=6)
+        d.rectangle((930, 960, 960, 1010), fill=(30, 30, 30))
+        d.rectangle((0, 1600, W, H), fill=PISO)
+        luz = _luz([(540, 80, 900, 500, (200, 255, 225), 0.5, 1.3), (540, 1500, 800, 300, (160, 200, 190), 0.3, 1.6)],
+                   (0.42, 0.46, 0.46))
+        self.b_emerg = _iluminar(img, luz)
+
+    def plano_emergencia(self, t, lt, beat, estado):
+        img = self.b_emerg.copy()
+        d = ImageDraw.Draw(img)
+        # a barra cede um fio quando a mão empurra, e volta (travada)
+        k = max(0.0, math.sin(t * 5.2)) * min(1.0, lt / 0.6)
+        d.rectangle((280, 892 + 14 * k, 800, 928 + 14 * k), outline=CONTORNO, width=3)
+        # faísca fria da solda velha estalando
+        if int(t * 7) % 5 == 0:
+            for j in range(6):
+                sx = 300 + (j * 97) % 480
+                d.line((sx, 1200 + (j * 53) % 60, sx + 14, 1180), fill=(255, 230, 170), width=4)
+        # lâmpada de emergência apagada: só um filete verde pisca no fundo da caixa de luz
+        if int(t * 2) % 7 == 0:
+            _brilhar(img, self.g_led, MENTA, 540, 220, 0.8)
+        # sombra do colete passando pelo chão, vindo de trás
+        if beat.get("tipo") == "narra":
+            ox = 540 + math.sin(t * 0.7) * 460
+            d.polygon([(ox - 60, 1740), (ox + 60, 1740), (ox + 90, H), (ox - 90, H)], fill=(10, 14, 14))
+        # mãos do POV empurrando a barra
+        tr = math.sin(t * 6) * 4
+        for lado in (-1, 1):
+            hx = 540 + lado * 200 + tr
+            d.rounded_rectangle((hx - 90, 1480, hx + 90, H + 40), radius=50, fill=MANGA, outline=CONTORNO, width=8)
+            d.ellipse((hx - 70, 1340 + 14 * k, hx + 70, 1480 + 14 * k), fill=PELE, outline=CONTORNO, width=8)
+        _brilhar(img, self.g_lamp, MENTA, 540, 220, 0.18)
+        return img
+
+    # ================================================ BALANÇA (Parte 2: o visor marca o seu peso; o rádio da Jaque)
+    def _prep_balanca(self):
+        fundo = self.b_acougue.filter(ImageFilter.GaussianBlur(14))
+        img = Image.blend(fundo, Image.new("RGB", (W, H), PETROLEO_ESC), 0.4)
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 1250, W, H), fill=(196, 200, 196))
+        d.rectangle((0, 1250, W, 1290), fill=(150, 156, 156))
+        # balança grande em perspectiva: corpo, bandeja de aço, visor de LED
+        d.rounded_rectangle((60, 720, 1020, 1280), radius=40, fill=(214, 216, 212), outline=CONTORNO, width=10)
+        d.rounded_rectangle((120, 1120, 960, 1240), radius=24, fill=(186, 192, 194), outline=CONTORNO, width=6)
+        d.rounded_rectangle((120, 760, 960, 1060), radius=20, fill=(20, 10, 10), outline=CONTORNO, width=10)
+        _texto_c(d, 540, 1262, "BALANÇA · MÁX 15 KG", fonte("xb", 34), (90, 90, 90))
+        self.visor2 = (150, 790, 930, 1030)
+        # rádio de plástico preto ao lado, antena, alto-falante e luz de transmissão
+        d.rounded_rectangle((650, 280, 1000, 640), radius=34, fill=(32, 32, 36), outline=CONTORNO, width=8)
+        d.rounded_rectangle((680, 320, 970, 480), radius=14, fill=(18, 18, 20), outline=(70, 70, 74), width=4)
+        for k in range(8):
+            d.line((700, 340 + k * 18, 950, 340 + k * 18), fill=(52, 52, 58), width=5)
+        d.ellipse((690, 520, 760, 590), fill=(70, 70, 76), outline=CONTORNO, width=4)  # botão
+        d.ellipse((790, 520, 860, 590), fill=(70, 70, 76), outline=CONTORNO, width=4)
+        d.line((920, 280, 960, 40), fill=(150, 154, 156), width=8)  # antena
+        _texto_c(d, 840, 604, "JAQUE · TURNO NOITE", fonte("xb", 22), (200, 200, 90))
+        self.b_balanca = img
+
+    def plano_balanca(self, t, lt, beat, estado):
+        img = self.b_balanca.copy()
+        d = ImageDraw.Draw(img)
+        x0, y0, x1, y1 = self.visor2
+        # o visor sobe de 0 até o peso de quem olha
+        k = _ease(lt / 0.9)
+        kg = 74.0 * k
+        val = f"{kg:5.1f}".replace(".", ",") + " kg"
+        if int(t * 3) % 9 == 0 and k > 0.98:
+            val = "VOCÊ"
+        _texto_c(d, (x0 + x1) / 2, y0 + 50, val, fonte("black", 150), VERMELHO_LED)
+        _brilhar(img, self.g_lamp, VERMELHO_LED, (x0 + x1) / 2, (y0 + y1) / 2, 0.5)
+        # rádio: luz âmbar acende e a grade vibra quando a Jaque chia
+        chia = beat.get("tipo") == "fala"
+        if chia:
+            for j in range(8):
+                off = math.sin(t * 40 + j) * 3
+                d.line((700, 340 + j * 18 + off, 950, 340 + j * 18 + off), fill=(150, 150, 160), width=5)
+            d.ellipse((960, 290, 980, 310), fill=(255, 180, 40))
+            _brilhar(img, self.g_led, (255, 180, 40), 970, 300, 0.9)
+            rng = np.random.default_rng(int(t * 30))
+            for _ in range(40):  # chuvisco do chiado
+                px, py = int(rng.integers(684, 966)), int(rng.integers(324, 478))
+                d.point((px, py), fill=(210, 210, 214))
+        # mãos do POV apoiadas na borda do balcão, tremendo
+        tr = math.sin(t * 31) * 2.5
+        for lado in (-1, 1):
+            hx = 540 + lado * 330 + tr
+            d.rounded_rectangle((hx - 100, 1520, hx + 100, H + 40), radius=56, fill=MANGA, outline=CONTORNO, width=8)
+            d.ellipse((hx - 75, 1400, hx + 75, 1540), fill=PELE, outline=CONTORNO, width=8)
         return img
 
     # ------------------------------------------------ entrada

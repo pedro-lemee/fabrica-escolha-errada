@@ -274,11 +274,12 @@ def _dito_costas(d, cx, cy, s, t, braco=True):
 
 class Cenario:
     Y_LEGENDA = {"espelho": 1680, "reflexo": 1700, "nuca": 1640, "ombro": 1700, "maos": 1180, "cadeira": 1720,
-                 "bancada": 1660, "fundos": 1720, "telefone": 1720, "quadro": 1700, "porta": 1720, "calcada": 1740}
+                 "bancada": 1660, "fundos": 1720, "telefone": 1720, "quadro": 1700, "porta": 1720, "calcada": 1740,
+                 "seu_reflexo": 1720, "lamina": 1700}
     PLANOS_DE_TEXTO = ("quadro",)
     LUGAR = {"espelho": "cadeira", "reflexo": "cadeira", "nuca": "cadeira", "ombro": "cadeira", "maos": "cadeira",
              "cadeira": "salao", "bancada": "bancada", "fundos": "fundos", "telefone": "fundos", "quadro": "parede",
-             "porta": "porta", "calcada": "calcada"}
+             "porta": "porta", "calcada": "calcada", "seu_reflexo": "cadeira", "lamina": "bancada"}
     BALANCO = 0.25
     PLANO_FINAL = "espelho"
     ESTADO_INICIAL = {"relogio": "20:00", "bpm": 90, "dito": "fundos", "dois": False}
@@ -312,6 +313,8 @@ class Cenario:
         self._prep_quadro()
         self._prep_porta()
         self._prep_calcada()
+        self._prep_seu_reflexo()
+        self._prep_lamina()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -1246,6 +1249,105 @@ class Cenario:
             m = Image.new("L", (W, H), 0)
             ImageDraw.Draw(m).rectangle((200, 620, 880, 1360), fill=120)
             img.paste((0, 0, 0), (0, 0), m)
+        return img
+
+    # ================================================ SEU_REFLEXO (Parte 2: o SEU reflexo não virou)
+    def _prep_seu_reflexo(self):
+        base = self._salao_refletido((-200, -100, W + 300, H + 200), 33, porta_x=0.74, quadro=False)
+        self.base_seu = base.filter(ImageFilter.GaussianBlur(5))
+        self.manchas_seu = self._manchas(W, H, 14)
+
+    def plano_seu_reflexo(self, t, lt, beat, estado):
+        """Close do SEU rosto no espelho: a cabeça não acompanhou o pescoço, não pisca e sorri torto."""
+        img = self.base_seu.copy()
+        s = 2.15
+        cx, cy = 540, 860
+        personagem(img, cx, cy, s, t, pele=PELE_VOCE, cabelo=(34, 26, 22), roupa=CAPA_ESC, expressao="sorriso",
+                   olhar=(0.0, 0.05), piscar=False)
+        d = ImageDraw.Draw(img)
+        # canto da boca puxado pra um lado e olheira funda (o mesmo sorriso do reflexo dele)
+        d.arc((cx + 10 * s, cy + 70 * s, cx + 70 * s, cy + 120 * s), 300, 40, fill=CONTORNO, width=max(2, int(6 * s)))
+        for lado in (-1, 1):
+            d.arc((cx + lado * 52 * s - 34 * s, cy - 6 * s, cx + lado * 52 * s + 34 * s, cy + 48 * s), 20, 160,
+                  fill=_tom(PELE_VOCE, 0.55), width=max(2, int(5 * s)))
+        d.rectangle((cx - 52 * s, cy + 132 * s, cx + 52 * s, cy + 156 * s), fill=(250, 250, 246), outline=CONTORNO, width=3)
+        _capa(img, [(cx - 60 * s, cy + 150 * s), (cx + 60 * s, cy + 150 * s), (cx + 560, H + 40), (cx - 560, H + 40)],
+              listra=60, ang=0.12)
+        # atrás, pequeno, o Seu Dito de verdade de costas, indo pra pia: o reflexo dele já não está
+        ox = 760 + math.sin(t * 0.6) * 8
+        d.ellipse((ox - 40, 470, ox + 40, 550), fill=_tom(PELE_DITO, 0.8), outline=CONTORNO, width=4)
+        d.rounded_rectangle((ox - 60, 550, ox + 60, 800), radius=24, fill=JALECO, outline=CONTORNO, width=4)
+        self._tingir(img, (0, 0, W, H), t, self.manchas_seu)
+        d = ImageDraw.Draw(img)
+        d.rectangle((W - 28, 0, W, H), fill=CROMO)
+        d.line((W - 28, 0, W - 28, H), fill=CONTORNO, width=5)
+        self._flicker(img, t, 0.9)
+        return img
+
+    # ================================================ LAMINA (Parte 2: a lâmina como espelho)
+    def _prep_lamina(self):
+        img = Image.new("RGB", (W, H), SALMAO)
+        _azulejo(img, (0, 0, W, H), 41, lado=170)
+        img = img.filter(ImageFilter.GaussianBlur(9))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 1380, W, H), fill=CEREJA_ESC)  # couro do braço da cadeira, fora de foco
+        d.rectangle((0, 1380, W, 1420), fill=CROMO_ESC)
+        self.base_lamina = img
+        # o que a lâmina reflete: o salão, minúsculo e distorcido, com o rosto dele atrás
+        mini = self._salao_refletido((-100, -60, 800, 700), 51, porta_x=0.1, quadro=False).crop((0, 0, 700, 560))
+        self.mini_lamina = mini
+
+    def plano_lamina(self, t, lt, beat, estado):
+        img = self.base_lamina.copy()
+        d = ImageDraw.Draw(img)
+        # a lâmina, enorme, atravessando o quadro na diagonal; vibra de leve (a mão dele)
+        tremor = math.sin(t * 25) * (3.5 if beat.get("aperta") else 1.0)
+        ang = -0.30
+        x, y = 70, 1130 + tremor
+        s = 5.0
+        ca, sa = math.cos(ang), math.sin(ang)
+
+        def R(u, v):
+            return (x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s)
+        lam = [R(0, -16), R(150, -22), R(172, -10), R(168, 18), R(0, 12)]
+        d.polygon(lam, fill=LAMINA, outline=CONTORNO)
+        # reflexo dentro da lâmina: o salão e, no meio dele, o rosto sorrindo de lado
+        mask = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(mask).polygon(lam, fill=255)
+        refl = Image.new("RGB", (W, H), LAMINA)
+        mini = self.mini_lamina.resize((1500, 520))
+        refl.paste(mini, (-200, 760 + int(tremor)))
+        rd = ImageDraw.Draw(refl)
+        fx, fy = 640 + math.sin(t * 0.8) * 10, 1010 + tremor
+        rd.ellipse((fx - 52, fy - 60, fx + 52, fy + 60), fill=PELE_DITO, outline=CONTORNO, width=4)
+        rd.chord((fx - 54, fy - 70, fx + 54, fy + 6), 180, 360, fill=GRISALHO)
+        for lado in (-1, 1):
+            rd.ellipse((fx + lado * 20 - 6, fy - 10, fx + lado * 20 + 6, fy + 4), fill=(20, 16, 16))
+        rd.arc((fx - 20, fy + 10, fx + 26, fy + 42), 10, 170, fill=CONTORNO, width=5)
+        rd.chord((fx - 38, fy + 14, fx + 38, fy + 44), 180, 360, fill=GRISALHO, outline=CONTORNO)
+        refl = refl.filter(ImageFilter.GaussianBlur(1.5))
+        img.paste(refl, (0, 0), mask)
+        d = ImageDraw.Draw(img)
+        d.polygon(lam, outline=CONTORNO)
+        d.line([R(4, 12), R(168, 18)], fill=(70, 76, 86), width=18)  # o fio
+        # brilho passando pelo fio
+        u = 20 + (t % 1.6) / 1.6 * 150
+        gx, gy = R(u, 0)
+        d.line((gx - 30, gy - 70, gx + 30, gy + 70), fill=(255, 255, 255), width=20)
+        # cabo de osso saindo do quadro e a mão dele
+        cabo = [R(0, -14), R(-170, -18), R(-182, -4), R(-172, 12), R(0, 12)]
+        d.polygon(cabo, fill=OSSO, outline=CONTORNO)
+        hx, hy = R(-110, -2)
+        d.ellipse((hx - 190, hy - 160, hx + 150, hy + 150), fill=PELE_DITO, outline=CONTORNO, width=8)
+        for k in range(4):
+            d.rounded_rectangle((hx + 90 + k * 6, hy - 150 + k * 70, hx + 300, hy - 100 + k * 70), radius=30,
+                                fill=_tom(PELE_DITO, 1.05), outline=CONTORNO, width=6)
+        # gotas de suor / arrepio: pele sua por baixo da lâmina
+        for k in range(2):
+            fase = (lt * 0.4 + k * 0.5) % 1
+            sx, sy = 700 + k * 150, 1000 + fase * 360
+            d.ellipse((sx - 12, sy - 6, sx + 12, sy + 20), fill=(214, 236, 255))
+        self._flicker(img, t, 0.6)
         return img
 
     # ------------------------------------------------ entrada

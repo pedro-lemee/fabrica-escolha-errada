@@ -1,0 +1,288 @@
+{
+  "serie": "sessao-das-23h",
+  "titulo_serie": "Sessão das 23h",
+  "parte": 2,
+  "cenario": "cinema",
+  "vozes": {
+    "narrador": "m-fish",
+    "atriz": "f-fish",
+    "lanterninha": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "corredor",
+      "bpm": 132,
+      "relogio": "23:44",
+      "bob_hz": 2.2,
+      "camera": "geral",
+      "texto": "Corri pelo corredor lateral. A lanterna acendeu atrás.",
+      "destaque": [
+        "Corri",
+        "lanterna"
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "saida",
+      "bpm": 136,
+      "saida_pisca": true,
+      "sfx": "portao",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "texto": "Empurrei a barra da porta de incêndio. Abriu.",
+      "destaque": [
+        "Empurrei",
+        "Abriu."
+      ],
+      "tom": "[panting][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "pensao",
+      "bpm": 142,
+      "relogio": "23:45",
+      "sfx": "susto",
+      "camera": "geral",
+      "texto": "Do outro lado, o quarto de pensão do filme. Em preto e branco.",
+      "destaque": [
+        "quarto",
+        "preto",
+        "branco."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "tela",
+      "bpm": 146,
+      "voz": "atriz",
+      "atriz": "grita",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.38
+      ],
+      "texto": "Volta! Aí é dentro do filme!",
+      "destaque": [
+        "Volta!",
+        "dentro"
+      ],
+      "tom": "[shouting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "bpm": 148,
+      "camera": "geral",
+      "assentos": 4,
+      "texto": "Recuei. A porta fechou. E eu tava de pé... no meio da sala.",
+      "destaque": [
+        "fechou.",
+        "de",
+        "pé"
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "lanterninha",
+      "bpm": 150,
+      "voz": "lanterninha",
+      "lanterninha": "perto",
+      "camera": "close",
+      "foco": [
+        0.4,
+        0.4
+      ],
+      "texto": "Boa noite, moço. O senhor tá de pé.",
+      "destaque": [
+        "de",
+        "pé."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "poltrona",
+      "bpm": 154,
+      "lanterna": true,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.3,
+        0.5
+      ],
+      "texto": "A luz dele me achou. Gelou o braço inteiro.",
+      "destaque": [
+        "luz",
+        "achou."
+      ],
+      "tom": "[scared][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "narra",
+      "plano": "fileira",
+      "bpm": 150,
+      "cortavel": true,
+      "assentos": 7,
+      "bob_hz": 2.2,
+      "camera": "desce",
+      "texto": "Voltei pra G12 no escuro. Contando as fileiras.",
+      "destaque": [
+        "G12",
+        "fileiras."
+      ],
+      "tom": "[panting][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cabine",
+      "bpm": 158,
+      "relogio": "23:51",
+      "sfx": "estatica",
+      "camera": "pan-dir",
+      "texto": "Na cabine, alguém trocava o rolo. Sem ninguém lá.",
+      "destaque": [
+        "trocava",
+        "rolo.",
+        "ninguém"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "programacao",
+      "bpm": 160,
+      "sfx": "clique",
+      "camera": "leve",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "texto": "Na folha, uma caneta riscou sozinha: rolo três de três.",
+      "destaque": [
+        "caneta",
+        "sozinha:",
+        "três"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "tela",
+      "bpm": 160,
+      "voz": "atriz",
+      "atriz": "fala",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.4
+      ],
+      "texto": "Não olha o ingresso, moço.",
+      "destaque": [
+        "Não",
+        "ingresso,"
+      ],
+      "tom": "[worried][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "ingresso",
+      "bpm": 166,
+      "ocupado": true,
+      "sfx": "susto",
+      "camera": "leve",
+      "foco": [
+        0.45,
+        0.5
+      ],
+      "texto": "Olhei. Fileira G, assento doze. Ocupado.",
+      "destaque": [
+        "assento",
+        "doze.",
+        "Ocupado."
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "SUBIR",
+      "risco": "até a cabine, de costas pro telão"
+    },
+    "b": {
+      "palavra": "RASGAR",
+      "risco": "o ingresso, que é o seu lugar"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você correu pra saída. A porta de incêndio abriu... pra dentro do filme. Quando voltou pra poltrona, alguém trocava o rolo na cabine, e o seu ingresso já dizia: assento 12, ocupado.\n\nVocê decide a Parte 3: comenta SUBIR ou RASGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Fugi pela porta de incêndio do cinema. Ela abriu pra dentro do filme 🎬 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: SUBIR ou RASGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-24",
+    "horario": "19:30",
+    "tags_youtube": [
+      "cinema",
+      "sessao",
+      "poltrona"
+    ],
+    "titulo_capa": "Ingresso: ocupado",
+    "capa_beat": 11,
+    "hashtags_historia": [
+      "cinema",
+      "sessao"
+    ]
+  },
+  "personagens": {
+    "atriz": {
+      "cor_legenda": [
+        196,
+        204,
+        216
+      ],
+      "etiqueta": "A ATRIZ · NA TELA",
+      "efeito": "radio"
+    },
+    "lanterninha": {
+      "cor_legenda": [
+        198,
+        160,
+        78
+      ],
+      "etiqueta": "LANTERNINHA"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "FICAR",
+        "risco": "sentado, com ele do seu lado"
+      },
+      "b": {
+        "palavra": "CORRER",
+        "risco": "pra saída, colada no telão"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

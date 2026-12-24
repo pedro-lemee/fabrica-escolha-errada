@@ -185,11 +185,12 @@ def _encosto(d, cx, topo, s, cor=MOSTARDA, numero=None, f_num=None, luz=1.0, aba
 class Cenario:
     Y_LEGENDA = {"saguao": 1700, "quadro": 1770, "painel": 1560, "ingresso": 1560, "corredor": 1700,
                  "sala": 1700, "tela": 1660, "fileira": 1340, "poltrona": 1660, "lanterninha": 1700,
-                 "cabine": 1700, "saida": 1700}
-    PLANOS_DE_TEXTO = ("painel", "ingresso", "quadro")  # LED, ingresso e plaqueta: close leve no automático
+                 "cabine": 1700, "saida": 1700, "pensao": 1700, "programacao": 1500}
+    PLANOS_DE_TEXTO = ("painel", "ingresso", "quadro", "programacao")  # LED, ingresso e plaqueta: close leve no automático
     LUGAR = {"saguao": "saguão", "quadro": "saguão", "painel": "saguão", "corredor": "corredor",
              "sala": "sala", "tela": "sala", "fileira": "sala", "poltrona": "sala", "lanterninha": "sala",
-             "ingresso": "sala", "cabine": "cabine", "saida": "saída"}
+             "ingresso": "sala", "cabine": "cabine", "saida": "saída",
+             "pensao": "dentro do filme", "programacao": "cabine"}
     MAOS = {}  # as mãos do POV são desenhadas aqui (ingresso, balde de pipoca, braço da poltrona)
     MAOS_CORES = {"pele": PELE, "manga": MANGA}
     BALANCO = 0.35
@@ -232,6 +233,8 @@ class Cenario:
         self._prep_ingresso()
         self._prep_cabine()
         self._prep_saida()
+        self._prep_pensao()
+        self._prep_programacao()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -1237,6 +1240,16 @@ class Cenario:
         img.paste((0, 0, 0), (int(cx - rot.width / 2 + 16), int(cy - rot.height / 2 + 26)), sombra)
         img.paste(rot, (int(cx - rot.width / 2), int(cy - rot.height / 2)), rot)
         _brilhar(img, self.g_tela, (200, 210, 240), 540, 300, 0.2 * f)
+        if beat.get("ocupado") and lt > 0.5:
+            # carimbo vermelho por cima do assento: o lugar já está ocupado
+            k = _ease((lt - 0.5) / 0.25)
+            car = Image.new("RGBA", (620, 150), (0, 0, 0, 0))
+            dc = ImageDraw.Draw(car)
+            dc.rounded_rectangle((0, 0, 619, 149), radius=14, outline=(214, 30, 52, 255), width=10)
+            dc.text((310, 75), "OCUPADO", font=fonte("black", 96), fill=(214, 30, 52, 255), anchor="mm")
+            car = car.rotate(-8, expand=True, resample=Image.BICUBIC)
+            car.putalpha(car.split()[3].point(lambda v: int(v * k)))
+            img.paste(car, (int(cx - car.width / 2 + 40), int(cy - car.height / 2 + 20)), car)
         d = ImageDraw.Draw(img)
         tr = math.sin(t * 31) * 3 * tensao
         for lado in (-1, 1):
@@ -1427,6 +1440,156 @@ class Cenario:
         for k in range(3):
             xx = 330 + k * 48 + math.sin(t * 1.3 + k) * 8
             d.line((xx, 100, xx + math.sin(t * 1.1 + k) * 14, 1500), fill=_tom(MAGENTA_ESC, 0.35), width=6)
+        return img
+
+
+    # ================================================ PENSÃO (Parte 2: o quarto de dentro do filme, em preto e branco)
+    def _prep_pensao(self):
+        img = Image.new("RGB", (W, H), (120, 120, 120))
+        d = ImageDraw.Draw(img)
+        # papel de parede listrado, rodapé, tábuas do piso
+        for xx in range(0, W, 70):
+            d.rectangle((xx, 0, xx + 34, 1250), fill=(150, 150, 150))
+        for k in range(18):
+            for xx in range(0, W, 70):
+                d.ellipse((xx + 8, 60 + k * 66, xx + 24, 76 + k * 66), fill=(104, 104, 104))
+        d.rectangle((0, 1180, W, 1250), fill=(70, 70, 70))
+        d.rectangle((0, 1250, W, H), fill=(58, 58, 58))
+        for k in range(0, W, 120):
+            d.line((k, 1250, k - 160 + k * 0.5, H), fill=(36, 36, 36), width=5)
+        # janela com persiana (a luz da rua entra em listras)
+        d.rectangle((560, 260, 960, 800), fill=(18, 18, 18), outline=(20, 20, 20), width=14)
+        d.rectangle((580, 280, 940, 780), fill=(200, 200, 200))
+        for k in range(14):
+            d.rectangle((580, 290 + k * 36, 940, 308 + k * 36), fill=(40, 40, 40))
+        # cama de ferro com colcha amarrotada
+        d.rectangle((40, 1010, 560, 1360), fill=(96, 96, 96), outline=(14, 14, 14), width=6)
+        for k in range(6):
+            d.line((60 + k * 90, 840, 60 + k * 90, 1360), fill=(20, 20, 20), width=10)
+        d.line((40, 850, 560, 850), fill=(20, 20, 20), width=12)
+        d.polygon([(60, 1040), (540, 1020), (560, 1250), (40, 1260)], fill=(176, 176, 176), outline=(14, 14, 14))
+        d.ellipse((110, 1000, 360, 1090), fill=(214, 214, 214), outline=(14, 14, 14), width=5)  # travesseiro
+        for k in range(5):
+            d.line((70 + k * 40, 1110 + k * 18, 520 - k * 30, 1130 + k * 22), fill=(130, 130, 130), width=5)
+        # criado-mudo com abajur e copo
+        d.rectangle((620, 1150, 820, 1380), fill=(84, 84, 84), outline=(14, 14, 14), width=5)
+        d.rectangle((690, 1050, 750, 1150), fill=(150, 150, 150), outline=(14, 14, 14), width=4)
+        d.polygon([(640, 1050), (800, 1050), (770, 940), (670, 940)], fill=(200, 200, 200), outline=(14, 14, 14), width=4)
+        # a porta por onde você veio (esquerda): entreaberta, uma fresta de cor de cinema (única cor do quadro)
+        d.rectangle((-20, 300, 140, 1280), fill=(30, 30, 30), outline=(10, 10, 10), width=8)
+        d.polygon([(0, 300), (110, 330), (110, 1250), (0, 1280)], fill=(255, 60, 154))
+        # luz geral baixa
+        luz = _luz([(760, 120, 700, 520, (0.6, 0.6, 0.6), 1, 1.0)], (0.55, 0.55, 0.55))
+        base = _iluminar(img, luz)
+        cinza = base.convert("L")
+        cor = Image.merge("RGB", (cinza, cinza, cinza))
+        # só a fresta da porta mantém a cor
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).polygon([(0, 300), (110, 330), (110, 1250), (0, 1280)], fill=255)
+        cor.paste(base, (0, 0), m)
+        self.base_pensao = cor
+        self.g_lamp_p = _radial(380, 1.4, 340)
+
+    def plano_pensao(self, t, lt, beat, estado):
+        img = self.base_pensao.copy()
+        d = ImageDraw.Draw(img)
+        # lâmpada pendurada balançando (cone de luz)
+        bx = 760 + math.sin(t * 1.6) * 90
+        d.line((760, 0, bx, 360), fill=(20, 20, 20), width=6)
+        d.ellipse((bx - 36, 350, bx + 36, 420), fill=(250, 250, 250), outline=(20, 20, 20), width=5)
+        _brilhar(img, self.g_lamp_p, (235, 235, 235), bx, 400, 0.65 + 0.15 * math.sin(t * 7.3))
+        # o Lanterninha: vulto de quepe cinza-prata na porta de trás, lanterna varrendo o quarto
+        ang = math.sin(t * 0.9) * 0.5 + 0.2
+        lx, ly = 930, 1000
+        ex = lx - math.cos(ang + 0.2) * 1100
+        ey = ly - math.sin(ang + 0.2) * 1100 + 100
+        feixe = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(feixe).polygon([(lx, ly), (ex - 80, ey - 240), (ex + 120, ey + 330)], fill=110)
+        img.paste((240, 240, 240), (0, 0), feixe.filter(ImageFilter.GaussianBlur(26)))
+        d = ImageDraw.Draw(img)
+        d.ellipse((lx - 70, 640, lx + 70, 790), fill=(168, 168, 172), outline=(14, 14, 14), width=6)
+        d.rectangle((lx - 84, 620, lx + 84, 680), fill=(120, 120, 124), outline=(14, 14, 14), width=5)  # quepe
+        d.rectangle((lx - 110, 680, lx + 110, 700), fill=(90, 90, 94), outline=(14, 14, 14), width=4)
+        d.rounded_rectangle((lx - 130, 790, lx + 130, 1300), radius=50, fill=(140, 140, 144), outline=(14, 14, 14), width=6)
+        d.ellipse((lx - 34, 726, lx - 14, 742), fill=(20, 20, 20))
+        d.ellipse((lx + 14, 726, lx + 34, 742), fill=(20, 20, 20))
+        d.arc((lx - 30, 740, lx + 30, 780), 20, 160, fill=(20, 20, 20), width=5)  # sorriso calmo
+        d.ellipse((lx - 150, 960, lx - 90, 1030), fill=(236, 236, 236), outline=(14, 14, 14), width=5)  # lanterna
+        # você: as mãos de pé, sem cor? não: ainda têm cor, e a luz do filme cinza passa por cima
+        tr = math.sin(t * 29) * 2.5
+        for lado in (-1, 1):
+            hx = 540 + lado * 250 + tr
+            hy = 1640 + math.sin(t * 2 + lado) * 8
+            d.rounded_rectangle((hx - 120, hy, hx + 120, H + 40), radius=60, fill=MANGA, outline=CONTORNO, width=8)
+            d.ellipse((hx - 80, hy - 60, hx + 80, hy + 70), fill=PELE, outline=CONTORNO, width=8)
+        # grão e estalo de filme antigo
+        rng = np.random.default_rng(int(t * 24))
+        for _ in range(22):
+            x, y = int(rng.integers(0, W)), int(rng.integers(0, H))
+            d.line((x, y, x + int(rng.integers(-3, 4)), y + int(rng.integers(20, 90))), fill=(230, 230, 230), width=2)
+        if (t * 24) % 24 < 1:
+            d.line((int(W * 0.7), 0, int(W * 0.7), H), fill=(210, 210, 210), width=3)
+        return img
+
+    # ================================================ PROGRAMAÇÃO (Parte 2: a folha da cabine, ROLO 3/3)
+    def _prep_programacao(self):
+        fundo = self.base_cabine.filter(ImageFilter.GaussianBlur(16)) if hasattr(self, "base_cabine") else Image.new("RGB", (W, H), (20, 30, 34))
+        self.fundo_prog = Image.blend(fundo, Image.new("RGB", (W, H), (4, 6, 10)), 0.5)
+        pw, ph = 820, 1020
+        papel = Image.new("RGB", (pw, ph), (232, 226, 206))
+        dp = ImageDraw.Draw(papel)
+        f_t, f_m, f_p = fonte("black", 50), fonte("xb", 32), fonte("xb", 26)
+        dp.text((40, 30), "CINE AURORA · CABINE", font=f_t, fill=(40, 30, 30))
+        dp.text((40, 96), "PROGRAMAÇÃO · SALA 7", font=f_m, fill=(90, 70, 70))
+        dp.line((40, 150, pw - 40, 150), fill=(60, 50, 50), width=4)
+        linhas = [("19:00", "SESSÃO COMUM · 2 ROLOS"), ("21:10", "SESSÃO COMUM · 2 ROLOS"),
+                  ("23:00", "MARÉ DE VIDRO (1983)"), ("", "SESSÃO ÚNICA · NÃO EXIBIR"),
+                  ("", "ROLO 1/3  ✓"), ("", "ROLO 2/3  ✓")]
+        y = 180
+        for hora, txt in linhas:
+            dp.text((40, y), hora, font=f_m, fill=(40, 30, 30))
+            dp.text((200 if hora else 40, y), txt, font=f_p if hora else f_m, fill=(60, 50, 50))
+            y += 70
+        # carbono amassado e furos de pasta
+        for k in range(3):
+            dp.ellipse((pw - 60, 120 + k * 380, pw - 30, 150 + k * 380), fill=(120, 120, 120))
+        for k in range(7):
+            dp.line((0, 180 + k * 140, pw, 190 + k * 140), fill=(214, 208, 188), width=3)
+        self.papel_prog = papel
+        self.rolo3_y = y + 40
+
+    def plano_programacao(self, t, lt, beat, estado):
+        img = self.fundo_prog.copy()
+        pw, ph = self.papel_prog.size
+        ang = 1.2 * math.sin(t * 0.9) + math.sin(t * 29) * 0.4
+        papel = self.papel_prog.copy()
+        dp = ImageDraw.Draw(papel)
+        # a caneta antiga escrevendo ROLO 3/3 à mão, traço a traço (surge com o tempo do beat)
+        k = _ease(lt / 1.4)
+        txt = "ROLO 3/3"
+        n = int(len(txt) * k)
+        if n:
+            dp.text((40, self.rolo3_y), txt[:n], font=fonte("black", 110), fill=(26, 60, 160))
+            dp.line((40, self.rolo3_y + 124, 40 + 520 * k, self.rolo3_y + 128), fill=(26, 60, 160), width=8)
+        rot = papel.rotate(ang, expand=True, resample=Image.BICUBIC, fillcolor=(0, 0, 0))
+        m = Image.new("L", papel.size, 255).rotate(ang, expand=True, resample=Image.BICUBIC)
+        cx, cy = 540, 860
+        img.paste((0, 0, 0), (int(cx - rot.width / 2 + 18), int(cy - rot.height / 2 + 30)), m.filter(ImageFilter.GaussianBlur(14)))
+        img.paste(rot, (int(cx - rot.width / 2), int(cy - rot.height / 2)), m)
+        _brilhar(img, self.g_tela, (200, 210, 240), 540, 160, 0.25 * _pisca(t, 3))
+        d = ImageDraw.Draw(img)
+        # sem mão: a caneta se mexe sozinha (ponta azul, sem ninguém)
+        if n < len(txt):
+            px = cx - pw / 2 + 40 + 520 * k
+            py = cy - ph / 2 + self.rolo3_y + 60
+            d.line((px + 40, py - 170, px, py), fill=(30, 30, 30), width=18)
+            d.polygon([(px - 6, py + 14), (px + 6, py + 14), (px, py - 6)], fill=(26, 60, 160))
+        # as mãos do POV segurando as bordas de baixo
+        tr = math.sin(t * 31) * 2.5
+        for lado in (-1, 1):
+            hx = cx + lado * 330 + tr
+            d.rounded_rectangle((hx - 110, 1500, hx + 110, H + 40), radius=60, fill=MANGA, outline=CONTORNO, width=8)
+            d.ellipse((hx - 75, 1400, hx + 75, 1530), fill=PELE, outline=CONTORNO, width=8)
         return img
 
     # ------------------------------------------------ desenhar
