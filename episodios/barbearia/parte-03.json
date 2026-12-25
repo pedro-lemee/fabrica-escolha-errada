@@ -1,0 +1,314 @@
+{
+  "serie": "barbearia",
+  "titulo_serie": "Barbearia",
+  "parte": 3,
+  "cenario": "barbearia",
+  "vozes": {
+    "narrador": "m-fish",
+    "dito": "m-fish-radio",
+    "aristeu": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "coberto",
+      "bpm": 132,
+      "relogio": "20:09",
+      "sfx": "susto",
+      "aperta": true,
+      "camera": "close",
+      "foco": [
+        0.55,
+        0.5
+      ],
+      "dito": "atras",
+      "texto": "Joguei a capa no espelho. O pano se mexeu sozinho.",
+      "destaque": [
+        "capa",
+        "sozinho."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "ombro",
+      "bpm": 134,
+      "voz": "dito",
+      "dito": "atras",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Chefe... esse pano tá respirando.",
+      "destaque": [
+        "pano",
+        "respirando."
+      ],
+      "tom": "[uncertain][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "coberto",
+      "bpm": 140,
+      "aperta": true,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.45
+      ],
+      "texto": "Por baixo, uma mão empurrava. Quatro dedos marcados no pano.",
+      "destaque": [
+        "mão",
+        "dedos"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "maos",
+      "bpm": 138,
+      "cortavel": true,
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Eu segurava a ponta da capa. Se soltasse, acabava.",
+      "destaque": [
+        "soltasse,",
+        "acabava."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "fundos",
+      "bpm": 148,
+      "relogio": "20:10",
+      "sfx": "estatica",
+      "camera": "pan-dir",
+      "texto": "Oito e dez. O fone saiu do gancho. Sozinho.",
+      "destaque": [
+        "fone",
+        "Sozinho."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "fone",
+      "bpm": 150,
+      "mudo": true,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.62
+      ],
+      "texto": "Do fone, só tesoura. Tsc. Tsc. E uma voz velha.",
+      "destaque": [
+        "tesoura.",
+        "velha."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "fone",
+      "bpm": 152,
+      "voz": "aristeu",
+      "aperta": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.6
+      ],
+      "texto": "Dito... termina o meu corte.",
+      "destaque": [
+        "Dito...",
+        "corte."
+      ],
+      "tom": "[whispering][sighing]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "cadeira",
+      "bpm": 146,
+      "voz": "dito",
+      "dito": "atras",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.4
+      ],
+      "texto": "Essa voz... é do mestre Aristeu.",
+      "destaque": [
+        "voz...",
+        "Aristeu."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quadro",
+      "bpm": 142,
+      "camera": "detalhe",
+      "foco": [
+        0.12,
+        0.36
+      ],
+      "texto": "O quadro do mestre. Mil novecentos e setenta e nove.",
+      "destaque": [
+        "quadro",
+        "setenta"
+      ],
+      "tom": "[nervous][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "telefone",
+      "bpm": 144,
+      "voz": "dito",
+      "mudo": true,
+      "camera": "close",
+      "texto": "Ele largou um corte no meio. Pra atender o telefone.",
+      "destaque": [
+        "largou",
+        "telefone."
+      ],
+      "tom": "[sad][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "bancada",
+      "bpm": 150,
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.64
+      ],
+      "texto": "Pensei: a capa. Ele só existe se o espelho vê nós dois.",
+      "destaque": [
+        "capa.",
+        "espelho"
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "espelho",
+      "bpm": 160,
+      "sfx": "susto",
+      "dois": true,
+      "dito": "atras",
+      "aperta": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "relogio": "20:11",
+      "texto": "A capa escorregou. A navalha tava na minha mão. No reflexo.",
+      "destaque": [
+        "escorregou.",
+        "reflexo."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "coberto",
+      "bpm": 164,
+      "sfx": "susto",
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.5
+      ],
+      "texto": "Do outro lado do pano, alguém terminou de me cortar.",
+      "destaque": [
+        "terminou",
+        "cortar."
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "QUEBRAR",
+      "risco": "o espelho, e solta ele aqui"
+    },
+    "b": {
+      "palavra": "PERGUNTAR",
+      "risco": "ao fone o que ele quer"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você cobriu o espelho com a capa. O pano começou a se mexer sozinho. Do fone, uma voz velha: \"Dito, termina o meu corte.\"\nO mestre sumiu em 1979, no meio de um corte.\n\nVocê decide a Parte 4: comenta QUEBRAR ou PERGUNTAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Cobri o espelho. Alguém empurrou o pano 💈 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: QUEBRAR ou PERGUNTAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-25",
+    "horario": "19:00",
+    "tags_youtube": [
+      "barbearia",
+      "espelho",
+      "barbeiro"
+    ],
+    "titulo_capa": "Pano se mexeu",
+    "capa_beat": 2,
+    "hashtags_historia": [
+      "barbearia",
+      "espelho"
+    ]
+  },
+  "personagens": {
+    "dito": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "SEU DITO"
+    },
+    "aristeu": {
+      "cor_legenda": [
+        196,
+        204,
+        216
+      ],
+      "etiqueta": "ARISTEU · NO FONE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "ATENDER",
+        "risco": "o telefone que só chia tesoura"
+      },
+      "b": {
+        "palavra": "COBRIR",
+        "risco": "o espelho, mexendo o braço"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 1
+    }
+  }
+}

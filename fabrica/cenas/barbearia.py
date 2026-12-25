@@ -2,7 +2,7 @@
 frente para o espelho grande de 1979, bancada com as navalhas e o pote azul de desinfetante, porta de vidro com a
 rua e o poste, salinha dos fundos com o telefone de parede, quadro de fotos dos clientes e a calçada.
 
-Planos (12, em 7 espaços):
+Planos (14, em 7 espaços; coberto = espelho tapado pela capa, fone = fone pendurado chiando tesoura, da Parte 3):
 - cadeira (LUGAR "cadeira"): espelho (POV da cadeira: o espelho inteiro com você de capa listrada e o reflexo
   do Seu Dito atrás, navalha na nuca; bancada embaixo; a tela da série), reflexo (close do rosto do reflexo no
   espelho: não pisca, sorri de um lado; o seu rosto apavorado embaixo), nuca (detalhe no espelho: a lâmina na
@@ -275,11 +275,11 @@ def _dito_costas(d, cx, cy, s, t, braco=True):
 class Cenario:
     Y_LEGENDA = {"espelho": 1680, "reflexo": 1700, "nuca": 1640, "ombro": 1700, "maos": 1180, "cadeira": 1720,
                  "bancada": 1660, "fundos": 1720, "telefone": 1720, "quadro": 1700, "porta": 1720, "calcada": 1740,
-                 "seu_reflexo": 1720, "lamina": 1700}
+                 "seu_reflexo": 1720, "lamina": 1700, "coberto": 1700, "fone": 1720}
     PLANOS_DE_TEXTO = ("quadro",)
     LUGAR = {"espelho": "cadeira", "reflexo": "cadeira", "nuca": "cadeira", "ombro": "cadeira", "maos": "cadeira",
              "cadeira": "salao", "bancada": "bancada", "fundos": "fundos", "telefone": "fundos", "quadro": "parede",
-             "porta": "porta", "calcada": "calcada", "seu_reflexo": "cadeira", "lamina": "bancada"}
+             "porta": "porta", "calcada": "calcada", "seu_reflexo": "cadeira", "lamina": "bancada", "coberto": "cadeira", "fone": "fundos"}
     BALANCO = 0.25
     PLANO_FINAL = "espelho"
     ESTADO_INICIAL = {"relogio": "20:00", "bpm": 90, "dito": "fundos", "dois": False}
@@ -315,6 +315,8 @@ class Cenario:
         self._prep_calcada()
         self._prep_seu_reflexo()
         self._prep_lamina()
+        self._prep_coberto()
+        self._prep_fone()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -1347,6 +1349,107 @@ class Cenario:
             fase = (lt * 0.4 + k * 0.5) % 1
             sx, sy = 700 + k * 150, 1000 + fase * 360
             d.ellipse((sx - 12, sy - 6, sx + 12, sy + 20), fill=(214, 236, 255))
+        self._flicker(img, t, 0.6)
+        return img
+
+    # ================================================ COBERTO (Parte 3: o espelho coberto pela capa)
+    def _prep_coberto(self):
+        self.base_coberto = self.base_espelho_fundo.copy()
+
+    def plano_coberto(self, t, lt, beat, estado):
+        """O espelho inteiro tapado pela capa listrada. Por baixo do pano, algo empurra: uma mão e depois a lâmina."""
+        img = self.base_coberto.copy()
+        x0, y0, x1, y1 = self.ESP
+        d = ImageDraw.Draw(img)
+        d.rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), fill=(10, 14, 18))
+        _capa(img, [(x0 - 20, y0 - 30), (x1 + 20, y0 - 30), (x1 + 40, y1 + 20), (x0 - 40, y1 + 20)], listra=64, ang=0.05)
+        # o pano ondula e algo empurra de dentro do espelho (a mão do outro lado)
+        empurra = beat.get("aperta") or beat.get("sobe")
+        px = 560 + math.sin(t * 0.7) * 40
+        py = 720 + math.sin(t * 1.1) * 30
+        raio = 150 + (math.sin(t * 5) * 14 if empurra else math.sin(t * 1.4) * 6)
+        sombra = Image.new("L", (W, H), 0)
+        ds = ImageDraw.Draw(sombra)
+        ds.ellipse((px - raio, py - raio * 1.3, px + raio, py + raio * 1.3), fill=70)
+        for k in range(4):  # quatro dedos marcando o pano
+            ds.rounded_rectangle((px - 110 + k * 58, py - raio * 1.7, px - 70 + k * 58, py - raio * 0.6), radius=20, fill=60)
+        sombra = sombra.filter(ImageFilter.GaussianBlur(18))
+        img.paste((0, 0, 0), (0, 0), sombra)
+        # dobra e vinco da capa
+        for k in range(3):
+            xx = 250 + k * 280 + math.sin(t * 0.9 + k) * 10
+            d.line((xx, y0 + 40, xx - 30, y1 - 40), fill=(10, 20, 50), width=5)
+        # moldura cromada por cima, objetos da bancada embaixo
+        img.paste(self.moldura_esp, (0, 0), self.moldura_esp)
+        d = ImageDraw.Draw(img)
+        # a ponta da lâmina rasgando o pano de dentro pra fora quando aperta
+        if beat.get("aperta"):
+            lx = px + 40 + math.sin(t * 20) * 4
+            d.polygon([(lx, py - 150), (lx + 16, py - 40), (lx - 6, py - 40)], fill=LAMINA, outline=CONTORNO)
+        # a sua mão, pequena, segurando a ponta da capa na lateral do espelho
+        d.ellipse((x0 - 40, y0 + 20, x0 + 150, y0 + 190), fill=PELE_VOCE, outline=CONTORNO, width=6)
+        for k in range(4):
+            d.rounded_rectangle((x0 + 60 + k * 24, y0 + 90 + k * 8, x0 + 190 + k * 8, y0 + 125 + k * 8), radius=16, fill=PELE_VOCE, outline=CONTORNO, width=4)
+        # bolhas no pote azul
+        for k in range(5):
+            fase = (t * 0.5 + k * 0.21) % 1
+            bx = 670 + (k * 29) % 100 + math.sin(t * 3 + k) * 6
+            by = 1330 - fase * 160
+            d.ellipse((bx - 5, by - 5, bx + 5, by + 5), outline=(200, 230, 255), width=2)
+        _brilhar(img, self.g_fluor, (255, 255, 255), 540, 120, 0.18)
+        self._flicker(img, t)
+        return img
+
+    # ================================================ FONE (Parte 3: o fone pendurado, tesoura saindo dele)
+    def _prep_fone(self):
+        img = Image.new("RGB", (W, H), SALMAO)
+        _azulejo(img, (0, 0, W, H), 97, lado=170)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((330, 120, 750, 760), radius=40, fill=(222, 206, 170), outline=CONTORNO, width=8)  # o aparelho na parede
+        d.rounded_rectangle((380, 170, 700, 300), radius=20, fill=(200, 184, 150), outline=CONTORNO, width=5)
+        d.rectangle((420, 760, 660, 820), fill=(200, 184, 150), outline=CONTORNO, width=5)
+        d.rectangle((170, 1500, 910, 1740), fill=(250, 250, 246), outline=CONTORNO, width=5)  # calendário de 1979
+        _txt(d, (540, 1516), "DEZEMBRO 1979", 54, CEREJA, "black", centro=True)
+        for k in range(7):
+            for j in range(3):
+                n = 17 + k + j * 7
+                if n <= 31:
+                    _txt(d, (230 + k * 100, 1590 + j * 50), str(n), 34, (40, 30, 30), "anton")
+        d.ellipse((530, 1578, 620, 1648), outline=CEREJA, width=7)  # o 23 circulado
+        luz = _luz([(540, 40, 640, 900, (0.7, 0.52, 0.3), 1, 1.2)], (0.35, 0.3, 0.32))
+        self.base_fone = _iluminar(img, luz)
+
+    def plano_fone(self, t, lt, beat, estado):
+        img = self.base_fone.copy()
+        d = ImageDraw.Draw(img)
+        # fio enrolado descendo do aparelho até o fone, que balança sozinho no ar
+        bal = math.sin(t * 1.6) * 70
+        fx, fy = 540 + bal, 1180
+        pts = []
+        for k in range(70):
+            u = k / 69
+            x = 540 + (fx - 540) * u * u + math.sin(u * 70) * 26
+            y = 740 + (fy - 740) * u + math.cos(u * 70) * 10
+            pts.append((x, y))
+        d.line(pts, fill=(200, 184, 150), width=11)
+        d.rounded_rectangle((fx - 90, fy - 30, fx + 90, fy + 40), radius=34, fill=(222, 206, 170), outline=CONTORNO, width=8)
+        d.ellipse((fx - 150, fy - 70, fx - 40, fy + 70), fill=(222, 206, 170), outline=CONTORNO, width=8)
+        d.ellipse((fx + 40, fy - 70, fx + 150, fy + 70), fill=(222, 206, 170), outline=CONTORNO, width=8)
+        # do bocal sai o chiado: arcos e a tesoura abrindo e fechando
+        for k in range(4):
+            r = 50 + ((t * 1.3 + k / 4) % 1) * 230
+            d.arc((fx - r, fy + 60 - r * 0.5, fx + r, fy + 60 + r * 0.5), 0, 180, fill=(255, 240, 220), width=5)
+        ab = (math.sin(t * 6) + 1) / 2
+        tx, ty = fx, fy + 320
+        for lado in (-1, 1):
+            ang = (0.12 + 0.30 * ab) * lado
+            ex, ey = tx + math.sin(ang) * 260, ty - math.cos(ang) * 260
+            d.line((tx, ty, ex, ey), fill=LAMINA, width=22)
+            d.line((tx, ty, ex, ey), fill=CONTORNO, width=4)
+            d.ellipse((tx - lado * 50 - 40, ty + 50 - 40, tx - lado * 50 + 40, ty + 50 + 40), outline=CROMO_ESC, width=14)
+        _txt(d, (540, 330 + math.sin(t * 3) * 6), "tsc... tsc...", 72, (255, 240, 220), "xb", centro=True)
+        if beat.get("aperta"):
+            _txt(d, (540, 1330), "\"Dito? Termina o meu corte.\"", 46, (255, 226, 190), "xb", centro=True)
         self._flicker(img, t, 0.6)
         return img
 

@@ -6,6 +6,8 @@ lanterna), cabine (a tela da série: o painel "PASSAGEIROS A BORDO", a placa de 
 automático da catraca, que lê a contagem em voz alta, e a prancheta do marinheiro), banco (o seu banco, com o 13º sentado nele, encharcado; "close": true
 aproxima no colete velho; "vazio" deixa só a poça), rio (olhando pela borda: a água barrenta correndo, a
 luz da outra margem sumindo na neblina) e bilhete (mãos do POV segurando o bilhete da catraca: PASSAGEIRO Nº 13).
+Parte 2: assentos (a fileira de bancos numerados de costas; "viram": true = as cabeças se viram uma a uma) e
+grade (guarda-corpo da popa visto de fora; "mao": true = a mão pálida e molhada sobe e agarra o tubo).
 
 Paleta própria: barro-noite do rio e do céu (#1E1912), creme-acinzentado da neblina (#BDB6A2), ferrugem do
 casco pintado (#8E3A22), laranja de colete salva-vidas (#FF7A1A) e o vermelho dos dígitos do contador
@@ -287,10 +289,10 @@ class Cenario:
     PLANOS_DE_TEXTO = ("cabine", "catraca")  # painel e contador da catraca: close leve para o texto não cortar
     Y_LEGENDA = {"conves": 1640, "cabine": 1660, "banco": 1680, "rio": 1600, "bilhete": 1690,
                  "popa": 1600, "maquinas": 1640, "marinheiro": 1680, "catraca": 1720, "cima": 1720, "rampa": 1640,
-                 "submerso": 1660}
+                 "submerso": 1660, "assentos": 1700, "grade": 1640}
     LUGAR = {"conves": "convés", "banco": "convés", "cima": "convés", "bilhete": "convés", "marinheiro": "convés",
              "cabine": "cabine", "catraca": "cabine", "rio": "água", "submerso": "água", "popa": "popa",
-             "maquinas": "máquinas", "rampa": "porto"}
+             "maquinas": "máquinas", "rampa": "porto", "assentos": "convés", "grade": "popa"}
     BALANCO = 0.55  # a balsa balança
     BOB_HZ = 0.35
     PLANO_FINAL = "conves"
@@ -330,6 +332,8 @@ class Cenario:
         self._prep_cima()
         self._prep_rampa()
         self._prep_submerso()
+        self._prep_assentos()
+        self._prep_grade()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -2145,6 +2149,90 @@ class Cenario:
         d.line(pts[2:], fill=(200, 194, 168), width=5)
         d.line([(px, py + 10) for px, py in pts[2:]], fill=(110, 102, 72), width=3)
         d.rounded_rectangle((x + 100, la + 6, x + 250, la + 40), radius=14, fill=(40, 30, 20))  # o colete visto de baixo
+        return img
+
+    # ================================================ ASSENTOS (Parte 2: a fileira que se vira)
+    def _prep_assentos(self):
+        img = Image.new("RGB", (W, H), BARRO)
+        img.paste(gradiente_vertical(W, 700, (16, 14, 11), (62, 56, 42)), (0, 0))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 1380, W, H), fill=(58, 46, 30))  # piso do convés
+        for k in range(8):
+            d.line((0, 1400 + k * 70, W, 1400 + k * 70 - 30), fill=(36, 28, 18), width=6)
+        d.rectangle((0, 1380, W, 1420), fill=FAIXA)
+        # encosto dos bancos com a placa de número, fileira em perspectiva rasa
+        self.assento_pos = []
+        for k in range(6):
+            x = 90 + k * 170
+            d.rounded_rectangle((x - 70, 980, x + 70, 1390), radius=26, fill=(86, 70, 46), outline=CONTORNO, width=6)
+            d.rounded_rectangle((x - 34, 1040, x + 34, 1086), radius=8, fill=(214, 206, 178), outline=CONTORNO, width=4)
+            d.text((x - 20, 1040), str(k * 2 + 1), font=fonte("black", 40), fill=CONTORNO)
+            self.assento_pos.append(x)
+        luz = _luz([(540, 200, 900, 700, (1.0, 0.93, 0.76), 0.6, 1.3)], (0.34, 0.31, 0.27))
+        self.assentos = _iluminar(img, luz)
+
+    def plano_assentos(self, t, lt, beat, estado):
+        """Fileira de costas: as cabeças se viram para você, uma a uma (a que se vira com o rosto não aparece)."""
+        img = self.assentos.copy()
+        d = ImageDraw.Draw(img)
+        cores = [(70, 84, 96), (110, 60, 52), (60, 96, 70), (96, 96, 104), (120, 100, 52), (66, 60, 90)]
+        tipos = ["bone", "coque", "capuz", "lenco", "bone", "capuz"]
+        for k, x in enumerate(self.assento_pos):
+            giro = _ease((lt - 0.3 * k) / 0.9) if beat.get("viram") else 0.0
+            dx = int(-24 * giro)
+            _costas(d, x + dx, 860 + 4 * math.sin(t * 0.7 + k), 62, cores[k], (30, 24, 20), tipos[k], 300 + k)
+            if giro > 0.6:  # cabeça virada: o lado do rosto é só sombra
+                d.ellipse((x + dx - 60, 800, x + dx + 20, 920), fill=(8, 6, 5))
+        # gotas pingando dos bancos e poça escorrendo no piso
+        for k in range(7):
+            fase = (t * 0.9 + k * 0.21) % 1
+            gx = 130 + k * 140
+            d.ellipse((gx - 5, 1100 + fase * 280 - 8, gx + 5, 1100 + fase * 280 + 10), fill=(150, 150, 140))
+        pw = 260 + 40 * math.sin(t)
+        d.ellipse((540 - pw, 1560, 540 + pw, 1640), fill=(22, 24, 24), outline=(70, 72, 66), width=3)
+        self._neblina(img, t, 600, 0.35, 26, self.neb_baixa)
+        return img
+
+    # ================================================ GRADE (Parte 2: a mão que segura por fora)
+    def _prep_grade(self):
+        img = Image.new("RGB", (W, H), AGUA)
+        img.paste(gradiente_vertical(W, 1000, (14, 12, 9), (72, 64, 48)), (0, 0))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 1000, W, H), fill=(26, 22, 15))  # água escura embaixo
+        d.polygon([(0, 1000), (W, 1000), (W, 1200), (0, 1280)], fill=CASCO_ESC, outline=CONTORNO)  # casco pintado
+        _tex(img, (0, 1000, W, 1280), 0.16, 71, 3, 30)
+        d = ImageDraw.Draw(img)
+        d.text((120, 1060), "BALSA 3", font=fonte("anton", 90), fill=(200, 186, 160))
+        for y in (700, 860):  # tubos do guarda-corpo
+            d.line((0, y, W, y - 20), fill=CONTORNO, width=44)
+            d.line((0, y - 4, W, y - 24), fill=(196, 150, 60), width=30)
+            d.line((0, y - 12, W, y - 32), fill=(232, 194, 108), width=7)
+        for x in (180, 600, 960):
+            d.rectangle((x - 20, 640, x + 20, 1000), fill=(176, 134, 54), outline=CONTORNO, width=6)
+        luz = _luz([(300, 260, 800, 900, (1.0, 0.93, 0.76), 0.6, 1.3)], (0.34, 0.31, 0.27))
+        self.grade = _iluminar(img, luz)
+
+    def plano_grade(self, t, lt, beat, estado):
+        """Guarda-corpo da popa visto de fora: uma mão pálida e molhada agarra o tubo e a água pinga dela."""
+        img = self.grade.copy()
+        d = ImageDraw.Draw(img)
+        sobe = _ease(lt / 1.4) if beat.get("mao") else 0.0
+        hx, hy = 640 + 6 * math.sin(t * 1.5), 840 + (1 - sobe) * 360
+        d.rounded_rectangle((hx - 40, hy, hx + 60, hy + 420), radius=30, fill=(30, 32, 34), outline=CONTORNO, width=5)  # manga
+        d.ellipse((hx - 70, hy - 70, hx + 90, hy + 60), fill=PELE_FRIA, outline=CONTORNO, width=6)
+        for k in range(4):
+            fx = hx - 66 + k * 40
+            d.rounded_rectangle((fx, hy - 130, fx + 34, hy - 10), radius=16, fill=PELE_FRIA, outline=CONTORNO, width=5)
+        d.rounded_rectangle((hx + 60, hy - 20, hx + 130, hy + 6), radius=12, fill=PELE_FRIA, outline=CONTORNO, width=5)
+        for k in range(5):
+            fase = (t * 0.8 + k * 0.2) % 1
+            gx = hx - 50 + k * 36
+            d.ellipse((gx - 5, hy + 40 + fase * 480, gx + 5, hy + 62 + fase * 480), fill=(170, 170, 160))
+        for k in range(14):  # espuma no casco
+            fase = (t * 0.6 + k * 0.11) % 1
+            x = 100 + k * 70
+            d.ellipse((x - 20, 1230 + fase * 60, x + 20, 1250 + fase * 60), fill=(196, 192, 176))
+        self._neblina(img, t, 500, 0.4, 24, self.neb_b)
         return img
 
     # ------------------------------------------------

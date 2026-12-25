@@ -1,0 +1,290 @@
+{
+  "serie": "balsa-da-madrugada",
+  "titulo_serie": "Balsa da Madrugada",
+  "parte": 2,
+  "cenario": "balsa",
+  "vozes": {
+    "narrador": "m-fish",
+    "aviso": "f-fish",
+    "marinheiro": "m-fish-radio"
+  },
+  "medidor": {
+    "rotulo": "VISÃO",
+    "unidade": "m",
+    "inicio": 120,
+    "perigo": 25
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "submerso",
+      "bpm": 150,
+      "medidor": 18,
+      "mao": true,
+      "sfx": "susto",
+      "texto": "Pulei. Água gelada. Uma mão me agarrou pelo tornozelo.",
+      "destaque": [
+        "Pulei.",
+        "mão"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "grade",
+      "bpm": 146,
+      "medidor": 17,
+      "mao": true,
+      "camera": "detalhe",
+      "foco": [
+        0.62,
+        0.62
+      ],
+      "texto": "Me puxou de volta pela borda. Sem força nenhuma.",
+      "destaque": [
+        "puxou",
+        "nenhuma."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "cabine",
+      "bpm": 138,
+      "medidor": 16,
+      "contador": 12,
+      "cortavel": true,
+      "texto": "O painel voltou pra doze. Eu respirei.",
+      "destaque": [
+        "doze."
+      ],
+      "tom": "[sighing][uncertain]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "assentos",
+      "bpm": 140,
+      "medidor": 15,
+      "sfx": "clique",
+      "texto": "Mas o banco da frente tava vazio.",
+      "destaque": [
+        "vazio."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "marinheiro",
+      "bpm": 144,
+      "medidor": 14,
+      "voz": "marinheiro",
+      "expressao": "medo",
+      "texto": "Dona Marta tava aí agora. Cadê a Dona Marta?",
+      "destaque": [
+        "Cadê",
+        "Marta?"
+      ],
+      "tom": "[worried][anxious]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "conves",
+      "bpm": 142,
+      "medidor": 13,
+      "marinheiro": "meio",
+      "texto": "Os outros onze nem olharam. Ninguém lembrava dela.",
+      "destaque": [
+        "onze",
+        "lembrava"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "maquinas",
+      "bpm": 148,
+      "medidor": 12,
+      "desligado": true,
+      "sfx": "susto",
+      "medidor_parado": true,
+      "texto": "Aí o Seu Ivo desligou o motor. No meio do rio.",
+      "destaque": [
+        "desligou",
+        "rio."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "marinheiro",
+      "bpm": 138,
+      "medidor": 12,
+      "voz": "marinheiro",
+      "expressao": "medo",
+      "medidor_parado": true,
+      "cortavel": true,
+      "texto": "Em neblina assim, não. Ninguém se mexe.",
+      "destaque": [
+        "não.",
+        "mexe."
+      ],
+      "tom": "[whispering][nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "rio",
+      "bpm": 134,
+      "medidor": 12,
+      "medidor_parado": true,
+      "texto": "A neblina assentou. Parado. Sem vento.",
+      "destaque": [
+        "assentou.",
+        "Parado."
+      ],
+      "tom": "[whispering][anxious]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "catraca",
+      "bpm": 140,
+      "medidor": 12,
+      "voz": "aviso",
+      "sfx": "estatica",
+      "medidor_parado": true,
+      "texto": "Atenção. Chamando passageiro do banco sete.",
+      "destaque": [
+        "sete."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "assentos",
+      "bpm": 146,
+      "medidor": 12,
+      "medidor_parado": true,
+      "texto": "Banco sete. O que ficou vazio.",
+      "destaque": [
+        "sete.",
+        "vazio."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "catraca",
+      "bpm": 150,
+      "medidor": 12,
+      "voz": "aviso",
+      "medidor_parado": true,
+      "texto": "Passageiro do banco sete. Apresente o bilhete.",
+      "destaque": [
+        "Apresente"
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "assentos",
+      "bpm": 158,
+      "medidor": 12,
+      "viram": true,
+      "sfx": "susto",
+      "medidor_parado": true,
+      "camera": "geral",
+      "texto": "Onze cabeças viraram. Todas pra mim.",
+      "destaque": [
+        "viraram."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "popa",
+      "bpm": 162,
+      "medidor": 12,
+      "pegadas": true,
+      "medidor_parado": true,
+      "texto": "E as pegadas molhadas seguiam até a popa. No escuro.",
+      "destaque": [
+        "pegadas",
+        "popa."
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "SEGUIR",
+      "risco": "as pegadas até a popa"
+    },
+    "b": {
+      "palavra": "DESLIGAR",
+      "risco": "o aviso que chama por você"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você pulou no rio. Uma mão te puxou de volta. O painel voltou pra 12, mas o banco da frente ficou vazio e ninguém lembra de quem sentava ali.\nO motor desligou no meio da neblina. E o aviso de bordo começou a chamar o banco sete.\n\nVocê decide a Parte 3: comenta SEGUIR ou DESLIGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Pulei no rio. Uma mão me puxou de volta 🚢 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: SEGUIR ou DESLIGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-25",
+    "horario": "19:30",
+    "tags_youtube": [
+      "balsa",
+      "neblina",
+      "travessia"
+    ],
+    "titulo_capa": "Mão me puxou",
+    "capa_beat": 12,
+    "hashtags_historia": [
+      "neblina",
+      "travessia"
+    ]
+  },
+  "personagens": {
+    "aviso": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "AVISO DE BORDO",
+      "efeito": "radio"
+    },
+    "marinheiro": {
+      "cor_legenda": [
+        255,
+        150,
+        90
+      ],
+      "etiqueta": "MARINHEIRO"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "PULAR",
+        "risco": "no rio, sem enxergar a margem"
+      },
+      "b": {
+        "palavra": "MOSTRAR",
+        "risco": "o bilhete que diz treze"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

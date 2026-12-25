@@ -1,0 +1,306 @@
+{
+  "serie": "rodoviaria",
+  "titulo_serie": "Rodoviária",
+  "parte": 2,
+  "cenario": "rodoviaria",
+  "vozes": {
+    "narrador": "m-fish",
+    "nilza": "f-fish-madura",
+    "katia": "f-fish"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "porta_onibus",
+      "bpm": 120,
+      "relogio": "02:10",
+      "porta": true,
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.38
+      ],
+      "destaque": [
+        "Embarquei.",
+        "rosto"
+      ],
+      "texto": "Embarquei. O motorista não tinha rosto no retrovisor.",
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta_onibus",
+      "bpm": 124,
+      "camera": "pan-dir",
+      "destaque": [
+        "Ninguém",
+        "respirava."
+      ],
+      "texto": "Quarenta poltronas ocupadas. Ninguém respirava.",
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta_onibus",
+      "bpm": 128,
+      "camera": "desce",
+      "foco": [
+        0.5,
+        0.85
+      ],
+      "destaque": [
+        "amassadas.",
+        "noventa"
+      ],
+      "texto": "No chão, passagens amassadas. Todas de noventa e quatro.",
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "plataforma9",
+      "bpm": 130,
+      "voz": "nilza",
+      "camera": "geral",
+      "destaque": [
+        "nove",
+        "sua."
+      ],
+      "texto": "Aqui, meu bem. A nove é a sua.",
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta_onibus",
+      "bpm": 136,
+      "relogio": "02:11",
+      "sfx": "clique",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "destaque": [
+        "abriram",
+        "nove."
+      ],
+      "texto": "Os passageiros abriram espaço. Só na poltrona nove.",
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "ombro",
+      "bpm": 138,
+      "nilza": true,
+      "cortavel": true,
+      "camera": "close",
+      "foco": [
+        0.7,
+        0.45
+      ],
+      "destaque": [
+        "Aliviada."
+      ],
+      "texto": "Pela janela, Dona Nilza acenando. Sorrindo. Aliviada.",
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "passagem",
+      "bpm": 142,
+      "verso": true,
+      "sfx": "clique",
+      "camera": "detalhe",
+      "foco": [
+        0.45,
+        0.47
+      ],
+      "destaque": [
+        "Titular",
+        "eu"
+      ],
+      "texto": "Virei a passagem. Titular anterior: eu mesmo.",
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "lanchonete",
+      "bpm": 146,
+      "voz": "katia",
+      "porta": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.42
+      ],
+      "destaque": [
+        "Desce!",
+        "nunca"
+      ],
+      "texto": "Desce! O ônibus nunca chegou! Desce!",
+      "tom": "[shouting][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta_onibus",
+      "bpm": 150,
+      "sfx": "freio",
+      "camera": "leve",
+      "destaque": [
+        "fechou.",
+        "motor"
+      ],
+      "texto": "A porta fechou. Sozinha. O motor roncou.",
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "bpm": 152,
+      "camera": "close",
+      "destaque": [
+        "Última",
+        "parou"
+      ],
+      "relogio": "02:10",
+      "cortavel": true,
+      "texto": "02:10. Última chamada. Mas o relógio parou nas duas e dez.",
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "portao",
+      "bpm": 156,
+      "bob_hz": 2.2,
+      "camera": "pan-esq",
+      "destaque": [
+        "Pulei.",
+        "não"
+      ],
+      "texto": "Pulei. Corri pela plataforma. O ônibus não saiu do lugar.",
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta_rua",
+      "bpm": 160,
+      "empurra": true,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "destaque": [
+        "Trancada",
+        "dentro."
+      ],
+      "texto": "A porta de vidro da rua. Empurrei. Trancada por dentro.",
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "saguao",
+      "bpm": 164,
+      "fechado": true,
+      "camera": "geral",
+      "destaque": [
+        "vazio.",
+        "meu."
+      ],
+      "texto": "No vidro, a fila de mala. E um lugar vazio. O meu.",
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "guiche",
+      "bpm": 166,
+      "voz": "nilza",
+      "nilza": "sorri",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "destaque": [
+        "ainda",
+        "lugar."
+      ],
+      "texto": "Volta, meu bem. Aqui você ainda tem lugar.",
+      "tom": "[whispering][calm]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "SAIR",
+      "risco": "correndo, pela porta trancada"
+    },
+    "b": {
+      "palavra": "VOLTAR",
+      "risco": "ao guichê, pra ouvir a verdade"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você embarcou. O motorista não tem rosto no retrovisor e a poltrona 9 está vazia, esperando você.\nA porta de saída da rodoviária leva de volta ao saguão. E o painel parou em 02:10.\n\nVocê decide a Parte 3: comenta SAIR ou VOLTAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Embarquei no ônibus que não existe. A poltrona 9 era minha 🚌 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: SAIR ou VOLTAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-25",
+    "horario": "20:00",
+    "tags_youtube": [
+      "rodoviaria",
+      "onibus",
+      "poltrona"
+    ],
+    "titulo_capa": "Poltrona nove",
+    "capa_beat": 4,
+    "hashtags_historia": [
+      "onibus1994",
+      "poltrona9"
+    ]
+  },
+  "personagens": {
+    "nilza": {
+      "cor_legenda": [
+        255,
+        150,
+        200
+      ],
+      "etiqueta": "DONA NILZA · GUICHÊ 7"
+    },
+    "katia": {
+      "cor_legenda": [
+        255,
+        196,
+        120
+      ],
+      "etiqueta": "MOÇA DA LANCHONETE"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "EMBARCAR",
+        "risco": "pra um destino que não existe"
+      },
+      "b": {
+        "palavra": "RASGAR",
+        "risco": "e ficar no lugar dela"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

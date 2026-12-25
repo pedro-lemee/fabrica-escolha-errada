@@ -200,12 +200,13 @@ def _pombo(d, x, y, t, s=1.0, vira=1):
 class Cenario:
     Y_LEGENDA = {"saguao": 1690, "painel": 1720, "relogio": 1700, "portao": 1430, "guiche": 1720,
                  "passagem": 330, "lanchonete": 1720, "guardavolumes": 1720, "banheiro": 1730,
-                 "plataformas": 1700, "plataforma9": 1690, "ombro": 1720}
+                 "plataformas": 1700, "plataforma9": 1690, "ombro": 1720, "porta_onibus": 1720, "porta_rua": 1720}
     PLANOS_DE_TEXTO = ("painel", "passagem", "relogio")
     LUGAR = {"saguao": "saguao", "painel": "saguao", "relogio": "saguao", "portao": "plataformas",
              "guiche": "guiches", "passagem": "guiches", "lanchonete": "lanchonete",
              "guardavolumes": "guarda-volumes", "banheiro": "banheiro", "plataformas": "plataformas",
-             "ombro": "plataformas", "plataforma9": "plataforma 9"}
+             "ombro": "plataformas", "plataforma9": "plataforma 9", "porta_onibus": "dentro do ônibus",
+             "porta_rua": "porta da rua"}
     BALANCO = 0.4
     PLANO_FINAL = "plataforma9"
     ESTADO_INICIAL = {"relogio": "02:01", "bpm": 92, "porta": False, "fechado": False, "armario": False,
@@ -244,6 +245,8 @@ class Cenario:
         self._prep_portao()
         self._prep_plataforma9()
         self._prep_ombro()
+        self._prep_porta_onibus()
+        self._prep_porta_rua()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -1297,6 +1300,112 @@ class Cenario:
             img.paste((10, 8, 20), (0, 0), sombra.filter(ImageFilter.GaussianBlur(40)))
         resp = math.sin(t * 2.0) * 8 + math.sin(t * 23) * 2 * max(0.0, (estado["bpm"] - 110) / 40)
         img.paste(self.ombro_rgba, (0, int(resp)), self.ombro_rgba)
+        return img
+
+    # ================================================ PORTA DO ÔNIBUS POR DENTRO (Parte 2)
+    def _prep_porta_onibus(self):
+        img = Image.new("RGB", (W, H), (40, 34, 38))
+        d = ImageDraw.Draw(img)
+        # teto baixo e corredor em perspectiva até o fundo
+        d.polygon([(0, 0), (W, 0), (700, 640), (380, 640)], fill=(70, 64, 60))
+        d.polygon([(380, 640), (700, 640), (W, H), (0, H)], fill=(52, 40, 36))
+        d.polygon([(450, 640), (630, 640), (900, H), (180, H)], fill=(96, 60, 44))  # carpete do corredor
+        self.fila_poltronas = []
+        for k in range(5):  # poltronas dos dois lados, cada vez menores
+            f = 1 - k * 0.17
+            yb = 640 + (H - 640) * (1 - f) ** 0.6 * 0
+            y0 = int(1500 - k * 170 * f - k * 40)
+            for lado in (-1, 1):
+                x = 540 + lado * int(330 * f + 80)
+                d.rounded_rectangle((x - 150 * f, y0 - 420 * f, x + 150 * f, y0 + 40), radius=40, fill=(120, 34, 40), outline=CONTORNO, width=5)
+                d.rounded_rectangle((x - 120 * f, y0 - 380 * f, x + 120 * f, y0 - 200 * f), radius=30, fill=(148, 48, 54))
+        d.rectangle((0, 0, W, 90), fill=(34, 30, 30))
+        _placa(d, (330, 130, 750, 200), ["POLTRONA 9 · RESERVADA"], (240, 200, 60), (20, 20, 24), 30)
+        # para-brisa no fundo: noite e luz de sódio
+        d.rectangle((380, 420, 700, 640), fill=(30, 22, 16))
+        # passagens amassadas no chão
+        rr = random.Random(131)
+        self.bolas = [(rr.randint(230, 850), rr.randint(1500, 1840), rr.randint(22, 38)) for _ in range(9)]
+        luz = _luz([(540, 80, 700, 260, (1.1, 0.9, 0.7), 0.4, 1.3), (540, 1000, 600, 500, (1.2, 0.8, 0.45), 0.3, 1.3)], (0.5, 0.46, 0.46))
+        self.base_porta_onibus = _iluminar(img, luz)
+
+    def plano_porta_onibus(self, t, lt, beat, estado):
+        img = self.base_porta_onibus.copy()
+        d = ImageDraw.Draw(img)
+        # passageiros de 1994 sentados, só nucas e um walkman; abrem espaço na poltrona 9 (o vulto se afasta)
+        for k, (x, y) in enumerate([(240, 1020), (860, 1010), (300, 800), (780, 790), (330, 650)]):
+            bal = math.sin(t * 1.2 + k) * 4
+            d.ellipse((x - 55, y - 70 + bal, x + 55, y + 50 + bal), fill=(8, 8, 12), outline=(110, 100, 140), width=3)
+            d.rounded_rectangle((x - 90, y + 50 + bal, x + 90, y + 220), radius=50, fill=(10, 10, 14))
+        d.line((240 - 45, 1000, 240 + 45, 1000), fill=(180, 170, 150), width=5)  # fone do walkman
+        # poltrona 9 livre, com o assento iluminado
+        ps = (540 + math.sin(t * 2) * 3)
+        d.rounded_rectangle((ps - 150, 1260, ps + 150, 1420), radius=40, fill=(176, 60, 68), outline=CONTORNO, width=5)
+        _brilhar(img, self.g_farol_g, SODIO, ps, 1330, 0.25 + 0.1 * math.sin(t * 3))
+        # passagens de 1994 amassadas no chão
+        for (x, y, r) in self.bolas:
+            d.ellipse((x - r, y - r * 0.7, x + r, y + r * 0.7), fill=PAPEL, outline=CONTORNO, width=3)
+            d.line((x - r * 0.6, y, x + r * 0.5, y - 6), fill=TINTA, width=3)
+        # o motorista: vulto no banco da frente, o vidro mostra o ESPELHO sem rosto
+        d.rounded_rectangle((470, 560, 610, 700), radius=34, fill=(8, 8, 12))
+        d.rectangle((450, 470, 630, 530), fill=(150, 156, 160), outline=CONTORNO, width=4)  # retrovisor
+        d.ellipse((520, 490, 560, 520), fill=(70, 74, 80))
+        if beat.get("porta") or estado.get("porta"):
+            avanco = _ease(lt / 1.2)
+            # suas mãos entrando no quadro, segurando a passagem
+            d.ellipse((130 + avanco * 120, 1700 - avanco * 120, 380 + avanco * 120, 1980 - avanco * 120), fill=PELE, outline=CONTORNO, width=6)
+            d.rectangle((300 + avanco * 120, 1580 - avanco * 120, 470 + avanco * 120, 1700 - avanco * 120), fill=PAPEL, outline=CONTORNO, width=4)
+        self._fumaca(img, t, 1880, 3, FUMACA, 45, 20, 380)
+        if self._tubo_pisca(t, 3.0) < 1:
+            img.paste((0, 0, 0), (0, 0), Image.new("L", (W, H), 100))
+        return img
+
+    # ================================================ PORTA DE VIDRO DA RUA (Parte 2)
+    def _prep_porta_rua(self):
+        img = Image.new("RGB", (W, H), (14, 16, 26))
+        d = ImageDraw.Draw(img)
+        # rua lá fora: poste, calçada, nada se mexendo além do vento
+        d.rectangle((0, 1250, W, H), fill=(30, 30, 36))
+        d.rectangle((0, 1180, W, 1260), fill=(70, 70, 78))
+        d.rectangle((760, 300, 790, 1190), fill=(30, 28, 30))
+        d.rectangle((700, 280, 860, 320), fill=(40, 36, 34))
+        self.poste_rua = (780, 330)
+        # moldura da porta de vidro e barra de empurrar
+        d.rectangle((60, 120, 1020, 1700), outline=CHUMBO, width=34)
+        d.line((540, 120, 540, 1700), fill=CHUMBO, width=26)
+        d.rounded_rectangle((470, 880, 510, 1060), radius=18, fill=(200, 206, 212), outline=CONTORNO, width=4)
+        d.rounded_rectangle((570, 880, 610, 1060), radius=18, fill=(200, 206, 212), outline=CONTORNO, width=4)
+        _placa(d, (240, 1540, 840, 1620), ["SAÍDA · EMPURRE"], (30, 140, 78), (255, 255, 255), 40)
+        luz = _luz([(780, 330, 500, 300, (1.1, 0.9, 0.6), 0.35, 1.3)], (0.45, 0.5, 0.6))
+        self.base_porta_rua = _iluminar(img, luz)
+        self.g_postezao = _radial(260, 1.6)
+
+    def plano_porta_rua(self, t, lt, beat, estado):
+        img = self.base_porta_rua.copy()
+        d = ImageDraw.Draw(img)
+        px, py = self.poste_rua
+        _brilhar(img, self.g_postezao, SODIO, px, py, 0.5 + 0.1 * math.sin(t * 5))
+        # mariposas no poste
+        for k in range(5):
+            a = t * (2 + k * 0.3) + k
+            d.ellipse((px + math.cos(a) * 60 - 5, py + math.sin(a) * 40 - 4, px + math.cos(a) * 60 + 5, py + math.sin(a) * 40 + 4), fill=(240, 230, 200))
+        # reflexo do saguão (LED branco) no vidro, com a fila de passageiros às suas costas
+        refl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(refl)
+        dr.rectangle((94, 154, 520, 1666), fill=(232, 240, 255, 34))
+        dr.rectangle((560, 154, 986, 1666), fill=(232, 240, 255, 22))
+        for k in range(4 if beat.get("fila", True) else 0):
+            x = 260 + k * 190
+            dr.ellipse((x - 46, 700, x + 46, 800), fill=(6, 6, 10, 150))
+            dr.rounded_rectangle((x - 70, 800, x + 70, 1180), radius=40, fill=(6, 6, 10, 150))
+        # você
+        dr.ellipse((460, 760, 620, 930), fill=(10, 10, 16, 170))
+        dr.rounded_rectangle((380, 920, 700, 1300), radius=90, fill=(34, 44, 66, 150))
+        img.paste(refl, (0, 0), refl)
+        # a porta não abre: a barra treme quando você empurra
+        if beat.get("empurra"):
+            tr = math.sin(t * 40) * 5
+            img = img.transform((W, H), Image.AFFINE, (1, 0, tr, 0, 1, 0))
         return img
 
     # ------------------------------------------------ entrada
