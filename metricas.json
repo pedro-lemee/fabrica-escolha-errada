@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T20:17-03:00",
+  "atualizado": "2026-12-25T20:29-03:00",
   "episodios": {
     "rodoviaria-parte-02": {
       "youtube": {
@@ -28,7 +28,12 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": null,
-        "erro": 429
+        "retencao": null,
+        "votos": {
+          "SAIR": 0,
+          "VOLTAR": 0
+        },
+        "comentarios_lidos": 0
       },
       "placar": {
         "SAIR": 0,
@@ -65,11 +70,7 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-25T23:16:37Z",
-        "votos": {
-          "SEGUIR": 0,
-          "DESLIGAR": 0
-        },
-        "comentarios_lidos": 0
+        "erro": 403
       },
       "placar": {
         "SEGUIR": 0,
@@ -787,7 +788,11 @@
         "conclusao": 0.0278,
         "sincronizado": "2026-12-25T22:51:13Z",
         "retencao": null,
-        "erro": 429
+        "votos": {
+          "TRAVAR": 1,
+          "ATENDER": 0
+        },
+        "comentarios_lidos": 1
       },
       "youtube": {
         "publicado": "2026-12-21T14:30:19.000Z",
@@ -799,9 +804,16 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-25T23:16:37Z",
-        "erro": 429
+        "votos": {
+          "TRAVAR": 0,
+          "ATENDER": 0
+        },
+        "comentarios_lidos": 0
       },
-      "placar": {},
+      "placar": {
+        "TRAVAR": 1,
+        "ATENDER": 0
+      },
       "completo": true,
       "views_total": 457
     },
@@ -816,7 +828,12 @@
         "tempo_medio_s": 8.2,
         "conclusao": 0.0314,
         "sincronizado": "2026-12-25T22:51:13Z",
-        "erro": 429
+        "retencao": null,
+        "votos": {
+          "COBRIR": 1,
+          "JOGAR": 0
+        },
+        "comentarios_lidos": 1
       },
       "youtube": {
         "publicado": "2026-12-21T14:00:04.000Z",
@@ -828,9 +845,16 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-25T23:16:37Z",
-        "erro": 429
+        "votos": {
+          "COBRIR": 0,
+          "JOGAR": 0
+        },
+        "comentarios_lidos": 0
       },
-      "placar": {},
+      "placar": {
+        "COBRIR": 1,
+        "JOGAR": 0
+      },
       "completo": true,
       "views_total": 341
     },
@@ -845,7 +869,12 @@
         "tempo_medio_s": 6.8,
         "conclusao": 0.011,
         "sincronizado": "2026-12-25T22:51:13Z",
-        "erro": 429
+        "retencao": null,
+        "votos": {
+          "SEGURAR": 0,
+          "CORRER": 0
+        },
+        "comentarios_lidos": 0
       },
       "youtube": {
         "publicado": "2026-12-21T13:10:27.000Z",
@@ -857,9 +886,16 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-25T23:16:37Z",
-        "erro": 429
+        "votos": {
+          "SEGURAR": 2,
+          "CORRER": 0
+        },
+        "comentarios_lidos": 3
       },
-      "placar": {},
+      "placar": {
+        "SEGURAR": 2,
+        "CORRER": 0
+      },
       "completo": true,
       "views_total": 1448
     }
@@ -1195,12 +1231,6 @@
   "avisos": [
     "alerta-extremo-parte-02: post segurado 6b29844bf6e93fb3722c1947 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
     "o-1204-parte-02: post segurado 6b2983fa41789f5aa1aa5ea6 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
-    "rodoviaria-parte-02 tiktok: comentários não lidos (erro 429)",
-    "o-1204-parte-01 tiktok: comentários não lidos (erro 429)",
-    "o-1204-parte-01 youtube: comentários não lidos (erro 429)",
-    "alerta-extremo-parte-01 tiktok: comentários não lidos (erro 429)",
-    "alerta-extremo-parte-01 youtube: comentários não lidos (erro 429)",
-    "nao-abre-parte-01 tiktok: comentários não lidos (erro 429)",
-    "nao-abre-parte-01 youtube: comentários não lidos (erro 429)"
+    "balsa-da-madrugada-parte-02 youtube: comentários não lidos (erro 403)"
   ]
 }
