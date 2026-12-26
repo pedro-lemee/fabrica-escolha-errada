@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T19:04-03:00",
+  "atualizado": "2026-12-26T19:37-03:00",
   "episodios": {
     "rodoviaria-parte-02": {
       "tiktok": {
@@ -751,11 +751,7 @@
         "conclusao": 0.0079,
         "sincronizado": "2026-12-26T19:48:30Z",
         "retencao": null,
-        "votos": {
-          "PUXAR": 0,
-          "FICAR": 0
-        },
-        "comentarios_lidos": 0
+        "erro": 429
       },
       "youtube": {
         "publicado": "2026-12-21T15:00:07.000Z",
@@ -767,16 +763,9 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-26T19:46:32Z",
-        "votos": {
-          "PUXAR": 0,
-          "FICAR": 0
-        },
-        "comentarios_lidos": 1
+        "erro": 429
       },
-      "placar": {
-        "PUXAR": 0,
-        "FICAR": 0
-      },
+      "placar": {},
       "completo": true,
       "views_total": 1336
     },
@@ -791,7 +780,6 @@
         "tempo_medio_s": 7.6,
         "conclusao": 0.0278,
         "sincronizado": "2026-12-26T19:48:30Z",
-        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -868,10 +856,51 @@
       "completo": true,
       "views_total": 1454
     },
+    "sessao-das-23h-parte-03": {
+      "youtube": {
+        "publicado": "2026-12-26T22:30:00.000Z",
+        "url": "https://www.youtube.com/watch?v=4_LK9nJ24RY",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "erro": 429
+      },
+      "tiktok": {
+        "publicado": "2026-12-26T22:35:26.162Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7723743940402285832",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "erro": 429
+      },
+      "placar": {},
+      "completo": true,
+      "views_total": 0
+    },
     "barbearia-parte-04": {
       "youtube": {
         "publicado": "2026-12-26T22:00:00.000Z",
         "url": "https://www.youtube.com/watch?v=FtOyEz1N5OQ",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "erro": 429
+      },
+      "tiktok": {
+        "publicado": "2026-12-26T22:10:26.500Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7723736602010357013",
         "views": null,
         "likes": null,
         "comentarios": null,
@@ -959,10 +988,10 @@
       {
         "post": "6b3024b09c4718c2c6b8e76f",
         "quando": "2026-12-26T22:30:00.000Z",
-        "status": "scheduled",
+        "status": "published",
         "redes": {
-          "tiktok": "pending",
-          "youtube": "pending"
+          "tiktok": "published",
+          "youtube": "published"
         }
       }
     ],
@@ -970,9 +999,9 @@
       {
         "post": "6b301c33ca6e4e01ab9c5089",
         "quando": "2026-12-26T22:00:00.000Z",
-        "status": "publishing",
+        "status": "published",
         "redes": {
-          "tiktok": "uploading",
+          "tiktok": "published",
           "youtube": "published"
         }
       }
@@ -1250,12 +1279,17 @@
   "avisos": [
     "alerta-extremo-parte-02: post segurado 6b29844bf6e93fb3722c1947 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
     "o-1204-parte-02: post segurado 6b2983fa41789f5aa1aa5ea6 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
+    "ultimo-onibus-parte-01 tiktok: comentários não lidos (erro 429)",
+    "ultimo-onibus-parte-01 youtube: comentários não lidos (erro 429)",
     "o-1204-parte-01 tiktok: comentários não lidos (erro 429)",
     "o-1204-parte-01 youtube: comentários não lidos (erro 429)",
     "alerta-extremo-parte-01 tiktok: comentários não lidos (erro 429)",
     "alerta-extremo-parte-01 youtube: comentários não lidos (erro 429)",
     "nao-abre-parte-01 tiktok: comentários não lidos (erro 429)",
     "nao-abre-parte-01 youtube: comentários não lidos (erro 429)",
-    "barbearia-parte-04 youtube: comentários não lidos (erro 429)"
+    "sessao-das-23h-parte-03 youtube: comentários não lidos (erro 429)",
+    "sessao-das-23h-parte-03 tiktok: comentários não lidos (erro 429)",
+    "barbearia-parte-04 youtube: comentários não lidos (erro 429)",
+    "barbearia-parte-04 tiktok: comentários não lidos (erro 429)"
   ]
 }
