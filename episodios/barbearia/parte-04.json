@@ -1,0 +1,273 @@
+{
+  "serie": "barbearia",
+  "titulo_serie": "Barbearia",
+  "parte": 4,
+  "cenario": "barbearia",
+  "vozes": {
+    "narrador": "m-fish",
+    "dito": "m-fish-radio",
+    "aristeu": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "cacos",
+      "bpm": 130,
+      "relogio": "20:12",
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "texto": "Estourei o espelho. Cada caco tinha um rosto.",
+      "destaque": [
+        "espelho.",
+        "rosto."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "ombro",
+      "bpm": 128,
+      "voz": "dito",
+      "dito": "atras",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Chefe! O senhor quebrou o espelho do mestre!",
+      "destaque": [
+        "quebrou",
+        "mestre!"
+      ],
+      "tom": "[surprised][in a hurry tone]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "cadeira",
+      "bpm": 120,
+      "voz": "dito",
+      "dito": "voltando",
+      "camera": "geral",
+      "texto": "Viu, chefe? Acabou. Agora eu termino o seu corte.",
+      "destaque": [
+        "Acabou.",
+        "termino"
+      ],
+      "tom": "[sighing][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "bancada",
+      "bpm": 126,
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.64
+      ],
+      "relogio": "20:13",
+      "texto": "Na navalha da bancada, ele tava lá dentro.",
+      "destaque": [
+        "navalha",
+        "lá"
+      ],
+      "tom": "[nervous][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "evento",
+      "plano": "navalha",
+      "bpm": 140,
+      "sfx": "susto",
+      "aperta": true,
+      "camera": "leve",
+      "texto": "Na lâmina, pequeno, atrás de mim. Sorrindo.",
+      "destaque": [
+        "lâmina,",
+        "Sorrindo."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "navalha",
+      "bpm": 138,
+      "voz": "dito",
+      "camera": "leve",
+      "texto": "Essa aqui? Tá boa, chefe. Fica paradinho.",
+      "destaque": [
+        "boa,",
+        "paradinho."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "fone",
+      "bpm": 148,
+      "mudo": true,
+      "sfx": "estatica",
+      "camera": "pan-dir",
+      "texto": "O fone caiu do gancho. A voz velha, dos cacos.",
+      "destaque": [
+        "fone",
+        "voz"
+      ],
+      "tom": "[scared][gasping]",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "cacos",
+      "bpm": 150,
+      "voz": "aristeu",
+      "camera": "detalhe",
+      "foco": [
+        0.4,
+        0.5
+      ],
+      "aperta": true,
+      "texto": "Obrigado, rapaz. Agora eu tô aí do lado de cá.",
+      "destaque": [
+        "Obrigado,",
+        "lado"
+      ],
+      "tom": "[whispering][sighing]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "telefone",
+      "bpm": 146,
+      "voz": "dito",
+      "mudo": false,
+      "camera": "close",
+      "texto": "Deixa que eu termino, chefe. É rapidinho.",
+      "destaque": [
+        "termino,",
+        "rapidinho."
+      ],
+      "tom": "[worried][in a hurry tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta",
+      "bpm": 146,
+      "camera": "pan-esq",
+      "texto": "No vidro da porta, o mestre. Mão na maçaneta.",
+      "destaque": [
+        "vidro",
+        "mestre."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "nuca",
+      "bpm": 156,
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.45
+      ],
+      "relogio": "20:14",
+      "texto": "O metal frio na nuca. A mão dele, gentil.",
+      "destaque": [
+        "metal",
+        "gentil."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "navalha",
+      "bpm": 164,
+      "sfx": "susto",
+      "aperta": true,
+      "camera": "leve",
+      "texto": "Dois pares de mãos na mesma navalha. Uma não era dele.",
+      "destaque": [
+        "mãos",
+        "dele."
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "DEIXAR",
+      "risco": "o Dito terminar, com aquela navalha"
+    },
+    "b": {
+      "palavra": "TOMAR",
+      "risco": "a navalha da mão dele"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você quebrou o espelho. O reflexo sumiu... e voltou dentro da lâmina da navalha. O Dito, gentil, quer terminar o seu corte.\nO mestre Aristeu agora está do lado de cá.\n\nVocê decide a Parte 5: comenta DEIXAR ou TOMAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Quebrei o espelho. O reflexo foi parar na navalha 💈 | Parte 4",
+    "comentario_fixado": "Escreve sua escolha: DEIXAR ou TOMAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-26",
+    "horario": "19:00",
+    "tags_youtube": [
+      "barbearia",
+      "espelho",
+      "navalha"
+    ],
+    "titulo_capa": "Reflexo na navalha",
+    "capa_beat": 4,
+    "hashtags_historia": [
+      "barbearia",
+      "espelho"
+    ]
+  },
+  "personagens": {
+    "dito": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "SEU DITO"
+    },
+    "aristeu": {
+      "cor_legenda": [
+        196,
+        204,
+        216
+      ],
+      "etiqueta": "ARISTEU · NO FONE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "QUEBRAR",
+        "risco": "o espelho, e solta ele aqui"
+      },
+      "b": {
+        "palavra": "PERGUNTAR",
+        "risco": "ao fone o que ele quer"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

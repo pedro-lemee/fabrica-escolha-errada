@@ -1,7 +1,7 @@
 """Cenário da série Sessão das 23h: o Cine Aurora (cinema de rua inventado), sala 7, sessão única das 23h,
 só você na fileira G, assento 12. No meio do filme ("Maré de Vidro", 1983, inventado), a atriz para de atuar.
 
-Espaços e planos (12):
+Espaços e planos (14; bobina e estreia são da Parte 3):
 - saguão: saguao (geral: letreiro neon CINE AURORA, pipoqueira estourando, balcão, cartazes de filmes inventados,
   cordão de veludo, bilheteria fechada, relógio), quadro (detalhe da foto de cena emoldurada de "Maré de
   Vidro", 1983, filmado na própria sala 7: o lanterninha do filme, em preto e branco, com a lanterna de cena
@@ -19,6 +19,9 @@ Espaços e planos (12):
 - cabine: cabine (cabine de projeção: projetor 35 mm, bobinas girando, latas de filme, a janelinha do facho, o
   paletó do lanterninha na cadeira; "projetor_off": a lâmpada apaga e as bobinas param, mas a janelinha
   continua piscando a luz do filme).
+- cabine (Parte 3): bobina (close da bobina girando ao contrário, a película subindo com quadros minúsculos
+  da plateia e o contador de metros voltando até 1983) e estreia (o telão com a plateia da estreia de 1983 vista
+  por trás, em preto e branco; uma moça levanta da G12 enquanto todos os outros ficam parados).
 - saída: saida (canto da frente da sala: borda do telão piscando, porta corta-fogo, placa SAÍDA verde e luz
   verde no chão; "saida_pisca": a placa falha).
 
@@ -185,12 +188,13 @@ def _encosto(d, cx, topo, s, cor=MOSTARDA, numero=None, f_num=None, luz=1.0, aba
 class Cenario:
     Y_LEGENDA = {"saguao": 1700, "quadro": 1770, "painel": 1560, "ingresso": 1560, "corredor": 1700,
                  "sala": 1700, "tela": 1660, "fileira": 1340, "poltrona": 1660, "lanterninha": 1700,
-                 "cabine": 1700, "saida": 1700, "pensao": 1700, "programacao": 1500}
+                 "cabine": 1700, "saida": 1700, "pensao": 1700, "programacao": 1500, "bobina": 1700, "estreia": 1700}
     PLANOS_DE_TEXTO = ("painel", "ingresso", "quadro", "programacao")  # LED, ingresso e plaqueta: close leve no automático
     LUGAR = {"saguao": "saguão", "quadro": "saguão", "painel": "saguão", "corredor": "corredor",
              "sala": "sala", "tela": "sala", "fileira": "sala", "poltrona": "sala", "lanterninha": "sala",
              "ingresso": "sala", "cabine": "cabine", "saida": "saída",
-             "pensao": "dentro do filme", "programacao": "cabine"}
+             "pensao": "dentro do filme", "programacao": "cabine", "bobina": "cabine",
+             "estreia": "dentro do filme"}
     MAOS = {}  # as mãos do POV são desenhadas aqui (ingresso, balde de pipoca, braço da poltrona)
     MAOS_CORES = {"pele": PELE, "manga": MANGA}
     BALANCO = 0.35
@@ -235,6 +239,8 @@ class Cenario:
         self._prep_saida()
         self._prep_pensao()
         self._prep_programacao()
+        self._prep_bobina()
+        self._prep_estreia()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -1590,6 +1596,110 @@ class Cenario:
             hx = cx + lado * 330 + tr
             d.rounded_rectangle((hx - 110, 1500, hx + 110, H + 40), radius=60, fill=MANGA, outline=CONTORNO, width=8)
             d.ellipse((hx - 75, 1400, hx + 75, 1530), fill=PELE, outline=CONTORNO, width=8)
+        return img
+
+    # ================================================ BOBINA (Parte 3: a bobina correndo ao contrário)
+    def _prep_bobina(self):
+        img = Image.new("RGB", (W, H), (10, 16, 20))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, W, 260), fill=(18, 26, 30))
+        d.rectangle((0, 1500, W, H), fill=(22, 28, 30))
+        d.rounded_rectangle((90, 1480, 990, 1620), radius=16, fill=(30, 34, 36), outline=CONTORNO, width=6)  # mesa
+        luz = _luz([(540, 700, 620, 700, (1.0, 0.66, 0.34), 0.9, 1.3), (540, 40, 600, 300, LUZ_FILME, 0.4, 1.4)],
+                   (0.18, 0.2, 0.24))
+        self.base_bobina = _iluminar(img, luz)
+        self.f_metros = fonte("black", 120)
+
+    def plano_bobina(self, t, lt, beat, estado):
+        img = self.base_bobina.copy()
+        d = ImageDraw.Draw(img)
+        cx, cy, r = 540, 760, 430
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(116, 120, 128), outline=CONTORNO, width=8)
+        d.ellipse((cx - r * 0.88, cy - r * 0.88, cx + r * 0.88, cy + r * 0.88), fill=(38, 30, 28))
+        a0 = -t * 5.0  # ao contrário
+        for j in range(6):
+            a = a0 + j * math.pi / 3
+            d.pieslice((cx - r * 0.74, cy - r * 0.74, cx + r * 0.74, cy + r * 0.74), math.degrees(a),
+                       math.degrees(a) + 30, fill=(116, 120, 128), outline=CONTORNO, width=3)
+        d.ellipse((cx - 60, cy - 60, cx + 60, cy + 60), fill=(190, 192, 198), outline=CONTORNO, width=6)
+        d.ellipse((cx - 14, cy - 14, cx + 14, cy + 14), fill=CONTORNO)
+        # a película subindo (volta pro rolo), cada quadro com a plateia minúscula
+        fase = (t * 340) % 220
+        d.rectangle((820, 0, 1000, 330), fill=(30, 26, 24))
+        for k in range(-1, 3):
+            y = 340 - k * 220 - fase + 220
+            d.rectangle((832, y, 988, y + 190), fill=(40, 44, 54), outline=(8, 8, 8), width=4)
+            for fx in range(3):
+                for fy in range(3):
+                    d.ellipse((850 + fx * 46, y + 40 + fy * 40, 876 + fx * 46, y + 62 + fy * 40), fill=(150, 156, 170))
+            for fy in range(0, 190, 38):
+                d.rectangle((818, y + fy + 6, 828, y + fy + 20), fill=(220, 220, 220))
+        d = ImageDraw.Draw(img)
+        d.line((cx + 270, cy - 330, 910, 330), fill=(30, 26, 24), width=10)
+        # contador de metros e ano voltando
+        metros = max(120, int(2400 - lt * 520))
+        ano = 1983 + max(0, int(40 - (t * 20)))
+        _texto_centro(d, 540, 1230, f"{metros:04d} m", self.f_metros, (255, 190, 110))
+        _texto_centro(d, 540, 1380, "◀◀ RETROCEDER" + (" · 1983" if beat.get("ano") else ""), fonte("black", 54), (255, 170, 90))
+        _brilhar(img, self.g_janela, (255, 170, 80), 540, 760, 0.35 + 0.1 * math.sin(t * 17))
+        # a mão fantasma: só o carretel girando; as mãos do POV agarram a mesa
+        tr = math.sin(t * 31) * 2.5
+        for lado in (-1, 1):
+            hx = 540 + lado * 340 + tr
+            d = ImageDraw.Draw(img)
+            d.rounded_rectangle((hx - 110, 1580, hx + 110, H + 40), radius=60, fill=MANGA, outline=CONTORNO, width=8)
+            d.ellipse((hx - 75, 1500, hx + 75, 1630), fill=PELE, outline=CONTORNO, width=8)
+        return img
+
+    # ================================================ ESTREIA (Parte 3: a plateia de 1983 no telão)
+    def _prep_estreia(self):
+        img = Image.new("RGB", (W, H), (8, 12, 16))
+        d = ImageDraw.Draw(img)
+        d.rectangle((60, 220, 1020, 1520), fill=(40, 44, 54), outline=(200, 206, 216), width=10)
+        self.base_estreia = img
+        self.f_est = fonte("black", 60)
+
+    def plano_estreia(self, t, lt, beat, estado):
+        img = self.base_estreia.copy()
+        # a plateia de 1983: fileiras de cabeças e ombros vistos por trás, em prata
+        q = Image.new("RGB", (960, 1300), (96, 102, 116))
+        dq = ImageDraw.Draw(q)
+        for yy in range(1300):
+            dq.line((0, yy, 960, yy), fill=_mix((60, 64, 76), (130, 136, 150), yy / 1300))
+        levanta = _ease(min(1.0, lt / 3.2)) if beat.get("levanta") else 0.0
+        rng = random.Random(7)
+        for fila in range(6):
+            y = 420 + fila * 150
+            esc = 0.75 + fila * 0.12
+            for k in range(7):
+                x = 80 + k * 130 + (fila % 2) * 50
+                g = fila == 5 and k == 3
+                alt = levanta * 190 if g else 0
+                tom = rng.randint(24, 46)
+                if g:
+                    dq.rounded_rectangle((x - 62 * esc, y + 40 - alt, x + 62 * esc, y + 190), radius=30, fill=(120, 124, 136), outline=(8, 8, 10), width=5)
+                dq.ellipse((x - 40 * esc, y - alt - 20, x + 40 * esc, y + 60 * esc - alt), fill=(tom, tom, tom + 4) if not g else (20, 20, 26), outline=(8, 8, 10), width=4)
+                if g:
+                    dq.rounded_rectangle((x - 46 * esc, y + 10 - alt, x + 46 * esc, y + 150 * esc), radius=26, fill=(20, 20, 26))
+                    dq.rectangle((x - 30, y + 190, x + 30, y + 220), fill=(210, 214, 222), outline=(8, 8, 10), width=3)
+                    _texto_centro(dq, x, y + 192, "G12", fonte("black", 24), (20, 20, 24))
+                dq.rounded_rectangle((x - 66 * esc, y + 60 * esc, x + 66 * esc, y + 200), radius=24, fill=(tom + 14, tom + 14, tom + 20), outline=(8, 8, 10), width=4) if not g else None
+        dq.text((60, 40), "ESTREIA · 23/12/1983 · SALA 7", font=self.f_est, fill=(220, 224, 232))
+        # grão, risco e tremida de filme
+        rr = np.random.default_rng(int(t * 24))
+        arr = np.asarray(q, np.float32)
+        arr += rr.standard_normal((1300 // 4, 960 // 4)).repeat(4, 0).repeat(4, 1)[:1300, :960, None] * 14
+        q = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+        dq = ImageDraw.Draw(q)
+        if (t * 24) % 24 < 1:
+            dq.line((int(960 * 0.3), 0, int(960 * 0.3), 1300), fill=(220, 220, 220), width=3)
+        img.paste(q, (60 + int(math.sin(t * 40) * 2), 220 + int(math.sin(t * 33) * 3)))
+        d = ImageDraw.Draw(img)
+        # o facho e a sombra de quem assiste (você, de costas, minúsculo na beira) e a moça em foco
+        _brilhar(img, self.g_tela, (200, 210, 240), 540, 800, 0.35 * _pisca(t, 5))
+        d = ImageDraw.Draw(img)
+        d.rectangle((60, 220, 1020, 1520), outline=(200, 206, 216), width=10)
+        _texto_centro(d, 540, 1580, "ELA LEVANTOU" if levanta > 0.6 else "TODO MUNDO SENTADO", fonte("black", 50), (210, 214, 224))
         return img
 
     # ------------------------------------------------ desenhar

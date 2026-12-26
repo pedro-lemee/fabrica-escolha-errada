@@ -250,6 +250,16 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 3,
+          "publicada": "2026-12-26T20:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ]
     },
@@ -292,6 +302,16 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 3,
+          "publicada": "2026-12-26T19:30:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ]
     },
@@ -322,6 +342,16 @@
         {
           "parte": 3,
           "publicada": "2026-12-25T19:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        },
+        {
+          "parte": 4,
+          "publicada": "2026-12-26T19:00:00-03:00",
           "redes": [
             "tiktok",
             "youtube"

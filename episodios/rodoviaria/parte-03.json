@@ -1,0 +1,299 @@
+{
+  "serie": "rodoviaria",
+  "titulo_serie": "Rodoviária",
+  "parte": 3,
+  "cenario": "rodoviaria",
+  "vozes": {
+    "narrador": "m-fish",
+    "nilza": "f-fish-madura",
+    "katia": "f-fish"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "porta_rua",
+      "bpm": 128,
+      "relogio": "02:12",
+      "sfx": "susto",
+      "empurra": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "bob_hz": 2.2,
+      "texto": "Empurrei a porta da rua. Era o saguão de novo.",
+      "destaque": [
+        "porta",
+        "saguão"
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "saguao",
+      "bpm": 132,
+      "camera": "geral",
+      "texto": "O painel continuava parado. Dois e dez.",
+      "destaque": [
+        "parado.",
+        "Dois"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "bpm": 136,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "texto": "NENHUM piscava mais rápido. Como se tivesse pressa.",
+      "destaque": [
+        "NENHUM",
+        "pressa."
+      ],
+      "tom": "[nervous][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "guiche",
+      "bpm": 140,
+      "voz": "nilza",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "aperta": true,
+      "texto": "Voltou, meu bem? Ninguém sai.",
+      "destaque": [
+        "Voltou,",
+        "sai."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "lanchonete",
+      "bpm": 148,
+      "voz": "katia",
+      "fechado": false,
+      "porta": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Psiu! Aqui! Não olha pra ela!",
+      "destaque": [
+        "Psiu!",
+        "olha"
+      ],
+      "tom": "[whispering][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "fresta",
+      "bpm": 150,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.7
+      ],
+      "texto": "Pela fresta, o olho dela. E uma mão com papel.",
+      "destaque": [
+        "fresta,",
+        "papel."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "jornal",
+      "bpm": 152,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.3
+      ],
+      "texto": "Jornal de noventa e quatro. Ônibus some na serra. Quarenta a bordo.",
+      "destaque": [
+        "noventa"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "jornal",
+      "bpm": 156,
+      "camera": "detalhe",
+      "foco": [
+        0.28,
+        0.62
+      ],
+      "aperta": true,
+      "texto": "Na foto, a fila da nove. A Nilza, jovem.",
+      "destaque": [
+        "fila"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "passagem",
+      "bpm": 158,
+      "camera": "close",
+      "data": true,
+      "texto": "No fim da fila, um vulto. De jaqueta jeans. Igual a minha.",
+      "destaque": [
+        "vulto.",
+        "minha."
+      ],
+      "tom": "[scared][whispering]",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "fresta",
+      "bpm": 160,
+      "voz": "katia",
+      "camera": "close",
+      "foco": [
+        0.35,
+        0.72
+      ],
+      "texto": "Ela te passou o bilhete de propósito.",
+      "destaque": [
+        "propósito."
+      ],
+      "tom": "[whispering][scared]",
+      "fechado": false
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "bpm": 164,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "sfx": "estatica",
+      "relogio": "02:10",
+      "texto": "Última chamada. O painel acendeu todo em magenta.",
+      "destaque": [
+        "Última",
+        "magenta."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "plataforma9",
+      "bpm": 166,
+      "motor": true,
+      "camera": "geral",
+      "texto": "Lá no fundo, o motor ligou.",
+      "destaque": [
+        "motor"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "jornal",
+      "bpm": 170,
+      "sfx": "susto",
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.64,
+        0.6
+      ],
+      "texto": "Na foto, o vulto virou o rosto. Pra mim.",
+      "destaque": [
+        "vulto",
+        "mim."
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "PROCURAR",
+      "risco": "seu rosto nas outras fotos"
+    },
+    "b": {
+      "palavra": "QUEIMAR",
+      "risco": "o jornal, antes que ela veja"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você correu pra porta da rua. Ela te devolveu ao saguão, e o painel segue parado em 02:10. Pela fresta da lanchonete, a Kátia passa um jornal de 1994: \"Ônibus some na serra com 40 a bordo\". Na foto, a Nilza jovem. E um vulto de jaqueta jeans.\n\nVocê decide a Parte 4: comenta PROCURAR ou QUEIMAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Fugi da rodoviária. A porta me devolveu 🚌 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: PROCURAR ou QUEIMAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-26",
+    "horario": "20:00",
+    "tags_youtube": [
+      "rodoviaria",
+      "onibus",
+      "jornal"
+    ],
+    "titulo_capa": "Eu na foto",
+    "capa_beat": 7,
+    "hashtags_historia": [
+      "onibus1994",
+      "poltrona9"
+    ]
+  },
+  "personagens": {
+    "nilza": {
+      "cor_legenda": [
+        255,
+        150,
+        200
+      ],
+      "etiqueta": "DONA NILZA · GUICHÊ 7"
+    },
+    "katia": {
+      "cor_legenda": [
+        255,
+        196,
+        120
+      ],
+      "etiqueta": "MOÇA DA LANCHONETE"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "SAIR",
+        "risco": "correndo, pela porta trancada"
+      },
+      "b": {
+        "palavra": "VOLTAR",
+        "risco": "ao guichê, pra ouvir a verdade"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

@@ -4,7 +4,7 @@ o portão de vidro das plataformas, o corredor das plataformas 1 a 8 e, no fim d
 existir: acesa por lâmpada de sódio laranja de 1994 (a rodoviária de hoje é toda LED branco), com a fumaça do diesel
 rente ao chão e um ônibus parado ao longe, de motor ligado.
 
-Planos (12, em 7 espaços):
+Planos (16, em 8 espaços; fresta e jornal são da Parte 3):
 - saguao: plano geral do saguão (painel lá no fundo, bancos de fibra verdes, guichês à esquerda, lanchonete à
   direita, pombo andando no granilite). Mostra a lanchonete e o guichê fechados quando o estado manda.
 - painel: close do painel de partidas de LED (tela da série). A linha "02:10 NENHUM 09" pisca em magenta.
@@ -24,6 +24,10 @@ Planos (12, em 7 espaços):
 - plataformas: o corredor das plataformas 1 a 8 em perspectiva; "nove": true acende a placa 9 no fim, na luz de sódio.
 - plataforma9: o portão da plataforma 9 aberto, luz de sódio laranja, fumaça de diesel, placa enferrujada e o ônibus parado ao longe, de
   porta aberta e letreiro NENHUM (nunca anda).
+- fresta: a porta de ferro da lanchonete fechada vista de frente, com uma fresta de luz; pela fresta o olho da Kátia
+  e a mão dela empurrando a página dobrada do jornal pra fora.
+- jornal: a página de 1994 (POV, ela tremendo na luz): manchete "ÔNIBUS SOME NA SERRA COM 40 A BORDO" e foto da fila
+  da plataforma 9, com a Nilza jovem e um vulto sem rosto no fim da fila (você).
 - ombro: por cima do seu ombro, olhando o corredor até a luz laranja do fundo; "nilza": true põe a Dona Nilza ao seu lado.
 
 Paleta própria: pastilha salmão das colunas (#D98466), chumbo-azulado do granilite (#3A3F47), verde-bandeira dos
@@ -200,13 +204,13 @@ def _pombo(d, x, y, t, s=1.0, vira=1):
 class Cenario:
     Y_LEGENDA = {"saguao": 1690, "painel": 1720, "relogio": 1700, "portao": 1430, "guiche": 1720,
                  "passagem": 330, "lanchonete": 1720, "guardavolumes": 1720, "banheiro": 1730,
-                 "plataformas": 1700, "plataforma9": 1690, "ombro": 1720, "porta_onibus": 1720, "porta_rua": 1720}
-    PLANOS_DE_TEXTO = ("painel", "passagem", "relogio")
+                 "plataformas": 1700, "plataforma9": 1690, "ombro": 1720, "porta_onibus": 1720, "porta_rua": 1720, "fresta": 1720, "jornal": 330}
+    PLANOS_DE_TEXTO = ("painel", "passagem", "relogio", "jornal")
     LUGAR = {"saguao": "saguao", "painel": "saguao", "relogio": "saguao", "portao": "plataformas",
              "guiche": "guiches", "passagem": "guiches", "lanchonete": "lanchonete",
              "guardavolumes": "guarda-volumes", "banheiro": "banheiro", "plataformas": "plataformas",
              "ombro": "plataformas", "plataforma9": "plataforma 9", "porta_onibus": "dentro do ônibus",
-             "porta_rua": "porta da rua"}
+             "porta_rua": "porta da rua", "fresta": "lanchonete", "jornal": "lanchonete"}
     BALANCO = 0.4
     PLANO_FINAL = "plataforma9"
     ESTADO_INICIAL = {"relogio": "02:01", "bpm": 92, "porta": False, "fechado": False, "armario": False,
@@ -247,6 +251,8 @@ class Cenario:
         self._prep_ombro()
         self._prep_porta_onibus()
         self._prep_porta_rua()
+        self._prep_fresta()
+        self._prep_jornal()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -1406,6 +1412,115 @@ class Cenario:
         if beat.get("empurra"):
             tr = math.sin(t * 40) * 5
             img = img.transform((W, H), Image.AFFINE, (1, 0, tr, 0, 1, 0))
+        return img
+
+    # ================================================ FRESTA (Parte 3: a porta de ferro da lanchonete)
+    def _prep_fresta(self):
+        img = Image.new("RGB", (W, H), (34, 36, 44))
+        d = ImageDraw.Draw(img)
+        for yy in range(0, H, 34):
+            d.line((0, yy, W, yy), fill=(92, 98, 106), width=6)
+            d.line((0, yy + 8, W, yy + 8), fill=(150, 156, 162), width=2)
+        d.rectangle((0, 0, W, 60), fill=(60, 62, 68), outline=CONTORNO, width=5)
+        _placa(d, (300, 140, 780, 230), ["FECHADO"], (196, 64, 52), (255, 240, 220), 56)
+        d.rectangle((0, 1560, W, H), fill=CHUMBO)
+        _granilite(img, (0, 1560, W, H), 11, CHUMBO, 400)
+        luz = _luz([(540, 80, 700, 400, (0.9, 0.95, 1.05), 0.8, 1.2)], (0.3, 0.3, 0.38))
+        self.base_fresta = _iluminar(img, luz)
+
+    def plano_fresta(self, t, lt, beat, estado):
+        img = self.base_fresta.copy()
+        d = ImageDraw.Draw(img)
+        # a fresta: porta levantada um palmo, luz quente de dentro
+        fy0, fy1 = 1180, 1330 + int(math.sin(t * 3) * 4)
+        d.rectangle((0, fy0, W, fy1), fill=(255, 196, 120))
+        d.rectangle((0, fy0, W, fy0 + 14), fill=(60, 62, 68))
+        d.rectangle((0, fy1, W, fy1 + 12), fill=(60, 62, 68), outline=CONTORNO, width=3)
+        # o olho da Kátia, arregalado, piscando
+        ex, ey = 360, (fy0 + fy1) // 2
+        pisca = int(t * 1.7) % 5 == 0 and (t * 1.7) % 1 < 0.25
+        d.ellipse((ex - 90, ey - 40, ex + 90, ey + 40), fill=(250, 244, 236), outline=CONTORNO, width=5)
+        if not pisca:
+            ox = ex + math.sin(t * 2.2) * 26
+            d.ellipse((ox - 30, ey - 32, ox + 30, ey + 32), fill=(60, 36, 24))
+            d.ellipse((ox - 10, ey - 12, ox + 10, ey + 8), fill=(10, 8, 8))
+        else:
+            d.rectangle((ex - 90, ey - 40, ex + 90, ey + 40), fill=KATIA_PELE)
+        d.line((ex - 100, ey - 70, ex + 90, ey - 58), fill=(70, 40, 30), width=10)  # sobrancelha
+        # a mão passando a página dobrada pela fresta, tremendo
+        av = _ease(min(1.0, lt / 1.6))
+        px = 1080 - av * 420 + math.sin(t * 18) * 3
+        d.polygon([(px, ey - 36), (px + 360, ey - 52), (px + 370, ey + 42), (px + 6, ey + 48)], fill=PAPEL, outline=CONTORNO)
+        for k in range(5):
+            d.line((px + 24, ey - 24 + k * 13, px + 330, ey - 36 + k * 13), fill=(120, 112, 96), width=3)
+        d.ellipse((px + 280, ey - 60, px + 470, ey + 70), fill=KATIA_PELE, outline=CONTORNO, width=5)
+        # fumaça do café vazando pela fresta e luz piscando no teto
+        for k in range(3):
+            fase = (t * 0.6 + k / 3) % 1
+            vx, vy = 200 + k * 330 + math.sin(t + k) * 20, fy0 - fase * 220
+            m = Image.new("L", (160, 160), 0)
+            ImageDraw.Draw(m).ellipse((0, 0, 160, 160), fill=int(70 * (1 - fase)))
+            img.paste((235, 235, 235), (int(vx - 80), int(vy - 80)), m.filter(ImageFilter.GaussianBlur(14)))
+        if self._tubo_pisca(t, 2.4) < 1:
+            img.paste((0, 0, 0), (0, 0), Image.new("L", (W, H), 90))
+        return img
+
+    # ================================================ JORNAL (Parte 3: a página de 1994)
+    def _prep_jornal(self):
+        img = Image.new("RGB", (W, H), (40, 34, 30))
+        d = ImageDraw.Draw(img)
+        d.rectangle((90, 150, 990, 1700), fill=(226, 214, 184), outline=CONTORNO, width=6)
+        for k in range(20):  # amarelado e dobras
+            d.line((90, 150 + k * 78, 990, 150 + k * 78 + (k % 3) * 4), fill=(206, 192, 160), width=2)
+        d.line((540, 150, 540, 1700), fill=(200, 186, 152), width=5)
+        d.text((130, 176), "O CORREIO DA SERRA · 24/12/1994", font=fonte("black", 34), fill=(70, 60, 50))
+        d.rectangle((120, 236, 960, 244), fill=(40, 34, 30))
+        d.text((120, 270), "ÔNIBUS SOME", font=fonte("anton", 150), fill=(28, 24, 22))
+        d.text((120, 430), "NA SERRA COM", font=fonte("anton", 150), fill=(28, 24, 22))
+        d.text((120, 590), "40 A BORDO", font=fonte("anton", 150), fill=(150, 30, 30))
+        d.rectangle((120, 780, 960, 788), fill=(40, 34, 30))
+        # foto granulada: a fila da plataforma 9 sob a luz de sódio
+        d.rectangle((120, 820, 960, 1340), fill=(150, 112, 70), outline=CONTORNO, width=5)
+        d.rectangle((120, 1230, 960, 1340), fill=(96, 70, 48))
+        d.rectangle((640, 860, 940, 1230), fill=(60, 48, 40), outline=CONTORNO, width=3)  # ônibus ao fundo
+        d.rectangle((650, 880, 930, 960), fill=(200, 170, 110))
+        xs = [180, 280, 380, 480, 580, 690]
+        for i, x in enumerate(xs):
+            h_ = 300 - i * 6
+            d.ellipse((x - 34, 960 + i * 2, x + 34, 1030 + i * 2), fill=(60, 44, 38))
+            d.rounded_rectangle((x - 46, 1030 + i * 2, x + 46, 1030 + h_ // 2 + 150), radius=30, fill=(48, 38, 36))
+        self.foto_nilza = (280, 1000)
+        self.foto_voce = (690, 1000)
+        d.text((120, 1360), "Fila de embarque na plataforma 9, às 2h05. Ninguém", font=fonte("black", 30), fill=(70, 60, 50))
+        d.text((120, 1398), "chegou a Santa Rita do Vale. A linha foi cancelada.", font=fonte("black", 30), fill=(70, 60, 50))
+        for k in range(6):
+            d.rectangle((120, 1470 + k * 36, 960 if k % 2 else 880, 1488 + k * 36), fill=(188, 176, 148))
+        self.base_jornal = img
+
+    def plano_jornal(self, t, lt, beat, estado):
+        img = self.base_jornal.copy()
+        d = ImageDraw.Draw(img)
+        # um círculo de caneta vermelha que se fecha em volta de você na foto (e da Nilza jovem)
+        av = _ease(lt / 1.8)
+        nx, ny = self.foto_nilza
+        d.ellipse((nx - 70, ny - 60, nx + 70, ny + 90), outline=(80, 150, 230), width=6)
+        vx, vy = self.foto_voce
+        raio = 120 - 36 * av
+        d.ellipse((vx - raio, vy - raio * 1.1, vx + raio, vy + raio * 1.5), outline=(210, 40, 50), width=9)
+        # a luz de sódio da foto piscando e a página tremendo na mão dela
+        k = 0.88 + 0.12 * math.sin(t * 9)
+        img.paste((232, 146, 58), (120, 820), Image.new("L", (840, 520), int(40 * k)))
+        # dedos segurando as pontas da página
+        for x in (60, 1020):
+            d.ellipse((x - 70, 1580 - 30, x + 70, 1700), fill=KATIA_PELE, outline=CONTORNO, width=5)
+        tr = math.sin(t * 22) * 4
+        img = img.transform((W, H), Image.AFFINE, (1, 0, tr, 0, 1, 0))
+        # poeira no feixe de luz
+        d = ImageDraw.Draw(img)
+        for j in range(8):
+            fase = (t * 0.2 + j * 0.13) % 1
+            dx = 140 + j * 110 + math.sin(t + j) * 18
+            d.ellipse((dx, 100 + fase * 1500, dx + 10, 110 + fase * 1500), fill=(255, 240, 210))
         return img
 
     # ------------------------------------------------ entrada

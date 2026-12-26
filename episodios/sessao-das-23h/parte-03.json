@@ -1,0 +1,315 @@
+{
+  "serie": "sessao-das-23h",
+  "titulo_serie": "Sessão das 23h",
+  "parte": 3,
+  "cenario": "cinema",
+  "vozes": {
+    "narrador": "m-fish",
+    "atriz": "f-fish",
+    "lanterninha": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "cabine",
+      "bpm": 150,
+      "relogio": "23:53",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "sfx": "susto",
+      "texto": "Subi. A bobina girava ao contrário.",
+      "destaque": [
+        "Subi.",
+        "contrário."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "bobina",
+      "bpm": 156,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "ano": true,
+      "texto": "Os metros voltavam. Mil novecentos e oitenta e três.",
+      "destaque": [
+        "voltavam.",
+        "oitenta"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "tela",
+      "bpm": 150,
+      "voz": "atriz",
+      "atriz": "fala",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.4
+      ],
+      "texto": "Não olha, moço. Por favor.",
+      "destaque": [
+        "Não",
+        "olha,"
+      ],
+      "tom": "[worried][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cabine",
+      "bpm": 158,
+      "camera": "pan-esq",
+      "sfx": "estatica",
+      "cortavel": true,
+      "texto": "Pela janelinha, o facho mudou. A sala cheia.",
+      "destaque": [
+        "facho",
+        "cheia."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "estreia",
+      "bpm": 160,
+      "relogio": "23:55",
+      "camera": "geral",
+      "texto": "Estreia. Dezembro de oitenta e três. Todo mundo sentado.",
+      "destaque": [
+        "Estreia.",
+        "sentado."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "estreia",
+      "bpm": 166,
+      "levanta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.62
+      ],
+      "sfx": "susto",
+      "texto": "Menos uma. Fileira G, assento doze. Ela levantou.",
+      "destaque": [
+        "Menos",
+        "levantou."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "fileira",
+      "bpm": 160,
+      "camera": "desce",
+      "cortavel": true,
+      "assentos": 9,
+      "texto": "Lá embaixo, a minha G doze tava vazia.",
+      "destaque": [
+        "G",
+        "vazia."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "lanterninha",
+      "bpm": 168,
+      "lanterninha": "perto",
+      "camera": "geral",
+      "relogio": "23:57",
+      "texto": "O lanterninha, no corredor, de costas. Parado. Esperando.",
+      "destaque": [
+        "lanterninha,",
+        "Esperando."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "lanterninha",
+      "bpm": 166,
+      "voz": "lanterninha",
+      "lanterninha": "perto",
+      "camera": "close",
+      "foco": [
+        0.4,
+        0.4
+      ],
+      "texto": "Ela levantou, moço. O filme levou.",
+      "destaque": [
+        "levantou,",
+        "levou."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "poltrona",
+      "bpm": 170,
+      "g11": true,
+      "lanterna": true,
+      "camera": "detalhe",
+      "foco": [
+        0.3,
+        0.5
+      ],
+      "sfx": "susto",
+      "texto": "A G onze desabou de novo. A lanterna apontou a minha cadeira.",
+      "destaque": [
+        "desabou",
+        "lanterna"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "ingresso",
+      "bpm": 172,
+      "camera": "leve",
+      "foco": [
+        0.45,
+        0.5
+      ],
+      "texto": "No ingresso, tinta nova. Meu nome ainda não.",
+      "destaque": [
+        "tinta",
+        "nome"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "sala",
+      "bpm": 176,
+      "assentos": 14,
+      "camera": "geral",
+      "relogio": "23:59",
+      "texto": "As poltronas da coluna doze levantaram. Menos a minha.",
+      "destaque": [
+        "levantaram.",
+        "minha."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "tela",
+      "bpm": 178,
+      "voz": "atriz",
+      "atriz": "olha",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.4
+      ],
+      "texto": "Fileira G, assento doze. O do moletom ameixa.",
+      "destaque": [
+        "doze.",
+        "ameixa."
+      ],
+      "tom": "[whispering][sighing]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "saida",
+      "bpm": 182,
+      "atriz": "estufa",
+      "camera": "detalhe",
+      "foco": [
+        0.3,
+        0.5
+      ],
+      "sfx": "susto",
+      "texto": "Ela não falava de mim. Ela me chamava.",
+      "destaque": [
+        "chamava."
+      ],
+      "tom": "[scared][gasping]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "RESPONDER",
+      "risco": "ao nome, e ela te vê"
+    },
+    "b": {
+      "palavra": "CALAR",
+      "risco": "e olhar pra baixo, no escuro"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você subiu até a cabine. A bobina corria ao contrário e o filme mostrou 1983: a plateia da estreia e uma moça levantando da G12. Agora a atriz está dizendo o seu nome.\n\nVocê decide a Parte 4: comenta RESPONDER ou CALAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Subi na cabine do cinema. O filme mostrou quem levantou em 1983 🎬 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: RESPONDER ou CALAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-26",
+    "horario": "19:30",
+    "tags_youtube": [
+      "cinema",
+      "sessao",
+      "poltrona"
+    ],
+    "titulo_capa": "Quem levantou?",
+    "capa_beat": 5,
+    "hashtags_historia": [
+      "cinema",
+      "sessao"
+    ]
+  },
+  "personagens": {
+    "atriz": {
+      "cor_legenda": [
+        196,
+        204,
+        216
+      ],
+      "etiqueta": "A ATRIZ · NA TELA",
+      "efeito": "radio"
+    },
+    "lanterninha": {
+      "cor_legenda": [
+        198,
+        160,
+        78
+      ],
+      "etiqueta": "LANTERNINHA"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "SUBIR",
+        "risco": "até a cabine, de costas pro telão"
+      },
+      "b": {
+        "palavra": "RASGAR",
+        "risco": "o ingresso, que é o seu lugar"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

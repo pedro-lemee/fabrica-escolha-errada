@@ -2,7 +2,9 @@
 frente para o espelho grande de 1979, bancada com as navalhas e o pote azul de desinfetante, porta de vidro com a
 rua e o poste, salinha dos fundos com o telefone de parede, quadro de fotos dos clientes e a calçada.
 
-Planos (14, em 7 espaços; coberto = espelho tapado pela capa, fone = fone pendurado chiando tesoura, da Parte 3):
+Planos (16, em 7 espaços; coberto = espelho tapado pela capa, fone = fone pendurado chiando tesoura, da Parte 3;
+navalha = close da lâmina com o reflexo minúsculo e a mão do Dito pegando-a, cacos = cacos do espelho no piso xadrez
+com um rosto em cada, da Parte 4):
 - cadeira (LUGAR "cadeira"): espelho (POV da cadeira: o espelho inteiro com você de capa listrada e o reflexo
   do Seu Dito atrás, navalha na nuca; bancada embaixo; a tela da série), reflexo (close do rosto do reflexo no
   espelho: não pisca, sorri de um lado; o seu rosto apavorado embaixo), nuca (detalhe no espelho: a lâmina na
@@ -275,11 +277,13 @@ def _dito_costas(d, cx, cy, s, t, braco=True):
 class Cenario:
     Y_LEGENDA = {"espelho": 1680, "reflexo": 1700, "nuca": 1640, "ombro": 1700, "maos": 1180, "cadeira": 1720,
                  "bancada": 1660, "fundos": 1720, "telefone": 1720, "quadro": 1700, "porta": 1720, "calcada": 1740,
-                 "seu_reflexo": 1720, "lamina": 1700, "coberto": 1700, "fone": 1720}
+                 "seu_reflexo": 1720, "lamina": 1700, "coberto": 1700, "fone": 1720,
+                 "navalha": 1700, "cacos": 1720}
     PLANOS_DE_TEXTO = ("quadro",)
     LUGAR = {"espelho": "cadeira", "reflexo": "cadeira", "nuca": "cadeira", "ombro": "cadeira", "maos": "cadeira",
              "cadeira": "salao", "bancada": "bancada", "fundos": "fundos", "telefone": "fundos", "quadro": "parede",
-             "porta": "porta", "calcada": "calcada", "seu_reflexo": "cadeira", "lamina": "bancada", "coberto": "cadeira", "fone": "fundos"}
+             "porta": "porta", "calcada": "calcada", "seu_reflexo": "cadeira", "lamina": "bancada", "coberto": "cadeira", "fone": "fundos",
+             "navalha": "bancada", "cacos": "salao"}
     BALANCO = 0.25
     PLANO_FINAL = "espelho"
     ESTADO_INICIAL = {"relogio": "20:00", "bpm": 90, "dito": "fundos", "dois": False}
@@ -317,6 +321,8 @@ class Cenario:
         self._prep_lamina()
         self._prep_coberto()
         self._prep_fone()
+        self._prep_navalha()
+        self._prep_cacos()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -1451,6 +1457,98 @@ class Cenario:
         if beat.get("aperta"):
             _txt(d, (540, 1330), "\"Dito? Termina o meu corte.\"", 46, (255, 226, 190), "xb", centro=True)
         self._flicker(img, t, 0.6)
+        return img
+
+    # ================================================ NAVALHA (Parte 4: a lâmina da bancada com o reflexo dentro)
+    def _prep_navalha(self):
+        img = Image.new("RGB", (W, H), SALMAO)
+        _azulejo(img, (0, 0, W, H), 63, lado=170)
+        img = img.filter(ImageFilter.GaussianBlur(8))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 1400, W, H), fill=(60, 44, 40))
+        d.rectangle((0, 1400, W, 1430), fill=CROMO_ESC)
+        self.base_navalha = img
+
+    def plano_navalha(self, t, lt, beat, estado):
+        img = self.base_navalha.copy()
+        d = ImageDraw.Draw(img)
+        ang = -0.10 + math.sin(t * 0.9) * 0.015
+        ca, sa = math.cos(ang), math.sin(ang)
+        x, y, s = 330, 900, 4.4
+
+        def R(u, v):
+            return (x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s)
+        lam = [R(0, -22), R(160, -26), R(178, -8), R(170, 22), R(0, 20)]
+        d.polygon(lam, fill=LAMINA, outline=CONTORNO)
+        mask = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(mask).polygon(lam, fill=255)
+        refl = Image.new("RGB", (W, H), (170, 184, 190))
+        rd = ImageDraw.Draw(refl)
+        vx, vy = 640, 905
+        rd.rounded_rectangle((vx - 40, vy + 10, vx + 40, vy + 80), radius=18, fill=CAPA_ESC)
+        rd.ellipse((vx - 28, vy - 36, vx + 28, vy + 22), fill=PELE_VOCE, outline=CONTORNO, width=3)
+        rx = vx + 66 + math.sin(t * 1.1) * 8
+        rd.ellipse((rx - 26, vy - 70, rx + 26, vy - 14), fill=PELE_DITO, outline=CONTORNO, width=3)
+        rd.chord((rx - 28, vy - 78, rx + 28, vy - 36), 180, 360, fill=GRISALHO)
+        rd.arc((rx - 12, vy - 44, rx + 16, vy - 22), 10, 170, fill=CONTORNO, width=3)
+        refl = refl.filter(ImageFilter.GaussianBlur(0.8))
+        img.paste(refl, (0, 0), mask)
+        d = ImageDraw.Draw(img)
+        d.polygon(lam, outline=CONTORNO)
+        d.line([R(4, 20), R(170, 22)], fill=(70, 76, 86), width=12)
+        u = 10 + (t % 1.8) / 1.8 * 160
+        gx, gy = R(u, 0)
+        d.line((gx - 20, gy - 70, gx + 20, gy + 70), fill=(255, 255, 255), width=14)
+        # a mão do Dito desce sobre o cabo
+        k = min(1.0, lt / 1.5)
+        cabo = [R(0, -16), R(-110, -20), R(-120, -4), R(-110, 14), R(0, 16)]
+        d.polygon(cabo, fill=OSSO, outline=CONTORNO)
+        hx, hy = 40 + 40 * k, 560 + 290 * k + math.sin(t * 2) * 5
+        d.ellipse((hx - 120, hy - 90, hx + 120, hy + 100), fill=PELE_DITO, outline=CONTORNO, width=7)
+        for j in range(4):
+            d.rounded_rectangle((hx + 20 + j * 4, hy - 70 + j * 44, hx + 200, hy - 36 + j * 44), radius=20,
+                                fill=_tom(PELE_DITO, 1.05), outline=CONTORNO, width=5)
+        _txt(d, (540, 1250), "DITO", 60, (90, 70, 60), "anton", centro=True)
+        self._flicker(img, t, 0.6)
+        return img
+
+    # ================================================ CACOS (Parte 4: o espelho quebrado no piso xadrez)
+    def _prep_cacos(self):
+        img = Image.new("RGB", (W, H), PISO_B)
+        _xadrez(img, (0, 0, W, H), (540, -700), n_col=6, n_lin=9, seed=7)
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, W, 130), fill=CEREJA_ESC)  # pé da cadeira
+        self.base_cacos = img
+        rnd = [(210, 520, 190, 0.3), (640, 420, 150, 1.4), (420, 880, 210, 2.2), (800, 960, 170, 0.9),
+               (250, 1300, 180, 1.8), (700, 1380, 200, 2.7), (520, 1620, 140, 0.5)]
+        self.cacos = rnd
+
+    def plano_cacos(self, t, lt, beat, estado):
+        img = self.base_cacos.copy()
+        d = ImageDraw.Draw(img)
+        for i, (cx, cy, r, ph) in enumerate(self.cacos):
+            n = 5 + i % 3
+            pts = []
+            for k in range(n):
+                a = k / n * 6.283 + ph
+                rr = r * (0.55 + 0.45 * ((k * 37 + i * 11) % 10) / 10)
+                pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr * 0.8))
+            d.polygon(pts, fill=(150, 186, 176), outline=(235, 244, 240))
+            # um rosto em cada caco: olhos que seguem você e boca de lado
+            ox = math.sin(t * 1.3 + ph) * 7
+            fs = r / 150
+            for lado in (-1, 1):
+                d.ellipse((cx + lado * 26 * fs + ox - 8, cy - 14 * fs - 8, cx + lado * 26 * fs + ox + 8, cy - 14 * fs + 8), fill=(20, 16, 16))
+            d.arc((cx - 24 * fs, cy + 4 * fs, cx + 30 * fs, cy + 40 * fs), 10, 170, fill=CONTORNO, width=4)
+            if (i + int(t * 2)) % 7 == 0:
+                d.chord((cx - 32 * fs, cy - 46 * fs, cx + 32 * fs, cy - 4 * fs), 180, 360, fill=GRISALHO)
+        # brilho passando pelos cacos
+        gx = (t * 300) % (W + 400) - 200
+        d.line((gx, 0, gx - 300, H), fill=(255, 255, 255), width=14)
+        # o seu sapato e o borrifador caído
+        d.rounded_rectangle((820, 1560, 1040, 1700), radius=40, fill=(40, 34, 30), outline=CONTORNO, width=6)
+        d.rounded_rectangle((90, 1500, 330, 1560), radius=20, fill=AZUL_POTE, outline=CONTORNO, width=5)
+        self._flicker(img, t, 0.8)
         return img
 
     # ------------------------------------------------ entrada
