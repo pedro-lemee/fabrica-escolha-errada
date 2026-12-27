@@ -36,3 +36,5 @@ A Moça veio com o sofá. A Mãe comprou o sofá usado num grupo de desapego em 
 **Vozes:** narrador = `m-fish` (Ethan PT-BR); Mãe e a voz no alto-falante = `f-fish-madura` com `"efeito": "radio"` (a mesma, de propósito), etiqueta "CÂMERA · MÃE", legenda lilás. Nunca trocar entre partes.
 
 **Fica fora:** marca real de câmera, app ou operadora (o app é "Câmera Casa"), hospital real, criança em perigo, sangue ou ferimento mostrado, rosto da Moça de perto com detalhe gráfico.
+
+**Atualização (27/dez, Parte 3):** a Parte 3 saiu pelo caminho OLHAR (0×0, mais tensa). Planos novos no cenário: `cam_entrada` (CAM 04, câmera do teto olhando a porta da rua até o sofá; `"passo"` 0 a 4 = onde a Moça está, da porta ao sofá; `"gravacao": true`, `"hora_cam"`, `"data_cam"`) e `gravacoes` (lista de gravações do app, `"passo"` destaca a linha; faixa "00:00 · salvar rostos da casa"). Fim da Parte 3: APAGAR (o rosto salvo, e o seu junto) ou TROCAR (sentar onde ela sentava).

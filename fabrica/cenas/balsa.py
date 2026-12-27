@@ -8,6 +8,8 @@ aproxima no colete velho; "vazio" deixa só a poça), rio (olhando pela borda: a
 luz da outra margem sumindo na neblina) e bilhete (mãos do POV segurando o bilhete da catraca: PASSAGEIRO Nº 13).
 Parte 2: assentos (a fileira de bancos numerados de costas; "viram": true = as cabeças se viram uma a uma) e
 grade (guarda-corpo da popa visto de fora; "mao": true = a mão pálida e molhada sobe e agarra o tubo).
+Parte 3: risquinhos (prancheta do marinheiro; "risca": true = o 13º risquinho se risca sozinho) e treze_popa
+(o 13º de costas na beira da popa; "vira": true = ele começa a se virar).
 
 Paleta própria: barro-noite do rio e do céu (#1E1912), creme-acinzentado da neblina (#BDB6A2), ferrugem do
 casco pintado (#8E3A22), laranja de colete salva-vidas (#FF7A1A) e o vermelho dos dígitos do contador
@@ -289,10 +291,11 @@ class Cenario:
     PLANOS_DE_TEXTO = ("cabine", "catraca")  # painel e contador da catraca: close leve para o texto não cortar
     Y_LEGENDA = {"conves": 1640, "cabine": 1660, "banco": 1680, "rio": 1600, "bilhete": 1690,
                  "popa": 1600, "maquinas": 1640, "marinheiro": 1680, "catraca": 1720, "cima": 1720, "rampa": 1640,
-                 "submerso": 1660, "assentos": 1700, "grade": 1640}
+                 "submerso": 1660, "assentos": 1700, "grade": 1640, "risquinhos": 1700, "treze_popa": 1640}
     LUGAR = {"conves": "convés", "banco": "convés", "cima": "convés", "bilhete": "convés", "marinheiro": "convés",
              "cabine": "cabine", "catraca": "cabine", "rio": "água", "submerso": "água", "popa": "popa",
-             "maquinas": "máquinas", "rampa": "porto", "assentos": "convés", "grade": "popa"}
+             "maquinas": "máquinas", "rampa": "porto", "assentos": "convés", "grade": "popa",
+             "risquinhos": "cabine", "treze_popa": "popa"}
     BALANCO = 0.55  # a balsa balança
     BOB_HZ = 0.35
     PLANO_FINAL = "conves"
@@ -334,6 +337,8 @@ class Cenario:
         self._prep_submerso()
         self._prep_assentos()
         self._prep_grade()
+        self._prep_risquinhos()
+        self._prep_treze_popa()
 
     # ------------------------------------------------ som
     def ambiente(self, n, tt, rng):
@@ -2233,6 +2238,105 @@ class Cenario:
             x = 100 + k * 70
             d.ellipse((x - 20, 1230 + fase * 60, x + 20, 1250 + fase * 60), fill=(196, 192, 176))
         self._neblina(img, t, 500, 0.4, 24, self.neb_b)
+        return img
+
+
+    # ================================================ PLANOS NOVOS (Parte 3): treze_popa e risquinhos
+    def _prep_risquinhos(self):
+        img = Image.new("RGB", (W, H), (30, 22, 14))
+        img.paste(gradiente_vertical(W, H, (34, 26, 16), (14, 11, 8)), (0, 0))
+        _tex(img, (0, 0, W, H), 0.12, 131, 40, 3)
+        d = ImageDraw.Draw(img)
+        # prancheta de madeira com presilha e papel
+        d.rounded_rectangle((90, 330, 990, 1560), radius=34, fill=(120, 84, 50), outline=CONTORNO, width=8)
+        _tex(img, (96, 336, 984, 1554), 0.10, 132, 120, 2)
+        d = ImageDraw.Draw(img)
+        d.rectangle((150, 440, 930, 1500), fill=(226, 220, 198), outline=CONTORNO, width=5)
+        d.rounded_rectangle((330, 380, 750, 470), radius=18, fill=(150, 150, 144), outline=CONTORNO, width=6)
+        d.ellipse((520, 405, 560, 445), fill=(100, 100, 96), outline=CONTORNO, width=3)
+        _texto_centro(d, 540, 500, "BALSA 3 · 04:50", fonte("anton", 64), (40, 36, 30))
+        _texto_centro(d, 540, 580, "CONTAGEM DE PASSAGEIROS", fonte("black", 34), (90, 40, 30))
+        d.line((190, 650, 890, 650), fill=(120, 110, 96), width=3)
+        # doze risquinhos: grupos de 4 com o corte
+        self.risc_x = []
+        for g in range(3):
+            gx = 230 + g * 220
+            for k in range(4):
+                x = gx + k * 34
+                d.line((x, 720, x + 3, 900), fill=(36, 34, 40), width=8)
+            d.line((gx - 14, 880, gx + 4 * 34 - 8, 740), fill=(36, 34, 40), width=8)
+            self.risc_x.append(gx)
+        # lugar do 13º
+        self.risc_13 = (230 + 3 * 220 - 40, 720)
+        d.line((190, 1010, 890, 1010), fill=(120, 110, 96), width=3)
+        _texto_centro(d, 540, 1050, "RESPONSÁVEL: IVO", fonte("xb", 40), (60, 54, 46))
+        _texto_centro(d, 540, 1120, "BALSEIRO HÁ 30 ANOS", fonte("xb", 30), (110, 100, 86))
+        d.rectangle((190, 1230, 890, 1450), outline=(150, 40, 28), width=6)
+        _texto_centro(d, 540, 1250, "SÓ DESEMBARCA", fonte("anton", 70), (150, 40, 28))
+        _texto_centro(d, 540, 1340, "QUEM ESTÁ CONTADO", fonte("anton", 70), (150, 40, 28))
+        luz = _luz([(540, 520, 760, 800, (1.0, 0.86, 0.6), 0.9, 1.2), (900, 300, 400, 500, (1.0, 0.3, 0.2), 0.35, 1.5)],
+                   (0.3, 0.27, 0.24))
+        self.risc_fundo = _iluminar(img, luz)
+
+    def plano_risquinhos(self, t, lt, beat, estado):
+        """Prancheta do Seu Ivo: doze risquinhos e o treze se riscando sozinho, com o lápis fantasma."""
+        img = self.risc_fundo.copy()
+        d = ImageDraw.Draw(img)
+        x13, y13 = self.risc_13
+        prog = _ease((lt - 0.25) / 1.1) if beat.get("risca") else 0.0
+        tinta = (150, 24, 18)
+        if prog > 0:
+            d.line((x13, y13 + 20, x13 + 3 + 0, y13 + 20 + 190 * prog), fill=tinta, width=10)
+            # o lápis aparece sozinho, só a ponta e um fio de grafite
+            lx, ly = x13 + 3, y13 + 20 + 190 * prog
+            d.polygon([(lx, ly), (lx + 34, ly - 130), (lx + 68, ly - 112)], fill=(230, 180, 60), outline=CONTORNO)
+            d.polygon([(lx, ly), (lx + 10, ly - 38), (lx + 26, ly - 30)], fill=(220, 200, 160), outline=CONTORNO)
+            d.polygon([(lx, ly), (lx + 4, ly - 12), (lx + 9, ly - 10)], fill=(40, 36, 40))
+        # luz de aviso piscando na lateral e vibração do papel
+        pisca = 0.5 + 0.5 * math.sin(t * 5)
+        img.paste((255, 58, 32), (900 - 120, 340 - 120), _ganho(self.glow_led.split()[3], 0.35 + 0.35 * pisca))
+        d = ImageDraw.Draw(img)
+        for k in range(6):  # pingos caindo na folha
+            fase = (t * 0.7 + k * 0.17) % 1
+            gx = 250 + k * 120
+            d.ellipse((gx - 5, 440 + fase * 1000 - 8, gx + 5, 440 + fase * 1000 + 10), fill=(150, 150, 142))
+        self._neblina(img, t, 1100, 0.30, 20, self.neb_baixa)
+        return img
+
+    def _prep_treze_popa(self):
+        self.tp_luz = _luz([(540, 900, 620, 900, (0.8, 0.8, 0.72), 0.35, 1.3)], (0.82, 0.8, 0.76))
+
+    def plano_treze_popa(self, t, lt, beat, estado):
+        """Popa vista de dentro da balsa: o 13º de pé na beira, de costas, pingando; a água corre atrás dele."""
+        hz = self.HZ_POPA
+        img = self.popa_fundo.copy()
+        d = ImageDraw.Draw(img)
+        for k in range(26):  # esteira
+            fase = (t * 0.07 + k * 0.618) % 1
+            dd = 1 + fase * 20
+            lado = ((k * 0.37) % 1) * 2 - 1
+            sx = 540 + lado * 460 / dd * (1 + dd * 0.12)
+            sy = hz + 590 / dd
+            d.line((sx - 9, sy, sx + 9, sy + 1), fill=_tom((150, 142, 118), 1 - fase * 0.5), width=2)
+        ov = Image.new("RGB", (W, H), (0, 0, 0))
+        dm = ImageDraw.Draw(ov)
+        giro = _ease((lt - 0.4) / 1.2) if beat.get("vira") else 0.0
+        cx = 540 + 8 * math.sin(t * 0.9) - 40 * giro
+        _treze_em_pe(dm, cx, 1520, 1180)
+        # máscara: tudo que a figura desenhou fora do preto puro
+        arr = np.asarray(ov).sum(axis=2)
+        figura = Image.fromarray(((arr > 3) * 255).astype(np.uint8), "L")
+        escuro = _iluminar(ov, self.tp_luz)
+        img.paste(escuro, (0, 0), figura)
+        d = ImageDraw.Draw(img)
+        for k in range(8):  # pingos da roupa
+            fase = (t * 0.9 + k * 0.13) % 1
+            gx = cx - 150 + k * 44
+            d.ellipse((gx - 5, 1180 + fase * 330 - 8, gx + 5, 1180 + fase * 330 + 10), fill=(160, 160, 150))
+        img.paste(self.popa_frente, (0, 0), self.popa_frente)
+        pis = 1.0 if (t * 1.7) % 6 > 0.1 else 0.5
+        img.paste((255, 246, 220), (1010 - 150, 965 - 150), _ganho(self.glow_popa.split()[3], 0.6 * pis))
+        self._neblina(img, t, 560, 0.45, 22, self.neb_b)
         return img
 
     # ------------------------------------------------

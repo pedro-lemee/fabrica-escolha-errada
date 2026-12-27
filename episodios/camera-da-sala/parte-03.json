@@ -1,0 +1,278 @@
+{
+  "serie": "camera-da-sala",
+  "titulo_serie": "Câmera da Sala",
+  "parte": 3,
+  "cenario": "sala",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "cam_entrada",
+      "passo": 0,
+      "gravacao": true,
+      "hora_cam": "03:12",
+      "data_cam": "14/03",
+      "relogio": "23:59",
+      "sfx": "susto",
+      "bpm": 140,
+      "texto": "Março. Ela já tava na porta.",
+      "destaque": [
+        "Março.",
+        "porta."
+      ],
+      "tom": "[scared][whispering]",
+      "camera": "geral"
+    },
+    {
+      "tipo": "narra",
+      "plano": "gravacoes",
+      "passo": 0,
+      "bpm": 140,
+      "texto": "Toda noite, às 3h12, uma gravação nova.",
+      "destaque": [
+        "3h12,",
+        "nova."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cam_entrada",
+      "passo": 1,
+      "gravacao": true,
+      "hora_cam": "03:12",
+      "data_cam": "21/03",
+      "bpm": 144,
+      "texto": "Uma semana depois, um passo mais perto.",
+      "destaque": [
+        "passo",
+        "perto."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "cam_entrada",
+      "passo": 2,
+      "gravacao": true,
+      "hora_cam": "03:12",
+      "data_cam": "28/03",
+      "bpm": 146,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.7
+      ],
+      "texto": "Sempre parada. Mas toda noite, mais perto.",
+      "destaque": [
+        "parada.",
+        "mais"
+      ],
+      "tom": "[scared][anxious]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "tela": {
+        "de": "app",
+        "texto": "Chamada perdida: Mãe"
+      },
+      "sfx": "vibra",
+      "bpm": 148,
+      "cortavel": true,
+      "texto": "A minha mãe ligou de novo. Eu não atendi.",
+      "destaque": [
+        "ligou",
+        "atendi."
+      ],
+      "tom": "[worried][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "gravacoes",
+      "passo": 3,
+      "bpm": 150,
+      "sfx": "clique",
+      "texto": "Dezembro. Ela já tava no corredor.",
+      "destaque": [
+        "Dezembro.",
+        "corredor."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cam_sala_lado",
+      "moca": "meio",
+      "gravacao": true,
+      "hora_cam": "23:41",
+      "data_cam": "22/12",
+      "bpm": 154,
+      "sfx": "susto",
+      "texto": "Hoje, 23h41. Sentada do meu lado.",
+      "destaque": [
+        "23h41.",
+        "lado."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "camera",
+      "voz": "mae",
+      "bpm": 150,
+      "texto": "Meu bem, fica sentado. Não mexe no app.",
+      "destaque": [
+        "sentado.",
+        "app."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "tela_cheia",
+      "figura": "ombro",
+      "rotulo": "ambos",
+      "bpm": 152,
+      "texto": "No app, dois rostos. Os dois marcados: você.",
+      "destaque": [
+        "dois",
+        "você."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "sofa",
+      "afunda": true,
+      "frio": true,
+      "sfx": "susto",
+      "bpm": 158,
+      "texto": "E a almofada do lado afundou. Agora.",
+      "destaque": [
+        "afundou.",
+        "Agora."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "gravacoes",
+      "passo": 4,
+      "bpm": 156,
+      "cortavel": true,
+      "texto": "À meia-noite, o app guarda o rosto de quem tá no sofá.",
+      "destaque": [
+        "meia-noite,",
+        "sofá."
+      ],
+      "tom": "[nervous][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "app",
+      "relogio": "23:59",
+      "rotulo": "ambos",
+      "bpm": 160,
+      "texto": "Faltavam quarenta segundos.",
+      "destaque": [
+        "quarenta",
+        "segundos."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "app",
+      "bpm": 162,
+      "texto": "Apagar o rosto dela era apagar o meu junto.",
+      "destaque": [
+        "Apagar",
+        "meu"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sofa",
+      "afunda": true,
+      "frio": true,
+      "bpm": 164,
+      "texto": "Trocar era sentar onde ela sentava. Na marca fria.",
+      "destaque": [
+        "Trocar",
+        "fria."
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "APAGAR",
+      "risco": "o rosto salvo, e o seu junto"
+    },
+    "b": {
+      "palavra": "TROCAR",
+      "risco": "sentar onde ela sentava"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você olhou as gravações. Desde março, toda noite às 3h12, ela aparece um passo mais perto. Hoje, ela tá sentada do seu lado.\nÀ meia-noite o app salva os rostos da casa. E os dois estão marcados como você.\n\nVocê decide a Parte 4: comenta APAGAR ou TROCAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Achei as gravações: ela chega um passo mais perto toda noite 📹 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: APAGAR ou TROCAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "19:00",
+    "data": "2026-12-27",
+    "tags_youtube": [
+      "gravacoes",
+      "camera de seguranca",
+      "sala"
+    ],
+    "titulo_capa": "Um passo mais perto",
+    "hashtags_historia": [
+      "gravacoes",
+      "meianoite"
+    ],
+    "capa_beat": 6
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        196,
+        170,
+        255
+      ],
+      "etiqueta": "CÂMERA · MÃE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "ATENDER",
+        "risco": "sem saber quem tá na linha"
+      },
+      "b": {
+        "palavra": "OLHAR",
+        "risco": "as gravações, e a mãe toca sem resposta"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

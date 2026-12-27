@@ -67,6 +67,7 @@ CAMS = {
     "cam_quarto": {"nome": "CAM 02 · QUARTO DA MÃE", "extra": "P&B", "data": "2026/12/22", "seg0": 31, "canto": "topo"},
     "cam_cozinha": {"nome": "CAM 03 · COZINHA", "extra": "IR", "data": "22.12.2026 TER", "seg0": 48, "canto": "baixo"},
     "cam_portaria": {"nome": "PORTARIA · TÉRREO", "extra": "DVR CH4", "data": "22/12/26", "seg0": 3, "canto": "baixo"},
+    "cam_entrada": {"nome": "CAM 04 · ENTRADA", "extra": "IR", "data": "22/12/2026", "seg0": 12, "canto": "baixo"},
 }
 
 
@@ -249,12 +250,13 @@ class Cenario:
     Y_LEGENDA = {"app": 300, "tela_cheia": 1700, "sofa": 1745, "camera": 1660,
                  "corredor": 1300, "porta_quarto": 1010, "cozinha": 1560, "varanda": 1170, "area_servico": 1790,
                  "porta_entrada": 1640, "cam_sala_lado": 1720, "cam_quarto": 1720, "cam_cozinha": 1720,
-                 "cam_portaria": 1720}
-    PLANOS_DE_TEXTO = ("cam_", "porta_entrada")  # imagem de câmera com carimbo e a tela da fechadura: close leve
+                 "cam_portaria": 1720, "cam_entrada": 1720, "gravacoes": 1800}
+    PLANOS_DE_TEXTO = ("cam_", "porta_entrada", "gravacoes")  # imagem de câmera com carimbo e a tela da fechadura: close leve
     LUGAR = {"app": "sala", "tela_cheia": "sala", "sofa": "sala", "camera": "sala", "cam_sala_lado": "sala",
              "corredor": "corredor", "porta_quarto": "corredor", "cam_quarto": "quarto", "cozinha": "cozinha",
              "cam_cozinha": "cozinha", "varanda": "varanda", "area_servico": "area de servico",
-             "porta_entrada": "entrada", "cam_portaria": "portaria"}
+             "porta_entrada": "entrada", "cam_portaria": "portaria", "cam_entrada": "entrada",
+             "gravacoes": "sala"}
     BALANCO = 0.4  # sentado no sofá, celular na mão
     PLANO_FINAL = "camera"
     MAOS = {}  # as mãos do POV são desenhadas aqui (segurando o celular)
@@ -1206,6 +1208,7 @@ class Cenario:
         self._base_varanda()
         self.base_area = self._base_area_servico()
         self._base_porta_entrada()
+        self.base_entrada = self._base_cam_entrada()
 
     # ------------------------------------------------ comum às câmeras novas
     def _cctv(self, L, t, lt, beat, olho=False, pb=False):
@@ -2333,6 +2336,107 @@ class Cenario:
             for i, ln in enumerate({"aberta": ("ABERTA",), "desconhecida": ("ROSTO", "???")}.get(msg, ("TRAN-", "CADA"))):
                 _texto_c(d, (x0 + x1) / 2, y0 + 14 + i * 30, ln, f, BRANCO)
         _colar(img, self.brilho_fech[cor], (int((x0 + x1) / 2 - 90), int((y0 + y1) / 2 - 90)), 0.55 + 0.25 * math.sin(t * 2.2))
+        return img
+
+    # ================================================================== CAM 04: ENTRADA (Parte 3, gravações de março)
+    # A câmera do teto olha o corredor da porta da rua até o sofá. "passo" (0 a 4) é onde a Moça está:
+    # 0 = parada na porta, 4 = ao lado do sofá. Cada gravação de uma noite mostra um passo mais perto.
+    PASSOS_ENTRADA = ((540, 872, 0.30), (536, 980, 0.40), (528, 1130, 0.54), (516, 1330, 0.70), (470, 1580, 0.92))
+
+    def _base_cam_entrada(self):
+        L = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(L)
+        vx, vy = 540, 700
+        d.polygon([(0, 0), (W, 0), (W, H), (0, H)], fill=70)
+        d.polygon([(0, 0), (430, 560), (430, 880), (0, 1500)], fill=88)  # parede da esquerda
+        d.polygon([(W, 0), (650, 560), (650, 880), (W, 1500)], fill=82)  # parede da direita
+        d.polygon([(0, 0), (W, 0), (650, 560), (430, 560)], fill=48)  # teto
+        d.polygon([(430, 880), (650, 880), (W, 1500), (W, H), (0, H), (0, 1500)], fill=62)  # piso
+        for k in range(-6, 7):  # tacos fugindo
+            d.line((540 + k * 14, 884, 540 + k * 190, H), fill=54, width=3)
+        for y in (930, 1010, 1130, 1300, 1540, 1850):
+            fx = (y - 880) / (H - 880)
+            d.line((540 - (110 + 430 * fx * 1.35), y, 540 + (110 + 430 * fx * 1.35), y), fill=54, width=3)
+        # porta da rua no fundo com a faixa de luz da escada por baixo
+        d.rectangle((452, 562, 628, 882), fill=122)
+        d.rectangle((464, 580, 616, 700), outline=104, width=5)
+        d.rectangle((464, 722, 616, 868), outline=104, width=5)
+        d.rectangle((452, 872, 628, 884), fill=235)
+        d.ellipse((534, 640, 546, 652), fill=40)
+        d.rounded_rectangle((596, 730, 612, 770), radius=3, fill=56)
+        # quadro e bilhete pregados na parede, cabideiro com a bolsa da Mãe
+        d.rectangle((112, 380, 300, 640), fill=104, outline=60, width=6)
+        d.polygon([(150, 560), (210, 470), (262, 560)], fill=70)
+        d.ellipse((222, 420, 262, 460), fill=70)
+        d.rectangle((790, 520, 960, 570), fill=96)
+        for k in range(3):
+            d.line((810 + k * 60, 570, 810 + k * 60, 620), fill=70, width=6)
+        d.rounded_rectangle((820, 618, 900, 700), radius=14, fill=76)
+        # tapete do corredor e o sofá entrando no quadro, embaixo à direita
+        d.polygon([(500, 900), (580, 900), (760, 1700), (300, 1700)], fill=76)
+        d.polygon([(640, 1500), (W, 1380), (W, 1920), (640, 1920)], fill=104)
+        d.polygon([(640, 1500), (W, 1380), (W, 1440), (680, 1560)], fill=130)
+        d.rounded_rectangle((600, 1440, 700, 1920), radius=34, fill=116)
+        d.rectangle((0, 1700, 170, 1760), fill=96)  # ponta da sapateira
+        return _luz_ir(L, 540, 1000, 760, 980, minimo=0.24)
+
+    def plano_cam_entrada(self, t, lt, beat, estado):
+        L = self.base_entrada.copy()
+        d = ImageDraw.Draw(L)
+        # poeira passando na frente do infravermelho
+        for k in range(14):
+            fase = (t * 0.11 + k * 0.37) % 1
+            x, y = 80 + (k * 211) % 920, 240 + fase * 1300
+            d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=210)
+        passo = max(0, min(4, int(beat.get("passo", 0))))
+        px, py, esc = self.PASSOS_ENTRADA[passo]
+        if beat.get("moca", True):
+            bal = math.sin(t * 0.8) * 2
+            _colar_l(L, self.pessoas["moca"], px + bal, py, esc)
+        if passo == 0:  # o brilho da luz da escada oscila sob a porta
+            d.rectangle((452, 872, 628, 884), fill=int(200 + 40 * math.sin(t * 3)))
+        img = self._cctv(L, t, lt, beat, olho=True)
+        return self._moldura_cam(img, "cam_entrada", estado, beat, t, lt)
+
+    # ================================================================== GRAVAÇÕES (lista do app, Parte 3)
+    GRAV_LINHAS = (("14/03", "03:12", "Porta de entrada"), ("21/03", "03:12", "Entrada"), ("28/03", "03:12", "Corredor"),
+                   ("20/12", "03:12", "Corredor"), ("22/12", "23:41", "Sofá"))
+
+    def plano_gravacoes(self, t, lt, beat, estado):
+        img = Image.new("RGB", (W, H), UI)
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, W, 400), fill=UI_2)
+        d.text((W - 190, 110), estado.get("relogio", "23:59"), font=fonte("xb", 38), fill=BRANCO)
+        d.text((60, 250), "Gravações", font=fonte("black", 78), fill=BRANCO)
+        d.text((62, 345), "Câmera Casa · todas as câmeras · desde 14/03", font=fonte("xb", 30), fill=CINZA)
+        passo = max(0, min(4, int(beat.get("passo", 0))))
+        n_ver = int(beat.get("linhas", 5))
+        y = 420
+        for i, (dia, hora, onde) in enumerate(self.GRAV_LINHAS[:n_ver]):
+            ativo = i == passo
+            d.rounded_rectangle((40, y, W - 40, y + 206), radius=28, fill=(70, 20, 34) if ativo else UI_2,
+                                outline=IR if ativo else None, width=5)
+            th = Image.new("L", (300, 190), 40)
+            dt = ImageDraw.Draw(th)
+            dt.polygon([(110, 0), (190, 0), (300, 190), (0, 190)], fill=64)
+            dt.rectangle((120, 30, 180, 80), fill=118)
+            px, py, esc = self.PASSOS_ENTRADA[i]
+            _colar_l(th, self.pessoas["moca"], 150 - (540 - px) * 0.2, 28 + (py - 872) * 0.28 + 40, esc * 0.22)
+            tc = th.convert("RGB").point(self.lut)
+            img.paste(tc, (62, y + 8))
+            d.text((400, y + 14), f"{dia}  {hora}", font=fonte("black", 48), fill=BRANCO)
+            d.text((400, y + 74), onde, font=fonte("xb", 34), fill=CINZA)
+            d.rounded_rectangle((400, y + 134, 690, y + 184), radius=25, fill=(120, 34, 56))
+            d.text((424, y + 140), "Pessoa detectada", font=fonte("xb", 28), fill=BRANCO)
+            if ativo:
+                d.polygon([(W - 130, y + 75), (W - 130, y + 135), (W - 80, y + 105)], fill=BRANCO)
+            y += 222
+        # aviso do rosto salvo à meia-noite, piscando perto da hora
+        pisca = 0.6 + 0.4 * math.sin(t * 5)
+        cor = (int(60 + 120 * pisca), 24, 50)
+        d.rounded_rectangle((40, 1545, W - 40, 1675), radius=30, fill=cor)
+        d.text((80, 1563), "00:00 · salvar rostos da casa", font=fonte("black", 42), fill=BRANCO)
+        d.text((80, 1621), "Rostos atuais: VOCÊ · VOCÊ", font=fonte("xb", 30), fill=(255, 200, 210))
         return img
 
     # ------------------------------------------------------------------

@@ -1,0 +1,284 @@
+{
+  "serie": "balsa-da-madrugada",
+  "titulo_serie": "Balsa da Madrugada",
+  "parte": 3,
+  "cenario": "balsa",
+  "vozes": {
+    "narrador": "m-fish",
+    "aviso": "f-fish",
+    "marinheiro": "m-fish-radio"
+  },
+  "medidor": {
+    "rotulo": "VISÃO",
+    "unidade": "m",
+    "inicio": 120,
+    "perigo": 25
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "treze_popa",
+      "bpm": 150,
+      "medidor": 12,
+      "sfx": "susto",
+      "medidor_parado": true,
+      "vira": true,
+      "texto": "Ele tava lá. De costas. Pingando.",
+      "destaque": [
+        "lá.",
+        "Pingando."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "popa",
+      "bpm": 146,
+      "medidor": 12,
+      "pegadas": true,
+      "medidor_parado": true,
+      "desligado": true,
+      "texto": "As pegadas acabavam nos pés dele.",
+      "destaque": [
+        "pegadas",
+        "pés"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "catraca",
+      "bpm": 140,
+      "medidor": 12,
+      "voz": "aviso",
+      "sfx": "estatica",
+      "medidor_parado": true,
+      "contador": 13,
+      "texto": "Passageiro treze. Apresente o bilhete na rampa.",
+      "destaque": [
+        "treze.",
+        "rampa."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "assentos",
+      "bpm": 158,
+      "medidor": 12,
+      "viram": true,
+      "sfx": "susto",
+      "medidor_parado": true,
+      "texto": "Os doze se viraram. Todos pra mim.",
+      "destaque": [
+        "doze",
+        "mim."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "bilhete",
+      "bpm": 144,
+      "medidor": 12,
+      "mao": true,
+      "medidor_parado": true,
+      "cortavel": true,
+      "texto": "Eu tinha o bilhete no bolso. Número treze. Molhado.",
+      "destaque": [
+        "treze.",
+        "Molhado."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "marinheiro",
+      "bpm": 148,
+      "medidor": 12,
+      "voz": "marinheiro",
+      "expressao": "medo",
+      "medidor_parado": true,
+      "texto": "Me dá esse bilhete! Anda!",
+      "destaque": [
+        "bilhete!",
+        "Anda!"
+      ],
+      "tom": "[in a hurry tone][shouting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "risquinhos",
+      "bpm": 146,
+      "medidor": 11,
+      "risca": true,
+      "sfx": "clique",
+      "medidor_parado": true,
+      "texto": "Na prancheta dele, doze risquinhos. O treze se riscou sozinho.",
+      "destaque": [
+        "doze",
+        "sozinho."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "cima",
+      "bpm": 142,
+      "medidor": 11,
+      "virados": true,
+      "desligado": true,
+      "texto": "De cima, o convés fechou um círculo. Doze, e eu no meio.",
+      "destaque": [
+        "círculo.",
+        "eu"
+      ],
+      "tom": "[scared][anxious]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "catraca",
+      "bpm": 146,
+      "medidor": 10,
+      "voz": "aviso",
+      "contador": 13,
+      "sfx": "estatica",
+      "texto": "Quem não está contado, não desembarca.",
+      "destaque": [
+        "não",
+        "desembarca."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "rio",
+      "bpm": 138,
+      "medidor": 10,
+      "cortavel": true,
+      "texto": "A margem sumiu. Só o rio, e eu, e o treze.",
+      "destaque": [
+        "sumiu.",
+        "treze."
+      ],
+      "tom": "[whispering][anxious]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "conves",
+      "bpm": 156,
+      "medidor": 9,
+      "pegadas": true,
+      "marinheiro": "perto",
+      "lanterna": true,
+      "sfx": "susto",
+      "texto": "Atrás de mim, o chão molhado rangeu. Ele vinha.",
+      "destaque": [
+        "molhado",
+        "vinha."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "marinheiro",
+      "bpm": 152,
+      "medidor": 9,
+      "voz": "marinheiro",
+      "expressao": "medo",
+      "texto": "Escolhe! Ele tá subindo a rampa!",
+      "destaque": [
+        "Escolhe!",
+        "rampa!"
+      ],
+      "tom": "[shouting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "bilhete",
+      "bpm": 162,
+      "medidor": 9,
+      "mao": true,
+      "texto": "Entregar. Ou rasgar. Eu não tinha mais tempo.",
+      "destaque": [
+        "Entregar.",
+        "rasgar."
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ENTREGAR",
+      "risco": "o bilhete ao marinheiro"
+    },
+    "b": {
+      "palavra": "RASGAR",
+      "risco": "e ficar sem passagem"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "As pegadas levavam até ele, de costas na popa. O aviso de bordo chamou o passageiro treze, e os doze se viraram pra você.\nA prancheta riscou o treze sozinha. Quem não está contado não desembarca.\n\nVocê decide a Parte 4: comenta ENTREGAR ou RASGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Passageiro treze, apresente o bilhete 🚢 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: ENTREGAR ou RASGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-27",
+    "horario": "19:30",
+    "tags_youtube": [
+      "balsa",
+      "neblina",
+      "bilhete"
+    ],
+    "titulo_capa": "Passageiro treze",
+    "capa_beat": 3,
+    "hashtags_historia": [
+      "balsa",
+      "passageiro"
+    ]
+  },
+  "personagens": {
+    "aviso": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "AVISO DE BORDO",
+      "efeito": "radio"
+    },
+    "marinheiro": {
+      "cor_legenda": [
+        255,
+        150,
+        90
+      ],
+      "etiqueta": "MARINHEIRO"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "SEGUIR",
+        "risco": "as pegadas até a popa"
+      },
+      "b": {
+        "palavra": "DESLIGAR",
+        "risco": "o aviso que chama por você"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

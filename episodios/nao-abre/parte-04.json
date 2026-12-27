@@ -1,0 +1,257 @@
+{
+  "serie": "nao-abre",
+  "titulo_serie": "Não Abre",
+  "cenario": "quarto",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "parte": 4,
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "corredor",
+      "relogio": "03:21",
+      "sfx": "susto",
+      "bpm": 150,
+      "texto": "Saí. Atrás de mim, a cama rangeu.",
+      "destaque": [
+        "Saí.",
+        "rangeu."
+      ],
+      "tom": "[panting][scared]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "banheiro",
+      "bpm": 146,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "texto": "Banheiro aceso. Box fechado. Ninguém na frente.",
+      "destaque": [
+        "fechado.",
+        "Ninguém"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "entrada",
+      "batendo": true,
+      "sfx": "susto",
+      "bpm": 152,
+      "relogio": "03:22",
+      "texto": "Aí bateram na porta da rua. Três vezes.",
+      "destaque": [
+        "porta",
+        "rua.",
+        "Três"
+      ],
+      "tom": "[surprised][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "entrada",
+      "voz": "mae",
+      "batendo": true,
+      "bpm": 150,
+      "texto": "Filho, abre! Eu caí na escada. Tô machucada!",
+      "destaque": [
+        "abre!",
+        "machucada!"
+      ],
+      "tom": "[worried][anxious]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "olho_magico",
+      "bpm": 148,
+      "texto": "Pelo olho mágico, minha mãe. Segurando o braço.",
+      "destaque": [
+        "minha",
+        "mãe."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "sfx": "vibra",
+      "tela": {
+        "de": "mae",
+        "texto": "NÃO ABRE. Eu tô presa no box. Aí fora não sou eu."
+      },
+      "bpm": 152,
+      "texto": "Meu celular vibrou. Mensagem da mesma mãe.",
+      "destaque": [
+        "vibrou.",
+        "mesma"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "retrato",
+      "bpm": 146,
+      "cortavel": true,
+      "texto": "Na parede, a foto da vovó. Atrás dela, uma grade.",
+      "destaque": [
+        "foto",
+        "grade."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "retrato",
+      "bpm": 148,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.65,
+        0.4
+      ],
+      "texto": "Embaixo, uma plaquinha: não abra pra ela. Mil novecentos e noventa e quatro.",
+      "destaque": [
+        "não",
+        "abra",
+        "noventa"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "olho_magico",
+      "voz": "mae",
+      "bpm": 154,
+      "texto": "Filho... eu sempre abri pra você. Abre pra mim.",
+      "destaque": [
+        "sempre",
+        "Abre"
+      ],
+      "tom": "[soft tone][sad]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "macaneta",
+      "sfx": "susto",
+      "bpm": 158,
+      "texto": "A tranca da porta girou sozinha. Por dentro.",
+      "destaque": [
+        "tranca",
+        "Por",
+        "dentro."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "banheiro",
+      "sfx": "susto",
+      "bpm": 160,
+      "texto": "E atrás de mim, o box abriu um dedo.",
+      "destaque": [
+        "box",
+        "dedo."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "retrato",
+      "voz": "mae",
+      "bpm": 160,
+      "texto": "Pergunta o nome da vovó. Só eu sei.",
+      "destaque": [
+        "nome",
+        "vovó."
+      ],
+      "tom": "[whispering][scared]",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "corredor",
+      "bpm": 162,
+      "cortavel": true,
+      "texto": "Duas mães. Uma porta. E o dia só nasce às cinco e quarenta.",
+      "destaque": [
+        "Duas",
+        "cinco"
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "TESTAR",
+      "risco": "com uma pergunta, e ela ouve"
+    },
+    "b": {
+      "palavra": "ABRIR",
+      "risco": "a porta, pra quem tá machucada"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você saiu do quarto. Bateram na porta da rua: sua mãe, machucada, pedindo pra entrar.\nMas o celular diz que ela tá presa no box, e a foto da vovó, de 1994, avisa: não abra pra ela.\n\nVocê decide a Parte 5: comenta TESTAR ou ABRIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Minha mãe bateu na porta da rua. A outra estava no banheiro 😨 | Parte 4",
+    "comentario_fixado": "Escreve sua escolha: TESTAR ou ABRIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "horario": "20:00",
+    "data": "2026-12-27",
+    "tags_youtube": [
+      "mae",
+      "porta",
+      "escada"
+    ],
+    "titulo_capa": "Duas mães",
+    "capa_beat": 4,
+    "hashtags_historia": [
+      "escada",
+      "avo"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "MÃE?"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "TAMPAR",
+        "risco": "a grade, chegando perto dela"
+      },
+      "b": {
+        "palavra": "SAIR",
+        "risco": "do quarto, abrindo a porta"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

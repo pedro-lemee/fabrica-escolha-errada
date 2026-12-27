@@ -176,7 +176,9 @@ class Cenario:
     Y_LEGENDA = {"porta": 1190, "fresta": 560, "macaneta": 1650, "quarto": 1740, "celular": 300,
                  # planos novos (Partes 3 a 5)
                  "corredor": 1560, "espiar": 1730, "banheiro": 700, "duto": 1560, "cozinha": 1720,
-                 "sala": 1680, "olho_magico": 1580, "tela_apagada": 300}
+                 "sala": 1680, "olho_magico": 1580, "tela_apagada": 300,
+                 # planos novos (Parte 4)
+                 "entrada": 1700, "retrato": 1700}
     BALANCO = 0.45  # câmera na mão, sem o balanço do ônibus
     PLANO_FINAL = "porta"
     MAOS = {"fresta": "baixas", "corredor": "baixas"}
@@ -1275,6 +1277,8 @@ class Cenario:
         self._montar_sala()
         self._montar_olho()
         self._montar_tela_apagada()
+        self.base_entrada = self._base_entrada()
+        self.base_retrato = self._base_retrato()
 
     def _frio(self, t, lt, beat):
         """Luz fria do banheiro (fluorescente): zumbido, falhas curtas e um apagão no susto."""
@@ -2195,6 +2199,146 @@ class Cenario:
             _colar(img, self.apag_led, (px + 606 - 26, py + 46 - 26), 1.0)
         d = ImageDraw.Draw(img)
         self._maos_celular(d, ox, oy, t, False)
+        return img
+
+    # ================================================================== ENTRADA (porta da rua, de dentro; Parte 4)
+    def _base_entrada(self):
+        rng = np.random.default_rng(91)
+        img = Image.new("RGBA", (W, H), _tom(PAREDE, 0.85) + (255,))
+        d = ImageDraw.Draw(img)
+        base = _tom(PAREDE, 0.85)
+        for x in range(0, W, 140):
+            d.rectangle((x, 0, x + 66, H), fill=_tom(base, 1.07))
+        d.rectangle((0, 1560, W, H), fill=PISO)
+        for x in range(-400, 1500, 180):
+            d.line((540 + (x - 540) * 0.35, 1560, x, H), fill=_tom(PISO, 1.3), width=3)
+        # porta da rua: metal fosco, batente, fechadura e correntinha
+        d.rectangle((230, 250, 850, 1580), fill=CONTORNO)
+        d.rectangle((250, 270, 830, 1580), fill=(70, 58, 86))
+        _veios(d, (260, 280, 820, 1570), (70, 58, 86), rng, n=10, vertical=True, amp=3, nos=False)
+        d.rectangle((250, 270, 830, 300), fill=_tom((70, 58, 86), 1.3))
+        d.ellipse((520, 560, 560, 600), fill=(20, 16, 28), outline=LATAO, width=6)  # olho mágico
+        d.rounded_rectangle((690, 860, 800, 1010), radius=18, fill=(96, 90, 108), outline=CONTORNO, width=5)  # fechadura
+        d.ellipse((730, 900, 760, 930), fill=(10, 8, 14))
+        d.rectangle((300, 800, 330, 830), fill=LATAO)  # pino da corrente
+        # placa do prédio ao lado
+        d.rectangle((880, 600, 1040, 700), fill=(190, 150, 50), outline=CONTORNO, width=4)
+        d.text((960, 650), "NÃO ABRA", font=fonte("black", 26), fill=(30, 22, 14), anchor="mm")
+        # frestas de luz (escada) embaixo da porta
+        d.rectangle((250, 1568, 830, 1582), fill=(255, 190, 110))
+        # chaveiro na parede com um gancho vazio
+        d.rounded_rectangle((60, 700, 210, 790), radius=14, fill=MADEIRA, outline=CONTORNO, width=5)
+        for k, x in enumerate((90, 135, 180)):
+            d.line((x, 720, x, 750), fill=LATAO, width=6)
+        # sapateira e tapete
+        d.rectangle((60, 1330, 220, 1560), fill=MADEIRA, outline=CONTORNO, width=6)
+        for y in (1400, 1480):
+            d.line((60, y, 220, y), fill=CONTORNO, width=5)
+        d.ellipse((90, 1350, 190, 1390), fill=(150, 60, 70))
+        d.rounded_rectangle((300, 1640, 780, 1840), radius=30, fill=(120, 50, 70), outline=CONTORNO, width=6)
+        d.text((540, 1740), "BEM-VINDO", font=fonte("black", 54), fill=(220, 190, 170), anchor="mm")
+        ys = np.arange(H, dtype=np.float32)[:, None]
+        img.alpha_composite(_rgba(np.clip((ys - 1000) / 900, 0, 1) * 140 * np.ones((1, W)), (6, 4, 12)))
+        return img.convert("RGB")
+
+    def plano_entrada(self, t, lt, beat, estado):
+        img = self.base_entrada.copy()
+        d = ImageDraw.Draw(img)
+        p = self._pisca(t, lt, beat, estado)
+        bat = beat.get("batendo", False)
+        tremor = 0
+        if bat:  # batidas: a porta toda treme a cada ~1,1 s
+            f = (t * 0.9) % 1.0
+            tremor = max(0.0, 1.0 - f * 6) * 7
+        sx = math.sin(t * 60) * tremor
+        # luz da escada pela fresta, pulsando
+        d.rectangle((250, 1568, 830, 1582), fill=_mix((60, 40, 30), (255, 190, 110), p))
+        for i in range(14):
+            x = 270 + i * 40 + sx
+            d.line((x, 1582, x - 20 + (i % 3) * 20, 1620 + 20 * math.sin(t * 2 + i)), fill=(120, 80, 50), width=2)
+        # correntinha balançando
+        cx, cy = 315 + sx, 815
+        for k in range(10):
+            ang = 0.18 * math.sin(t * 3.1 + k * 0.4) + (0.3 * math.sin(t * 50) if bat and tremor > 1 else 0)
+            x = cx + 30 + k * 36 + math.sin(ang) * 6
+            y = cy + 30 * math.sin(k / 9 * 3.1) + k * 2 + math.cos(t * 3 + k) * 2
+            d.ellipse((x - 12, y - 8, x + 12, y + 8), outline=LATAO, width=5)
+        # olho mágico: brilho de luz passando do outro lado
+        br = 0.4 + 0.6 * max(0.0, math.sin(t * 2.3)) ** 3
+        d.ellipse((528, 568, 552, 592), fill=_mix((8, 6, 12), (255, 200, 130), br * p))
+        # mão na maçaneta/trinco quando a Mãe pede: trinco girando de leve
+        ang = 0.5 * math.sin(t * 4) * (1 if bat else 0.15)
+        d.line((745, 930, 745 + 40 * math.cos(ang), 930 + 40 * math.sin(ang)), fill=(200, 190, 210), width=12)
+        # poeira no ar quente da fresta
+        self._poeira_feixe(d, (260, 1400, 820, 1566), t, 18, 7)
+        return img
+
+    # ================================================================== RETRATO (foto da avó, 1994; Parte 4)
+    def _base_retrato(self):
+        rng = np.random.default_rng(92)
+        img = Image.new("RGBA", (W, H), _tom(PAREDE, 0.8) + (255,))
+        d = ImageDraw.Draw(img)
+        base = _tom(PAREDE, 0.8)
+        for x in range(0, W, 150):
+            d.rectangle((x, 0, x + 72, H), fill=_tom(base, 1.08))
+        _desgaste(img, [(60, 1500, 1020, 1900, 16)], rng, cor=(30, 24, 40))
+        d = ImageDraw.Draw(img)
+        # moldura de madeira
+        d.rectangle((150, 380, 930, 1380), fill=CONTORNO)
+        d.rectangle((170, 400, 910, 1360), fill=MADEIRA)
+        _veios(d, (170, 400, 910, 1360), MADEIRA, rng, n=14, vertical=True, amp=4, nos=False)
+        d.rectangle((250, 480, 830, 1260), fill=(206, 190, 160))  # passe-partout
+        # a foto, desbotada (tons de sépia)
+        d.rectangle((290, 520, 790, 1160), fill=(150, 126, 96))
+        d.rectangle((290, 520, 790, 760), fill=(170, 150, 120))
+        # parede e a grade do duto ao fundo da foto
+        d.rectangle((560, 560, 760, 700), fill=CONTORNO)
+        for i in range(5):
+            d.rectangle((570, 575 + i * 25, 750, 590 + i * 25), fill=(120, 110, 100))
+        # a avó: de pé, vestido estampado, cabelo preso, sorriso
+        d.polygon([(450, 1160), (470, 860), (610, 860), (630, 1160)], fill=(112, 78, 70))
+        for k in range(18):
+            x, y = rng.uniform(470, 610), rng.uniform(870, 1150)
+            d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=(170, 130, 100))
+        d.rectangle((488, 760, 592, 870), fill=(130, 90, 78))
+        d.line((470, 880, 430, 1040), fill=PELE, width=24)
+        d.line((610, 880, 650, 1040), fill=PELE, width=24)
+        d.ellipse((470, 640, 610, 790), fill=(176, 134, 104), outline=CONTORNO, width=4)
+        d.ellipse((460, 620, 620, 710), fill=(90, 78, 74))
+        d.ellipse((505, 700, 520, 712), fill=CONTORNO)
+        d.ellipse((560, 700, 575, 712), fill=CONTORNO)
+        d.arc((510, 725, 570, 765), 20, 160, fill=CONTORNO, width=4)
+        # o bilhete escrito à mão e a plaquinha
+        d.text((540, 1210), "Vovó, 1994", font=fonte("black", 44), fill=(80, 60, 44), anchor="mm")
+        d.rectangle((420, 1300, 660, 1340), fill=LATAO, outline=CONTORNO, width=3)
+        d.text((540, 1320), "NÃO ABRA PRA ELA", font=fonte("black", 20), fill=(40, 28, 18), anchor="mm")
+        ys = np.arange(H, dtype=np.float32)[:, None]
+        img.alpha_composite(_rgba(np.clip((ys - 1100) / 800, 0, 1) * 150 * np.ones((1, W)), (6, 4, 12)))
+        return img.convert("RGB")
+
+    def plano_retrato(self, t, lt, beat, estado):
+        img = self.base_retrato.copy()
+        d = ImageDraw.Draw(img)
+        tensao = max(0.0, (estado.get("bpm", 90) - 100) / 50)
+        # reflexo da luz do celular varrendo o vidro
+        gx = 170 + ((t * 120) % 1100) - 100
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        do = ImageDraw.Draw(ov)
+        do.polygon([(gx, 400), (gx + 90, 400), (gx + 10, 1360), (gx - 80, 1360)], fill=(180, 200, 255, 38))
+        ov = ov.crop((170, 400, 910, 1360))
+        img.paste(ov, (170, 400), ov)
+        d = ImageDraw.Draw(img)
+        # a grade da foto escurece e "respira": um ponto escuro que pulsa
+        r = 16 + 10 * max(0.0, math.sin(2 * math.pi * t / 3.2)) ** 2 * (0.6 + tensao)
+        d.ellipse((660 - r, 630 - r * 0.5, 660 + r, 630 + r * 0.5), fill=(4, 3, 8))
+        # os olhos da vovó parecem seguir a câmera (pupilas andam)
+        off = 3 * math.sin(t * 0.8)
+        d.ellipse((508 + off, 703, 516 + off, 711), fill=(230, 220, 200))
+        d.ellipse((563 + off, 703, 571 + off, 711), fill=(230, 220, 200))
+        # poeira e lampejo
+        self._poeira_feixe(d, (200, 440, 880, 1300), t, 20, 11, cor=(200, 190, 220))
+        if beat.get("sfx") == "susto" and lt < 0.5:
+            d.rectangle((170, 400, 910, 1360), fill=None, outline=(255, 230, 190), width=8)
         return img
 
     @staticmethod
