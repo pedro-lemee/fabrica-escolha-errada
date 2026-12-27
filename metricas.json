@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T19:28-03:00",
+  "atualizado": "2026-12-27T19:45-03:00",
   "episodios": {
     "camera-da-sala-parte-03": {
       "tiktok": {
@@ -902,12 +902,7 @@
         "tempo_medio_s": 5.3,
         "conclusao": 0.0079,
         "sincronizado": "2026-12-27T22:09:31Z",
-        "retencao": null,
-        "votos": {
-          "PUXAR": 0,
-          "FICAR": 0
-        },
-        "comentarios_lidos": 0
+        "erro": 429
       },
       "youtube": {
         "publicado": "2026-12-21T15:00:07.000Z",
@@ -919,16 +914,9 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-27T18:29:30Z",
-        "votos": {
-          "PUXAR": 0,
-          "FICAR": 0
-        },
-        "comentarios_lidos": 1
+        "erro": 429
       },
-      "placar": {
-        "PUXAR": 0,
-        "FICAR": 0
-      },
+      "placar": {},
       "completo": true,
       "views_total": 1337
     },
@@ -943,7 +931,6 @@
         "tempo_medio_s": 7.5,
         "conclusao": 0.0273,
         "sincronizado": "2026-12-27T22:09:31Z",
-        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -956,16 +943,9 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-27T18:29:30Z",
-        "votos": {
-          "TRAVAR": 0,
-          "ATENDER": 0
-        },
-        "comentarios_lidos": 0
+        "erro": 429
       },
-      "placar": {
-        "TRAVAR": 0,
-        "ATENDER": 0
-      },
+      "placar": {},
       "completo": true,
       "views_total": 461
     },
@@ -992,9 +972,16 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-27T18:29:30Z",
-        "erro": 429
+        "votos": {
+          "COBRIR": 0,
+          "JOGAR": 0
+        },
+        "comentarios_lidos": 0
       },
-      "placar": {},
+      "placar": {
+        "COBRIR": 0,
+        "JOGAR": 0
+      },
       "completo": true,
       "views_total": 347
     },
@@ -1038,7 +1025,19 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": null,
-        "erro": 403
+        "erro": 429
+      },
+      "tiktok": {
+        "publicado": "2026-12-27T22:35:26.208Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7724114914482064647",
+        "views": null,
+        "likes": null,
+        "comentarios": null,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": null,
+        "erro": 429
       },
       "placar": {},
       "completo": true,
@@ -1118,9 +1117,9 @@
       {
         "post": "6b316ecd48c3aecfcd93b79c",
         "quando": "2026-12-27T22:30:00.000Z",
-        "status": "scheduled",
+        "status": "published",
         "redes": {
-          "tiktok": "pending",
+          "tiktok": "published",
           "youtube": "published"
         }
       }
@@ -1444,11 +1443,14 @@
     "o-1204-parte-02: post segurado 6b2983fa41789f5aa1aa5ea6 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
     "camera-da-sala-parte-03 tiktok: comentários não lidos (erro 429)",
     "camera-da-sala-parte-03 youtube: comentários não lidos (erro 429)",
+    "ultimo-onibus-parte-01 tiktok: comentários não lidos (erro 429)",
+    "ultimo-onibus-parte-01 youtube: comentários não lidos (erro 429)",
     "o-1204-parte-01 tiktok: comentários não lidos (erro 429)",
+    "o-1204-parte-01 youtube: comentários não lidos (erro 429)",
     "alerta-extremo-parte-01 tiktok: comentários não lidos (erro 429)",
-    "alerta-extremo-parte-01 youtube: comentários não lidos (erro 429)",
     "nao-abre-parte-01 tiktok: comentários não lidos (erro 429)",
     "nao-abre-parte-01 youtube: comentários não lidos (erro 429)",
-    "balsa-da-madrugada-parte-03 youtube: comentários não lidos (erro 403)"
+    "balsa-da-madrugada-parte-03 youtube: comentários não lidos (erro 429)",
+    "balsa-da-madrugada-parte-03 tiktok: comentários não lidos (erro 429)"
   ]
 }
