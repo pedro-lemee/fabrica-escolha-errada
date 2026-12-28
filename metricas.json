@@ -1,17 +1,181 @@
 {
-  "atualizado": "2026-12-27T19:59-03:00",
+  "atualizado": "2026-12-28T16:41-03:00",
   "episodios": {
+    "o-1204-parte-02": {
+      "tiktok": {
+        "publicado": "2026-12-28T15:05:00.000Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7724371140361178389?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+        "views": 54,
+        "likes": 0,
+        "comentarios": 0,
+        "compartilhamentos": 0,
+        "tempo_medio_s": 2.1,
+        "conclusao": 0,
+        "sincronizado": "2026-12-28T18:42:05Z",
+        "retencao": null,
+        "votos": {
+          "DESLIGAR": 0,
+          "SUBIR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "youtube": {
+        "publicado": "2026-12-28T15:00:06.000Z",
+        "url": "https://www.youtube.com/watch?v=Hv7wANp6jMI",
+        "views": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": "2026-12-28T15:55:23Z",
+        "votos": {
+          "DESLIGAR": 0,
+          "SUBIR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "placar": {
+        "DESLIGAR": 0,
+        "SUBIR": 0
+      },
+      "completo": true,
+      "views_total": 54
+    },
+    "alerta-extremo-parte-02": {
+      "tiktok": {
+        "publicado": "2026-12-28T15:04:55.000Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7724371121604168980?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+        "views": 45,
+        "likes": 1,
+        "comentarios": 0,
+        "compartilhamentos": 0,
+        "tempo_medio_s": 1.3,
+        "conclusao": 0,
+        "sincronizado": "2026-12-28T18:42:05Z",
+        "retencao": null,
+        "votos": {
+          "OLHAR": 0,
+          "ESPERAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "youtube": {
+        "publicado": "2026-12-28T15:00:24.000Z",
+        "url": "https://www.youtube.com/watch?v=M8ZFWhJqYUw",
+        "views": 0,
+        "likes": 0,
+        "comentarios": 0,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": "2026-12-28T15:55:23Z",
+        "votos": {
+          "OLHAR": 0,
+          "ESPERAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "placar": {
+        "OLHAR": 0,
+        "ESPERAR": 0
+      },
+      "completo": true,
+      "views_total": 45
+    },
+    "nao-abre-parte-04": {
+      "tiktok": {
+        "publicado": "2026-12-27T23:02:53.000Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7724123142028807432?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+        "views": 92,
+        "likes": 0,
+        "comentarios": 0,
+        "compartilhamentos": 0,
+        "tempo_medio_s": 1.7,
+        "conclusao": 0,
+        "sincronizado": "2026-12-28T18:42:05Z",
+        "retencao": null,
+        "votos": {
+          "TESTAR": 0,
+          "ABRIR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "youtube": {
+        "publicado": "2026-12-27T23:00:26.000Z",
+        "url": "https://www.youtube.com/watch?v=YRXEkgjuRkM",
+        "views": 49,
+        "likes": 0,
+        "comentarios": 0,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": "2026-12-28T15:55:23Z",
+        "votos": {
+          "TESTAR": 0,
+          "ABRIR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "placar": {
+        "TESTAR": 0,
+        "ABRIR": 0
+      },
+      "completo": true,
+      "views_total": 141
+    },
+    "balsa-da-madrugada-parte-03": {
+      "tiktok": {
+        "publicado": "2026-12-27T22:31:04.000Z",
+        "url": "https://www.tiktok.com/@escolhaerradaa/video/7724114914482064647?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+        "views": 93,
+        "likes": 0,
+        "comentarios": 0,
+        "compartilhamentos": 0,
+        "tempo_medio_s": 2.2,
+        "conclusao": 0,
+        "sincronizado": "2026-12-28T18:42:05Z",
+        "retencao": null,
+        "votos": {
+          "ENTREGAR": 0,
+          "RASGAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "youtube": {
+        "publicado": "2026-12-27T22:30:21.000Z",
+        "url": "https://www.youtube.com/watch?v=tPTFHeWSlQc",
+        "views": 15,
+        "likes": 0,
+        "comentarios": 0,
+        "compartilhamentos": null,
+        "tempo_medio_s": null,
+        "conclusao": null,
+        "sincronizado": "2026-12-28T15:55:23Z",
+        "votos": {
+          "ENTREGAR": 0,
+          "RASGAR": 0
+        },
+        "comentarios_lidos": 0
+      },
+      "placar": {
+        "ENTREGAR": 0,
+        "RASGAR": 0
+      },
+      "completo": true,
+      "views_total": 108
+    },
     "camera-da-sala-parte-03": {
       "tiktok": {
         "publicado": "2026-12-27T22:02:17.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7724107533123718420?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 3,
+        "views": 102,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": null,
-        "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 2.2,
+        "conclusao": 0.0078,
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "APAGAR": 0,
@@ -20,15 +184,15 @@
         "comentarios_lidos": 0
       },
       "youtube": {
-        "publicado": "2026-12-27T22:00:00.000Z",
+        "publicado": "2026-12-27T22:00:31.000Z",
         "url": "https://www.youtube.com/watch?v=92silNGz2tA",
-        "views": null,
-        "likes": null,
-        "comentarios": null,
+        "views": 23,
+        "likes": 0,
+        "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": null,
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "APAGAR": 0,
           "TROCAR": 0
@@ -40,19 +204,19 @@
         "TROCAR": 0
       },
       "completo": true,
-      "views_total": 3
+      "views_total": 125
     },
     "rodoviaria-parte-03": {
       "tiktok": {
         "publicado": "2026-12-26T23:02:26.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723751936834407687?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 99,
+        "views": 107,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
         "tempo_medio_s": 2.0,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "PROCURAR": 0,
@@ -63,13 +227,13 @@
       "youtube": {
         "publicado": "2026-12-26T23:00:34.000Z",
         "url": "https://www.youtube.com/watch?v=CTaqtmCCtpo",
-        "views": 8,
+        "views": 10,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "PROCURAR": 0,
           "QUEIMAR": 0
@@ -81,19 +245,19 @@
         "QUEIMAR": 0
       },
       "completo": true,
-      "views_total": 107
+      "views_total": 117
     },
     "sessao-das-23h-parte-03": {
       "tiktok": {
         "publicado": "2026-12-26T22:31:34.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723743940402285832?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 88,
+        "views": 93,
         "likes": 1,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 1.8,
+        "tempo_medio_s": 1.7,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "RESPONDER": 0,
@@ -104,13 +268,13 @@
       "youtube": {
         "publicado": "2026-12-26T22:30:07.000Z",
         "url": "https://www.youtube.com/watch?v=4_LK9nJ24RY",
-        "views": 14,
+        "views": 36,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "RESPONDER": 0,
           "CALAR": 0
@@ -122,19 +286,19 @@
         "CALAR": 0
       },
       "completo": true,
-      "views_total": 102
+      "views_total": 129
     },
     "barbearia-parte-04": {
       "tiktok": {
         "publicado": "2026-12-26T22:02:51.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723736602010357013?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 80,
+        "views": 90,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 1.5,
+        "tempo_medio_s": 1.4,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "DEIXAR": 0,
@@ -145,13 +309,13 @@
       "youtube": {
         "publicado": "2026-12-26T22:00:37.000Z",
         "url": "https://www.youtube.com/watch?v=FtOyEz1N5OQ",
-        "views": 19,
+        "views": 22,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "DEIXAR": 0,
           "TOMAR": 0
@@ -163,19 +327,19 @@
         "TOMAR": 0
       },
       "completo": true,
-      "views_total": 99
+      "views_total": 112
     },
     "rodoviaria-parte-02": {
       "tiktok": {
         "publicado": "2026-12-25T23:02:15.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723380861076294920?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 99,
+        "views": 104,
         "likes": 1,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 1.4,
+        "tempo_medio_s": 1.5,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "SAIR": 0,
@@ -192,7 +356,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "SAIR": 1,
           "VOLTAR": 0
@@ -204,19 +368,19 @@
         "VOLTAR": 0
       },
       "completo": true,
-      "views_total": 272
+      "views_total": 277
     },
     "balsa-da-madrugada-parte-02": {
       "tiktok": {
         "publicado": "2026-12-25T22:31:06.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723372735313005844?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 90,
+        "views": 91,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
         "tempo_medio_s": 2.0,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "SEGUIR": 0,
@@ -227,13 +391,13 @@
       "youtube": {
         "publicado": "2026-12-25T22:30:12.000Z",
         "url": "https://www.youtube.com/watch?v=nb9zogtu6GI",
-        "views": 143,
+        "views": 144,
         "likes": 2,
         "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "SEGUIR": 0,
           "DESLIGAR": 0
@@ -245,19 +409,19 @@
         "DESLIGAR": 0
       },
       "completo": true,
-      "views_total": 233
+      "views_total": 235
     },
     "barbearia-parte-03": {
       "tiktok": {
         "publicado": "2026-12-25T22:02:13.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723365327823736085?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 276,
+        "views": 317,
         "likes": 1,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 6.3,
-        "conclusao": 0.0062,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 6.2,
+        "conclusao": 0.0054,
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "QUEBRAR": 0,
@@ -274,7 +438,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "QUEBRAR": 0,
           "PERGUNTAR": 0
@@ -286,19 +450,19 @@
         "PERGUNTAR": 0
       },
       "completo": true,
-      "views_total": 420
+      "views_total": 461
     },
     "supermercado-fechando-parte-02": {
       "tiktok": {
         "publicado": "2026-12-24T23:03:07.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723009998187400469?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 116,
+        "views": 119,
         "likes": 2,
         "comentarios": 0,
         "compartilhamentos": 0,
         "tempo_medio_s": 2.2,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "RASGAR": 0,
@@ -315,7 +479,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "RASGAR": 0,
           "GUARDAR": 0
@@ -327,19 +491,19 @@
         "GUARDAR": 0
       },
       "completo": true,
-      "views_total": 153
+      "views_total": 156
     },
     "sessao-das-23h-parte-02": {
       "tiktok": {
         "publicado": "2026-12-24T22:31:09.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7723001740492131590?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 146,
+        "views": 149,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
         "tempo_medio_s": 2.2,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "SUBIR": 0,
@@ -350,13 +514,13 @@
       "youtube": {
         "publicado": "2026-12-24T22:30:36.000Z",
         "url": "https://www.youtube.com/watch?v=cK-Hxp25mzo",
-        "views": 163,
+        "views": 164,
         "likes": 2,
         "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "SUBIR": 0,
           "RASGAR": 0
@@ -368,19 +532,19 @@
         "RASGAR": 0
       },
       "completo": true,
-      "views_total": 309
+      "views_total": 313
     },
     "barbearia-parte-02": {
       "tiktok": {
         "publicado": "2026-12-24T22:02:47.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722994428545076532?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 366,
+        "views": 392,
         "likes": 5,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 6.9,
-        "conclusao": 0.0197,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 7.2,
+        "conclusao": 0.0206,
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "ATENDER": 0,
@@ -397,7 +561,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "ATENDER": 0,
           "COBRIR": 1
@@ -409,19 +573,19 @@
         "COBRIR": 1
       },
       "completo": true,
-      "views_total": 446
+      "views_total": 472
     },
     "barbearia-parte-01": {
       "tiktok": {
         "publicado": "2026-12-24T00:30:59.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722661513625865479?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 195,
+        "views": 202,
         "likes": 8,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 8.1,
-        "conclusao": 0.0207,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 8.0,
+        "conclusao": 0.0201,
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "CONTAR": 0,
@@ -438,7 +602,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "CONTAR": 1,
           "VIRAR": 0
@@ -450,19 +614,19 @@
         "VIRAR": 0
       },
       "completo": true,
-      "views_total": 793
+      "views_total": 800
     },
     "wifi-do-302-parte-02": {
       "tiktok": {
         "publicado": "2026-12-23T23:03:10.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722638883577400584?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 88,
+        "views": 91,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 3.0,
-        "conclusao": 0.0094,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 2.9,
+        "conclusao": 0.0092,
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "DESLIGAR": 0,
@@ -479,7 +643,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "DESLIGAR": 0,
           "RESPONDER": 0
@@ -491,19 +655,19 @@
         "RESPONDER": 0
       },
       "completo": true,
-      "views_total": 188
+      "views_total": 191
     },
     "camera-da-sala-parte-02": {
       "tiktok": {
         "publicado": "2026-12-23T22:31:28.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722630704470838549?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 109,
+        "views": 113,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
         "tempo_medio_s": 2.3,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "ATENDER": 0,
@@ -514,13 +678,13 @@
       "youtube": {
         "publicado": "2026-12-23T22:30:37.000Z",
         "url": "https://www.youtube.com/watch?v=iz4biaJqpYg",
-        "views": 261,
+        "views": 262,
         "likes": 2,
         "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "ATENDER": 0,
           "OLHAR": 0
@@ -532,19 +696,19 @@
         "OLHAR": 0
       },
       "completo": true,
-      "views_total": 370
+      "views_total": 375
     },
     "nao-abre-parte-03": {
       "tiktok": {
         "publicado": "2026-12-23T22:04:07.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722623610850004244?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 112,
+        "views": 118,
         "likes": 1,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 3.7,
+        "tempo_medio_s": 3.8,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "TAMPAR": 0,
@@ -561,7 +725,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "TAMPAR": 0,
           "SAIR": 0
@@ -573,19 +737,19 @@
         "SAIR": 0
       },
       "completo": true,
-      "views_total": 251
+      "views_total": 257
     },
     "sessao-das-23h-parte-01": {
       "tiktok": {
         "publicado": "2026-12-23T20:02:37.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722589060371336456?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 120,
+        "views": 125,
         "likes": 3,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 6.7,
-        "conclusao": 0.0144,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 7.0,
+        "conclusao": 0.0208,
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "FICAR": 0,
@@ -602,7 +766,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "FICAR": 0,
           "CORRER": 0
@@ -614,19 +778,19 @@
         "CORRER": 0
       },
       "completo": true,
-      "views_total": 540
+      "views_total": 545
     },
     "plantao-quarto-14-parte-01": {
       "tiktok": {
         "publicado": "2026-12-23T18:04:11.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722561868342119732?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 182,
+        "views": 191,
         "likes": 4,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 4.3,
-        "conclusao": 0.0088,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 4.2,
+        "conclusao": 0.0085,
+        "sincronizado": "2026-12-28T18:42:05Z",
         "retencao": null,
         "votos": {
           "ATENDER": 0,
@@ -643,7 +807,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "ATENDER": 0,
           "DESLIGAR": 0
@@ -655,19 +819,23 @@
         "DESLIGAR": 0
       },
       "completo": true,
-      "views_total": 291
+      "views_total": 300
     },
     "rodoviaria-parte-01": {
       "tiktok": {
         "publicado": "2026-12-23T15:32:16.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722522754481671425?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 181,
+        "views": 185,
         "likes": 0,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 6.8,
-        "conclusao": 0.0238,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 7.0,
+        "conclusao": 0.0234,
+        "sincronizado": "2026-12-28T14:37:42Z",
+        "erro_sync": {
+          "code": null,
+          "message": "TikTok Business API /business/video/list/ failed (code 40000): The API rate limit exceeded. Please try again later. (request_id 2026122902420718D06FE3343840982CF7)"
+        },
         "retencao": null,
         "votos": {
           "EMBARCAR": 0,
@@ -684,7 +852,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "EMBARCAR": 0,
           "RASGAR": 0
@@ -696,19 +864,23 @@
         "RASGAR": 0
       },
       "completo": true,
-      "views_total": 324
+      "views_total": 328
     },
     "supermercado-fechando-parte-01": {
       "tiktok": {
         "publicado": "2026-12-23T13:31:30.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722491633781984513?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 179,
+        "views": 186,
         "likes": 5,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 6.5,
-        "conclusao": 0.0244,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 6.3,
+        "conclusao": 0.0236,
+        "sincronizado": "2026-12-28T14:37:42Z",
+        "erro_sync": {
+          "code": null,
+          "message": "TikTok Business API /business/video/list/ failed (code 40000): The API rate limit exceeded. Please try again later. (request_id 2026122902420718D06FE3343840982CF7)"
+        },
         "retencao": null,
         "votos": {
           "PAGAR": 0,
@@ -725,7 +897,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "PAGAR": 0,
           "FUGIR": 0
@@ -737,19 +909,23 @@
         "FUGIR": 0
       },
       "completo": true,
-      "views_total": 347
+      "views_total": 354
     },
     "wifi-do-302-parte-01": {
       "tiktok": {
         "publicado": "2026-12-22T23:31:14.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722275038862527752?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 186,
+        "views": 187,
         "likes": 5,
         "comentarios": 1,
         "compartilhamentos": 0,
-        "tempo_medio_s": 5.6,
+        "tempo_medio_s": 5.9,
         "conclusao": 0.0087,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T14:37:42Z",
+        "erro_sync": {
+          "code": null,
+          "message": "TikTok Business API /business/video/list/ failed (code 40000): The API rate limit exceeded. Please try again later. (request_id 2026122902420718D06FE3343840982CF7)"
+        },
         "retencao": null,
         "votos": {
           "OLHAR": 0,
@@ -766,7 +942,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "OLHAR": 0,
           "FUGIR": 0
@@ -778,19 +954,23 @@
         "FUGIR": 1
       },
       "completo": true,
-      "views_total": 738
+      "views_total": 739
     },
     "camera-da-sala-parte-01": {
       "tiktok": {
         "publicado": "2026-12-22T23:02:32.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7722267681193381140?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 161,
+        "views": 162,
         "likes": 5,
         "comentarios": 0,
         "compartilhamentos": 0,
         "tempo_medio_s": 3.7,
         "conclusao": 0,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T14:37:42Z",
+        "erro_sync": {
+          "code": null,
+          "message": "TikTok Business API /business/video/list/ failed (code 40000): The API rate limit exceeded. Please try again later. (request_id 2026122902420718D06FE3343840982CF7)"
+        },
         "retencao": null,
         "votos": {
           "LEVANTAR": 0,
@@ -807,7 +987,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "LEVANTAR": 0,
           "DESLIGAR": 0
@@ -819,7 +999,7 @@
         "DESLIGAR": 0
       },
       "completo": true,
-      "views_total": 1079
+      "views_total": 1080
     },
     "balsa-da-madrugada-parte-01": {
       "tiktok": {
@@ -831,7 +1011,11 @@
         "compartilhamentos": 0,
         "tempo_medio_s": 7.8,
         "conclusao": 0.0276,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T14:37:42Z",
+        "erro_sync": {
+          "code": null,
+          "message": "TikTok Business API /business/video/list/ failed (code 40000): The API rate limit exceeded. Please try again later. (request_id 2026122902420718D06FE3343840982CF7)"
+        },
         "retencao": null,
         "votos": {
           "PULAR": 0,
@@ -842,13 +1026,13 @@
       "youtube": {
         "publicado": "2026-12-22T22:30:22.000Z",
         "url": "https://www.youtube.com/watch?v=Ad5WhAd-xPI",
-        "views": 92,
+        "views": 93,
         "likes": 3,
         "comentarios": 0,
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "PULAR": 0,
           "MOSTRAR": 0
@@ -860,7 +1044,7 @@
         "MOSTRAR": 0
       },
       "completo": true,
-      "views_total": 270
+      "views_total": 271
     },
     "nao-abre-parte-02": {
       "tiktok": {
@@ -872,7 +1056,11 @@
         "compartilhamentos": 0,
         "tempo_medio_s": 3.9,
         "conclusao": 0.0182,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "sincronizado": "2026-12-28T14:37:42Z",
+        "erro_sync": {
+          "code": null,
+          "message": "TikTok Business API /business/video/list/ failed (code 40000): The API rate limit exceeded. Please try again later. (request_id 2026122902420718D06FE3343840982CF7)"
+        },
         "retencao": null,
         "votos": {
           "APAGAR": 0,
@@ -889,7 +1077,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T15:55:23Z",
         "votos": {
           "APAGAR": 0,
           "LIGAR": 0
@@ -907,13 +1095,13 @@
       "tiktok": {
         "publicado": "2026-12-21T15:03:02.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721773075020139783?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 207,
+        "views": 210,
         "likes": 7,
         "comentarios": 0,
         "compartilhamentos": 1,
-        "tempo_medio_s": 5.3,
-        "conclusao": 0.0079,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 5.2,
+        "conclusao": 0.0078,
+        "sincronizado": "2026-12-28T14:37:42Z",
         "retencao": null,
         "votos": {
           "PUXAR": 0,
@@ -930,7 +1118,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T11:48:14Z",
         "votos": {
           "PUXAR": 0,
           "FICAR": 0
@@ -942,25 +1130,20 @@
         "FICAR": 0
       },
       "completo": true,
-      "views_total": 1337
+      "views_total": 1340
     },
     "o-1204-parte-01": {
       "tiktok": {
         "publicado": "2026-12-21T14:30:45.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721764726140636422?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 201,
+        "views": 202,
         "likes": 7,
         "comentarios": 1,
         "compartilhamentos": 0,
-        "tempo_medio_s": 7.5,
-        "conclusao": 0.0273,
-        "sincronizado": "2026-12-27T22:09:31Z",
-        "retencao": null,
-        "votos": {
-          "TRAVAR": 1,
-          "ATENDER": 0
-        },
-        "comentarios_lidos": 1
+        "tempo_medio_s": 7.4,
+        "conclusao": 0.0271,
+        "sincronizado": "2026-12-28T10:29:05Z",
+        "erro": 429
       },
       "youtube": {
         "publicado": "2026-12-21T14:30:19.000Z",
@@ -971,37 +1154,26 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
-        "votos": {
-          "TRAVAR": 0,
-          "ATENDER": 0
-        },
-        "comentarios_lidos": 0
+        "sincronizado": "2026-12-28T11:48:14Z",
+        "erro": 429
       },
-      "placar": {
-        "TRAVAR": 1,
-        "ATENDER": 0
-      },
+      "placar": {},
       "completo": true,
-      "views_total": 461
+      "views_total": 462
     },
     "alerta-extremo-parte-01": {
       "tiktok": {
         "publicado": "2026-12-21T14:03:06.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721757612391370004?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 233,
+        "views": 234,
         "likes": 5,
         "comentarios": 1,
         "compartilhamentos": 0,
-        "tempo_medio_s": 8.1,
-        "conclusao": 0.0307,
-        "sincronizado": "2026-12-27T22:09:31Z",
+        "tempo_medio_s": 8.0,
+        "conclusao": 0.0305,
+        "sincronizado": "2026-12-28T10:29:05Z",
         "retencao": null,
-        "votos": {
-          "COBRIR": 1,
-          "JOGAR": 0
-        },
-        "comentarios_lidos": 1
+        "erro": 429
       },
       "youtube": {
         "publicado": "2026-12-21T14:00:04.000Z",
@@ -1012,37 +1184,25 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
-        "votos": {
-          "COBRIR": 0,
-          "JOGAR": 0
-        },
-        "comentarios_lidos": 0
+        "sincronizado": "2026-12-28T11:48:14Z",
+        "erro": 429
       },
-      "placar": {
-        "COBRIR": 1,
-        "JOGAR": 0
-      },
+      "placar": {},
       "completo": true,
-      "views_total": 347
+      "views_total": 348
     },
     "nao-abre-parte-01": {
       "tiktok": {
         "publicado": "2026-12-21T13:12:38.000Z",
         "url": "https://www.tiktok.com/@escolhaerradaa/video/7721744586946727188?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
-        "views": 241,
+        "views": 243,
         "likes": 16,
         "comentarios": 0,
         "compartilhamentos": 0,
-        "tempo_medio_s": 6.6,
-        "conclusao": 0.0138,
-        "sincronizado": "2026-12-27T22:09:31Z",
-        "retencao": null,
-        "votos": {
-          "SEGURAR": 0,
-          "CORRER": 0
-        },
-        "comentarios_lidos": 0
+        "tempo_medio_s": 6.5,
+        "conclusao": 0.0137,
+        "sincronizado": "2026-12-28T10:29:05Z",
+        "erro": 429
       },
       "youtube": {
         "publicado": "2026-12-21T13:10:27.000Z",
@@ -1053,7 +1213,7 @@
         "compartilhamentos": null,
         "tempo_medio_s": null,
         "conclusao": null,
-        "sincronizado": "2026-12-27T18:29:30Z",
+        "sincronizado": "2026-12-28T11:48:14Z",
         "votos": {
           "SEGURAR": 2,
           "CORRER": 0
@@ -1065,72 +1225,7 @@
         "CORRER": 0
       },
       "completo": true,
-      "views_total": 1469
-    },
-    "nao-abre-parte-04": {
-      "youtube": {
-        "publicado": "2026-12-27T23:00:00.000Z",
-        "url": "https://www.youtube.com/watch?v=YRXEkgjuRkM",
-        "views": null,
-        "likes": null,
-        "comentarios": null,
-        "compartilhamentos": null,
-        "tempo_medio_s": null,
-        "conclusao": null,
-        "sincronizado": null,
-        "votos": {
-          "TESTAR": 0,
-          "ABRIR": 0
-        },
-        "comentarios_lidos": 0
-      },
-      "placar": {
-        "TESTAR": 0,
-        "ABRIR": 0
-      },
-      "completo": true,
-      "views_total": 0
-    },
-    "balsa-da-madrugada-parte-03": {
-      "youtube": {
-        "publicado": "2026-12-27T22:30:00.000Z",
-        "url": "https://www.youtube.com/watch?v=tPTFHeWSlQc",
-        "views": null,
-        "likes": null,
-        "comentarios": null,
-        "compartilhamentos": null,
-        "tempo_medio_s": null,
-        "conclusao": null,
-        "sincronizado": null,
-        "votos": {
-          "ENTREGAR": 0,
-          "RASGAR": 0
-        },
-        "comentarios_lidos": 0
-      },
-      "tiktok": {
-        "publicado": "2026-12-27T22:35:26.208Z",
-        "url": "https://www.tiktok.com/@escolhaerradaa/video/7724114914482064647",
-        "views": null,
-        "likes": null,
-        "comentarios": null,
-        "compartilhamentos": null,
-        "tempo_medio_s": null,
-        "conclusao": null,
-        "sincronizado": null,
-        "retencao": null,
-        "votos": {
-          "ENTREGAR": 0,
-          "RASGAR": 0
-        },
-        "comentarios_lidos": 0
-      },
-      "placar": {
-        "ENTREGAR": 0,
-        "RASGAR": 0
-      },
-      "completo": true,
-      "views_total": 0
+      "views_total": 1471
     }
   },
   "agenda": {
@@ -1171,33 +1266,31 @@
       {
         "post": "6b29844bf6e93fb3722c1947",
         "quando": "2026-12-28T15:00:00.000Z",
-        "status": "scheduled",
+        "status": "published",
         "redes": {
-          "tiktok": "pending",
-          "youtube": "pending"
-        },
-        "segurado": true
+          "tiktok": "published",
+          "youtube": "published"
+        }
       }
     ],
     "o-1204-parte-02": [
       {
         "post": "6b2983fa41789f5aa1aa5ea6",
         "quando": "2026-12-28T15:00:00.000Z",
-        "status": "scheduled",
+        "status": "published",
         "redes": {
-          "tiktok": "pending",
-          "youtube": "pending"
-        },
-        "segurado": true
+          "tiktok": "published",
+          "youtube": "published"
+        }
       }
     ],
     "nao-abre-parte-04": [
       {
         "post": "6b316e40c4b1f0f99fb279bf",
         "quando": "2026-12-27T23:00:00.000Z",
-        "status": "scheduled",
+        "status": "published",
         "redes": {
-          "tiktok": "pending",
+          "tiktok": "published",
           "youtube": "published"
         }
       }
@@ -1528,7 +1621,10 @@
     ]
   },
   "avisos": [
-    "alerta-extremo-parte-02: post segurado 6b29844bf6e93fb3722c1947 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair",
-    "o-1204-parte-02: post segurado 6b2983fa41789f5aa1aa5ea6 vai sair sozinho em 2026-12-28T15:00:00.000Z; adie de novo (adiar-post) se ainda não for para sair"
+    "o-1204-parte-01 tiktok: comentários não lidos (erro 429)",
+    "o-1204-parte-01 youtube: comentários não lidos (erro 429)",
+    "alerta-extremo-parte-01 tiktok: comentários não lidos (erro 429)",
+    "alerta-extremo-parte-01 youtube: comentários não lidos (erro 429)",
+    "nao-abre-parte-01 tiktok: comentários não lidos (erro 429)"
   ]
 }
