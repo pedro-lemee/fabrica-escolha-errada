@@ -1,0 +1,290 @@
+{
+  "serie": "supermercado-fechando",
+  "titulo_serie": "Supermercado Fechando",
+  "parte": 3,
+  "cenario": "supermercado",
+  "vozes": {
+    "narrador": "m-fish",
+    "altofalante": "m-fish-radio",
+    "fiscal": "f-fish",
+    "jaqueradio": "f-fish"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "caixa6",
+      "bpm": 140,
+      "texto": "Guardei o cupom. A impressora não parou.",
+      "destaque": [
+        "não",
+        "parou."
+      ],
+      "tom": "[panting][scared]",
+      "relogio": "22:19",
+      "imprimindo": true,
+      "camera": "detalhe",
+      "foco": [
+        0.78,
+        0.45
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "corredor",
+      "bpm": 142,
+      "texto": "O papel foi caindo e eu fui seguindo. Corredor quatro.",
+      "destaque": [
+        "seguindo."
+      ],
+      "tom": "[nervous][whispering]",
+      "bob_hz": 1.4
+    },
+    {
+      "tipo": "narra",
+      "plano": "cupom",
+      "bpm": 146,
+      "texto": "No fim dele, uma lista. Rubens, 1988. Rubens, 1994. Rubens, 2009.",
+      "destaque": [
+        "Rubens,",
+        "2009."
+      ],
+      "tom": "[scared][whispering]",
+      "camera": "leve",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "operador": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "altofalante",
+      "bpm": 148,
+      "texto": "Cliente Lucas, a lista de operadores tem uma vaga.",
+      "destaque": [
+        "vaga."
+      ],
+      "tom": "[calm][soft tone]",
+      "voz": "altofalante",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.42
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "entrada",
+      "bpm": 150,
+      "texto": "No quadro de funcionário do mês, a foto vazia tinha sumido.",
+      "destaque": [
+        "sumido."
+      ],
+      "tom": "[scared][whispering]",
+      "camera": "detalhe",
+      "foco": [
+        0.3,
+        0.5
+      ],
+      "cortavel": true
+    },
+    {
+      "tipo": "narra",
+      "plano": "estoque",
+      "bpm": 150,
+      "texto": "Do estoque, o colete vazio voltou. Parado. Me esperando.",
+      "destaque": [
+        "colete",
+        "Esperando."
+      ],
+      "tom": "[scared][panting]",
+      "colete": true,
+      "camera": "close",
+      "foco": [
+        0.56,
+        0.52
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "freezer",
+      "bpm": 152,
+      "texto": "Me escondi no congelado. A névoa cobriu meus pés.",
+      "destaque": [
+        "névoa"
+      ],
+      "tom": "[whispering][panting]",
+      "bob_hz": 1.8,
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "altofalante",
+      "bpm": 152,
+      "texto": "Obrigado, Jaque. Ela já pode ir embora.",
+      "destaque": [
+        "Jaque."
+      ],
+      "tom": "[calm][soft tone]",
+      "voz": "altofalante",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.42
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "estacionamento",
+      "bpm": 154,
+      "texto": "Lá fora, a Jaque no carro. Chorando. Sem sair do lugar.",
+      "destaque": [
+        "Chorando."
+      ],
+      "tom": "[scared][gasping]",
+      "fiscal_fora": true,
+      "camera": "pan-esq",
+      "foco": [
+        0.42,
+        0.62
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "fiscal",
+      "bpm": 156,
+      "texto": "Ela me olhou pelo vidro. Cara de dezessete anos atrás.",
+      "destaque": [
+        "dezessete",
+        "atrás."
+      ],
+      "tom": "[sad][scared]",
+      "expressao": "medo",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "caixa6",
+      "bpm": 158,
+      "texto": "A gaveta do caixa seis abriu. Vazia. Esperando o meu troco.",
+      "destaque": [
+        "gaveta",
+        "troco."
+      ],
+      "tom": "[scared][gasping]",
+      "caixa6_luz": true,
+      "sfx": "susto",
+      "camera": "detalhe",
+      "foco": [
+        0.78,
+        0.45
+      ]
+    },
+    {
+      "tipo": "fala",
+      "plano": "altofalante",
+      "bpm": 160,
+      "texto": "Faltam dois minutos pro turno fechar, Lucas.",
+      "destaque": [
+        "Faltam",
+        "dois",
+        "minutos"
+      ],
+      "tom": "[calm][soft tone]",
+      "voz": "altofalante",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.42
+      ],
+      "relogio": "22:21"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "RESPONDER",
+      "risco": "ao alto-falante, em voz alta"
+    },
+    "b": {
+      "palavra": "DESLIGAR",
+      "risco": "o som, no quadro de força"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você guardou o cupom e ele não parou de imprimir. No fim do papel, a lista de todos os Rubens desde 1988.\nO alto-falante agradeceu a Jaque. Lá fora, ela chora com a cara de 2009.\n\nVocê decide a Parte 4: comenta RESPONDER ou DESLIGAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "O cupom do mercado listou todos os Rubens desde 1988. Faltava eu 🧾 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: RESPONDER ou DESLIGAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-28",
+    "horario": "19:30",
+    "tags_youtube": [
+      "supermercado",
+      "cupom",
+      "caixa"
+    ],
+    "titulo_capa": "Lista de Rubens",
+    "capa_beat": 2,
+    "hashtags_historia": [
+      "supermercado",
+      "cupomfiscal"
+    ]
+  },
+  "personagens": {
+    "altofalante": {
+      "cor_legenda": [
+        127,
+        242,
+        201
+      ],
+      "etiqueta": "ALTO-FALANTE DA LOJA",
+      "efeito": "radio"
+    },
+    "fiscal": {
+      "cor_legenda": [
+        255,
+        196,
+        70
+      ],
+      "etiqueta": "JAQUE · FISCAL"
+    },
+    "jaqueradio": {
+      "cor_legenda": [
+        255,
+        196,
+        70
+      ],
+      "etiqueta": "JAQUE · RÁDIO",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "RASGAR",
+        "risco": "o cupom, e a compra some"
+      },
+      "b": {
+        "palavra": "GUARDAR",
+        "risco": "o cupom, que não para de imprimir"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

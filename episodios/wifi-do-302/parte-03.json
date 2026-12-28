@@ -1,0 +1,247 @@
+{
+  "serie": "wifi-do-302",
+  "titulo_serie": "Wi-Fi do 302",
+  "parte": 3,
+  "cenario": "wifi",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura",
+    "avo": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 140,
+      "texto": "Respondi. Ela leu na hora.",
+      "destaque": [
+        "leu",
+        "hora."
+      ],
+      "tom": "[panting][scared]",
+      "relogio": "01:13",
+      "sfx": "vibra",
+      "tela": {
+        "rede": "VI, BIBO. TÔ INDO",
+        "conectado": true
+      }
+    },
+    {
+      "tipo": "evento",
+      "plano": "corredor",
+      "bpm": 146,
+      "texto": "Todas as luzes de sensor acenderam de uma vez.",
+      "destaque": [
+        "acenderam"
+      ],
+      "tom": "[scared][gasping]",
+      "sfx": "susto",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "apto302",
+      "bpm": 146,
+      "texto": "Demorou, Bibo. Entra, tá frio aqui.",
+      "destaque": [
+        "Demorou,",
+        "frio"
+      ],
+      "tom": "[whispering][scared]",
+      "voz": "avo"
+    },
+    {
+      "tipo": "narra",
+      "plano": "sala",
+      "bpm": 142,
+      "texto": "Voltei pro 301 e tranquei. A chave do 302 sumiu do porta-chaves.",
+      "destaque": [
+        "sumiu"
+      ],
+      "tom": "[panting][nervous]",
+      "camera": "detalhe",
+      "foco": [
+        0.3,
+        0.45
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "olho",
+      "bpm": 146,
+      "texto": "Pelo olho mágico: a porta do 302 se fechando devagar. Por dentro.",
+      "destaque": [
+        "Por",
+        "dentro."
+      ],
+      "tom": "[whispering][scared]",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "celular",
+      "bpm": 150,
+      "texto": "Bibo, tô chegando! Abre o portão pra mim!",
+      "destaque": [
+        "tô",
+        "chegando!"
+      ],
+      "tom": "[in a hurry tone][anxious]",
+      "voz": "mae",
+      "relogio": "01:14",
+      "sfx": "vibra"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 152,
+      "texto": "No mesmo segundo, o Wi-Fi mudou.",
+      "destaque": [
+        "mudou."
+      ],
+      "tom": "[scared][whispering]",
+      "sfx": "vibra",
+      "tela": {
+        "rede": "MÃE CHEGOU",
+        "conectado": true
+      }
+    },
+    {
+      "tipo": "narra",
+      "plano": "portaria",
+      "bpm": 148,
+      "texto": "Lá embaixo, o portão tremendo. Ninguém na calçada.",
+      "destaque": [
+        "Ninguém"
+      ],
+      "tom": "[nervous][whispering]",
+      "camera": "pan-dir"
+    },
+    {
+      "tipo": "evento",
+      "plano": "reflexo",
+      "bpm": 154,
+      "texto": "A tela apagou. No reflexo, alguém sentada no sofá. De novo.",
+      "destaque": [
+        "sofá.",
+        "novo."
+      ],
+      "tom": "[scared][gasping]",
+      "sfx": "susto"
+    },
+    {
+      "tipo": "fala",
+      "plano": "apto302",
+      "bpm": 154,
+      "texto": "Abre pra sua mãe, Bibo. Ela tá com frio.",
+      "destaque": [
+        "Abre",
+        "frio."
+      ],
+      "tom": "[soft tone][whispering]",
+      "voz": "avo"
+    },
+    {
+      "tipo": "narra",
+      "plano": "celular",
+      "bpm": 158,
+      "texto": "A minha mãe mora a duas horas daqui.",
+      "destaque": [
+        "duas",
+        "horas"
+      ],
+      "tom": "[scared][whispering]",
+      "camera": "leve"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 160,
+      "texto": "Quem tava no portão... e por que sabia o meu nome?",
+      "destaque": [
+        "quem",
+        "nome?"
+      ],
+      "tom": "[scared][gasping]",
+      "tela": {
+        "rede": "MÃE CHEGOU",
+        "conectado": true
+      }
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ACREDITAR",
+      "risco": "e abrir o portão pra ela"
+    },
+    "b": {
+      "palavra": "TESTAR",
+      "risco": "perguntando pela rede, já conectado"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você respondeu pela rede. Ela leu na hora, e a luz de todo o andar acendeu.\nSua mãe manda áudio: tô chegando, abre o portão. Mas ela mora a duas horas daqui.\n\nVocê decide a Parte 4: comenta ACREDITAR ou TESTAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Respondi o Wi-Fi do apartamento vazio. A rede disse: MÃE CHEGOU 📶 | Parte 3",
+    "comentario_fixado": "Escreve sua escolha: ACREDITAR ou TESTAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-28",
+    "horario": "19:00",
+    "tags_youtube": [
+      "wifi",
+      "vizinho",
+      "portao"
+    ],
+    "titulo_capa": "MÃE CHEGOU",
+    "capa_beat": 6,
+    "hashtags_historia": [
+      "wifi",
+      "portaria"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "ÁUDIO DA MÃE",
+      "efeito": "radio"
+    },
+    "avo": {
+      "cor_legenda": [
+        140,
+        200,
+        255
+      ],
+      "etiqueta": "DE DENTRO DA PAREDE",
+      "efeito": "sussurro"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "DESLIGAR",
+        "risco": "a força e ficar no escuro com ela"
+      },
+      "b": {
+        "palavra": "RESPONDER",
+        "risco": "pela rede, já conectado"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

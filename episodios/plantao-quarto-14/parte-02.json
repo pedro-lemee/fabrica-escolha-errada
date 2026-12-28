@@ -1,0 +1,285 @@
+{
+  "serie": "plantao-quarto-14",
+  "titulo_serie": "Plantão do Quarto 14",
+  "parte": 2,
+  "cenario": "hospital",
+  "vozes": {
+    "narrador": "m-fish",
+    "dalva": "f-fish-madura",
+    "vigia": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "narra",
+      "plano": "porta14",
+      "bpm": 130,
+      "texto": "Cortei a fita. Entrei no catorze.",
+      "destaque": [
+        "Entrei",
+        "catorze."
+      ],
+      "tom": "[whispering][nervous]",
+      "relogio": "03:41",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "quarto14",
+      "bpm": 134,
+      "texto": "Cama coberta de plástico. Afundada, no formato de alguém.",
+      "destaque": [
+        "Afundada,",
+        "alguém."
+      ],
+      "tom": "[whispering][scared]",
+      "camera": "detalhe",
+      "foco": [
+        0.53,
+        0.6
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "pera",
+      "bpm": 138,
+      "texto": "Peguei a campainha. Tava quente.",
+      "destaque": [
+        "quente."
+      ],
+      "tom": "[scared][whispering]",
+      "mao": true,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "ficha",
+      "bpm": 140,
+      "texto": "Na ficha, ALTA em branco. E o cursor piscando mais rápido.",
+      "destaque": [
+        "ALTA",
+        "rápido."
+      ],
+      "tom": "[nervous][whispering]",
+      "camera": "leve",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "cortavel": true
+    },
+    {
+      "tipo": "evento",
+      "plano": "quarto14",
+      "bpm": 142,
+      "texto": "Dei um passo. A campainha parou de tocar.",
+      "destaque": [
+        "parou"
+      ],
+      "tom": "[scared][whispering]",
+      "sfx": "susto"
+    },
+    {
+      "tipo": "evento",
+      "plano": "corredor",
+      "bpm": 146,
+      "texto": "A luz do corredor apagou atrás de mim.",
+      "destaque": [
+        "apagou"
+      ],
+      "tom": "[scared][panting]",
+      "luz": 0.3,
+      "bob_hz": 1.2
+    },
+    {
+      "tipo": "fala",
+      "plano": "dalva",
+      "bpm": 148,
+      "texto": "Sai daí! Ele não quer você. Quer a mim.",
+      "destaque": [
+        "Sai",
+        "mim."
+      ],
+      "tom": "[shouting][scared]",
+      "voz": "dalva",
+      "expressao": "medo",
+      "camera": "close",
+      "foco": [
+        0.48,
+        0.46
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "posto",
+      "bpm": 150,
+      "texto": "Corri até o posto. Vazio. A caneca dela ainda fumegando.",
+      "destaque": [
+        "Vazio.",
+        "fumegando."
+      ],
+      "tom": "[panting][scared]",
+      "bob_hz": 2.2
+    },
+    {
+      "tipo": "fala",
+      "plano": "janela",
+      "bpm": 150,
+      "texto": "Posto, a luz do catorze apagou. E tem alguém na escada de serviço.",
+      "destaque": [
+        "escada"
+      ],
+      "tom": "[worried][calm]",
+      "voz": "vigia",
+      "camera": "close",
+      "foco": [
+        0.38,
+        0.42
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "pera",
+      "bpm": 154,
+      "texto": "No treze, seu Ari acordou. Apertando a campainha, de olho aberto.",
+      "destaque": [
+        "olho",
+        "aberto."
+      ],
+      "tom": "[scared][whispering]",
+      "ari": true,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "cortavel": true
+    },
+    {
+      "tipo": "narra",
+      "plano": "painel",
+      "bpm": 156,
+      "texto": "O painel acendeu o doze. Três e cinquenta chegando.",
+      "destaque": [
+        "doze."
+      ],
+      "tom": "[scared][gasping]",
+      "chamada": 12,
+      "relogio": "03:47",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.47
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "medicacao",
+      "bpm": 158,
+      "texto": "O sistema imprimiu: leito doze, três e cinquenta. Assinada: Dalva.",
+      "destaque": [
+        "Assinada:",
+        "Dalva."
+      ],
+      "tom": "[scared][whispering]",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.68
+      ]
+    },
+    {
+      "tipo": "narra",
+      "plano": "escada",
+      "bpm": 160,
+      "texto": "Pela porta de serviço, passos subindo. Os dela.",
+      "destaque": [
+        "passos",
+        "subindo."
+      ],
+      "tom": "[scared][panting]",
+      "camera": "sobe"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "SUBIR",
+      "risco": "atrás da Dalva, no escuro"
+    },
+    "b": {
+      "palavra": "FICAR",
+      "risco": "no posto, com o painel"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você cortou a fita e entrou no quarto 14. A cama estava afundada e a campainha, quente. Quando você chegou perto, ela parou.\nA Dalva sumiu do posto e o painel acendeu o quarto 12.\n\nVocê decide a Parte 3: comenta SUBIR ou FICAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Entrei no quarto 14 vazio. A cama ainda estava quente 🏥 | Parte 2",
+    "comentario_fixado": "Escreve sua escolha: SUBIR ou FICAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-28",
+    "horario": "20:00",
+    "tags_youtube": [
+      "hospital",
+      "plantao",
+      "quarto14"
+    ],
+    "titulo_capa": "Entrei no 14",
+    "capa_beat": 1,
+    "hashtags_historia": [
+      "hospital",
+      "enfermagem"
+    ]
+  },
+  "personagens": {
+    "dalva": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "DALVA · ENFERMEIRA"
+    },
+    "vigia": {
+      "cor_legenda": [
+        140,
+        200,
+        255
+      ],
+      "etiqueta": "VIGIA · RÁDIO",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "ATENDER",
+        "risco": "o catorze, sozinho, no escuro"
+      },
+      "b": {
+        "palavra": "DESLIGAR",
+        "risco": "o painel, como ela em 2016"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}
