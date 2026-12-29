@@ -11,6 +11,11 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from fabrica.visual import W, H, BRANCO, CINZA, TEAL, brilho, gradiente_vertical, fonte
 
+def _ease_q(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
 ROXO = (22, 15, 36)
 CONTORNO = (10, 8, 14)
 LUZ = (255, 154, 60)
@@ -2339,6 +2344,58 @@ class Cenario:
         self._poeira_feixe(d, (200, 440, 880, 1300), t, 20, 11, cor=(200, 190, 220))
         if beat.get("sfx") == "susto" and lt < 0.5:
             d.rectangle((170, 400, 910, 1360), fill=None, outline=(255, 230, 190), width=8)
+        return img
+
+    # ================================================================== PLANOS NOVOS (Parte 5): vao e sombra
+    def plano_vao(self, t, lt, beat, estado):
+        """Chão da entrada: a luz da escada pelo vão da porta. Sem sombra de pé... até a porta abrir."""
+        img = gradiente_vertical(W, H, (12, 9, 20), (26, 18, 32))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 1000, W, H), fill=PISO)
+        for x in range(0, W, 180):  # tábuas do piso
+            d.line((x, 1000, x - 120, H), fill=_tom(PISO, 0.7), width=6)
+        d.rectangle((120, 150, 960, 1000), fill=_tom(MADEIRA, 0.9), outline=CONTORNO, width=10)  # porta
+        d.rectangle((250, 260, 830, 520), outline=_tom(MADEIRA, 1.2), width=6)
+        abre = _ease_q((lt - 0.5) / 1.2) if beat.get("abre") else 0.0
+        largura = 460 + 340 * abre
+        p = 0.75 + 0.25 * math.sin(t * 2.2)
+        luz = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(luz)
+        dl.polygon([(540 - largura / 2, 1000), (540 + largura / 2, 1000), (540 + largura * 0.9, H), (540 - largura * 0.9, H)],
+                   fill=(255, 190, 110, int(120 * p)))
+        dl.rectangle((130, 990, 950, 1010 + int(24 * abre)), fill=(255, 210, 140, int(230 * p)))
+        img.paste(luz, (0, 0), luz)
+        d = ImageDraw.Draw(img)
+        if beat.get("pes"):  # sombra de dois pés que aparece só no vão... a luz tem um buraco sem pés
+            for x in (440, 640):
+                d.ellipse((x - 46, 996, x + 46, 1012), fill=(10, 6, 16))
+        # tapete e sapatos
+        d.rounded_rectangle((300, 1180, 780, 1330), radius=20, fill=(90, 50, 60), outline=CONTORNO, width=6)
+        d.ellipse((380, 1230, 500, 1290), fill=(30, 30, 40), outline=CONTORNO, width=5)
+        d.ellipse((580, 1230, 700, 1290), fill=(30, 30, 40), outline=CONTORNO, width=5)
+        self._poeira_feixe(d, (200, 1000, 880, 1500), t, 16, 5)
+        return img
+
+    def plano_sombra(self, t, lt, beat, estado):
+        """Corredor visto do quarto: uma sombra de gente cresce na parede, vinda da entrada, sem ninguém à vista."""
+        img = gradiente_vertical(W, H, (14, 10, 24), (30, 22, 40))
+        d = ImageDraw.Draw(img)
+        d.polygon([(0, 0), (380, 520), (380, 1300), (0, H)], fill=_tom(PAREDE, 0.9))
+        d.polygon([(W, 0), (700, 520), (700, 1300), (W, H)], fill=_tom(PAREDE, 0.9))
+        d.polygon([(380, 1300), (700, 1300), (W, H), (0, H)], fill=PISO)
+        d.rectangle((380, 520, 700, 1300), fill=(20, 14, 30), outline=CONTORNO, width=6)
+        cresce = _ease_q((lt - 0.2) / 2.0) if beat.get("entra") else 0.3
+        # luz quente da entrada ao fundo, e a sombra projetada no chão e na parede
+        g = brilho(220, LUZ, 0.55 + 0.1 * math.sin(t * 3))
+        img.paste(g, (540 - g.width // 2, 880 - g.height // 2), g)
+        d = ImageDraw.Draw(img)
+        alt = 300 + 900 * cresce
+        sx = 540 + 40 * math.sin(t * 0.8)
+        d.ellipse((sx - 70 * (0.5 + cresce), 1300 - alt - 70, sx + 70 * (0.5 + cresce), 1300 - alt + 70), fill=(6, 4, 10))
+        d.polygon([(sx - 110 * (0.5 + cresce), 1300), (sx + 110 * (0.5 + cresce), 1300), (sx + 60, 1300 - alt + 60), (sx - 60, 1300 - alt + 60)], fill=(6, 4, 10))
+        # rodapé de luz e poeira
+        d.rectangle((380, 1290, 700, 1304), fill=(255, 190, 110))
+        self._poeira_feixe(d, (380, 700, 700, 1280), t, 14, 9)
         return img
 
     @staticmethod

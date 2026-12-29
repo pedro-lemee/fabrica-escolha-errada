@@ -1,0 +1,313 @@
+{
+ "serie": "balsa-da-madrugada",
+ "titulo_serie": "Balsa da Madrugada",
+ "parte": 4,
+ "cenario": "balsa",
+ "beats": [
+  {
+   "tipo": "evento",
+   "plano": "bilhete",
+   "bpm": 128,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Entreguei. Minha mão ficou vazia.",
+   "destaque": [
+    "Entreguei.",
+    "vazia."
+   ],
+   "tom": "[panting][scared]",
+   "sfx": "susto",
+   "camera": "close"
+  },
+  {
+   "tipo": "fala",
+   "plano": "marinheiro",
+   "bpm": 126,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "O rio cobra passagem, rapaz. Desde cinquenta e oito.",
+   "destaque": [
+    "cobra",
+    "cinquenta"
+   ],
+   "tom": "[whispering][sad]",
+   "voz": "marinheiro"
+  },
+  {
+   "tipo": "evento",
+   "plano": "catraca",
+   "bpm": 130,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "O painel desceu. Treze... doze.",
+   "destaque": [
+    "Treze...",
+    "doze."
+   ],
+   "tom": "[scared][whispering]",
+   "sfx": "ding",
+   "contador": 12
+  },
+  {
+   "tipo": "evento",
+   "plano": "frente",
+   "bpm": 136,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "E a mulher do banco da frente... sumiu.",
+   "destaque": [
+    "mulher",
+    "sumiu."
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "some": true,
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "marinheiro",
+   "bpm": 138,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Que mulher? Aqui sempre foram doze.",
+   "destaque": [
+    "Que",
+    "mulher?"
+   ],
+   "tom": "[confused][nervous]",
+   "voz": "marinheiro"
+  },
+  {
+   "tipo": "narra",
+   "plano": "vidro",
+   "bpm": 142,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "No vidro, o nome dela escrito. Se apagando.",
+   "destaque": [
+    "nome",
+    "apagando."
+   ],
+   "tom": "[whispering][scared]",
+   "nome": "MARLI",
+   "apaga": true,
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "catraca",
+   "bpm": 140,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Passageiros a bordo: doze. Boa viagem.",
+   "destaque": [
+    "doze.",
+    "viagem."
+   ],
+   "tom": "[calm][soft tone]",
+   "voz": "aviso",
+   "sfx": "estatica",
+   "contador": 12
+  },
+  {
+   "tipo": "evento",
+   "plano": "risquinhos",
+   "bpm": 144,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Doze risquinhos. Nenhum era dela.",
+   "destaque": [
+    "Doze",
+    "dela."
+   ],
+   "tom": "[nervous][whispering]",
+   "cortavel": true
+  },
+  {
+   "tipo": "narra",
+   "plano": "assentos",
+   "bpm": 146,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Ninguém lembrava. Nem eu... quase.",
+   "destaque": [
+    "lembrava.",
+    "quase."
+   ],
+   "tom": "[scared][whispering]"
+  },
+  {
+   "tipo": "narra",
+   "plano": "vidro",
+   "bpm": 150,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Marli. Eu sabia o nome dela. Só eu.",
+   "destaque": [
+    "Marli.",
+    "Só",
+    "eu."
+   ],
+   "tom": "[anxious][nervous]",
+   "nome": "MARLI"
+  },
+  {
+   "tipo": "evento",
+   "plano": "popa",
+   "bpm": 152,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Na popa, o treze olhava pro painel. Esperando.",
+   "destaque": [
+    "treze",
+    "Esperando."
+   ],
+   "tom": "[scared][whispering]",
+   "pegadas": true,
+   "cortavel": true
+  },
+  {
+   "tipo": "fala",
+   "plano": "marinheiro",
+   "bpm": 156,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Rapaz, o painel desceu. Ele não parou de contar!",
+   "destaque": [
+    "não",
+    "parou"
+   ],
+   "tom": "[shouting][scared]",
+   "voz": "marinheiro",
+   "sfx": "susto",
+   "camera": "close"
+  },
+  {
+   "tipo": "evento",
+   "plano": "catraca",
+   "bpm": 160,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "O painel piscou. Doze... onze.",
+   "destaque": [
+    "Doze...",
+    "onze."
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "ding",
+   "contador": 11
+  },
+  {
+   "tipo": "evento",
+   "plano": "cima",
+   "bpm": 164,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "De cima, o convés tava menos um. De novo.",
+   "destaque": [
+    "menos",
+    "novo."
+   ],
+   "tom": "[scared][panting]",
+   "camera": "desce"
+  },
+  {
+   "tipo": "narra",
+   "plano": "bilhete",
+   "bpm": 166,
+   "medidor": 12,
+   "medidor_parado": true,
+   "texto": "Eu só tinha uma chance de impedir o próximo.",
+   "destaque": [
+    "próximo."
+   ],
+   "tom": "[panting][scared]"
+  }
+ ],
+ "escolha": {
+  "pergunta": "E AGORA?",
+  "a": {
+   "palavra": "GRITAR",
+   "risco": "o nome da Marli, e ele ouve"
+  },
+  "b": {
+   "palavra": "CALAR",
+   "risco": "e deixar o painel bater"
+  },
+  "segundos": 10
+ },
+ "post": {
+  "legenda": "Você entregou o bilhete. O rio cobrou passagem: o painel desceu, e a mulher do banco da frente sumiu na neblina. Seu Ivo jura que sempre foram doze. Só você lembra o nome dela: Marli.\nO painel ainda está descendo.\n\nVocê decide a Parte 5: comenta GRITAR ou CALAR.\nAmanhã: o que a maioria escolheu.",
+  "titulo_youtube": "Entreguei o bilhete. O rio levou a mulher da frente 🚢 | Parte 4",
+  "comentario_fixado": "Escreve sua escolha: GRITAR ou CALAR. Amanhã: o que a maioria escolheu.",
+  "publicar": true,
+  "redes": [
+   "tiktok",
+   "youtube"
+  ],
+  "data": "2026-12-29",
+  "horario": "19:30",
+  "tags_youtube": [
+   "balsa",
+   "neblina",
+   "rio"
+  ],
+  "titulo_capa": "Ninguém lembra",
+  "capa_beat": 3,
+  "hashtags_historia": [
+   "balsa",
+   "passageiro"
+  ]
+ },
+ "medidor": {
+  "rotulo": "VISÃO",
+  "unidade": "m",
+  "inicio": 120,
+  "perigo": 25
+ },
+ "personagens": {
+  "aviso": {
+   "cor_legenda": [
+    255,
+    182,
+    39
+   ],
+   "etiqueta": "AVISO DE BORDO",
+   "efeito": "radio"
+  },
+  "marinheiro": {
+   "cor_legenda": [
+    255,
+    150,
+    90
+   ],
+   "etiqueta": "MARINHEIRO"
+  }
+ },
+ "vozes": {
+  "narrador": "m-fish",
+  "aviso": "f-fish",
+  "marinheiro": "m-fish-radio"
+ },
+ "velocidade": 1.05,
+ "recap": {
+  "escolha": {
+   "pergunta": "E AGORA?",
+   "a": {
+    "palavra": "ENTREGAR",
+    "risco": "o bilhete ao marinheiro"
+   },
+   "b": {
+    "palavra": "RASGAR",
+    "risco": "e ficar sem passagem"
+   },
+   "segundos": 10
+  },
+  "vencedora": "a",
+  "placar": {
+   "a": 0,
+   "b": 0
+  }
+ }
+}

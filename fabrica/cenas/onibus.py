@@ -258,5 +258,79 @@ class Cenario:
         maos_segurando(d, 540, y0 + 1060, 1.25)
         return img
 
+    def plano_porta(self, t, lt, beat, estado):
+        """Porta da frente aberta para um ponto escuro: o outro Circular 13 chega com os faróis crescendo."""
+        img = gradiente_vertical(W, H, (4, 5, 12), (12, 12, 20))
+        d = ImageDraw.Draw(img)
+        # chão de asfalto e calçada do ponto
+        d.polygon([(0, 1250), (W, 1250), (W, H), (0, H)], fill=(18, 18, 26))
+        d.rectangle((0, 1250, W, 1290), fill=(70, 70, 80))
+        # abrigo do ponto, no fundo
+        d.rectangle((640, 640, 1000, 1250), outline=CONTORNO, width=10, fill=(10, 12, 22))
+        d.rectangle((660, 660, 980, 760), fill=(220, 190, 60), outline=CONTORNO, width=6)
+        f = fonte("black", 30)
+        d.text((680, 686), "PONTO FINAL", font=f, fill=PRETO)
+        # faróis do outro ônibus crescendo no escuro
+        p = (t * 0.22) % 1.0
+        r = 30 + 150 * p * p
+        yy = 1010
+        for cx in (300, 480):
+            g = brilho(int(r * 2.4), (255, 244, 200), 0.9)
+            img.paste(g, (int(cx + 80 * p - g.width / 2), int(yy - g.height / 2)), g)
+        d = ImageDraw.Draw(img)
+        for cx in (300, 480):
+            d.ellipse((cx + 80 * p - r / 2, yy - r / 2, cx + 80 * p + r / 2, yy + r / 2), fill=(255, 250, 225), outline=CONTORNO, width=4)
+        # letreiro do ônibus que chega: o mesmo número
+        wb = 120 + 240 * p
+        d.rounded_rectangle((390 + 80 * p - wb / 2, yy - 150 - 120 * p, 390 + 80 * p + wb / 2, yy - 105 - 70 * p), radius=8, fill=(5, 6, 8), outline=TEAL, width=4)
+        # moldura da porta (degraus e corrimão) em primeiro plano
+        d.rectangle((0, 0, 120, H), fill=(24, 31, 54))
+        d.rectangle((W - 120, 0, W, H), fill=(24, 31, 54))
+        d.line([(120, 0), (120, H)], fill=CONTORNO, width=12)
+        d.line([(W - 120, 0), (W - 120, H)], fill=CONTORNO, width=12)
+        d.line([(190, 1100), (190, 1800)], fill=(214, 170, 40), width=22)
+        for k in range(3):
+            d.rectangle((120, 1480 + k * 150, W - 120, 1500 + k * 150), fill=(60, 60, 70))
+        return img
+
+    def plano_outro(self, t, lt, beat, estado):
+        """Janela lateral: o outro Circular 13, idêntico, para ao lado com os mesmos passageiros."""
+        img = gradiente_vertical(W, H, (6, 8, 18), (16, 18, 30))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((60, 420, W - 60, 1500), radius=60, fill=(18, 22, 38), outline=CONTORNO, width=14)
+        # janelas do outro ônibus, acesas
+        for i in range(3):
+            x0 = 110 + i * 300
+            d.rounded_rectangle((x0, 560, x0 + 250, 900), radius=24, fill=(220, 196, 120), outline=CONTORNO, width=10)
+            cab = 740 + math.sin(t * 1.5 + i) * 6
+            d.ellipse((x0 + 85, cab - 80, x0 + 165, cab), fill=(60, 44, 36), outline=CONTORNO, width=6)
+            d.rounded_rectangle((x0 + 55, cab - 10, x0 + 195, 900), radius=30, fill=(80, 70, 110), outline=CONTORNO, width=6)
+        # a última janela: uma silhueta igual a você, virando o rosto devagar
+        x0 = 110 + 2 * 300
+        d.rounded_rectangle((x0, 560, x0 + 250, 900), radius=24, fill=(220, 196, 120), outline=CONTORNO, width=10)
+        virar = min(1.0, lt / 2.5)
+        d.ellipse((x0 + 85, 660, x0 + 165, 760), fill=(60, 44, 36), outline=CONTORNO, width=6)
+        if virar > 0.6:
+            d.ellipse((x0 + 105, 700, x0 + 115, 712), fill=CONTORNO)
+            d.ellipse((x0 + 135, 700, x0 + 145, 712), fill=CONTORNO)
+        # adesivo e letreiro iguais ao do seu ônibus
+        d.rounded_rectangle((120, 1000, W - 120, 1090), radius=14, fill=AMBAR, outline=CONTORNO, width=6)
+        f = fonte("black", 46)
+        txt = "CIRCULAR NOTURNO 13"
+        w = d.textlength(txt, font=f)
+        d.text(((W - w) / 2, 1016), txt, font=f, fill=PRETO)
+        d.rounded_rectangle((200, 470, W - 200, 540), radius=10, fill=(5, 6, 8), outline=CONTORNO, width=6)
+        f2 = fonte("black", 38)
+        t2 = "PRÓXIMA PARADA: PONTE"
+        w2 = d.textlength(t2, font=f2)
+        d.text(((W - w2) / 2, 484), t2, font=f2, fill=TEAL)
+        # rodas
+        for cx in (240, 840):
+            d.ellipse((cx - 110, 1400, cx + 110, 1620), fill=(10, 10, 14), outline=CONTORNO, width=10)
+        # faróis piscando de leve
+        g = brilho(160, POSTE, 0.6 + 0.2 * math.sin(t * 5))
+        img.paste(g, (40, 1240), g)
+        return img
+
     def desenhar(self, plano, t, lt, beat, estado):
         return getattr(self, f"plano_{plano}")(t, lt, beat, estado)

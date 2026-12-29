@@ -45,6 +45,16 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 5,
+          "publicada": "2026-12-29T20:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ],
       "nota": "A Parte 2 do caminho CORRER (21/dez 19h) foi apagada pelo Pedro nas duas redes em 21/dez; a Parte 3 desse caminho está segurada no Zernio até 30/06/2027 (cópias em series/arquivo/). A única Parte 2 é a SEGURAR, de 22/dez 19h."
@@ -103,12 +113,22 @@
     },
     {
       "serie": "ultimo-onibus",
-      "status": "parada",
+      "status": "ativa",
       "partes": [
         {
           "parte": 1,
           "publicada": "2026-12-21T12:00:00-03:00",
           "redes": [
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        },
+        {
+          "parte": 2,
+          "publicada": "2026-12-29T19:00:00-03:00",
+          "redes": [
+            "tiktok",
             "youtube"
           ],
           "views": {},
@@ -232,6 +252,16 @@
         {
           "parte": 3,
           "publicada": "2026-12-27T19:30:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        },
+        {
+          "parte": 4,
+          "publicada": "2026-12-29T19:30:00-03:00",
           "redes": [
             "tiktok",
             "youtube"

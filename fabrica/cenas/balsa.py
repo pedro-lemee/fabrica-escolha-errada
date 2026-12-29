@@ -2339,6 +2339,55 @@ class Cenario:
         self._neblina(img, t, 560, 0.45, 22, self.neb_b)
         return img
 
+    # ================================================ PLANOS NOVOS (Parte 4): frente e vidro
+    def plano_frente(self, t, lt, beat, estado):
+        """Fileira de costas: o banco da frente tem uma mulher que vai ficando transparente e some na neblina."""
+        img = self.assentos.copy()
+        d = ImageDraw.Draw(img)
+        cores = [(70, 84, 96), (110, 60, 52), (60, 96, 70), (96, 96, 104), (120, 100, 52), (66, 60, 90)]
+        tipos = ["bone", "coque", "capuz", "lenco", "bone", "capuz"]
+        some = _ease((lt - 0.4) / 1.6) if beat.get("some") else 0.0
+        for k, x in enumerate(self.assento_pos):
+            if k == 1 and some > 0.95:
+                continue
+            ov = Image.new("RGB", (W, H), (0, 0, 0))
+            dm = ImageDraw.Draw(ov)
+            _costas(dm, x, 860 + 4 * math.sin(t * 0.7 + k), 62, cores[k], (30, 24, 20), tipos[k], 300 + k)
+            if k == 1 and some > 0:
+                arr = np.asarray(ov).astype(float) * (1 - some)
+                ov = Image.fromarray(arr.astype(np.uint8))
+            img.paste(ov, (0, 0), Image.fromarray(((np.asarray(ov).sum(axis=2) > 3) * 255).astype(np.uint8), "L"))
+        d = ImageDraw.Draw(img)
+        for k in range(7):
+            fase = (t * 0.9 + k * 0.21) % 1
+            gx = 130 + k * 140
+            d.ellipse((gx - 5, 1100 + fase * 280 - 8, gx + 5, 1100 + fase * 280 + 10), fill=(150, 150, 140))
+        self._neblina(img, t, 600, 0.35 + 0.35 * some, 26, self.neb_baixa)
+        return img
+
+    def plano_vidro(self, t, lt, beat, estado):
+        """Vidro embaçado da cabine: um dedo escreve um nome que vai se apagando, letra por letra."""
+        img = gradiente_vertical(W, H, (40, 42, 38), (18, 18, 16))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((90, 300, 990, 1500), radius=40, fill=(120, 126, 116), outline=CONTORNO, width=12)
+        for k in range(9):  # gotas escorrendo no vidro
+            fase = (t * 0.25 + k * 0.13) % 1
+            gx = 150 + k * 100
+            d.line((gx, 340 + fase * 700, gx + 3, 400 + fase * 760), fill=(170, 176, 166), width=5)
+        nome = beat.get("nome", "MARLI")
+        f = fonte("anton", 190)
+        apaga = _ease((lt - 0.8) / 1.8) if beat.get("apaga") else 0.0
+        n = len(nome)
+        for i, ch in enumerate(nome):
+            cor_v = int(236 - 100 * min(1.0, max(0.0, apaga * n - i * 0.7)))
+            if cor_v <= 140:
+                continue
+            d.text((150 + i * 150, 760 + 6 * math.sin(t * 2 + i)), ch, font=f, fill=(cor_v, cor_v, cor_v - 6))
+        dx = 150 + min(n, int(1 + lt * 3)) * 150
+        d.rounded_rectangle((dx, 1010, dx + 54, 1240), radius=24, fill=PELE_FRIA, outline=CONTORNO, width=6)
+        self._neblina(img, t, 800, 0.35, 22, self.neb_baixa)
+        return img
+
     # ------------------------------------------------
     def desenhar(self, plano, t, lt, beat, estado):
         self.grossa = self._grossa(beat)

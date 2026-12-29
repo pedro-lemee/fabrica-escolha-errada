@@ -1,0 +1,287 @@
+{
+ "serie": "nao-abre",
+ "titulo_serie": "Não Abre",
+ "parte": 5,
+ "cenario": "quarto",
+ "beats": [
+  {
+   "tipo": "evento",
+   "plano": "entrada",
+   "bpm": 126,
+   "texto": "Abri. Não tinha ninguém.",
+   "destaque": [
+    "Abri.",
+    "ninguém."
+   ],
+   "tom": "[panting][scared]",
+   "sfx": "susto",
+   "relogio": "05:38",
+   "camera": "close"
+  },
+  {
+   "tipo": "evento",
+   "plano": "vao",
+   "bpm": 128,
+   "texto": "Sem sombra de pés. Só a luz da escada.",
+   "destaque": [
+    "Sem",
+    "sombra"
+   ],
+   "tom": "[whispering][nervous]",
+   "abre": true,
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "corredor",
+   "bpm": 130,
+   "texto": "Mãe? Mãe, cheguei!",
+   "destaque": [
+    "Mãe?",
+    "cheguei!"
+   ],
+   "tom": "[calm][soft tone]",
+   "voz": "eco",
+   "camera": "pan-dir"
+  },
+  {
+   "tipo": "narra",
+   "plano": "corredor",
+   "bpm": 134,
+   "texto": "Era a minha voz. E eu tava de boca fechada.",
+   "destaque": [
+    "minha",
+    "fechada."
+   ],
+   "tom": "[scared][whispering]",
+   "sfx": "susto"
+  },
+  {
+   "tipo": "tela",
+   "plano": "celular",
+   "bpm": 136,
+   "texto": "A Mãe escreveu rápido: não responde ela.",
+   "destaque": [
+    "não",
+    "responde"
+   ],
+   "tom": "[anxious][whispering]",
+   "sfx": "vibra",
+   "relogio": "05:39",
+   "tela": {
+    "de": "mae",
+    "texto": "É ELE. NÃO RESPONDE. 1 MINUTO PRO SOL."
+   }
+  },
+  {
+   "tipo": "fala",
+   "plano": "banheiro",
+   "bpm": 138,
+   "texto": "Filho... não deixa ela entrar. Por favor.",
+   "destaque": [
+    "não",
+    "entrar."
+   ],
+   "tom": "[sad][whispering]",
+   "voz": "mae_box",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "sombra",
+   "bpm": 142,
+   "texto": "A sombra dela entrou antes dela.",
+   "destaque": [
+    "sombra",
+    "antes"
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "entra": true,
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "entrada",
+   "bpm": 144,
+   "texto": "Filho? Que bom que você abriu.",
+   "destaque": [
+    "bom",
+    "abriu."
+   ],
+   "tom": "[calm][soft tone]",
+   "voz": "mae",
+   "cortavel": true
+  },
+  {
+   "tipo": "evento",
+   "plano": "retrato",
+   "bpm": 146,
+   "texto": "Na foto, a vovó tava virada pra porta.",
+   "destaque": [
+    "vovó",
+    "virada"
+   ],
+   "tom": "[scared][whispering]",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "tipo": "narra",
+   "plano": "sala",
+   "bpm": 148,
+   "texto": "O relógio da sala marcava cinco e trinta e nove.",
+   "destaque": [
+    "trinta",
+    "nove."
+   ],
+   "tom": "[nervous][whispering]",
+   "cortavel": true
+  },
+  {
+   "tipo": "fala",
+   "plano": "corredor",
+   "bpm": 150,
+   "texto": "Mãe? Tô aqui, mãe!",
+   "destaque": [
+    "Mãe?",
+    "aqui,"
+   ],
+   "tom": "[calm][soft tone]",
+   "voz": "eco",
+   "camera": "close"
+  },
+  {
+   "tipo": "evento",
+   "plano": "vao",
+   "bpm": 154,
+   "texto": "A porta fechou atrás dela. Por dentro.",
+   "destaque": [
+    "fechou",
+    "dentro."
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "pes": true
+  },
+  {
+   "tipo": "evento",
+   "plano": "sombra",
+   "bpm": 158,
+   "texto": "No fim do corredor, a luz apagada. E dois passos.",
+   "destaque": [
+    "apagada.",
+    "passos."
+   ],
+   "tom": "[scared][panting]",
+   "entra": true,
+   "camera": "desce"
+  },
+  {
+   "tipo": "narra",
+   "plano": "corredor",
+   "bpm": 162,
+   "texto": "Ela tava dentro do apartamento. Sol, só em um minuto.",
+   "destaque": [
+    "dentro",
+    "minuto."
+   ],
+   "tom": "[scared][panting]"
+  }
+ ],
+ "vozes": {
+  "narrador": "m-fish",
+  "mae": "f-fish-madura",
+  "mae_box": "f-fish-madura",
+  "eco": "m-fish"
+ },
+ "escolha": {
+  "pergunta": "E AGORA?",
+  "a": {
+   "palavra": "ACENDER",
+   "risco": "a luz do corredor, e ela me vê"
+  },
+  "b": {
+   "palavra": "GRITAR",
+   "risco": "o nome dela, pra ver quem responde"
+  },
+  "segundos": 10
+ },
+ "post": {
+  "legenda": "Você abriu a porta da rua. Ninguém. Do fim do corredor, uma voz igual à sua chamou a Mãe, e a de fora entrou sem pisar na soleira.\nA Mãe, presa no box, só pede: não deixa ela chegar. Faltam 60 segundos pro sol.\n\nVocê decide a Parte 6: comenta ACENDER ou GRITAR.\nAmanhã: o que a maioria escolheu.",
+  "titulo_youtube": "Abri a porta. A voz no corredor era a minha 😨 | Parte 5",
+  "comentario_fixado": "Escreve sua escolha: ACENDER ou GRITAR. Amanhã: o que a maioria escolheu.",
+  "publicar": true,
+  "redes": [
+   "tiktok",
+   "youtube"
+  ],
+  "data": "2026-12-29",
+  "horario": "20:00",
+  "tags_youtube": [
+   "mae",
+   "porta",
+   "corredor"
+  ],
+  "titulo_capa": "A voz era minha",
+  "capa_beat": 3,
+  "hashtags_historia": [
+   "escada",
+   "avo"
+  ]
+ },
+ "personagens": {
+  "mae": {
+   "cor_legenda": [
+    255,
+    128,
+    178
+   ],
+   "etiqueta": "MÃE?"
+  },
+  "mae_box": {
+   "cor_legenda": [
+    255,
+    196,
+    120
+   ],
+   "etiqueta": "MÃE · NO BOX"
+  },
+  "eco": {
+   "cor_legenda": [
+    196,
+    204,
+    216
+   ],
+   "etiqueta": "VOZ IGUAL À MINHA",
+   "efeito": "sussurro"
+  }
+ },
+ "velocidade": 1.05,
+ "recap": {
+  "escolha": {
+   "pergunta": "E AGORA?",
+   "a": {
+    "palavra": "TESTAR",
+    "risco": "com uma pergunta, e ela ouve"
+   },
+   "b": {
+    "palavra": "ABRIR",
+    "risco": "a porta, pra quem tá machucada"
+   },
+   "segundos": 10
+  },
+  "vencedora": "b",
+  "placar": {
+   "a": 0,
+   "b": 0
+  }
+ }
+}

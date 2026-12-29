@@ -1,0 +1,323 @@
+{
+ "serie": "ultimo-onibus",
+ "titulo_serie": "Último Ônibus",
+ "parte": 2,
+ "cenario": "onibus",
+ "beats": [
+  {
+   "tipo": "narra",
+   "plano": "onibus",
+   "bpm": 120,
+   "texto": "Puxei. O ônibus parou. Portas abertas.",
+   "destaque": [
+    "parou.",
+    "abertas."
+   ],
+   "medidor": 100,
+   "tom": "[panting][scared]",
+   "sfx": "freio",
+   "medidor_parado": true,
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.6
+   ],
+   "relogio": "23:56"
+  },
+  {
+   "tipo": "evento",
+   "plano": "porta",
+   "bpm": 122,
+   "texto": "Lá fora, um ponto escuro. Sem ninguém.",
+   "destaque": [
+    "escuro."
+   ],
+   "medidor": 100,
+   "tom": "[whispering][nervous]",
+   "medidor_parado": true,
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "onibus",
+   "bpm": 124,
+   "texto": "Circular 13, por que parou? Essa linha não para desde 98.",
+   "destaque": [
+    "não",
+    "para",
+    "98."
+   ],
+   "medidor": 100,
+   "tom": "[calm]",
+   "voz": "central",
+   "sfx": "estatica",
+   "medidor_parado": true
+  },
+  {
+   "tipo": "evento",
+   "plano": "porta",
+   "bpm": 130,
+   "texto": "No escuro, dois faróis. Vindo na nossa direção.",
+   "destaque": [
+    "faróis.",
+    "direção."
+   ],
+   "medidor": 100,
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "medidor_parado": true,
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "tipo": "fala",
+   "plano": "senhora",
+   "bpm": 132,
+   "texto": "Fecha essa porta, filho. É o outro.",
+   "destaque": [
+    "outro."
+   ],
+   "medidor": 100,
+   "tom": "[whispering][anxious]",
+   "voz": "lurdes",
+   "medidor_parado": true
+  },
+  {
+   "tipo": "tela",
+   "plano": "celular",
+   "bpm": 134,
+   "texto": "O app mostrava dois Circular 13. Um era eu.",
+   "destaque": [
+    "dois",
+    "eu."
+   ],
+   "medidor": 100,
+   "tom": "[nervous][uncertain]",
+   "sfx": "vibra",
+   "relogio": "23:58",
+   "medidor_parado": true,
+   "tela": {
+    "app": "Ônibus Agora",
+    "titulo": "Circular Noturno 13",
+    "corpo": "2 veículos na linha. Nenhum em operação."
+   }
+  },
+  {
+   "tipo": "evento",
+   "plano": "outro",
+   "bpm": 136,
+   "texto": "O outro ônibus parou ao lado. Idêntico.",
+   "destaque": [
+    "Idêntico."
+   ],
+   "medidor": 100,
+   "tom": "[scared][whispering]",
+   "sfx": "freio",
+   "medidor_parado": true
+  },
+  {
+   "tipo": "evento",
+   "plano": "outro",
+   "bpm": 142,
+   "texto": "Na última janela... era eu. Olhando pra cá.",
+   "destaque": [
+    "eu.",
+    "cá."
+   ],
+   "medidor": 100,
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "medidor_parado": true,
+   "camera": "detalhe",
+   "foco": [
+    0.8,
+    0.55
+   ]
+  },
+  {
+   "tipo": "fala",
+   "plano": "senhora",
+   "bpm": 144,
+   "texto": "Quem desce aqui entra naquele. Não desce.",
+   "destaque": [
+    "Não",
+    "desce."
+   ],
+   "medidor": 100,
+   "tom": "[whispering][scared]",
+   "voz": "lurdes",
+   "medidor_parado": true
+  },
+  {
+   "tipo": "evento",
+   "plano": "espelho",
+   "bpm": 146,
+   "texto": "No espelho, o banco vazio. E o boné virou pra mim.",
+   "destaque": [
+    "boné",
+    "virou"
+   ],
+   "medidor": 100,
+   "tom": "[scared][whispering]",
+   "sfx": "susto",
+   "medidor_parado": true,
+   "cortavel": true
+  },
+  {
+   "tipo": "tela",
+   "plano": "celular",
+   "bpm": 148,
+   "texto": "Outra mensagem do número desconhecido.",
+   "destaque": [
+    "desconhecido."
+   ],
+   "medidor": 100,
+   "tom": "[anxious][nervous]",
+   "sfx": "vibra",
+   "relogio": "23:59",
+   "medidor_parado": true,
+   "tela": {
+    "app": "Mensagens",
+    "titulo": "Número desconhecido",
+    "corpo": "Conta os passageiros do outro. Você vai se achar."
+   },
+   "cortavel": true
+  },
+  {
+   "tipo": "fala",
+   "plano": "onibus",
+   "bpm": 150,
+   "texto": "Circular 13, siga viagem. A ponte tá esperando.",
+   "destaque": [
+    "ponte",
+    "esperando."
+   ],
+   "medidor": 100,
+   "tom": "[calm]",
+   "voz": "central",
+   "sfx": "estatica",
+   "medidor_parado": true
+  },
+  {
+   "tipo": "narra",
+   "plano": "onibus",
+   "bpm": 152,
+   "texto": "O motor ligou sozinho. A porta ficou aberta.",
+   "destaque": [
+    "sozinho.",
+    "aberta."
+   ],
+   "medidor": 90,
+   "tom": "[scared][panting]",
+   "sfx": "freio",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "letreiro",
+   "bpm": 154,
+   "texto": "A ponte voltou no letreiro. E a porta seguia aberta.",
+   "destaque": [
+    "ponte",
+    "aberta."
+   ],
+   "medidor": 70,
+   "tom": "[scared][gasping]",
+   "sfx": "ding",
+   "letreiro": "PRÓXIMA PARADA: PONTE",
+   "relogio": "00:00"
+  }
+ ],
+ "escolha": {
+  "pergunta": "E AGORA?",
+  "a": {
+   "palavra": "DESCER",
+   "risco": "no ponto escuro, antes da ponte"
+  },
+  "b": {
+   "palavra": "CONTAR",
+   "risco": "os passageiros do outro ônibus"
+  },
+  "segundos": 9
+ },
+ "post": {
+  "legenda": "Você puxou o freio. O ônibus parou num ponto escuro, e um segundo Circular 13, idêntico ao seu, parou ao lado. Na última janela dele tinha alguém igual a você.\nA Dona Lurdes diz pra não descer. Uma mensagem diz pra contar os passageiros.\n\nVocê decide a Parte 3: comenta DESCER ou CONTAR.\nAmanhã: o que a maioria escolheu.",
+  "titulo_youtube": "Puxei o freio. Apareceu outro ônibus igual ao meu 🚌 | Parte 2",
+  "comentario_fixado": "Escreve sua escolha: DESCER ou CONTAR. Amanhã: o que a maioria escolheu.",
+  "publicar": true,
+  "redes": [
+   "tiktok",
+   "youtube"
+  ],
+  "data": "2026-12-29",
+  "horario": "19:00",
+  "tags_youtube": [
+   "onibus",
+   "ponto",
+   "circular13"
+  ],
+  "titulo_capa": "Outro ônibus",
+  "capa_beat": 7,
+  "hashtags_historia": [
+   "onibus",
+   "madrugada"
+  ]
+ },
+ "medidor": {
+  "rotulo": "PONTE",
+  "unidade": "m",
+  "inicio": 800,
+  "perigo": 100
+ },
+ "personagens": {
+  "lurdes": {
+   "cor_legenda": [
+    255,
+    128,
+    178
+   ],
+   "etiqueta": "DONA LURDES"
+  },
+  "central": {
+   "cor_legenda": [
+    255,
+    182,
+    39
+   ],
+   "etiqueta": "RÁDIO · CENTRAL",
+   "efeito": "radio"
+  }
+ },
+ "vozes": {
+  "narrador": "m-fish",
+  "lurdes": "f-fish-madura",
+  "central": "m-fish-radio"
+ },
+ "velocidade": 1.05,
+ "recap": {
+  "escolha": {
+   "pergunta": "E AGORA?",
+   "a": {
+    "palavra": "PUXAR",
+    "risco": "o freio de emergência"
+   },
+   "b": {
+    "palavra": "FICAR",
+    "risco": "quieto até a ponte"
+   },
+   "segundos": 9
+  },
+  "vencedora": "a",
+  "placar": {
+   "a": 0,
+   "b": 0
+  }
+ }
+}
