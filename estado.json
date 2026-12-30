@@ -512,20 +512,6 @@
       "estrutura": "ja-esta-dentro"
     },
     {
-      "serie": "apagao",
-      "titulo": "Apagão",
-      "premissa": "Apagão no bairro inteiro, menos na sua casa. O celular vibra com mensagens de todos os vizinhos ao mesmo tempo: \"apaga a luz agora\".",
-      "tela_da_serie": "alertas e mensagens dos vizinhos",
-      "potencial": 4,
-      "por_que": "todo mundo contra você; luz vira perigo",
-      "gancho": "todos-contra-voce",
-      "ameaca": "luz-atrai-a-coisa",
-      "tela": "mensagens-dos-vizinhos",
-      "cenario": "bairro",
-      "relacao": "vizinhos",
-      "estrutura": "cerco"
-    },
-    {
       "serie": "telefone-fixo",
       "titulo": "Telefone Fixo",
       "premissa": "Você tá na rua quando o seu celular toca: é o telefone fixo da sua casa. Do outro lado, a sua própria voz pede pra você não voltar pra casa hoje.",
@@ -723,6 +709,15 @@
       "cenario": "sitio",
       "relacao": "sozinho",
       "estrutura": "previsao"
+    },
+    {
+      "serie": "apagao",
+      "gancho": "todos-contra-voce",
+      "ameaca": "luz-atrai-a-coisa",
+      "tela": "mensagens-dos-vizinhos",
+      "cenario": "bairro",
+      "relacao": "vizinhos",
+      "estrutura": "cerco"
     }
   ],
   "catalogo": {
