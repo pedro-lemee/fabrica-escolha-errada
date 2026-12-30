@@ -1,0 +1,256 @@
+{
+  "serie": "camera-da-sala",
+  "titulo_serie": "Câmera da Sala",
+  "parte": 4,
+  "cenario": "sala",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "sofa",
+      "bpm": 130,
+      "relogio": "00:00",
+      "sfx": "susto",
+      "texto": "Sentei na marca dela. Tava gelada.",
+      "destaque": [
+        "Sentei",
+        "gelada."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "bpm": 132,
+      "tela": {
+        "de": "app",
+        "texto": "Rosto salvo: VOCÊ"
+      },
+      "sfx": "vibra",
+      "texto": "O app guardou um rosto. Só um. O meu.",
+      "destaque": [
+        "guardou",
+        "rosto."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "camera",
+      "bpm": 134,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.55
+      ],
+      "texto": "Na imagem, o sofá vazio. Eu tava sentado nele.",
+      "destaque": [
+        "imagem,",
+        "sentado"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cam_cozinha",
+      "bpm": 136,
+      "sfx": "clique",
+      "gravacao": false,
+      "texto": "Ela não tava mais do meu lado. Tava na cozinha.",
+      "destaque": [
+        "tava",
+        "cozinha."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cozinha",
+      "bpm": 138,
+      "camera": "pan-dir",
+      "cortavel": true,
+      "texto": "De costas, abrindo a geladeira. Sem fazer barulho.",
+      "destaque": [
+        "abrindo",
+        "geladeira."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cam_quarto",
+      "bpm": 140,
+      "relogio": "03:12",
+      "hora_cam": "03:12",
+      "sfx": "susto",
+      "cortavel": true,
+      "texto": "3h12. Na cama da minha mãe, alguém deitada.",
+      "destaque": [
+        "alguém",
+        "deitada."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "bpm": 142,
+      "tela": {
+        "de": "app",
+        "texto": "Mãe: saí do plantão. Chego 5h40."
+      },
+      "sfx": "vibra",
+      "texto": "Mensagem da mãe: saí do plantão, chego 5h40.",
+      "destaque": [
+        "Mensagem",
+        "plantão,"
+      ],
+      "tom": "[worried][anxious]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta_entrada",
+      "bpm": 144,
+      "relogio": "05:40",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "texto": "5h40. Passos no corredor do prédio. Chaves.",
+      "destaque": [
+        "Passos",
+        "corredor"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "app",
+      "bpm": 146,
+      "tela": {
+        "de": "app",
+        "texto": "DESCONHECIDA"
+      },
+      "sfx": "susto",
+      "texto": "O app marcou o rosto da minha mãe: desconhecida.",
+      "destaque": [
+        "marcou",
+        "desconhecida."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "corredor",
+      "bpm": 148,
+      "camera": "geral",
+      "sfx": "susto",
+      "texto": "A moça, de pé no corredor. A mão na fechadura.",
+      "destaque": [
+        "corredor.",
+        "fechadura."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "camera",
+      "bpm": 150,
+      "voz": "mae",
+      "camera": "close",
+      "texto": "Abre pra ela, meu bem. É a mãe.",
+      "destaque": [
+        "Abre",
+        "pra"
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta_entrada",
+      "bpm": 152,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "relogio": "05:41",
+      "texto": "Duas vozes iguais. Uma de cada lado da porta.",
+      "destaque": [
+        "vozes",
+        "iguais."
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "AVISAR",
+      "risco": "a mãe, com a moça ouvindo"
+    },
+    "b": {
+      "palavra": "ESCONDER",
+      "risco": "no banheiro, sem lente nenhuma"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você sentou na marca fria. O app guardou só o seu rosto. Às 5h40, a sua mãe chegou do plantão... e o app marcou ela como desconhecida.\nA moça já está com a mão na fechadura.\n\nVocê decide a Parte 5: comenta AVISAR ou ESCONDER.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Minha mãe chegou do plantão. O app marcou ela como desconhecida 📹 | Parte 4",
+    "comentario_fixado": "Escreve sua escolha: AVISAR ou ESCONDER. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-30",
+    "horario": "19:30",
+    "tags_youtube": [
+      "gravacoes",
+      "camera de seguranca",
+      "sala"
+    ],
+    "titulo_capa": "Mãe: desconhecida",
+    "capa_beat": 8,
+    "hashtags_historia": [
+      "gravacoes",
+      "meianoite"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        196,
+        170,
+        255
+      ],
+      "etiqueta": "CÂMERA · MÃE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "APAGAR",
+        "risco": "o rosto salvo, e o seu junto"
+      },
+      "b": {
+        "palavra": "TROCAR",
+        "risco": "sentar onde ela sentava"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

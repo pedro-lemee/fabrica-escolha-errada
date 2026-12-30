@@ -1,0 +1,271 @@
+{
+  "serie": "barbearia",
+  "titulo_serie": "Barbearia",
+  "parte": 5,
+  "cenario": "barbearia",
+  "vozes": {
+    "narrador": "m-fish",
+    "dito": "m-fish-radio",
+    "aristeu": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "navalha",
+      "bpm": 138,
+      "relogio": "20:15",
+      "sfx": "susto",
+      "aperta": true,
+      "camera": "leve",
+      "texto": "Tomei a navalha da mão dele. Tava gelada.",
+      "destaque": [
+        "navalha",
+        "gelada."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "ombro",
+      "bpm": 140,
+      "voz": "dito",
+      "dito": "atras",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "Chefe! Devolve! O senhor vai se machucar!",
+      "destaque": [
+        "Devolve!",
+        "machucar!"
+      ],
+      "tom": "[surprised][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cacos",
+      "bpm": 142,
+      "camera": "detalhe",
+      "foco": [
+        0.45,
+        0.5
+      ],
+      "cortavel": true,
+      "texto": "Nos cacos, o mestre. Cinco dele. Sorrindo.",
+      "destaque": [
+        "mestre.",
+        "Sorrindo."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "calcada",
+      "bpm": 144,
+      "relogio": "20:59",
+      "sfx": "susto",
+      "camera": "geral",
+      "texto": "20h59. A luz da rua apagou. Só o poste.",
+      "destaque": [
+        "20h59.",
+        "apagou."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta",
+      "bpm": 146,
+      "camera": "pan-esq",
+      "texto": "No vidro da porta, o mestre. Por dentro do vidro.",
+      "destaque": [
+        "mestre.",
+        "dentro"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "fone",
+      "bpm": 148,
+      "voz": "aristeu",
+      "mudo": true,
+      "camera": "close",
+      "texto": "Falta um minuto, rapaz. Termina o meu corte.",
+      "destaque": [
+        "minuto,",
+        "Termina"
+      ],
+      "tom": "[whispering][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "quadro",
+      "bpm": 150,
+      "camera": "detalhe",
+      "foco": [
+        0.7,
+        0.55
+      ],
+      "sfx": "susto",
+      "cortavel": true,
+      "texto": "No quadro, o espaço de 2026. Um rosto sem reflexo: o meu.",
+      "destaque": [
+        "quadro,",
+        "reflexo:"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "cadeira",
+      "bpm": 152,
+      "voz": "dito",
+      "dito": "voltando",
+      "camera": "geral",
+      "texto": "Dá a navalha pro mestre, chefe. Ele só quer terminar.",
+      "destaque": [
+        "navalha",
+        "terminar."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "lamina",
+      "bpm": 154,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "sfx": "susto",
+      "texto": "Na lâmina, o meu reflexo. Eu não tava nele.",
+      "destaque": [
+        "lâmina,",
+        "reflexo."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "maos",
+      "bpm": 156,
+      "camera": "close",
+      "aperta": true,
+      "texto": "A mão do mestre saiu do vidro. Aberta pra mim.",
+      "destaque": [
+        "mestre",
+        "Aberta"
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "nuca",
+      "bpm": 158,
+      "aperta": true,
+      "camera": "detalhe",
+      "foco": [
+        0.55,
+        0.45
+      ],
+      "relogio": "20:59",
+      "texto": "Parado, o corte terminava no meu reflexo.",
+      "destaque": [
+        "terminava",
+        "reflexo."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "navalha",
+      "bpm": 160,
+      "camera": "leve",
+      "sfx": "susto",
+      "aperta": true,
+      "texto": "Se eu terminasse o dele, trocava de lugar.",
+      "destaque": [
+        "terminasse",
+        "trocava"
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ESPERAR",
+      "risco": "imóvel, lâmina no meu reflexo"
+    },
+    "b": {
+      "palavra": "TROCAR",
+      "risco": "terminar o corte dele"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você tomou a navalha. Às 20h59 a luz da rua apagou, e o mestre Aristeu apareceu do lado de dentro do vidro da porta, com a mão estendida.\nFalta um minuto pro dia 23 acabar, e ele quer trocar de lugar com você.\n\nVocê decide a Parte 6: comenta ESPERAR ou TROCAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Faltava 1 minuto. O mestre estendeu a mão do lado de dentro do vidro 💈 | Parte 5",
+    "comentario_fixado": "Escreve sua escolha: ESPERAR ou TROCAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-30",
+    "horario": "19:00",
+    "tags_youtube": [
+      "barbearia",
+      "espelho",
+      "navalha"
+    ],
+    "titulo_capa": "Falta um minuto",
+    "capa_beat": 4,
+    "hashtags_historia": [
+      "barbearia",
+      "espelho"
+    ]
+  },
+  "personagens": {
+    "dito": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "SEU DITO"
+    },
+    "aristeu": {
+      "cor_legenda": [
+        196,
+        204,
+        216
+      ],
+      "etiqueta": "ARISTEU · NO FONE",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "DEIXAR",
+        "risco": "o Dito terminar, com aquela navalha"
+      },
+      "b": {
+        "palavra": "TOMAR",
+        "risco": "a navalha da mão dele"
+      },
+      "segundos": 10
+    },
+    "vencedora": "b",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

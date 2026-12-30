@@ -1,0 +1,294 @@
+{
+  "serie": "sessao-das-23h",
+  "titulo_serie": "Sessão das 23h",
+  "parte": 4,
+  "cenario": "cinema",
+  "vozes": {
+    "narrador": "m-fish",
+    "atriz": "f-fish",
+    "lanterninha": "m-fish-radio"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "tela",
+      "bpm": 132,
+      "relogio": "23:59",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "sfx": "susto",
+      "texto": "Respondi: sou eu. A atriz sorriu.",
+      "destaque": [
+        "Respondi:",
+        "sorriu."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "tela",
+      "bpm": 134,
+      "voz": "atriz",
+      "atriz": "fala",
+      "camera": "close",
+      "foco": [
+        0.45,
+        0.4
+      ],
+      "texto": "Ele foi embora, moço. Pode ir.",
+      "destaque": [
+        "embora,",
+        "moço."
+      ],
+      "tom": "[soft tone][calm]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "corredor",
+      "bpm": 136,
+      "camera": "geral",
+      "cortavel": true,
+      "texto": "O corredor vazio. O lanterninha sumiu.",
+      "destaque": [
+        "corredor",
+        "lanterninha"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "sala",
+      "bpm": 138,
+      "sfx": "susto",
+      "camera": "pan-dir",
+      "texto": "As poltronas da coluna doze levantaram. Todas.",
+      "destaque": [
+        "poltronas",
+        "levantaram."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "programacao",
+      "bpm": 140,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "texto": "No cartaz, a sessão das 23h. Sem data. Sem fim.",
+      "destaque": [
+        "cartaz,",
+        "sessão"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "fileira",
+      "bpm": 142,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.6
+      ],
+      "texto": "Todas, menos a G onze. Abaixada, do meu lado.",
+      "destaque": [
+        "Todas,",
+        "Abaixada,"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "tela",
+      "bpm": 144,
+      "voz": "atriz",
+      "atriz": "fala",
+      "cortavel": true,
+      "texto": "Vem, moço. A saída tá livre.",
+      "destaque": [
+        "saída",
+        "livre."
+      ],
+      "tom": "[soft tone][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "saida",
+      "bpm": 146,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "A placa de saída tava escrita ao contrário.",
+      "destaque": [
+        "escrita",
+        "contrário."
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "ingresso",
+      "bpm": 148,
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "sfx": "susto",
+      "texto": "No ingresso, o meu nome. A tinta ainda molhada.",
+      "destaque": [
+        "ingresso,",
+        "molhada."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "tela",
+      "bpm": 150,
+      "camera": "geral",
+      "sfx": "susto",
+      "texto": "Na tela, eu já tava de pé. Indo embora.",
+      "destaque": [
+        "tela,",
+        "embora."
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "poltrona",
+      "bpm": 152,
+      "camera": "close",
+      "texto": "Ela nunca tinha errado. Era a primeira mentira.",
+      "destaque": [
+        "primeira",
+        "mentira."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "lanterninha",
+      "bpm": 154,
+      "relogio": "23:59",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "texto": "Da G onze, uma lanterna acesa. Sem ninguém.",
+      "destaque": [
+        "lanterna",
+        "ninguém."
+      ],
+      "tom": "[scared][panting]"
+    },
+    {
+      "tipo": "fala",
+      "plano": "lanterninha",
+      "bpm": 156,
+      "voz": "lanterninha",
+      "texto": "Levanta, moço. Sessão encerrada.",
+      "destaque": [
+        "Levanta,",
+        "encerrada."
+      ],
+      "tom": "[calm][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "tela",
+      "bpm": 158,
+      "camera": "leve",
+      "texto": "No telão, o filme rodava ainda. Faltava o FIM.",
+      "destaque": [
+        "rodava",
+        "Faltava"
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "LEVANTAR",
+      "risco": "como a atriz mandou"
+    },
+    "b": {
+      "palavra": "ESPERAR",
+      "risco": "o filme, que ainda não acabou"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você respondeu ao seu nome. A atriz disse: ele foi embora, pode ir. As poltronas da coluna 12 levantaram, menos a do seu lado.\nPela primeira vez, ela mentiu.\n\nVocê decide a Parte 5: comenta LEVANTAR ou ESPERAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "A atriz do filme mentiu pra mim: \"pode ir\" 🎬 | Parte 4",
+    "comentario_fixado": "Escreve sua escolha: LEVANTAR ou ESPERAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-30",
+    "horario": "20:00",
+    "tags_youtube": [
+      "cinema",
+      "sessao",
+      "poltrona"
+    ],
+    "titulo_capa": "Pode ir?",
+    "capa_beat": 8,
+    "hashtags_historia": [
+      "cinema",
+      "sessao"
+    ]
+  },
+  "personagens": {
+    "atriz": {
+      "cor_legenda": [
+        196,
+        204,
+        216
+      ],
+      "etiqueta": "A ATRIZ · NA TELA",
+      "efeito": "radio"
+    },
+    "lanterninha": {
+      "cor_legenda": [
+        198,
+        160,
+        78
+      ],
+      "etiqueta": "LANTERNINHA"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "RESPONDER",
+        "risco": "ao nome, e ela te vê"
+      },
+      "b": {
+        "palavra": "CALAR",
+        "risco": "e olhar pra baixo, no escuro"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}
