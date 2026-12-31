@@ -1,0 +1,258 @@
+{
+  "serie": "wifi-do-302",
+  "titulo_serie": "Wi-Fi do 302",
+  "parte": 4,
+  "cenario": "wifi",
+  "vozes": {
+    "narrador": "m-fish",
+    "mae": "f-fish-madura",
+    "avo": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 142,
+      "texto": "Abri o portão. Ninguém entrou.",
+      "destaque": [
+        "Ninguém"
+      ],
+      "tom": "[panting][scared]",
+      "relogio": "01:15",
+      "sfx": "vibra",
+      "tela": {
+        "rede": "TÔ NA ESCADA",
+        "conectado": true
+      }
+    },
+    {
+      "tipo": "evento",
+      "plano": "escada",
+      "bpm": 148,
+      "texto": "A luz de emergência acendeu no lance de cima. Passos. Leves.",
+      "destaque": [
+        "Passos."
+      ],
+      "tom": "[scared][whispering]",
+      "sfx": "susto"
+    },
+    {
+      "tipo": "fala",
+      "plano": "celular",
+      "bpm": 150,
+      "texto": "Bibo, sobe aqui. Tô no 302.",
+      "destaque": [
+        "sobe",
+        "302."
+      ],
+      "tom": "[in a hurry tone][anxious]",
+      "voz": "mae",
+      "sfx": "vibra",
+      "cortavel": true
+    },
+    {
+      "tipo": "narra",
+      "plano": "porta302",
+      "bpm": 146,
+      "texto": "A porta do 302 estava aberta. Eu tinha trancado.",
+      "destaque": [
+        "aberta.",
+        "trancado."
+      ],
+      "tom": "[whispering][scared]",
+      "camera": "close"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cozinha302",
+      "bpm": 154,
+      "texto": "Na gaveta, uma carta. E um rádio de pilha, sem pilha.",
+      "destaque": [
+        "carta.",
+        "rádio"
+      ],
+      "tom": "[nervous][whispering]",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "tipo": "tela",
+      "plano": "carta",
+      "bpm": 156,
+      "texto": "Carta da vó, 1998. Ela só pega quem conecta.",
+      "destaque": [
+        "1998.",
+        "conecta."
+      ],
+      "tom": "[scared][whispering]",
+      "carta": [
+        "Bibo,",
+        "ela só pega quem conecta.",
+        "Liga o rádio. Não o celular.",
+        "— vó, 14/03/1998"
+      ]
+    },
+    {
+      "tipo": "fala",
+      "plano": "apto302",
+      "bpm": 158,
+      "texto": "Eu avisei, meu bem. Liga o rádio.",
+      "destaque": [
+        "avisei,",
+        "rádio."
+      ],
+      "tom": "[soft tone][whispering]",
+      "voz": "avo"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 160,
+      "texto": "Todo o prédio acabou de entrar na minha rede.",
+      "destaque": [
+        "prédio",
+        "rede."
+      ],
+      "tom": "[scared][gasping]",
+      "sfx": "vibra",
+      "tela": {
+        "rede": "EU TE VEJO DA ESCADA",
+        "conectado": true
+      }
+    },
+    {
+      "tipo": "evento",
+      "plano": "quadro",
+      "bpm": 162,
+      "texto": "No quadro de luz, os 24 medidores girando ao contrário.",
+      "destaque": [
+        "24",
+        "contrário."
+      ],
+      "tom": "[scared][panting]",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "cortavel": true
+    },
+    {
+      "tipo": "evento",
+      "plano": "escada",
+      "bpm": 164,
+      "texto": "Embaixo, o portão fechou sozinho. Trancou.",
+      "destaque": [
+        "Trancou."
+      ],
+      "tom": "[panting][scared]",
+      "sfx": "susto",
+      "camera": "desce"
+    },
+    {
+      "tipo": "fala",
+      "plano": "celular",
+      "bpm": 166,
+      "texto": "Bibo? Por que você abriu pra ela?",
+      "destaque": [
+        "abriu",
+        "ela?"
+      ],
+      "tom": "[shouting][scared]",
+      "voz": "mae"
+    },
+    {
+      "tipo": "narra",
+      "plano": "apto302",
+      "bpm": 168,
+      "texto": "Aquele áudio era a voz da minha mãe. De dentro da parede.",
+      "destaque": [
+        "parede."
+      ],
+      "tom": "[scared][gasping]",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ]
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "PILHA",
+      "risco": "tirar a do controle, no escuro"
+    },
+    "b": {
+      "palavra": "CHIADO",
+      "risco": "ligar a TV fora do ar, acende tudo"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você abriu o portão pra ela. Ninguém entrou, mas a rede agora diz EU TE VEJO DA ESCADA. No 302, uma carta da vó de 1998: \"ela só pega quem conecta. Liga o rádio\". O rádio está sem pilha. Sua bateria: 3%.\n\nVocê decide a Parte 5: comenta PILHA ou CHIADO.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Abri o portão pra minha mãe. Ela não entrou. A rede diz: ESCADA 📶 | Parte 4",
+    "comentario_fixado": "Escreve sua escolha: PILHA ou CHIADO. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-31",
+    "horario": "20:00",
+    "tags_youtube": [
+      "wifi",
+      "carta",
+      "escada"
+    ],
+    "titulo_capa": "Liga o rádio",
+    "capa_beat": 6,
+    "hashtags_historia": [
+      "wifi",
+      "predio"
+    ]
+  },
+  "personagens": {
+    "mae": {
+      "cor_legenda": [
+        255,
+        128,
+        178
+      ],
+      "etiqueta": "ÁUDIO DA MÃE",
+      "efeito": "radio"
+    },
+    "avo": {
+      "cor_legenda": [
+        140,
+        200,
+        255
+      ],
+      "etiqueta": "DE DENTRO DA PAREDE",
+      "efeito": "sussurro"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "ACREDITAR",
+        "risco": "e abrir o portão pra ela"
+      },
+      "b": {
+        "palavra": "TESTAR",
+        "risco": "perguntando pela rede, já conectado"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

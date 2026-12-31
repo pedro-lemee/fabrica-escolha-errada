@@ -1,0 +1,270 @@
+{
+  "serie": "apagao",
+  "titulo_serie": "Apagão",
+  "parte": 1,
+  "cenario": "apagao",
+  "vozes": {
+    "narrador": "m-fish",
+    "neide": "f-fish-madura"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "rua",
+      "bpm": 96,
+      "relogio": "23:40",
+      "sfx": "clique",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "texto": "Onze e quarenta. O bairro apagou. Minha casa acendeu.",
+      "destaque": [
+        "apagou.",
+        "acendeu."
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "medidor",
+      "bpm": 100,
+      "camera": "leve",
+      "texto": "Minha luz tá cortada desde terça.",
+      "destaque": [
+        "cortada",
+        "terça."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "tela",
+      "plano": "celular",
+      "bpm": 106,
+      "relogio": "23:41",
+      "sfx": "vibra",
+      "camera": "geral",
+      "texto": "O grupo vibrou. Trinta e um vizinhos, juntos.",
+      "destaque": [
+        "Trinta",
+        "um",
+        "juntos."
+      ],
+      "tom": "[nervous]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "neide",
+      "plano": "neide",
+      "bpm": 112,
+      "camera": "geral",
+      "texto": "Apaga essa luz, moço! Ela vem pela luz!",
+      "destaque": [
+        "Ela",
+        "vem"
+      ],
+      "tom": "[scared][in a hurry tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "janelas",
+      "bpm": 114,
+      "camera": "geral",
+      "texto": "Todos na janela. No escuro. Me olhando.",
+      "destaque": [
+        "Todos",
+        "olhando."
+      ],
+      "tom": "[uncertain][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "disjuntor",
+      "bpm": 118,
+      "relogio": "23:42",
+      "sfx": "clique",
+      "camera": "geral",
+      "texto": "Baixei a chave geral. Nada apagou.",
+      "destaque": [
+        "geral.",
+        "Nada"
+      ],
+      "tom": "[nervous][in a hurry tone]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "lampada",
+      "bpm": 124,
+      "sfx": "susto",
+      "camera": "geral",
+      "texto": "Tirei a lâmpada do teto. Continuou acesa.",
+      "destaque": [
+        "Tirei",
+        "acesa."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "fios",
+      "bpm": 124,
+      "cortavel": true,
+      "sfx": "estatica",
+      "camera": "sobe",
+      "texto": "Lá fora, os fios zumbiam. Sem energia.",
+      "destaque": [
+        "zumbiam.",
+        "Sem"
+      ],
+      "tom": "[nervous][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "poste",
+      "bpm": 130,
+      "relogio": "23:44",
+      "camera": "geral",
+      "texto": "Tinha um poste no meio da rua. Nunca teve.",
+      "destaque": [
+        "meio",
+        "Nunca"
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "foto",
+      "bpm": 136,
+      "relogio": "23:45",
+      "sfx": "vibra",
+      "camera": "geral",
+      "texto": "Mandaram foto da minha casa. O poste... no portão.",
+      "destaque": [
+        "poste...",
+        "portão."
+      ],
+      "tom": "[scared][break]"
+    },
+    {
+      "tipo": "fala",
+      "voz": "neide",
+      "plano": "neide",
+      "bpm": 136,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.44
+      ],
+      "texto": "Em 2001, seu Osvaldo apagou. Aí ela foi embora.",
+      "destaque": [
+        "2001,",
+        "embora."
+      ],
+      "tom": "[worried][soft tone]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "correio",
+      "bpm": 142,
+      "camera": "leve",
+      "texto": "Seu Osvaldo sumiu em 2001. Ele morava aqui.",
+      "destaque": [
+        "sumiu",
+        "aqui."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "narra",
+      "plano": "quintal",
+      "bpm": 144,
+      "cortavel": true,
+      "camera": "geral",
+      "texto": "Nos fundos, a sombra dela já tava no varal.",
+      "destaque": [
+        "sombra",
+        "varal."
+      ],
+      "tom": "[scared][whispering]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "janela",
+      "bpm": 152,
+      "relogio": "23:46",
+      "sfx": "susto",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ],
+      "texto": "O poste se abaixou. Pra olhar pela janela.",
+      "destaque": [
+        "abaixou.",
+        "olhar"
+      ],
+      "tom": "[scared][gasping]"
+    },
+    {
+      "tipo": "evento",
+      "plano": "cerco",
+      "bpm": 158,
+      "relogio": "23:47",
+      "camera": "geral",
+      "texto": "Os vizinhos saíram. Todos. Parados na beira da luz.",
+      "destaque": [
+        "Todos.",
+        "beira"
+      ],
+      "tom": "[scared][panting]"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "QUEBRAR",
+      "risco": "a lâmpada, no escuro com ela"
+    },
+    "b": {
+      "palavra": "CHAMAR",
+      "risco": "os trinta e um pra dentro"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "23h40. O bairro inteiro apaga e só a sua casa acende. A sua luz tá cortada desde terça.\n31 vizinhos mandam a mesma mensagem, no mesmo minuto: \"apaga a luz agora\". E no meio da rua tem um poste que nunca esteve ali.\n\nVocê decide a Parte 2: comenta QUEBRAR ou CHAMAR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "Apagão no bairro. Só a MINHA casa acendeu, e minha luz tá cortada 💡 | Parte 1",
+    "titulo_capa": "Apaga a luz",
+    "capa_beat": 8,
+    "comentario_fixado": "Escreve sua escolha: QUEBRAR ou CHAMAR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-31",
+    "horario": "19:00",
+    "tags_youtube": [
+      "apagao",
+      "vizinhos",
+      "poste"
+    ],
+    "hashtags_historia": [
+      "apagao",
+      "vizinhos"
+    ]
+  },
+  "personagens": {
+    "neide": {
+      "cor_legenda": [
+        255,
+        182,
+        39
+      ],
+      "etiqueta": "DONA NEIDE · CASA 30",
+      "efeito": "radio"
+    }
+  },
+  "velocidade": 1.05
+}

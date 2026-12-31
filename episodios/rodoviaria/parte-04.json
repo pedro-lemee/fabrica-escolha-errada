@@ -1,0 +1,276 @@
+{
+  "serie": "rodoviaria",
+  "titulo_serie": "Rodoviária",
+  "parte": 4,
+  "cenario": "rodoviaria",
+  "vozes": {
+    "narrador": "m-fish",
+    "nilza": "f-fish-madura",
+    "katia": "f-fish"
+  },
+  "beats": [
+    {
+      "tipo": "evento",
+      "plano": "jornal",
+      "bpm": 150,
+      "texto": "Procurei meu rosto nas outras fotos. Estava em todas.",
+      "destaque": [
+        "todas."
+      ],
+      "tom": "[panting][scared]",
+      "relogio": "02:09",
+      "camera": "detalhe",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "sfx": "susto"
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "bpm": 152,
+      "texto": "02:10 virou ADIADO 02:40. O painel respirou.",
+      "destaque": [
+        "ADIADO",
+        "02:40."
+      ],
+      "tom": "[nervous][whispering]",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "tipo": "fala",
+      "plano": "guiche",
+      "bpm": 154,
+      "texto": "Viu, meu bem? Adiaram. Senta, descansa.",
+      "destaque": [
+        "Adiaram.",
+        "Senta,"
+      ],
+      "tom": "[calm][soft tone]",
+      "voz": "nilza",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "saguao",
+      "bpm": 156,
+      "texto": "Mas o relógio da estação continuava parado. Dois e dez.",
+      "destaque": [
+        "parado.",
+        "Dois"
+      ],
+      "tom": "[scared][whispering]",
+      "camera": "geral",
+      "cortavel": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "lanchonete",
+      "bpm": 158,
+      "texto": "O painel tá mentindo! Olha o motor!",
+      "destaque": [
+        "mentindo!",
+        "motor!"
+      ],
+      "tom": "[whispering][in a hurry tone]",
+      "voz": "katia",
+      "fechado": false,
+      "porta": true,
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "plataforma9",
+      "bpm": 160,
+      "texto": "Lá no fundo, o ônibus dava ré. Pra dentro da plataforma nove.",
+      "destaque": [
+        "ré.",
+        "nove."
+      ],
+      "tom": "[scared][gasping]",
+      "motor": true,
+      "camera": "geral"
+    },
+    {
+      "tipo": "narra",
+      "plano": "passagem",
+      "bpm": 162,
+      "texto": "Na passagem, a data mudou sozinha. Hoje. Vinte e três de dezembro. De novo.",
+      "destaque": [
+        "Hoje."
+      ],
+      "tom": "[scared][whispering]",
+      "camera": "close",
+      "data": true,
+      "cortavel": true
+    },
+    {
+      "tipo": "evento",
+      "plano": "jornal",
+      "bpm": 164,
+      "texto": "Na foto, a fila da nove. Agora faltava um. Eu.",
+      "destaque": [
+        "faltava",
+        "Eu."
+      ],
+      "tom": "[scared][gasping]",
+      "camera": "detalhe",
+      "foco": [
+        0.64,
+        0.6
+      ],
+      "aperta": true
+    },
+    {
+      "tipo": "fala",
+      "plano": "guiche",
+      "bpm": 166,
+      "texto": "Não tem pressa. O ônibus espera. Sempre espera.",
+      "destaque": [
+        "espera.",
+        "Sempre"
+      ],
+      "tom": "[soft tone][whispering]",
+      "voz": "nilza",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "tipo": "evento",
+      "plano": "porta_rua",
+      "bpm": 168,
+      "texto": "Corri pra porta de vidro. Pelo reflexo, a fila toda atrás de mim.",
+      "destaque": [
+        "reflexo,",
+        "fila"
+      ],
+      "tom": "[panting][scared]",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "sfx": "susto",
+      "bob_hz": 2.2
+    },
+    {
+      "tipo": "evento",
+      "plano": "painel",
+      "bpm": 170,
+      "texto": "ÚLTIMA CHAMADA. 02:10 de novo. Sem adiamento nenhum.",
+      "destaque": [
+        "ÚLTIMA",
+        "CHAMADA."
+      ],
+      "tom": "[scared][gasping]",
+      "sfx": "estatica",
+      "camera": "close",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "relogio": "02:10"
+    },
+    {
+      "tipo": "narra",
+      "plano": "portao",
+      "bpm": 172,
+      "texto": "Escutei passos de mala no corredor. Vindo da plataforma, na minha direção.",
+      "destaque": [
+        "passos",
+        "minha"
+      ],
+      "tom": "[panting][scared]",
+      "camera": "pan-dir"
+    }
+  ],
+  "escolha": {
+    "pergunta": "E AGORA?",
+    "a": {
+      "palavra": "ACREDITAR",
+      "risco": "no adiamento e esperar no banco"
+    },
+    "b": {
+      "palavra": "DESMENTIR",
+      "risco": "correndo até a plataforma nove"
+    },
+    "segundos": 10
+  },
+  "post": {
+    "legenda": "Você procurou seu rosto nas outras fotos. Estava em todas. Aí o painel avisou: ADIADO 02:40. Mas o relógio da estação segue parado em 02:10 e o ônibus começou a dar ré pra dentro da plataforma 9. O painel mentiu.\n\nVocê decide a Parte 5: comenta ACREDITAR ou DESMENTIR.\nAmanhã: o que a maioria escolheu.",
+    "titulo_youtube": "O painel da rodoviária mentiu: ADIADO 02:40. O ônibus deu ré 🚌 | Parte 4",
+    "comentario_fixado": "Escreve sua escolha: ACREDITAR ou DESMENTIR. Amanhã: o que a maioria escolheu.",
+    "publicar": true,
+    "redes": [
+      "tiktok",
+      "youtube"
+    ],
+    "data": "2026-12-31",
+    "horario": "19:30",
+    "tags_youtube": [
+      "rodoviaria",
+      "onibus",
+      "painel"
+    ],
+    "titulo_capa": "Adiado 02:40",
+    "capa_beat": 1,
+    "hashtags_historia": [
+      "rodoviaria",
+      "poltrona9"
+    ]
+  },
+  "personagens": {
+    "nilza": {
+      "cor_legenda": [
+        255,
+        150,
+        200
+      ],
+      "etiqueta": "DONA NILZA · GUICHÊ 7"
+    },
+    "katia": {
+      "cor_legenda": [
+        255,
+        196,
+        120
+      ],
+      "etiqueta": "MOÇA DA LANCHONETE"
+    }
+  },
+  "velocidade": 1.05,
+  "recap": {
+    "escolha": {
+      "pergunta": "E AGORA?",
+      "a": {
+        "palavra": "PROCURAR",
+        "risco": "seu rosto nas outras fotos"
+      },
+      "b": {
+        "palavra": "QUEIMAR",
+        "risco": "o jornal, antes que ela veja"
+      },
+      "segundos": 10
+    },
+    "vencedora": "a",
+    "placar": {
+      "a": 0,
+      "b": 0
+    }
+  }
+}

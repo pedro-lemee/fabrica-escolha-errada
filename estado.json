@@ -232,6 +232,16 @@
           ],
           "views": {},
           "votos": {}
+        },
+        {
+          "parte": 4,
+          "publicada": "2026-12-31T20:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
         }
       ]
     },
@@ -344,6 +354,16 @@
         {
           "parte": 3,
           "publicada": "2026-12-26T20:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        },
+        {
+          "parte": 4,
+          "publicada": "2026-12-31T19:30:00-03:00",
           "redes": [
             "tiktok",
             "youtube"
@@ -472,6 +492,22 @@
         {
           "parte": 5,
           "publicada": "2026-12-30T19:00:00-03:00",
+          "redes": [
+            "tiktok",
+            "youtube"
+          ],
+          "views": {},
+          "votos": {}
+        }
+      ]
+    },
+    {
+      "serie": "apagao",
+      "status": "ativa",
+      "partes": [
+        {
+          "parte": 1,
+          "publicada": "2026-12-31T19:00:00-03:00",
           "redes": [
             "tiktok",
             "youtube"
@@ -709,15 +745,6 @@
       "cenario": "sitio",
       "relacao": "sozinho",
       "estrutura": "previsao"
-    },
-    {
-      "serie": "apagao",
-      "gancho": "todos-contra-voce",
-      "ameaca": "luz-atrai-a-coisa",
-      "tela": "mensagens-dos-vizinhos",
-      "cenario": "bairro",
-      "relacao": "vizinhos",
-      "estrutura": "cerco"
     }
   ],
   "catalogo": {
@@ -838,6 +865,15 @@
       "cenario": "barbearia",
       "relacao": "desconhecido",
       "estrutura": "nao-pode-se-mexer"
+    },
+    "apagao": {
+      "gancho": "todos-contra-voce",
+      "ameaca": "luz-atrai-a-coisa",
+      "tela": "mensagens-dos-vizinhos",
+      "cenario": "bairro",
+      "relacao": "vizinhos",
+      "estrutura": "cerco",
+      "piloto": "2026-12-31 19:00"
     }
   },
   "pilotos_descartados_parecidos": {
