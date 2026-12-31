@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-31T20:44-03:00",
+  "atualizado": "2026-12-31T20:58-03:00",
   "episodios": {
     "wifi-do-302-parte-04": {
       "tiktok": {
@@ -24,9 +24,16 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": null,
-        "erro": 429
+        "votos": {
+          "PILHA": 0,
+          "CHIADO": 0
+        },
+        "comentarios_lidos": 0
       },
-      "placar": {},
+      "placar": {
+        "PILHA": 0,
+        "CHIADO": 0
+      },
       "completo": true,
       "views_total": 0
     },
@@ -58,7 +65,11 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": null,
-        "erro": 429
+        "votos": {
+          "ACREDITAR": 0,
+          "DESMENTIR": 0
+        },
+        "comentarios_lidos": 0
       },
       "placar": {
         "ACREDITAR": 0,
@@ -95,11 +106,7 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": null,
-        "votos": {
-          "QUEBRAR": 0,
-          "CHAMAR": 0
-        },
-        "comentarios_lidos": 0
+        "erro": 429
       },
       "placar": {
         "QUEBRAR": 0,
@@ -915,11 +922,7 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-31T20:12:30Z",
-        "votos": {
-          "QUEBRAR": 0,
-          "PERGUNTAR": 0
-        },
-        "comentarios_lidos": 0
+        "erro": 429
       },
       "placar": {
         "QUEBRAR": 0,
@@ -939,6 +942,7 @@
         "tempo_medio_s": 2.2,
         "conclusao": 0,
         "sincronizado": "2026-12-31T19:15:15Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -968,6 +972,7 @@
         "tempo_medio_s": 2.2,
         "conclusao": 0,
         "sincronizado": "2026-12-31T19:15:15Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -1027,6 +1032,7 @@
         "tempo_medio_s": 8.1,
         "conclusao": 0.0196,
         "sincronizado": "2026-12-30T23:10:12Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -1056,7 +1062,11 @@
         "tempo_medio_s": 2.3,
         "conclusao": 0.0091,
         "sincronizado": "2026-12-31T23:03:48Z",
-        "erro": 429
+        "votos": {
+          "DESLIGAR": 0,
+          "RESPONDER": 0
+        },
+        "comentarios_lidos": 0
       },
       "youtube": {
         "publicado": "2026-12-23T23:00:24.000Z",
@@ -1070,7 +1080,10 @@
         "sincronizado": "2026-12-31T20:12:30Z",
         "erro": 429
       },
-      "placar": {},
+      "placar": {
+        "DESLIGAR": 0,
+        "RESPONDER": 0
+      },
       "completo": true,
       "views_total": 191
     },
@@ -1085,11 +1098,8 @@
         "tempo_medio_s": 2.3,
         "conclusao": 0,
         "sincronizado": "2026-12-31T23:03:48Z",
-        "votos": {
-          "ATENDER": 0,
-          "OLHAR": 0
-        },
-        "comentarios_lidos": 0
+        "retencao": null,
+        "erro": 429
       },
       "youtube": {
         "publicado": "2026-12-23T22:30:37.000Z",
@@ -1103,10 +1113,7 @@
         "sincronizado": "2026-12-31T20:12:30Z",
         "erro": 429
       },
-      "placar": {
-        "ATENDER": 0,
-        "OLHAR": 0
-      },
+      "placar": {},
       "completo": true,
       "views_total": 381
     },
@@ -1121,6 +1128,7 @@
         "tempo_medio_s": 3.0,
         "conclusao": 0,
         "sincronizado": "2026-12-31T23:03:48Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -1150,6 +1158,7 @@
         "tempo_medio_s": 6.1,
         "conclusao": 0.0208,
         "sincronizado": "2026-12-31T23:03:48Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -1209,6 +1218,7 @@
         "tempo_medio_s": 7.0,
         "conclusao": 0.0234,
         "sincronizado": "2026-12-31T15:23:23Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -1238,6 +1248,7 @@
         "tempo_medio_s": 6.3,
         "conclusao": 0.0236,
         "sincronizado": "2026-12-31T15:23:23Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -1303,6 +1314,7 @@
         "tempo_medio_s": 2.8,
         "conclusao": 0,
         "sincronizado": "2026-12-30T23:10:12Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -1332,7 +1344,11 @@
         "tempo_medio_s": 6.2,
         "conclusao": 0.0276,
         "sincronizado": "2026-12-30T23:10:12Z",
-        "erro": 429
+        "votos": {
+          "PULAR": 0,
+          "MOSTRAR": 0
+        },
+        "comentarios_lidos": 0
       },
       "youtube": {
         "publicado": "2026-12-22T22:30:22.000Z",
@@ -1346,7 +1362,10 @@
         "sincronizado": "2026-12-31T12:47:08Z",
         "erro": 429
       },
-      "placar": {},
+      "placar": {
+        "PULAR": 0,
+        "MOSTRAR": 0
+      },
       "completo": true,
       "views_total": 274
     },
@@ -1361,11 +1380,8 @@
         "tempo_medio_s": 3.6,
         "conclusao": 0.0181,
         "sincronizado": "2026-12-31T23:03:48Z",
-        "votos": {
-          "APAGAR": 0,
-          "LIGAR": 1
-        },
-        "comentarios_lidos": 1
+        "retencao": null,
+        "erro": 429
       },
       "youtube": {
         "publicado": "2026-12-22T22:00:33.000Z",
@@ -1377,11 +1393,15 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-31T12:47:08Z",
-        "erro": 429
+        "votos": {
+          "APAGAR": 0,
+          "LIGAR": 0
+        },
+        "comentarios_lidos": 0
       },
       "placar": {
         "APAGAR": 0,
-        "LIGAR": 1
+        "LIGAR": 0
       },
       "completo": true,
       "views_total": 358
@@ -1409,9 +1429,16 @@
         "tempo_medio_s": null,
         "conclusao": null,
         "sincronizado": "2026-12-31T12:47:08Z",
-        "erro": 429
+        "votos": {
+          "PUXAR": 0,
+          "FICAR": 0
+        },
+        "comentarios_lidos": 1
       },
-      "placar": {},
+      "placar": {
+        "PUXAR": 0,
+        "FICAR": 0
+      },
       "completo": true,
       "views_total": 1341
     },
@@ -1491,6 +1518,7 @@
         "tempo_medio_s": 5.2,
         "conclusao": 0.0135,
         "sincronizado": "2026-12-31T15:23:23Z",
+        "retencao": null,
         "erro": 429
       },
       "youtube": {
@@ -2036,8 +2064,8 @@
   },
   "avisos": [
     "wifi-do-302-parte-04 tiktok: comentários não lidos (erro 429)",
-    "wifi-do-302-parte-04 youtube: comentários não lidos (erro 429)",
-    "rodoviaria-parte-04 youtube: comentários não lidos (erro 429)",
+    "apagao-parte-01 youtube: comentários não lidos (erro 429)",
+    "barbearia-parte-03 youtube: comentários não lidos (erro 429)",
     "supermercado-fechando-parte-02 tiktok: comentários não lidos (erro 429)",
     "supermercado-fechando-parte-02 youtube: comentários não lidos (erro 429)",
     "sessao-das-23h-parte-02 tiktok: comentários não lidos (erro 429)",
@@ -2046,8 +2074,8 @@
     "barbearia-parte-02 youtube: comentários não lidos (erro 429)",
     "barbearia-parte-01 tiktok: comentários não lidos (erro 429)",
     "barbearia-parte-01 youtube: comentários não lidos (erro 429)",
-    "wifi-do-302-parte-02 tiktok: comentários não lidos (erro 429)",
     "wifi-do-302-parte-02 youtube: comentários não lidos (erro 429)",
+    "camera-da-sala-parte-02 tiktok: comentários não lidos (erro 429)",
     "camera-da-sala-parte-02 youtube: comentários não lidos (erro 429)",
     "nao-abre-parte-03 tiktok: comentários não lidos (erro 429)",
     "nao-abre-parte-03 youtube: comentários não lidos (erro 429)",
@@ -2062,11 +2090,9 @@
     "wifi-do-302-parte-01 youtube: comentários não lidos (erro 429)",
     "camera-da-sala-parte-01 tiktok: comentários não lidos (erro 429)",
     "camera-da-sala-parte-01 youtube: comentários não lidos (erro 429)",
-    "balsa-da-madrugada-parte-01 tiktok: comentários não lidos (erro 429)",
     "balsa-da-madrugada-parte-01 youtube: comentários não lidos (erro 429)",
-    "nao-abre-parte-02 youtube: comentários não lidos (erro 429)",
+    "nao-abre-parte-02 tiktok: comentários não lidos (erro 429)",
     "ultimo-onibus-parte-01 tiktok: comentários não lidos (erro 429)",
-    "ultimo-onibus-parte-01 youtube: comentários não lidos (erro 429)",
     "o-1204-parte-01 tiktok: comentários não lidos (erro 429)",
     "alerta-extremo-parte-01 tiktok: comentários não lidos (erro 429)",
     "alerta-extremo-parte-01 youtube: comentários não lidos (erro 429)",
