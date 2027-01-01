@@ -1,0 +1,289 @@
+{
+ "serie": "apagao",
+ "titulo_serie": "Apagão",
+ "parte": 2,
+ "cenario": "apagao",
+ "vozes": {
+  "narrador": "m-fish",
+  "neide": "f-fish-madura"
+ },
+ "beats": [
+  {
+   "tipo": "evento",
+   "plano": "lampada",
+   "bpm": 112,
+   "texto": "Quebrei a lâmpada. O vidro se desfez.",
+   "destaque": [
+    "Quebrei",
+    "vidro"
+   ],
+   "tom": "[scared][gasping]",
+   "relogio": "23:48",
+   "sfx": "susto",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "lampada",
+   "bpm": 118,
+   "texto": "A luz ficou. No ar. Sem lâmpada nenhuma.",
+   "destaque": [
+    "ficou.",
+    "No",
+    "ar."
+   ],
+   "tom": "[scared][whispering]",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "janela",
+   "bpm": 126,
+   "texto": "Piscou. Um segundo. E o poste já tava dentro.",
+   "destaque": [
+    "Piscou.",
+    "dentro."
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "tipo": "fala",
+   "plano": "neide",
+   "bpm": 130,
+   "texto": "Não olha pra ele! Olha pra mim, moço!",
+   "destaque": [
+    "Não",
+    "mim,"
+   ],
+   "tom": "[shouting][in a hurry tone]",
+   "voz": "neide",
+   "camera": "geral"
+  },
+  {
+   "tipo": "narra",
+   "plano": "fios",
+   "bpm": 128,
+   "texto": "O zumbido dos fios parou. Tudo parou.",
+   "destaque": [
+    "zumbido",
+    "parou."
+   ],
+   "tom": "[nervous][whispering]",
+   "cortavel": true,
+   "sfx": "estatica",
+   "camera": "sobe"
+  },
+  {
+   "tipo": "evento",
+   "plano": "cerco",
+   "bpm": 132,
+   "texto": "Lá fora, os trinta e um não se mexiam.",
+   "destaque": [
+    "trinta",
+    "não"
+   ],
+   "tom": "[scared][whispering]",
+   "camera": "geral"
+  },
+  {
+   "tipo": "evento",
+   "plano": "disjuntor",
+   "bpm": 136,
+   "texto": "Olhei a chave geral. Ele andou. Mais perto.",
+   "destaque": [
+    "Ele",
+    "perto."
+   ],
+   "tom": "[scared][panting]",
+   "relogio": "23:50",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "tipo": "narra",
+   "plano": "poste",
+   "bpm": 138,
+   "texto": "Só anda quando ninguém olha. Eu tinha piscado.",
+   "destaque": [
+    "Só",
+    "piscado."
+   ],
+   "tom": "[anxious][whispering]",
+   "camera": "geral"
+  },
+  {
+   "tipo": "tela",
+   "plano": "celular",
+   "bpm": 142,
+   "texto": "O grupo apitou. Uma mensagem da Casa 27.",
+   "destaque": [
+    "Casa",
+    "27."
+   ],
+   "tom": "[nervous][uncertain]",
+   "relogio": "23:52",
+   "sfx": "vibra",
+   "camera": "geral",
+   "tela": {
+    "app": "Rua das Acácias · 31 vizinhos",
+    "titulo": "CASA 27",
+    "corpo": "não apaga"
+   }
+  },
+  {
+   "tipo": "narra",
+   "plano": "correio",
+   "bpm": 144,
+   "texto": "A Casa 27 sou eu. Eu não escrevi nada.",
+   "destaque": [
+    "eu.",
+    "não"
+   ],
+   "tom": "[scared][break]",
+   "camera": "leve"
+  },
+  {
+   "tipo": "fala",
+   "plano": "neide",
+   "bpm": 146,
+   "texto": "Apaga o grupo! Não responde essa mensagem!",
+   "destaque": [
+    "Apaga",
+    "não"
+   ],
+   "tom": "[scared][in a hurry tone]",
+   "voz": "neide",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.44
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "janelas",
+   "bpm": 150,
+   "texto": "Trinta e uma janelas. Ninguém piscava. Me vigiando.",
+   "destaque": [
+    "Ninguém",
+    "vigiando."
+   ],
+   "tom": "[scared][whispering]",
+   "cortavel": true,
+   "camera": "geral"
+  },
+  {
+   "tipo": "evento",
+   "plano": "quintal",
+   "bpm": 154,
+   "texto": "Atrás da casa, a sombra dele cobriu o varal inteiro.",
+   "destaque": [
+    "sombra",
+    "inteiro."
+   ],
+   "tom": "[scared][panting]",
+   "relogio": "23:55",
+   "camera": "desce"
+  },
+  {
+   "tipo": "evento",
+   "plano": "cerco",
+   "bpm": 160,
+   "texto": "Um vizinho deu um passo. Pisou na luz.",
+   "destaque": [
+    "passo.",
+    "luz."
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.65
+   ]
+  }
+ ],
+ "escolha": {
+  "pergunta": "E AGORA?",
+  "a": {
+   "palavra": "RESPONDER",
+   "risco": "a mensagem, pra sua própria casa"
+  },
+  "b": {
+   "palavra": "MOSTRAR",
+   "risco": "a mensagem pra Dona Neide"
+  },
+  "segundos": 10
+ },
+ "post": {
+  "legenda": "Você quebrou a lâmpada. O vidro se desfez, mas a luz ficou no ar, e o poste já estava dentro da sala.\nNo grupo da rua chega uma mensagem da Casa 27, a sua: \"não apaga\". Você não escreveu.\n\nVocê decide a Parte 3: comenta RESPONDER ou MOSTRAR.\nAmanhã: o que a maioria escolheu.",
+  "titulo_youtube": "Quebrei a lâmpada e a luz ficou no ar. O poste entrou 💡 | Parte 2",
+  "titulo_capa": "Luz no ar",
+  "capa_beat": 2,
+  "comentario_fixado": "Escreve sua escolha: RESPONDER ou MOSTRAR. Amanhã: o que a maioria escolheu.",
+  "publicar": true,
+  "redes": [
+   "tiktok",
+   "youtube"
+  ],
+  "data": "2027-01-01",
+  "horario": "19:00",
+  "tags_youtube": [
+   "apagao",
+   "lampada",
+   "poste"
+  ],
+  "hashtags_historia": [
+   "apagao",
+   "lampada"
+  ]
+ },
+ "personagens": {
+  "neide": {
+   "cor_legenda": [
+    255,
+    182,
+    39
+   ],
+   "etiqueta": "DONA NEIDE · CASA 30",
+   "efeito": "radio"
+  }
+ },
+ "velocidade": 1.05,
+ "recap": {
+  "escolha": {
+   "pergunta": "E AGORA?",
+   "a": {
+    "palavra": "QUEBRAR",
+    "risco": "a lâmpada, no escuro com ela"
+   },
+   "b": {
+    "palavra": "CHAMAR",
+    "risco": "os trinta e um pra dentro"
+   },
+   "segundos": 10
+  },
+  "vencedora": "a",
+  "placar": {
+   "a": 0,
+   "b": 0
+  }
+ }
+}

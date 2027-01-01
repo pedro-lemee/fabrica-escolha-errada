@@ -1,0 +1,332 @@
+{
+ "serie": "ultimo-onibus",
+ "titulo_serie": "Último Ônibus",
+ "cenario": "onibus",
+ "medidor": {
+  "rotulo": "PONTE",
+  "unidade": "m",
+  "inicio": 800,
+  "perigo": 100
+ },
+ "personagens": {
+  "lurdes": {
+   "cor_legenda": [
+    255,
+    128,
+    178
+   ],
+   "etiqueta": "DONA LURDES"
+  },
+  "central": {
+   "cor_legenda": [
+    255,
+    182,
+    39
+   ],
+   "etiqueta": "RÁDIO · CENTRAL",
+   "efeito": "radio"
+  }
+ },
+ "vozes": {
+  "narrador": "m-fish",
+  "lurdes": "f-fish-madura",
+  "central": "m-fish-radio"
+ },
+ "velocidade": 1.05,
+ "parte": 3,
+ "beats": [
+  {
+   "tipo": "narra",
+   "plano": "porta",
+   "bpm": 118,
+   "texto": "Desci. O chão do ponto tava frio.",
+   "destaque": [
+    "Desci.",
+    "frio."
+   ],
+   "tom": "[panting][scared]",
+   "relogio": "00:01",
+   "medidor": 70,
+   "sfx": "freio",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "outro",
+   "bpm": 122,
+   "texto": "O outro ônibus abriu a porta. Vazio. Aceso.",
+   "destaque": [
+    "vazio.",
+    "aceso."
+   ],
+   "tom": "[whispering][nervous]",
+   "medidor": 70,
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "senhora",
+   "bpm": 128,
+   "texto": "Volta, filho! Antes que fechem a porta!",
+   "destaque": [
+    "Volta,",
+    "fechem"
+   ],
+   "tom": "[shouting][in a hurry tone]",
+   "voz": "lurdes",
+   "medidor": 70,
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "letreiro",
+   "bpm": 132,
+   "texto": "O letreiro mudou: PRÓXIMA PARADA, VOCÊ.",
+   "destaque": [
+    "PARADA,",
+    "VOCÊ."
+   ],
+   "tom": "[scared][gasping]",
+   "medidor": 70,
+   "sfx": "ding",
+   "letreiro": "PRÓXIMA PARADA: VOCÊ",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "tipo": "tela",
+   "plano": "celular",
+   "bpm": 134,
+   "texto": "Chegou uma foto. Eu, dormindo no banco.",
+   "destaque": [
+    "foto.",
+    "dormindo"
+   ],
+   "tom": "[nervous][uncertain]",
+   "medidor": 70,
+   "sfx": "vibra",
+   "relogio": "00:02",
+   "camera": "geral",
+   "tela": {
+    "app": "Mensagens",
+    "titulo": "Número desconhecido",
+    "corpo": "Foto recebida: você, banco 7, 23h41."
+   }
+  },
+  {
+   "tipo": "narra",
+   "plano": "espelho",
+   "bpm": 138,
+   "texto": "Tirada de fora. Do lado onde eu tava agora.",
+   "destaque": [
+    "fora.",
+    "agora."
+   ],
+   "tom": "[scared][whispering]",
+   "medidor": 70,
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "onibus",
+   "bpm": 142,
+   "texto": "O motorista virou o boné pra mim.",
+   "destaque": [
+    "virou",
+    "mim."
+   ],
+   "tom": "[scared][whispering]",
+   "medidor": 70,
+   "sfx": "susto",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.3
+   ],
+   "cortavel": true
+  },
+  {
+   "tipo": "fala",
+   "plano": "onibus",
+   "bpm": 144,
+   "texto": "Circular 13, passageiro fora do ponto. Recolher.",
+   "destaque": [
+    "fora",
+    "Recolher."
+   ],
+   "tom": "[calm]",
+   "voz": "central",
+   "medidor": 70,
+   "sfx": "estatica",
+   "camera": "leve"
+  },
+  {
+   "tipo": "evento",
+   "plano": "porta",
+   "bpm": 148,
+   "texto": "A porta do outro ônibus fechou sozinha.",
+   "destaque": [
+    "fechou",
+    "sozinha."
+   ],
+   "tom": "[scared][gasping]",
+   "medidor": 70,
+   "sfx": "freio",
+   "camera": "geral"
+  },
+  {
+   "tipo": "evento",
+   "plano": "outro",
+   "bpm": 152,
+   "texto": "No vidro, as mãos de quem dormia. Eram as minhas.",
+   "destaque": [
+    "mãos",
+    "minhas."
+   ],
+   "tom": "[scared][panting]",
+   "medidor": 70,
+   "sfx": "susto",
+   "camera": "detalhe",
+   "foco": [
+    0.8,
+    0.55
+   ]
+  },
+  {
+   "tipo": "fala",
+   "plano": "senhora",
+   "bpm": 154,
+   "texto": "Ele desceu. Agora ele tem que voltar!",
+   "destaque": [
+    "desceu.",
+    "voltar!"
+   ],
+   "tom": "[scared][anxious]",
+   "voz": "lurdes",
+   "medidor": 70,
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "cortavel": true
+  },
+  {
+   "tipo": "narra",
+   "plano": "onibus",
+   "bpm": 156,
+   "texto": "O meu motor roncou. Começou a andar sem mim.",
+   "destaque": [
+    "andar",
+    "sem",
+    "mim."
+   ],
+   "tom": "[scared][panting]",
+   "medidor": 60,
+   "sfx": "freio",
+   "camera": "geral"
+  },
+  {
+   "tipo": "evento",
+   "plano": "letreiro",
+   "bpm": 160,
+   "texto": "PONTE, 60 metros. E eu, ainda no chão.",
+   "destaque": [
+    "PONTE,",
+    "chão."
+   ],
+   "tom": "[scared][gasping]",
+   "medidor": 60,
+   "letreiro": "PRÓXIMA PARADA: PONTE",
+   "sfx": "ding",
+   "relogio": "00:03",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "porta",
+   "bpm": 164,
+   "texto": "Dois ônibus. Duas portas abertas. Uma era a minha.",
+   "destaque": [
+    "Duas",
+    "minha."
+   ],
+   "tom": "[scared][panting]",
+   "medidor": 60,
+   "camera": "geral"
+  }
+ ],
+ "escolha": {
+  "pergunta": "E AGORA?",
+  "a": {
+   "palavra": "CORRER",
+   "risco": "atrás do meu ônibus, rumo à ponte"
+  },
+  "b": {
+   "palavra": "ENTRAR",
+   "risco": "no outro, o vazio e aceso"
+  },
+  "segundos": 9
+ },
+ "post": {
+  "legenda": "Você desceu no ponto escuro. O outro ônibus abriu a porta, vazio e aceso, e o seu começou a andar sem você.\nNo celular, uma foto sua dormindo no banco, tirada de fora.\n\nVocê decide a Parte 4: comenta CORRER ou ENTRAR.\nAmanhã: o que a maioria escolheu.",
+  "titulo_youtube": "Desci do ônibus antes da ponte. Ele saiu sem mim 🚌 | Parte 3",
+  "titulo_capa": "Sem mim",
+  "capa_beat": 8,
+  "comentario_fixado": "Escreve sua escolha: CORRER ou ENTRAR. Amanhã: o que a maioria escolheu.",
+  "publicar": true,
+  "redes": [
+   "tiktok",
+   "youtube"
+  ],
+  "data": "2027-01-01",
+  "horario": "19:30",
+  "tags_youtube": [
+   "onibus",
+   "ponto",
+   "circular13"
+  ],
+  "hashtags_historia": [
+   "onibus",
+   "ponte"
+  ]
+ },
+ "recap": {
+  "escolha": {
+   "pergunta": "E AGORA?",
+   "a": {
+    "palavra": "DESCER",
+    "risco": "no ponto escuro, antes da ponte"
+   },
+   "b": {
+    "palavra": "CONTAR",
+    "risco": "os passageiros do outro ônibus"
+   },
+   "segundos": 9
+  },
+  "vencedora": "a",
+  "placar": {
+   "a": 0,
+   "b": 0
+  }
+ }
+}

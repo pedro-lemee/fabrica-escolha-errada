@@ -1,0 +1,303 @@
+{
+ "serie": "supermercado-fechando",
+ "titulo_serie": "Supermercado Fechando",
+ "cenario": "supermercado",
+ "personagens": {
+  "altofalante": {
+   "cor_legenda": [
+    127,
+    242,
+    201
+   ],
+   "etiqueta": "ALTO-FALANTE DA LOJA",
+   "efeito": "radio"
+  },
+  "fiscal": {
+   "cor_legenda": [
+    255,
+    196,
+    70
+   ],
+   "etiqueta": "JAQUE · FISCAL"
+  },
+  "jaqueradio": {
+   "cor_legenda": [
+    255,
+    196,
+    70
+   ],
+   "etiqueta": "JAQUE · RÁDIO",
+   "efeito": "radio"
+  }
+ },
+ "vozes": {
+  "narrador": "m-fish",
+  "altofalante": "m-fish-radio",
+  "fiscal": "f-fish",
+  "jaqueradio": "f-fish"
+ },
+ "velocidade": 1.05,
+ "parte": 4,
+ "beats": [
+  {
+   "tipo": "fala",
+   "plano": "altofalante",
+   "bpm": 112,
+   "texto": "Lucas, você respondeu. Obrigado.",
+   "destaque": [
+    "Lucas,",
+    "respondeu."
+   ],
+   "tom": "[calm]",
+   "voz": "altofalante",
+   "relogio": "03:33",
+   "sfx": "estatica",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "corredor",
+   "bpm": 120,
+   "texto": "No corredor, uma luz apagou. Vindo pra mim.",
+   "destaque": [
+    "apagou.",
+    "mim."
+   ],
+   "tom": "[scared][whispering]",
+   "camera": "geral"
+  },
+  {
+   "tipo": "evento",
+   "plano": "entrada",
+   "bpm": 126,
+   "texto": "Lá fora, a Jaque no vidro. Rugas de dezessete anos.",
+   "destaque": [
+    "Jaque",
+    "rugas"
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "tipo": "fala",
+   "plano": "altofalante",
+   "bpm": 128,
+   "texto": "Eu paguei em 2009. Ninguém lembra de mim.",
+   "destaque": [
+    "2009.",
+    "lembra"
+   ],
+   "tom": "[sad][whispering]",
+   "voz": "jaqueradio",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "tipo": "narra",
+   "plano": "altofalante",
+   "bpm": 132,
+   "texto": "A voz era dela. Mas saía do alto-falante.",
+   "destaque": [
+    "dela.",
+    "alto-falante."
+   ],
+   "tom": "[scared][whispering]",
+   "camera": "leve"
+  },
+  {
+   "tipo": "evento",
+   "plano": "corredor",
+   "bpm": 134,
+   "texto": "Outra luz apagou. O colete andava no escuro.",
+   "destaque": [
+    "luz",
+    "colete"
+   ],
+   "tom": "[scared][panting]",
+   "cortavel": true,
+   "camera": "desce"
+  },
+  {
+   "tipo": "evento",
+   "plano": "estoque",
+   "bpm": 138,
+   "texto": "Corri pro estoque. A porta de emergência, soldada.",
+   "destaque": [
+    "estoque.",
+    "soldada."
+   ],
+   "tom": "[scared][panting]",
+   "camera": "geral"
+  },
+  {
+   "tipo": "tela",
+   "plano": "cupom",
+   "bpm": 140,
+   "texto": "O cupom imprimiu sozinho. Uma linha nova.",
+   "destaque": [
+    "cupom",
+    "nova."
+   ],
+   "tom": "[nervous][uncertain]",
+   "relogio": "03:36",
+   "sfx": "vibra",
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "fiscal",
+   "bpm": 142,
+   "texto": "Abre a grade, Lucas! Me deixa entrar!",
+   "destaque": [
+    "Abre",
+    "entrar!"
+   ],
+   "tom": "[sad][in a hurry tone]",
+   "voz": "fiscal",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.44
+   ]
+  },
+  {
+   "tipo": "narra",
+   "plano": "caixa6",
+   "bpm": 146,
+   "texto": "No cupom: JAQUE, operadora, 2009. Saiu em 2009.",
+   "destaque": [
+    "JAQUE,",
+    "2009."
+   ],
+   "tom": "[scared][whispering]",
+   "camera": "close",
+   "foco": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "estacionamento",
+   "bpm": 148,
+   "texto": "Atrás dela, no carro, outra Jaque. Igualzinha.",
+   "destaque": [
+    "outra",
+    "Igualzinha."
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "camera": "geral"
+  },
+  {
+   "tipo": "fala",
+   "plano": "altofalante",
+   "bpm": 150,
+   "texto": "Faltam dois minutos. Quem entra assume o turno.",
+   "destaque": [
+    "dois",
+    "assume"
+   ],
+   "tom": "[calm]",
+   "voz": "altofalante",
+   "camera": "leve",
+   "cortavel": true
+  },
+  {
+   "tipo": "evento",
+   "plano": "fiscal",
+   "bpm": 154,
+   "texto": "Ela encostou a mão na grade. Fria. Queimando.",
+   "destaque": [
+    "grade.",
+    "Queimando."
+   ],
+   "tom": "[scared][panting]",
+   "camera": "detalhe",
+   "foco": [
+    0.5,
+    0.6
+   ]
+  },
+  {
+   "tipo": "evento",
+   "plano": "entrada",
+   "bpm": 160,
+   "texto": "O colete parou atrás de mim. Respirando.",
+   "destaque": [
+    "atrás",
+    "Respirando."
+   ],
+   "tom": "[scared][gasping]",
+   "sfx": "susto",
+   "relogio": "03:40",
+   "camera": "geral"
+  }
+ ],
+ "escolha": {
+  "pergunta": "E AGORA?",
+  "a": {
+   "palavra": "ABRIR",
+   "risco": "a grade pra ela, e ela volta"
+  },
+  "b": {
+   "palavra": "DEIXAR",
+   "risco": "ela lá fora, você com o colete"
+  },
+  "segundos": 10
+ },
+ "post": {
+  "legenda": "Você respondeu ao alto-falante. Agora ele fala com a voz da Jaque, e ela está do outro lado da grade, com a cara de dezessete anos atrás.\nO colete parou atrás de você.\n\nVocê decide a Parte 5: comenta ABRIR ou DEIXAR.\nAmanhã: o que a maioria escolheu.",
+  "titulo_youtube": "O alto-falante do mercado passou a falar com a voz da Jaque 🛒 | Parte 4",
+  "titulo_capa": "Voz da Jaque",
+  "capa_beat": 2,
+  "comentario_fixado": "Escreve sua escolha: ABRIR ou DEIXAR. Amanhã: o que a maioria escolheu.",
+  "publicar": true,
+  "redes": [
+   "tiktok",
+   "youtube"
+  ],
+  "data": "2027-01-01",
+  "horario": "20:00",
+  "tags_youtube": [
+   "supermercado",
+   "alto-falante",
+   "caixa"
+  ],
+  "hashtags_historia": [
+   "supermercado",
+   "jaque"
+  ]
+ },
+ "recap": {
+  "escolha": {
+   "pergunta": "E AGORA?",
+   "a": {
+    "palavra": "RESPONDER",
+    "risco": "ao alto-falante, em voz alta"
+   },
+   "b": {
+    "palavra": "DESLIGAR",
+    "risco": "o som, no quadro de força"
+   },
+   "segundos": 10
+  },
+  "vencedora": "a",
+  "placar": {
+   "a": 0,
+   "b": 0
+  }
+ }
+}
